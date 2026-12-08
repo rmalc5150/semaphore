@@ -1,0 +1,17 @@
+{
+  "holdout_seed": "central-actor-final-v1",
+  "known_originals_excluded": 125,
+  "known_methods": "URL, artifact, normalized title, seven-character body containment and known story clusters",
+  "development_n": 50,
+  "holdout_n": 20,
+  "holdout_languages": {
+    "en": 16,
+    "zh": 4
+  },
+  "digests": {
+    "development.jsonl": "b96d3b6b1698c8fa36c714de516fedb724027a1171b6df5aad548a5ef61281b8",
+    "holdout.jsonl": "b7b30cbdcc70f0351b17d2581eb3f54ed1f3fbe5b072f4f5823a39534e2d32f2",
+    "isic-section-notes.json": "0eaf6d20b817419ddc434f26e9e58d0ccf55d25579b8006cf7edd714b5f72aa8",
+    "source-bindings.json": "1a36a4ce4b70e4bc2b736a91fadb7158e9f6e2a692d4c1bf343875eb7dcbd993"
+  }
+}
