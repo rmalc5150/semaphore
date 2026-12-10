@@ -3,15 +3,16 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
+from market_source_register import OWNER_REMOVED
 
 ROOT=Path(__file__).resolve().parents[2]
 
 def main():
-    registry=json.loads((ROOT/'config/constellation-source-registry.json').read_text())['sources']
-    existing={r['catalog_entry'] for r in registry if r['catalog_entry']<65}
+    registry={r['catalog_entry']:r for r in json.loads((ROOT/'config/constellation-source-registry.json').read_text())['sources']}
+    existing={n for n in registry if n<65}
     # Existing native historical routes handle the other original public entries.
     extra={1,4,7,16,23,24,27,28,30,31,45,49,52,54,58}
-    skip={76,77,79,81,143,145,147,151,156}
+    skip={76,77,79,81,143,145,147,151,156}|OWNER_REMOVED
     selected={}
     for line in (ROOT/'constellation/API_ACCESS_CHECKLIST.md').read_text().splitlines():
         if not line.startswith('| ') or 'public_route_no_key' not in line:continue
@@ -55,7 +56,8 @@ def main():
     selected[84]=['https://ifr.org/ifr-press-releases/']
     sources=[]
     for n,seeds in sorted(selected.items()):
-        entry=registry[n-1];hosts=set()
+        if n in OWNER_REMOVED:continue
+        entry=registry[n];hosts=set()
         for url in seeds:
             h=urlsplit(url).hostname;hosts.update((h,h[4:] if h.startswith('www.') else 'www.'+h))
         if n==82:hosts.add('www.wsts.org')

@@ -110,6 +110,22 @@ class OperationsTests(unittest.TestCase):
         self.run_ops(["sec"])
         self.assertEqual(len(self.calls), 3)
 
+    def test_chictr_pending_retry_shares_budget_with_forward_catchup(self):
+        self.config['daily_gap_continuation'] = True
+        first = self.start
+        following = first.replace(day=first.day + 1)
+        def reject_first(source, start, *_):
+            return {'status': 'failed', 'reason': 'source_changed_during_pagination'}
+        self.runner.invoke = reject_first
+        self.run_ops(['chictr'], max_windows=1)
+        self.assertEqual(self.runner.pending_dates('chictr'), {str(first)})
+        self.runner.invoke = lambda *args: {'status': 'partial', 'reason': 'page_limit'}
+        repaired = self.run_ops(['chictr'], max_windows=1)['sources']['chictr']
+        self.assertEqual([r['start'] for r in repaired['windows']], [str(first)])
+        self.assertEqual(repaired['pending_reconciliation_dates'], [str(first)])
+        forward = self.run_ops(['chictr'], max_windows=1)['sources']['chictr']
+        self.assertEqual([r['start'] for r in forward['windows']], [str(following)])
+
     def test_partial_does_not_advance_and_independent_source_continues(self):
         self.fail.add(("sec", self.start))
         report = self.run_ops(["sec", "fda"])
@@ -131,6 +147,36 @@ class OperationsTests(unittest.TestCase):
         write_json(self.store, key, {**failed, 'finished_at': '2020-01-01T00:00:00Z'}, self.store.get(key).token)
         self.runner.window('hkex-filings', self.start, self.end, 'daily')
         self.assertTrue(self.calls[-1][3])
+
+    def test_chictr_replay_respects_persisted_gateway_cooldown(self):
+        from datetime import datetime, timedelta, timezone
+        from collection_storage import write_json
+        key = self.runner.outcome_key('chictr', self.start, self.end, 'daily')
+        throttle = {'status': 'partial', 'reason': 'scrape_gateway_http_429',
+                    'retry_after': (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()}
+        token = write_json(self.store, key, throttle)
+        self.assertEqual(self.runner.window('chictr', self.start, self.end, 'daily'), throttle)
+        self.assertFalse(self.calls)
+        self.assertEqual(self.store.get(key).token, token)
+        write_json(self.store, key, {**throttle, 'retry_after': '2000-01-01T00:00:00+00:00'}, token)
+        self.assertEqual(self.runner.window('chictr', self.start, self.end, 'daily')['status'], 'complete')
+
+    def test_terminal_chictr_throttle_defers_other_epoch_without_touching_its_checkpoint(self):
+        from datetime import datetime, timedelta, timezone
+        from collection_storage import write_json
+        retry = (datetime.now(timezone.utc) + timedelta(minutes=15)).isoformat()
+        self.runner.invoke = Mock(return_value={'status': 'partial', 'reason': 'scrape_gateway_http_429',
+                                               'retry_after': retry, 'manifest': 'first.json'})
+        first = self.runner.window('chictr', self.start, self.end, 'daily')
+        self.assertEqual(first['reason'], 'scrape_gateway_http_429')
+        other = ops.Operations(self.store, self.settings, self.config, self.universe, self.taxonomy)
+        other.prefix += '-other-epoch'
+        other.invoke = Mock(side_effect=self.invoke)
+        actual = other.window('chictr', self.start, self.end, 'daily')
+        self.assertEqual(actual['status'], 'deferred')
+        other.invoke.assert_not_called()
+        self.assertIsNone(self.store.get(other.outcome_key('chictr', self.start, self.end, 'daily')))
+        self.assertEqual(other.window('fda', self.start, self.end, 'daily')['status'], 'complete')
 
     def test_dependencies_expand_and_block_until_both_sources_complete(self):
         self.assertEqual(ops.selected_sources(["press-releases"]),

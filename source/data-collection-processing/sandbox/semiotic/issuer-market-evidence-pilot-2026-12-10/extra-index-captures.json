@@ -1,0 +1,18 @@
+{
+  "esma-instrument-test": {
+    "error": "TimeoutError: The read operation timed out"
+  },
+  "esma-equity-catalog": {
+    "url": "https://registers.esma.europa.eu/solr/esma_registers_firds_files/select?q=file_type%3AFULINS+AND+file_name%3AFULINS_E_%2A&rows=10&sort=publication_date+desc&wt=json",
+    "sha256": "96f7aaaff3972947fb80eeb9b7ea2a5405da7f580897ec163183611e8ba5cf05",
+    "size": 5037
+  },
+  "frankfurt-instruments": {
+    "error": "ValueError: exceeds size cap"
+  },
+  "xetra-instruments": {
+    "url": "https://www.cashmarket.deutsche-boerse.com/resource/blob/1528/07f2539a5bffdff1bf54421359ceae37/data/t7-xetr-allTradableInstruments.csv",
+    "sha256": "84ea22906af70fa018e5d20e7765d20dd55d5d972a046f092367345a7184d777",
+    "size": 4949725
+  }
+}

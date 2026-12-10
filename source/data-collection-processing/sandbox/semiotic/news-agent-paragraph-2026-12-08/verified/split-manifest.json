@@ -1,0 +1,581 @@
+{
+  "seed": "news-agents-paragraphs-2026-12-08-v1",
+  "prior_reviewed_originals_excluded_from_holdout": 109,
+  "manually_grouped_story_ids": [
+    "a5318909 a84c1234 c95a9fb3 62c20d5b 8c05dbcd 7cae174c",
+    "b5acd0b5 80370205",
+    "db45a9d9 506695e2 55e3084e",
+    "c64df92d 9d3070b5",
+    "cdbcf433 0d5362d8"
+  ],
+  "excluded_articles": {
+    "02ce3eaf": "rolling tracker rather than a single bounded story",
+    "aff6a4cd": "extracted text does not include the eight companies promised in the headline"
+  },
+  "cohorts": {
+    "development": [
+      {
+        "id": "obs_71359f10bbc06159fb24425b071f1ae6849ef7c3f0ec18bfa72d5376a9d17e78",
+        "artifact_sha256": "8a716961fcc91ad58c03d7a7da1f821e3d0700f46419fb81ccb4afe6d3a29676",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_802ba3d1a06fecff23b35f102118057215a32a9ec03065f98d8466fd0b698771",
+        "artifact_sha256": "1e4e8ab5f0a0ad91331a68e1dd3871f9aaaf85940e5180857580f019810c87f6",
+        "source": "people_rss",
+        "publisher": "www.energy-storage.news",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_5cb97c7d1bc418a244934dd205eed7d6e80eb97ee09dddda66351aab8705aebd",
+        "artifact_sha256": "f6ff2d8387ff1c0cb01b990f679a97dbbaed5274f36ebc0f67414174b03087f6",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_a0d0d9d75467bb58c29e8338e2be4579303d7ed91a12f8c8933774f4e4920362",
+        "artifact_sha256": "e2e024142c56c38f8dec1abfa46d136c9537a5ef0c440ac1f099cfcb42baf7a9",
+        "source": "people_rss",
+        "publisher": "robohub.org",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_3570f0de5af336e46be472fdd15410b7b77c7dba91a01b036fd92efe88e9f7ee",
+        "artifact_sha256": "3961daf9084d6d91c1c6de335da21a2e2282715ce124e3a0d0a01b4502816781",
+        "source": "people_rss",
+        "publisher": "robohub.org",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_6c8dbb12542093686f2952c51d4caf2e9ef0fa4bfcd38688a5d52f7c82807a47",
+        "artifact_sha256": "712e564a9d5b999e9a99c363a9e3a63cb92ed9449671bc59318188651d3d992d",
+        "source": "people_rss",
+        "publisher": "www.biospace.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_a53d09cdbd486ed2d16d9867ed3565b380450f2a2f09b2b2b73c1292923221b1",
+        "artifact_sha256": "df68ccebf4d78ffbab8d5c9f1ee662fd5b6c2a5e94bae5d0e0701cb82606fb49",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_3502a34bb7989eeb87562510086d08aaac179ef3a604259f7a8a6f938aeaa89d",
+        "artifact_sha256": "9ee50a81844dad6fb567362d6681a31f1709abfb754d044af8f4470fbfa6d798",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_d417b02e353d9fba3666072415ee1df06489c3895e25ddfee72ef57670974042",
+        "artifact_sha256": "855ebd33b4cabffe1a9ba2b2fba40457aaaf46757008ce270e79df439534f7ff",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_b3ce18460d7e542ba4b0add1b4974394e708892d5f57c3853988d5f1cb3adf22",
+        "artifact_sha256": "46a4089bfa6849c01503f882e1920985a1f600c10f78f25f7e30e2732e051d86",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_771d3f78b859411bda967bb572d637442013c8800505af3f71d0c90361d8f193",
+        "artifact_sha256": "12cb2d19b6d184bfef45d08a32bb7949f9b2add40431cb6e4dc4ae4aad7a668b",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_b5acd0b5fa9f099ba185fb0973ce9e3c9fbdd9108487a3a3bab4751cc23e16d2",
+        "artifact_sha256": "a43a02a93a6618e129304e89df118357e86612c92c8ff212eb62b450c6b72b7c",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_3f92d09225d33077b731b423d756824faf419432481da376a72a558129a10eb7",
+        "artifact_sha256": "da11de999d90e0b9afd0e998c3a906c9e0f745711981d15d862aadfc2ff7c0f7",
+        "source": "people_rss",
+        "publisher": "www.biospace.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_8684b03c192776a067a9dcd41bb883eaa7fc171fdf409ec67d5ee193a4f5d01c",
+        "artifact_sha256": "f2285fbb1d9a48603c6badf462a8c525653d0ce49603b2b7d1feb880d8aa3126",
+        "source": "people_rss",
+        "publisher": "robohub.org",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_818bef8c81f593f2516f26c640bee79264d0605bd017737a2c9d6e21947d4c43",
+        "artifact_sha256": "9d357be3261a20df23694cdd2a66fd942ddf8bc2087c915d4b6a48af0915090a",
+        "source": "people_rss",
+        "publisher": "robohub.org",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_682d6978aa5ce4b787839833c1e10a41b8fcc40815eba0f98b6e89952ef841be",
+        "artifact_sha256": "ef00ccddbe895b0f848491046c2a8e880898c6b3af4060e2831cdb4f0f24d590",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_8e98bb707b437bbe3de3abf7f8773a2577f83dcacbc880b4f236e409931108ec",
+        "artifact_sha256": "fcfe3e1cffadb7cfbbb96df38c9a25a434a03ac36e679f396c5e9c1724144ac5",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_64bc30c9eabb598239fa250496fdeda17f7085420271c29a80b41101833be3e6",
+        "artifact_sha256": "327177accf62819d791ae68ce0470ba3707064b35730f3e3f259e7d2299a7199",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_a02bfd540c9c0e3a04a5f664550f8941050ef8284a3ac911c4c96ed7ef98ec96",
+        "artifact_sha256": "18752892f4b2548fa03db8c7f837eb1400e9839ac59e5d1c42482291fa217e3f",
+        "source": "people_rss",
+        "publisher": "www.biospace.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_ec377123b67f00ed278d85eca342ff8fce384e9ab32c1e37e77adcc2211da919",
+        "artifact_sha256": "11cc46ffa07d36e268119f960dfb8fc987ab22e2100197827ccbdf95accc797c",
+        "source": "people_rss",
+        "publisher": "www.biospace.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_53146632b4c662a57b5633860c809fab847fc20a66f5eab9779ecf9e4b44004a",
+        "artifact_sha256": "6bf6198129b14057e1dab8f6f42321f41613ad951f7062fb9ecdd18356518fad",
+        "source": "finlight",
+        "publisher": "www.cnbc.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_3857d0d286cf6ea85e833f091f206bb2ce9f87f3c901c3baa4689bf53b039ef7",
+        "artifact_sha256": "ab9b5590e987c17e8191ec8ea8cec1aa62107430469c099cf50772299e75261b",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_7d6d7f51596bc21f378ac0a8b5cf5802850ab4cb3549791653e2ec557bf686b2",
+        "artifact_sha256": "afbe18ade7c8f3962477b561d266a8ac91418eeab52080db7daf0c70cdd1dbea",
+        "source": "finlight",
+        "publisher": "wallstreetcn.com",
+        "language": "zh",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_0346297aef494e8a63afc8b32da20872f03c21f007e99a5f5774cafd6919f0b1",
+        "artifact_sha256": "201c469d11b4a806b8ed1502cadb76acf72a9d2bb7f1c04222b8a80916817aa7",
+        "source": "finlight",
+        "publisher": "www.prnewswire.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_aec5247ad9773c4b3476e2a6eb9a83d1bce571f73bfff6a3578b76372dde54c4",
+        "artifact_sha256": "353b89a7cff0da9681498c8e09e70300b666b53220bf57178e83c9c917995914",
+        "source": "people_rss",
+        "publisher": "robohub.org",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_3d9899e5de81cc60e0b882c581ebef8c6160c67ed01778ea5a0725c0bee819df",
+        "artifact_sha256": "92b343c40f6e34e8ef15a7ee34a078ed9d3425c87777567a0eb34adbec094234",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_cc7938ed6f50322bf4be0f5cfe7e5a7efeac0fc5620d5b172cb280812d2f3046",
+        "artifact_sha256": "6d883ee3442372371ec2fac5c1b1a2aed614aefc922754f7fdc71f51fd56253a",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_87ebfd1beeb8efbe5cc303dcb01fbde26dd0e0c5b7e026046c8d2831fa3076d4",
+        "artifact_sha256": "494665cff49fb259a566188855394efd1064d2c29cf85c1025ebf10ba6fe8a83",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_57c2325eca626362b5cfb55f5a697175c249fd706256d270b47cae15443102c5",
+        "artifact_sha256": "c74c404a7056ea20267f3c753146ed83f83c4099e68d020ac272d48fa1fd2e6c",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_f0841157851e9e27fceaad31d519ba4ea164f6c5993d527e44f01efd2418ffa7",
+        "artifact_sha256": "c214a9c19f1551c9316dcb876fbc4d7dc145db6be574c928097a351f478b35aa",
+        "source": "people_rss",
+        "publisher": "robohub.org",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_cdbcf433b185e0f8144a0b903a6fa4a976c1c1b4b81bd64184c67b680920d668",
+        "artifact_sha256": "3f4136a9a53ca3f6c30f6498d724ac2d7932469a5cc538d65e6b053ea5400b49",
+        "source": "people_rss",
+        "publisher": "www.biospace.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_e39b9503387543a0b23978c8e60af9d548448923a67b63b695c8117bfeb240a1",
+        "artifact_sha256": "603869f4416ed0e2d64b686947c7593572f290154b80cac3f594f08d5a89f650",
+        "source": "people_rss",
+        "publisher": "www.biospace.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_5940853b7fd6a8dd703bf135f6d20b18d8430717f28a18b899b8e8ceac55924e",
+        "artifact_sha256": "bcda4b33ed56c1067f9a70d73272a48cd235e28f260dcfabd45d5a453ccadf42",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_b10db1fb56a76de745b45f7028034fb15a0ae194e5ce683f45c93fedd4cc6e45",
+        "artifact_sha256": "1831ca80af97581664b14f02f2a93bfc75f72a0f0e2050cf2684f22331c69e7a",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_59d0e796ba5439aa9620025211811a804a2495ba246339c07877213ae4b3067b",
+        "artifact_sha256": "a8feed7600787a100a0eaa864860ea9d0651243c1d397a7f803584a5e42e5e7d",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_19480a36141474ee0c4bc8b033676893c536e9646b441baa63d5891ad611ca63",
+        "artifact_sha256": "23616321979e4a044741c42c96fb6d50ec91be33a209a29a82b2721b2847dc9d",
+        "source": "people_rss",
+        "publisher": "robohub.org",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_db45a9d91befaa9d7f94ff7946084b91a021bac1f13ab3f764f6aa34973791f6",
+        "artifact_sha256": "73d6e9c5c7f13d26a299afbc7e6de4dc2fc2d8c2cc7396df12dac41bb8c71b1c",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_52dd6143d5ae07e7bad990ae3dd0048c0ac772e9c569e4e15035b393ce5e22a3",
+        "artifact_sha256": "131560680a89e40ce829329919ee35d744ee25bf61191878e7c29ab898341b04",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_70ad815b3bb74235aab8b6bd8dbeafa79503d46945a53ea1d638bf94bc11f44f",
+        "artifact_sha256": "c1e060378b2ca0aeebf73bc696af27bf3dcde551022e3e75ea56093ae5340ba9",
+        "source": "people_rss",
+        "publisher": "robohub.org",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_ba2e5418ae80e39fb805f92c01ee084e7e6bb5d0bebd22947f052d4f9d321ac4",
+        "artifact_sha256": "ed7048d560c5eac710a39c0c9f5b5678842196041325f634fbb6a4ccea09ddea",
+        "source": "people_rss",
+        "publisher": "robohub.org",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_30e6350e27a8b65e74ffa4d8560e750ff550eec4097e78a857c5bf04a1858518",
+        "artifact_sha256": "11204449510a9e34d0880ad205dadb49ef7d96030de6e027e4dc95159297e438",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_d4bb54e7fca7efdedb74bb0cc4decdd9544e5937192173282d6dbc840683bba1",
+        "artifact_sha256": "9fa03e85862cd2690d8c0de6d49ef525e0df7ea4bcf0a9868db5be087c7cdc8e",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_507b382dc16f2754724ee0523c042c821bcf7b330688eb717111f2b395aa325d",
+        "artifact_sha256": "6e97d505a57ec57ec7eb36a2806e626c71023a55d035fb6a4faa925eda68f0d1",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_4dcdb12fa5aa044b9b82ee0a664c7a3789cadb1753fda4074884cd872850e3a1",
+        "artifact_sha256": "8decf81bdbef2fc330feef7e17cea7a1ba0898473da4317cee0c27e646e36c64",
+        "source": "people_rss",
+        "publisher": "www.biospace.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_54a521c8c589dd968adcb1056e7fb199d07bda18944d31248c3856a8c784f651",
+        "artifact_sha256": "5cbd89c20917977ac36b591d0a22ee8f3feeed9accd37c9308c1277af0c33060",
+        "source": "people_rss",
+        "publisher": "www.biospace.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_ba55b62b608b327a165a8cc02be78876eaf43586d4272e338f7983019783b630",
+        "artifact_sha256": "d2e0dcfa166f12b8b6e8f17372e4008af90e69463caef5816599bd815a046558",
+        "source": "people_rss",
+        "publisher": "www.biospace.com",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_0bdeb4412fea35bbcdb238ec34a6387c5a4263c8422e29b9c2085e289d70b828",
+        "artifact_sha256": "0d9eff0d62d957a4cc5d9b20fb082e3e280f3b7580237a9d149cbdb86852edeb",
+        "source": "people_rss",
+        "publisher": "robohub.org",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_42d924d81f117db11cbbd107eaea41792128d18a138b99e05c8d2fae434b99b2",
+        "artifact_sha256": "4325ad81811f8a783e29e6a19f10e135230803715a0b22e23ad659155621147f",
+        "source": "people_rss",
+        "publisher": "robohub.org",
+        "language": "en",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_2a7eb606a0012f07e882a67040e454cbfc971c3edf9dc1f32a6c517c018b18be",
+        "artifact_sha256": "3d9c4dd04a931c2a1899aae1f89e74e97b9744a59fb47ee3b1a23314f2863129",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": true
+      },
+      {
+        "id": "obs_d78907c33b246182c67bc181af9a0da16fa4f539a3ba63b7783cd7e1c141f481",
+        "artifact_sha256": "b78054aedfc84661fb3f060b54968b0eec50f3634025e67a898a871967f73a65",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": true
+      }
+    ],
+    "holdout": [
+      {
+        "id": "obs_d688ed7c2ba4fcb985cee10d03b52c0c93066e7764ebae628ac7e773c13f6111",
+        "artifact_sha256": "8323a20ea9650f5ac86303f099a202832075b02ad7983daef19dec73b71fbe8e",
+        "source": "people_rss",
+        "publisher": "www.biospace.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_d5c5ab1beafd6e048e29c3c1c846b0715fcd5783d36963b55ba48254faa974b7",
+        "artifact_sha256": "28ad4fbb31cf9aef492a0e4c2150e8d467dc5dae222c4de638229aaa9756a386",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_62c20d5bc94785cb1291682960ea3a304f6592bb6dca0f9b57a2136b47309c30",
+        "artifact_sha256": "3ff2063e34f33b9d14e261f83ac891c97c9305781b4e72303b25c5c695f1267e",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_2feed7805dcf694fc284230b51812a7cba1045b9fe114c2950550d26a20a6b45",
+        "artifact_sha256": "00649827c228555cfb5ffdd1c4abd9faec6372106af92ffee42072c869271951",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_4daee229c6b3a8748132a9d7d40721dfa95af966d557980d2936bd3d3e1e29a1",
+        "artifact_sha256": "9149a2cb88e450f5b5bd82643c76a829f563fa0c1b2e8681c89d75f7bb7f255f",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_dc5fcb372dbed53025df9d29bb63ee4bea0aee51e704fe9058831ca92236f5d6",
+        "artifact_sha256": "4976be6e643b984424b8f22997114f29c43dc2c9d1f9e9f7970eb20bc780931d",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_eaa58eb1dba3e4a3e75b6cfca68cf5f8f58cd89388bff1e924f665147af4485c",
+        "artifact_sha256": "9e744f675bbdda14dc8597c5574dd91e025fe8d60a3b2039ad5d018009961315",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_ae5ee6e4520e748e61878ec361a4fc908333b79109eab8673f69080a7a1a0b44",
+        "artifact_sha256": "803d948faf922771cfdc8b5c23bce3093af4feff64131c7a014521c9dce21786",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_320ace38e5d84abcf24be0fbcf00bd972b5a7483e47ef0ba0b8c45fb620a8f6d",
+        "artifact_sha256": "985ec938b0d2c130aa5a252d4f55f90971469d250fbbd534923155d4ea34236e",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_77abbe277d0d97df2c69501f8e3ec2f9be2d13407516385e683deeeaba8b4caf",
+        "artifact_sha256": "c9ef04a6418f6004f2e13f4079e6aaf30144c63a4e441673eb4913dddba364dc",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_e070efa0d997e88b4ab49274883bfb1d5c8a0ffce491776293a7aeaff0774aa0",
+        "artifact_sha256": "3a0428fb5c7c3be63da5ddf0042c22292719f1b00804c8e92dd144db13cf1e62",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_6b5718b328130eac15b90b54e71d9c0329245d05bb707ae656c458036bb18b67",
+        "artifact_sha256": "233d510c27428b400891da661efee93275261c0fb5ede95fd1e55deb30846105",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_785abb680f5116b9ba32e479fb8427308aa341c27a81aee9c2622b14523ba953",
+        "artifact_sha256": "7bc273f6ef17a131e7a5d953524891b2875781d7592c28e8f843ed5c734320f6",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_fd2471efc6e3fd8d778f86f24613f2d8e8a78b703a5f3e76e982fe217608284f",
+        "artifact_sha256": "ac1867c1e88f212ee22e5f6af892027aeca21be3351efb1892458c5b1d6b1cf4",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_50ad7357ce6d61110e874751cceed13a208827f74759973ea201d5aae2627dee",
+        "artifact_sha256": "8b220e88adefcf5e5c635a54dcba45b93d81e66fb964ccd6b6cc7ee75e8d55eb",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_0e114e437e28eb404c30526ceec6f79607314636923fd25aa967f3ef5b9af03e",
+        "artifact_sha256": "dced748813cf075468812588a08c3acb01425388d611a5e21fd223b38bff6bcc",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_b542e43767ead1d0c92201728e0c3f66587f3be4432160c1406d1bef9189bd34",
+        "artifact_sha256": "47d10c17e9cc0421edf1bfb423a075ce6b7f0e41f8d8b9b7d74bec51d7d09c54",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_9cfd78ffe29b70bf23ff3dc767c988f02125f189547e7a74dacba5bc0acd5722",
+        "artifact_sha256": "1102d98d69253621ded16758be08bd2ef6fc4d09c1013b42afef93fe6f65d10b",
+        "source": "people_rss",
+        "publisher": "www.therobotreport.com",
+        "language": "en",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_e336bb43af54cba8839bce499c4a714d01ffe3e3d76375e78c5afbbc7f5d0966",
+        "artifact_sha256": "a12895fcbe405d4c461ba7847d166fc5ba5ba6a4f48d21d8e247c705441c71db",
+        "source": "finlight",
+        "publisher": "finance.eastmoney.com",
+        "language": "zh",
+        "previously_reviewed": false
+      },
+      {
+        "id": "obs_7e298ddf4cbdbef9c780d1d2325a9b587f3344d8be0a26cd32f3eb94d5a4495d",
+        "artifact_sha256": "7fc42d73667c2f9a3f6de9dd5572257de78d5cc821c80550da05498314d0df95",
+        "source": "finlight",
+        "publisher": "finance.yahoo.com",
+        "language": "en",
+        "previously_reviewed": false
+      }
+    ]
+  }
+}

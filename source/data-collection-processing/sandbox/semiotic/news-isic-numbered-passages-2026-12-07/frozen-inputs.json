@@ -1,0 +1,12 @@
+{
+  "original": {
+    "original_corpus_sha256": "e89bf36bc301c8e816fc97bd1de8d04ee43ec54a658bc638f457f4549238f3d7",
+    "review_sha256": "d371cd8ccf6de763a2917918ae21332e6f1c3b2b0877409d820e3e153456e2b3"
+  },
+  "unseen": {
+    "original_corpus_sha256": "6bc5323a780afde66b144faf8845a8d31677003bc3a1cf2fbc15412e58895ee8",
+    "review_sha256": "4be24f6e9d9610b77d71fb0491663b92a1741ab2a0b8a6fb0fbcf56535626714"
+  },
+  "paired_corpus_sha256": "7f2f693e24ba397e8e05699bcea2b922a85804e9fda9e49832758c9ab8fac8ca",
+  "paired_review_sha256": "0ac11fbaedad0555732b927e902b913030cfbbd04dd810fa742e05db9b8b94cd"
+}

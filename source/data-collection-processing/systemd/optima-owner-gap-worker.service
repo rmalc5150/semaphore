@@ -1,0 +1,21 @@
+[Unit]
+Description=Archive owner-reviewed historical gap originals
+After=network-online.target
+ConditionDirectoryNotEmpty=/home/ec2-user/historical-gap-worker/inbox
+ConditionPathExists=!/home/ec2-user/historical-gap-worker/PAUSED
+
+[Service]
+Type=oneshot
+User=ec2-user
+WorkingDirectory=/home/ec2-user/data-collection-processing
+Environment=AWS_CONFIG_FILE=/dev/null
+Environment=AWS_SHARED_CREDENTIALS_FILE=/dev/null
+Environment=AWS_DEFAULT_REGION=us-east-1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/home/ec2-user/data-collection-processing/.venv-athena/bin/python -B -m constellation.owner_gap_worker run
+CPUQuota=25%
+MemoryMax=256M
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=20min
+NoNewPrivileges=true

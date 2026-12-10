@@ -1,0 +1,8 @@
+{
+  "Status": "Success",
+  "ResponseCode": 0,
+  "StandardOutputContent": "{\"status\": \"old_finlight_writers_detached\", \"timers_not_deleted\": true, \"parked_old_queue_invocations\": 1, \"backup\": \"/var/lib/optima-finlight-controller/2026-12-02\"}\nActiveState=active\n",
+  "StandardErrorContent": "",
+  "ExecutionStartDateTime": "2026-12-02T13:08:49.849Z",
+  "ExecutionEndDateTime": "2026-12-02T13:08:53.849Z"
+}

@@ -1,0 +1,791 @@
+OPTIMA HISTORICAL BACKFILL | REMAINING FIXES
+Updated December 10, 2026 UTC. Historical coverage target ends November 27, 2026,
+unless a source has a separately approved scope.
+
+Start with the live checkpoint, provider release calendar and current hold. Replay
+only confirmed gaps on the assigned lane. Match native IDs, totals, dates and file
+checksums before closing a window. Keep event, publication and revision dates
+separate. An archived original does not by itself advance a production checkpoint.
+Requests for unpublished editions or permissions are unsent unless noted.
+
+Use ../historical-backfill-weekday-plan.txt for batch status and
+../historical-backfill-weekday-plan.tsv for full actions, official routes and gap
+job IDs. Use ../historical-backfill-holds.tsv for paused, paid or excluded scopes.
+Batches not yet worked remain in the plan, not in this report. The baseline
+remaining worklist is maintained in those plan files.
+
+BATCH 01 | RESUME OR RECONCILE EXISTING LANES
+
+[039] Google Patents BigQuery
+Resume August 2020 from the existing catch-up timer when quota resets. The
+December 4 worker used all four UTC query reservations, and April–July 2020
+publication receipts and verification checksums match. Keep the 2021+ stream
+separate. Its 69 verified monthly windows end before September 23, 2026. Match
+that boundary to the later daily/reconciliation receipts through November 27
+before deciding whether another query is needed.
+
+[011] Finlight news
+Continue on the existing ARM archive schedule with all eight language/sector
+queries. Both collection and publication cursors reached February 21, 2017 and
+May 16, 2024 after the worker met the December 4 limits of 63 and 42 dates.
+The three August 1, 2016 Reuters bodies still returned HTTP 401 on December 3.
+Their content receipts mark access failures. Keep the gaps open for a source
+with authorized full-text access. Do not repeat publisher retries or count
+summaries. Worker receipt command: 917cd884-4c04-4d25-bfe2-4f92cbdc39b4.
+
+[008] Japan EDINET
+EDINET confirmed that formats 1, 2 and 5 of January 16, 2017 filing S1009GEC
+are unavailable from its API. Close the remaining original-file gap only if an
+official or otherwise authorized archive supplies the exact filing and format.
+Do not rerun the listing or reopen the 2016 exclusions.
+Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/specialist-schedulers/constellation-specialist-edinet_filings.service/executions/edinet-2017-01-16-original-recheck-2026-12-03.json
+
+[098] OpenDART
+Continue missing January 2016 originals on the assigned Arm worker by receipt
+number. The live checkpoint reached 7,598 of 11,006 filing rows on December 4.
+That is progress through the window, not a count of valid originals. Recover a
+valid same-receipt original for 20160113000338 through the official lane. Do not
+rerun the filing index or count the rejected ZIP as an original.
+Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/operations/specialists/filing-original-repair/south_korea_fss_opendart/20160113000338/77f6593aa65e7fdba2a2f862c07e87d258b0ef6af27f91ba1af0e6812fd48ae1.json
+
+[142] OpenAlex
+Continue the bridge from November 10, last at 32,000 of 51,250. The December 4
+bridge cap of 2,100 pages was reached. Earlier exhausted windows remain partial
+because their provider totals changed. Verified October 29 at 296,733 unique IDs
+against provider totals of 296,687–296,783, and October 30 at 394,013 against
+393,862–394,048. November 4 exhausted at 38,079 distinct IDs against 38,052–38,104.
+Verify repaired coverage from a stable replay that contains all archived IDs.
+Keep conflicting dates open and leave the snapshot untouched.
+Queue: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/research-feeds/v1/progress/openalex_scholarly_graph/bridge-repairs.json
+
+[143] DataCite
+Match the exact January 2016 creation-date task and committed scope before
+resuming the oldest open window. The scheduler row showed 1,200 records. An
+older receipt cited 17,400 against 60,793 and is not interchangeable. Recount
+the matched provider query and retain publication year separately.
+
+[147] Zenodo
+Resume the January 1, 2016 publication-date window on C7. Its scheduler row
+shows 600 records. Verify unique deposit IDs and the current provider total
+before advancing. Keep the separate January month and earlier evidence-only
+IDs out of the day's committed total.
+
+[074] EPO OPS
+Check the pinned applicant/discovery-year jobs that returned provider 404 or
+500. Retry the oldest eligible window within quota. Preserve the official
+legal-event date separately from publication.
+
+[071] WTO Timeseries
+Repair HS_A_0040 for 2016, last at 3,000 of 16,276 rows, after confirming its
+exact indicator, economy, partner, product and unit. Track HS_P_0070 for 2021
+separately.
+
+[145] bioRxiv and medRxiv
+Honor the provider's HTTP 429 retry gate. Reconcile bioRxiv's
+January 2016 legacy offset and its 60 of 293 listed records by DOI and version.
+Check medRxiv's May 2020 duplicate-ID receipt separately and retain the reviewed
+prelaunch exclusions. Do not count a listing as an original.
+
+BATCH 02 | REPAIR PARTIAL WINDOWS AND RECOVER VINTAGES
+
+[020] UK MHRA
+Find dated Innovation Passport workbook editions from the January 2021 ILAP
+launch. Record designation and release dates separately. Do not seek a 2016
+ILAP release or substitute the separate 2016 marketing-authorisation archive.
+
+[069] IMF PortWatch
+Continue the remaining eligible date repairs on the assigned ARM worker from
+January 3, 2019. Verify distinct port/date IDs and provider totals before
+closing each day. Use HDX only if exact coverage reconciles. Exclude prelaunch
+dates.
+
+[075] Copernicus ERA5 and ERA5-Land
+After cooldown, retrieve results from the saved January 2016 single-level jobs
+for São Paulo (c23c1f6c-c67b-42f6-bc7e-85d4a71f0169) and Berlin
+(05b65e1d-2714-470b-a450-925f7741ad10) before submitting anything. Replace
+only unresolved scopes with confirmed expiry, including the two ERA5-Land
+scopes. Verify the requested variables and every hourly timestamp. Do not
+resubmit the February 2022 Berlin control.
+
+[092] CNINFO
+Resume the January 2016 window after its 72 committed filing IDs. Reconcile the
+distinct filing IDs to the native total, including the final page, and reuse
+registered PDFs by exact filing ID.
+
+[156] Hugging Face Hub models
+Verify that the model collector advances from its committed checkpoint at
+2,193,700 rows (revision 22841). Leave the completed datasets scope untouched
+and keep archive launch limits separate from capture gaps.
+
+[041] USPTO assignment histories
+Use the January 4, 2016 cohort and seven saved application/reel-frame matches
+to obtain first public assignment dates or a contemporary PASYR bulk edition.
+Do not use the recordation date or parent patent date as the assignment release.
+
+[033] FDA import refusals
+Request the official January 2016 legacy monthly report and sample exact refusal
+IDs against it. The Dashboard starts October 1, 2016 and cannot fill this gap.
+https://datadashboard.fda.gov/oii/cd/imprefusals.htm
+
+[226] ChileCompra
+Check the next four-sector bulk release and recover November 22–30, 2026
+tenders only. Purchase orders already reach November 30. Reconcile tender IDs
+and archive counts separately from purchase orders before advancing the tail.
+https://datos-abiertos.chilecompra.cl/descargas
+
+[254] UK FCA National Storage Mechanism
+Continue from March 2016 in the retained dated index. January and February are
+reconciled. Resolve only missing PDFs using migration ID, issuer, notice date
+and RNS number. Keep filing and publication timestamps separate.
+
+BATCH 03 | ORIGINALS AND PUBLIC-RELEASE EVIDENCE
+
+[253] Canada SEDI
+Export the SEDI Insider Transaction Detail reports for BCE Inc. and Bird
+Construction Inc. using the January 4, 2016 filing-date filter. Browser
+verification still blocks access here. For BCE, keep the December 31, 2015
+effective date distinct. The retained issuer-event index is not a substitute.
+https://www.sedi.ca/sedi/new_help/english/public/PDF_en/Viewing_Public_Reports-SEDI_%28FINAL%29.pdf
+
+[063] USPTO Office Actions
+Obtain the document-level first-public-access record for the eight retained
+PDFs, using the application numbers, document IDs and codes in the evidence
+receipt below. The verified wrapper records show official action dates, not
+public-access dates. Do not substitute mail or parent-publication dates.
+
+[067] UNIDO IIP and INDSTAT
+Use the assigned worker's existing 2016 cursors without resetting. The pinned
+catalogues match the live API. INDSTAT/4 has 20,640 committed rows and resumes
+at Curaçao 531 / employees 04. IIP has 35,928 and resumes at Morocco 504 /
+seasonally adjusted index 53. Separately, obtain an authorized copy of the
+INDSTAT4 Rev. 4 edition released October 20, 2016 and match its dictionary.
+DOI 10.5257/unido/indstat4/2016 leads to the edition log, not the native file.
+https://discover.ukdataservice.ac.uk/doi/indstat4
+
+Batch 03 evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch03/checks-a73960ebd7dece74d2c1dd07f8d4cca8fee31201df1b3e64f07819cb3c452a89.json
+
+BATCH 04 | REMAINING PUBLIC ORIGINALS AND MONTHLY COVERAGE
+
+[185] Brazil CADE — public 2016 documents only
+Check optima-cade-docket-2016-batch04.service and its per-document receipts for
+case 08700.002792/2016-47. Continue only linked public IDs without a verified
+original. The one-time follow-up starts with 355 candidates after recovering
+seven opinions and votes. Keep process ID, SEI document ID, document date and
+registration date separate. Resume transient failures from the recorded IDs and
+stop if the provider denies or challenges access.
+  Reconciled index and pilot receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch04/cade-08700.002792-2016-47/case-recovery-a2414e21e3515fe39b29402b8fcd9e0c63bed3610943946b17739615c04272d7.json
+  Live progress: /home/ec2-user/.local/state/optima/batch04/cade-current-progress.json
+
+[223] NASA Black Marble — pinned monthly archive only
+Let optima-blackmarble-monthly-20261202.service continue from the live checkpoint.
+After it stops, reconcile the 131 pinned months against the pinned tile counts
+and checksums. Resume only unresolved tiles under the same lock if needed.
+Keep November 2026 provisional unless LAADS identifies a final production for
+the complete 540-tile set. Daily remains deferred.
+  Checkpoint: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_223/vnp46a3-v002/runs/2026-11-27-monthly/progress.json
+  November evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch04/blackmarble-november-check-8cce3db5deccddc1514e00ac69c25f0e4e5b5d77774079a5514ba15b372e187f.json
+
+BATCH 05 | PROVIDER ARCHIVES AND APPROVED EXPORTS
+
+The project owner confirmed sending all five requests on December 4, 2026 UTC.
+Unresolved replies for the remaining sources are pending.
+
+[261] France HATVP
+For any permitted pre-July 2017 originals, start with authenticated JORF text
+HRUX1717625X (June 16, 2017). Reconcile exact declaration, mandate, deposit and
+publication dates. Keep withdrawn and prefecture-only material out of distribution.
+https://www.hatvp.fr/contacter-la-haute-autorite/
+
+[263] France AMF BDIF
+Check the AMF PRADA reply for original 2016DD412621, the 13 related Le Bélier
+references, any amendments, and the July 2016 VICAT window. Link returned
+originals and amendments by ID and retain transaction and first-publication
+dates separately. Do not retry the live type-DD search for 2016.
+https://www.amf-france.org/fr/prada-personne-responsable-de-lacces-aux-documents-administratifs
+
+[123] Global Energy Monitor
+Verify any as-issued January 2016 U.S. coal-unit workbook GEM supplies. Treat
+a later authorized ownership export separately and accept it as historical
+evidence only if it documents as-of dates for the same units. Retain release
+date, native identifiers, stakes and provenance.
+https://globalenergymonitor.org/contact-us
+
+Provider request copies: /home/ec2-user/.local/state/optima/batch05/provider-requests.txt
+Batch 05 evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch05/batch05-evidence-23d77fa85407e1a23f3a4e7ec7b7c2c6033f2004854918f0ae2b0d2e22f5afd8.json
+
+BATCH 06 | REMAINING ARCHIVES AND APPROVED EXPORTS
+
+The project owner confirmed that all four requests were sent. The OECD attachment
+has arrived. Await the remaining replies.
+World Bank PPI checks against the retained panel can continue independently.
+
+[133] LinkedIn
+Confirm account IDs, date range and reporting entitlements in the owner's reply. Use an
+authorized Campaign Manager export or Marketing API connection for account,
+campaign and creative IDs, reporting periods and impressions. Treat daily and
+monthly coverage separately. Keep any contemporary 2016 records separately
+sourced. The public Ad Library does not cover 2016.
+https://www.linkedin.com/help/linkedin/answer/a1517918
+
+[211] World Bank PPI
+Check the PPI team's reply for the 2025 project panel. The public download and project
+query both stop at 2024. Keep the annual report separate. Prioritize remaining
+project IDs in the retained panel using native project documents, excluding already
+matched IDs 8744, 9220, 9297 and 9367 from the same checks. Retain earlier-close
+projects with later events and keep close, approval, signing and investment dates
+separate. Leave source-unreported fields blank.
+https://ppi.worldbank.org/en/ppidata
+  Verified 2017 additions: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch06/ppi-bangladesh-document-crosswalk-3ee831218c264818bf2488e64f52c0dd132fc2c375688c2e8064a9b6714634d2.json
+
+[222] OECD CRS
+The owner supplied the 2016 data ZIP and the text of OECD's reply. The ZIP passed CRC checks
+and contains 232,361 activity-level rows for reporting year 2016. The original,
+public OECD codebook and receipt are archived in project S3 with verified SHA-256
+checksums. The public codebook matches the core fields but omits five column names.
+Verified 232,361 rows in Athena view optima_collected_data.oecd_crs_activities_2016
+and 232,361 distinct, archive-linked metadata observations in
+optima_metadata_engine.source_observations for market_source_222. Source 222 is
+registered under the native archive row contract. No inferred dates were added.
+The 2016 backfill is complete. The owner confirmed the ZIP came from OECD's
+official download link and accepted the listed v20261006 as the working edition.
+This is an accepted assumption, not an OECD verification. The exact publication
+date remains unknown. Neither the October 8 dataflow update nor the October 16
+ZIP member modification is a publication date. No provider follow-up is needed.
+Leave unmatched columns in their native form. Keep native IDs,
+commitments, disbursements, amounts received, currencies and price bases distinct.
+  Native ZIP: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-05/batch06/crs-2016/raw/CRS-2016-data-11445b9201ffaad391548b4bfd11c23b00ee1e2fe8c46812fc61afc832f75a17.zip
+  S3 receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-05/batch06/crs-2016/audit/CRS-2016-receipt-b381e90b829fa2c1c6ebb18ae0252da1839477a96af66b4dd6007a89e62bf783.json
+  Receipt: /home/ec2-user/.local/state/optima/batch06/crs-2016-attachment-receipt.json
+  Athena and metadata verification: /home/ec2-user/.local/state/optima/batch06/crs-2016-athena-receipt.json
+  OECD reply excerpt: /home/ec2-user/.local/state/optima/batch06/crs-2016-oecd-reply.txt
+https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.DCD.FSD&df%5Bds%5D=DSD_CRS%40DF_CRS&df%5Bid%5D=DSD_CRS%40DF_CRS&lc=en
+https://webfs-dcd.oecd.org/files/dotStat/DSD_CRS/CRS%202016%20data.zip
+https://www.oecd.org/en/about/programmes/oecd-data-collection-programme/development.html
+
+[225] Copernicus Sentinel
+Await an approved CDSE download session or the untouched native SAFE ZIPs for
+the two confirmed online products:
+  Sentinel-1 IW GRD 2016-08-03: 891383d7-6a3f-5019-b35f-977569cfbede
+  Sentinel-2 L1C 2016-06-24, tile T10SEG: 58ed9ad0-6c24-4f91-99fd-5cb2202b94e8
+Verify manifest.safe, provider checksum, acquisition and processing metadata.
+The fixture-tested verifier is /home/ec2-user/.local/state/optima/batch06/verify_safe.py.
+https://documentation.dataspace.copernicus.eu/APIs/OData.html
+
+Request copies: /home/ec2-user/.local/state/optima/batch06/provider-requests.txt
+Batch 06 evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch06/batch06-evidence-776353a65a6df873cf53ad7081a106aac7a9c3210064d3d505e8ec531caa58d2.json
+
+BATCH 07 | OWNER DECISIONS AND CNMV ORIGINALS
+
+The project owner confirmed on December 4, 2026 UTC that the Batch 07 requests
+were sent. ITU replied. Await other outstanding replies before resending.
+
+[233] CDC WONDER
+Have the owner review the data-use terms and confirm the authorized route before
+any D76 retry. Do not repeat the rejected acceptance workflow. Verify the native
+2016 national XML against the 1999–2020 bridged-race release, preserve suppression
+and reliability labels, and check the all-cause national count against the separate
+NCHS benchmark. Do not substitute the NCHS CSV or infer suppressed counts.
+https://wonder.cdc.gov/datause.html
+
+[258] House disclosures
+Confirm project-specific eligibility under 5 U.S.C. § 13107. If eligible, obtain
+one tracked filer's name and report type, verify 2016 retention and retrieve the
+dated Clerk index and exact native PDF. Do not search before eligibility is resolved.
+https://disclosures-clerk.house.gov/FinancialDisclosure
+
+[259] Senate eFD
+Confirm permitted use and the exact tracked filer and PTR scope. Check retention
+for that filer before entering the authorized 2016 view. Preserve the native PTR
+and index only if still available and permitted. Do not acknowledge access terms
+before eligibility is resolved.
+https://efdsearch.senate.gov/search/home/
+
+[260] OGE disclosures
+Confirm project-specific eligibility. If eligible, follow the exact archived
+White House release for Obama's 2015 reporting-year annual disclosure, released
+May 16, 2016. Use the linked original and verify its form label and filing date
+separately. Do not submit Form 201 if the archive still supplies the original.
+https://obamawhitehouse.archives.gov/blog/2016/05/16/president-and-vice-presidents-2015-financial-disclosure-forms
+
+[255] Spain CNMV
+All exact registrations in the retained sample now have verified originals.
+Resolve the seven index entries without an exact registration ID. Confirm the
+source-specific historical roster with the owner before expanding beyond the
+sample. Keep transaction, notification and registration dates separate.
+  Live progress: /home/ec2-user/.local/state/optima/batch07/cnmv-recovery-progress.json
+  Verified cohort progress: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch07/cnmv/final-reconciliation-06c231892df8676896a4a72d03d6863d1f0cfac6e60856488bfedbb0a74adfca.json
+https://www.cnmv.es/portal/consultas/directivos-consulta-anterior-reglamento?lang=es
+
+Sent request drafts for reference: /home/ec2-user/.local/state/optima/batch07/provider-requests.txt
+Batch 07 evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch07/batch07-evidence-b3e0f98e4d632fcffb8d56969131bd83c9e25a179a0bb1f1c6a02bbf7d7dd160.json
+
+BATCH 08 | AS-ISSUED EDITIONS AND PRODUCTION REPLAY
+
+[001] GLEIF
+Ask GLEIF or selected LEI issuers for the last 2016 original Concatenated File
+or native LOU-CDF and a list of other surviving issues. Keep issue date, XML
+ContentDate, originator, file version, checksum and LEI counts. The listed public
+archive starts May 1, 2017. Do not substitute a filtered Golden Copy.
+https://www.gleif.org/en/lei-data/gleif-concatenated-file
+
+[002] EODHD company profiles and listings
+Request native JSON as released January 31 and December 31, 2016 for the approved
+exchanges and issuer cohort. Require exchange/ticker mapping, validity, edition
+and revision dates. Do not repeat current profile downloads as historical proof.
+https://eodhd.com/financial-apis/
+
+[003] EODHD market data
+For the four approved pilot scopes, request original daily close and corporate-
+action vintages or the venue's original price sheets. Record session, exchange,
+currency and action dates and keep adjusted close separate. Do not start paid
+work outside the existing scope. https://eodhd.com/help/methodology
+
+[005] SEC EDGAR
+Stage the November 27, 2026 master index and reconcile its 4,547 unique accession
+paths against committed IDs. Reuse the 132 retained D/D-A/C originals. Retrieve
+only remaining in-scope accessions, then verify production replay of the exact
+day. Do not replace the quarter or infer complete originals from day-level
+presence.
+  Master index: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_005/recovery-2026-12-03/1968672f7f3fc0d4e77a098b3e5467e32c168726cf41c765e8feb7ace8643751/SEC-master-20261127.idx
+  Release denominator: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_005/recovery-2026-12-03/0f981ebd1390835223d12e7e61b3dc3ad2c4e8e0c82883fa7eb0d0efbd574ea1/sec-release-calendar-summary.json
+
+[017] FDA openFDA
+Rebuild the exact application/submission type, number and action-date join against
+the native Drugs@FDA listings. Investigate 26 unmatched keys on each side for
+January 2016, then 8 on each side for November through the cutoff. Inspect the
+application-level document links. Do not re-fetch the 57 linked letters or assume
+an action without a link means a file was missed.
+  January reconciliation: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_017/recovery-2026-12-03/b13590ee86af75781c9a0818f8847b3d5b3996d5d32f9237e946bb5755ada19e/fda-2016-action-reconciliation.json
+  November reconciliation: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_017/recovery-2026-12-03/7647ba997b8fb963c8731b63d3e0db770d474211007c6359845bef1cd8fddd7a/FDA-November-cutoff-composite-coverage.json
+
+BATCH 09 | MISSING PUBLIC DATES AND VINTAGES
+
+[021] Japan PMDA
+Find the original issue announcement for the fiscal 2015 and 2016 Japanese
+approval PDFs, 000233677.pdf and 000232595.pdf. Verify the date separately from
+approval, designation and PDF container metadata. Do not redownload those PDFs
+unless checking a distinct edition.
+
+[023] ChiCTR
+Recheck the saved bounded checkpoint. Obtain the permitted registry detail or WHO
+archive for ChiCTR-IOR-16009192 (project 15262) with first public posting or exact
+version evidence. The native route returned HTTP 405 and WHO timed out. Do not
+substitute registration date or infer coverage from an empty annual page.
+
+[024] NMPA
+Check the live assigned lane or obtain a dated official export. November 26 was
+partial after eight list pages, with page 9 next. No November 27 head was found.
+Reconcile outstanding IDs against the committed detail receipts, using
+CTR20140468 as the dated control. HTTP 202 interstitials are not source data.
+  November 26 head: s3://data-collection-059416028963-us-east-1-an/research-data/checkpoints/task_be2969f1c1d9ff67b3324bc1719488bdcf89c398ce0a3987e52d2a01477dfef4/head.json
+
+[031] CMS Open Payments
+Ask openpayments@cms.hhs.gov for OP_PGYR2015_P06302016.zip, the initial June 30,
+2016 release for program year 2015. Request original general, research and
+ownership files, README, dated release record and checksums. The 2023 reissue
+does not replace it. https://www.cms.gov/priorities/key-initiatives/open-payments/contact
+
+BATCH 10 | AGENCY RECORDS REQUESTS
+
+[034] FDA inspection citations
+Use FDA FOIA for the 2016 public-release record of the University of Michigan
+Form 483, FEI 3003531601, inspection 991425, media 99038. The original is already
+retained. Request the missing original 483 and release record for Advanced Medical
+Design, FEI 3010437008, inspection 957000, January 21, 2016.
+https://www.accessdata.fda.gov/scripts/foi/FOIRequest/index.cfm
+
+[035] FDA inspection classifications
+In the same FDA request, ask for the signed public Drug Quality Assurance
+classification for 991425 or a dated Dashboard edition. Request the separate
+project-area determinations for 957000, OAI for Postmarket Assurance and VAI for
+Compliance: Devices. Neither the Form 483 nor its issuance date substitutes.
+Include the public release date and venue if available.
+
+[038] NIH RePORTER
+Ask the NIH or authorized recipient for the signed FY2016 Notice of Award for
+NCI project 1R21CA208609-01, application 9172267, issued August 22, 2016. Also
+request a contemporaneous dated public release record. The current ExPORTER
+revision verifies award fields but not first public availability.
+https://grants.nih.gov/grants-process/award/notice-of-award
+
+BATCH 11 | MISSING AS-ISSUED EXPORTS
+
+[049] Consolidated Screening List
+Obtain publisher-retained November 25–26, 2026 CSL snapshots or dated file
+manifests for the size-cap failures. Verify release date, constituent lists, IDs
+and checksums. Keep the retained June 2016 and November 2026 BIS rules separate.
+A current export will not repair the missed as-of editions.
+
+[051] UN Comtrade
+Ask Census for the original December 2016 year-to-date tariff extract for U.S.
+imports, world partner, HS 850760. Match reporter 842, partner 0, period, flow
+and H4/HS 2012 against the retained UN row. Request release date, tariff revision,
+dictionary and customs/CIF value basis. The dated FT900 summary is not the
+exact commodity row. https://www.census.gov/foreign-trade/index.html
+
+[053] EIA battery generators
+Use the EIA-860M archive or ask EIA Electricity Data Experts for the other ten
+as-issued 2016 reporting-month workbooks. January and July already have verified
+original dates and bytes. Require a dated release schedule or posting, exact
+workbook, checksum and separate correction record. Do not repeat the retained
+October 2026 release. https://www.eia.gov/electricity/data/eia860m/
+
+OTHER KNOWN GAPS AND CHECKED-SCOPE FOLLOW-UPS
+
+[004] HKEX quotation originals
+Use the accessible post-2016 Main Board calendar to verify any expected missing
+issue found by index comparison. The eight older 404 samples do not prove
+historical absence. Leave the accepted 2016 exception and paid route unchanged.
+
+[195] BLS QCEW
+Find the native September 7, 2016 Q1 edition and compare it to the release notice.
+Keep later revised annual carriers separate.
+
+[198] EPA GHGRP
+Verify the exact 2016 facility population using facility IDs, unit/fuel detail and
+the official crosswalk. Compare the retained 2023 summary cutoff with later
+facility and parent-company releases separately.
+
+[214] EudraCT
+Obtain first public posting/version history for GB trial 2016-001694-32. November
+24, 2016 is the authority date. Keep EudraCT separate from CTIS.
+
+[248] VAERS interim ZIP
+Complete the publisher's interactive verification in a normal authorized browser.
+Retain untouched 2026VAERSData.zip, its dated release page and checksum. Verify
+the three native CSVs before loading. Do not rerun 2016–2025.
+https://vaers.hhs.gov/data/datasets.html
+
+[266] FERC native EQR packages
+If additional as-filed quarters are required, pin companies and quarters before
+using the public Quarterly Filings or authorized Selective Filings route. Verify
+native 2016 Q2–Q4 packages against their respective indexes. Do not substitute
+PUDL or repeat the retained Q1 archive. https://eqrreportviewer.ferc.gov/
+
+[272] Berkeley Lab Queued Up
+Request the contemporaneous 2016 ISO or utility queue snapshots for the selected
+markets. Join by native project ID and preserve publication and queue dates.
+Keep the later national workbook separate.
+
+Receipt-link repair from the December 3 audit
+Verify and attach exact original-object links in the overview for [128] IEA EV,
+[149] theses.fr, [137] Techstars, [138] 500 Global and [141] Wefunder/Republic.
+Use the already scoped cohort or campaign and any retained originals first.
+A missing overview link does not reopen a checked recovery or prove data loss.
+Audit: ../data-collection-processing/repair-notes/2026-12-03-historical-audit/source-audit.tsv
+
+BATCH 12 | PROVIDER CONFIRMATION ONLY
+
+The project owner confirmed that both requests were sent on December 7, 2026 UTC.
+
+[056] California ISO OASIS report issue log
+Await CAISO's reply on the original publication or issue timestamp for the January 4,
+2016 DAM_LMP report, TH_NP15_GEN-APND. The native v12 ZIP and 24 LMP intervals
+are already verified. Keep the archive object's modified date separate.
+
+[064] USPTO first public petition release
+Await USPTO's reply on a dated public-access log or docket snapshot for application
+14/678,579, decision 042dcd57-a15a-55e3-88c5-18d0881af478 and PPH.DECISION
+IJE7U3JKPXXIFW4. The PDF and matching docket are already retained. January 6
+is the API decision date and January 7 is the printed mail date.
+
+Sent request drafts for reference: /home/ec2-user/.local/state/optima/batch12/provider-requests.txt
+
+BATCH 13 | OWNER OR JOINT ACTIONS
+
+[076] NASA POWER historical input vintages
+Ask NASA ASDC for the as-issued CERES daily SYN1deg Edition3A candidate and
+original MERRA-2 temperature and precipitation inputs, with native product/granule
+IDs and issue evidence. Pilot scope is January 1, 2016 UTC and the native cells
+covering Johannesburg (26.204° S, 28.047° E). The current POWER series and migrated
+catalogue dates are not proof of the 2016 issue.
+Send to support-asdc@earthdata.nasa.gov or use https://subset.larc.nasa.gov/
+
+[083] SEMI public Q3 2016 equipment billings release
+Open the dated press page in a normal browser and save the publisher HTML or PDF
+if available. Otherwise ask SEMI Corporate Communications for the archived
+December 5, 2016 public release and its regional table. No subscription export
+is needed. SEAJ corroboration and indexed dates are already retained.
+https://www.semi.org/en/semi-reports-third-quarter-2016-worldwide-semiconductor-equipment-figures-billings-110-billion
+Send to sbahou@semi.org or use https://www.semi.org/en/news-media-press/newsroom
+
+Unsent drafts: /home/ec2-user/.local/state/optima/batch13/provider-requests.txt
+
+BATCH 14 | AWAITING PROVIDER REPLIES
+
+The two requests still in scope were sent on December 8, 2026 UTC.
+
+[089] CDA-AMC / CADTH 2016 final recommendation
+Await the native nivolumab NSCLC final-recommendation PDF and its first public
+posting record. The workspace received HTTP 403 on the legacy download.
+https://www.cda-amc.ca/contact-us
+
+Sent request copies: /home/ec2-user/.local/state/optima/batch14/provider-requests.txt
+
+BATCH 15 | OWNER OR JOINT ACTIONS
+
+[101] Taiwan detailed trade export
+Complete the official browser verification and export January 2016 imports
+and exports separately for World, six-digit HS 850760 and USD. Share the
+untouched files. The dated monthly ministry table is already saved.
+https://publicinfo.trade.gov.tw/cuswebo/FSC3000C?table=FSC3020F
+
+[106] Brazil MDIC release vintage
+Ask Comex Responde for the original February 1, 2016 release and any dated
+January NCM/country annex. Both retrospective flows and the January China
+cross-match are reconciled. No additional export of current data is needed.
+https://www.gov.br/pt-br/servicos/esclarecer-duvidas-sobre-comercio-exterior-comex-responde
+
+[110] Peru MINEM bulletin date
+Ask MINEM archive staff for the first posting date of the January 2016
+bulletin PDF, attachment 2068282. Do not request another copy. The catalog
+date predates the data, and the March 2 statistics release does not date
+the complete PDF.
+https://www.gob.pe/institucion/minem/contacto-y-numeros-de-emergencias
+
+Request drafts: /home/ec2-user/.local/state/optima/batch15/provider-requests.txt
+
+BATCH 16 | OWNER OR JOINT ACTIONS
+
+[112] ANM/DNPM original 2016 SIGMINE for Acre
+Ask ANM through Fala.BR for the as-issued 2016 Acre file or a dated register,
+including CRS, issue date, scope, dictionary and docket 886.071/2016. If no
+state file was retained, request the dated public docket or original memorial.
+https://www.gov.br/anm/pt-br/centrais-de-conteudos/anm/canais-de-atendimento-1
+
+[113] INGEMMET year-end 2016 concession geometry
+Request the public historical polygon or official dated vertices for
+GRUPO MORAN I, code 730001716, as of December 31, 2016. Ask for the issue
+metadata and CRS. The register and current geometry are already retained.
+https://app.ingemmet.gob.pe/serviciosenlinea/vvirtual/saip
+
+[118] U.S. Census as-issued partner-by-HS detail
+Ask for the first-release 2016 country-by-HS files, starting with Germany
+(4280), both flows and HS6 250410, 260400, 282520 and 850760. Request release
+and valuation metadata. The original FT900 summaries are already retained.
+Send to eid.international.trade.data@census.gov or use
+https://www.census.gov/foreign-trade/contact.html
+
+[119] Eurostat original Comext release vintage
+Ask for first-release editions covering January–December 2016, starting with
+the Germany/U.S. pilot in both directions. Request dated release evidence and
+the contemporaneous classification and flag dictionary. All current 2016
+month archives are already retained.
+https://ec.europa.eu/eurostat/contact-us/user-support
+
+[122] OSM historical extraction access
+Obtain a project-owned HeiGIT ohsome v2 API key, or share an equivalent
+permitted full-history extract for the approved Arizona area. Use the existing
+secure credential channel for the API key, not an email or message.
+https://account.heigit.org/
+
+[124] EEA original 2016 E-PRTR vintage
+Ask the EEA for the native public database actually released in 2016, the
+date and catalogue evidence, and a facility-ID crosswalk for the Austria
+pilot. April 30 was the target for the 2014 reporting-year release, not proof
+of actual publication.
+https://www.eea.europa.eu/en/about/contact-us/ask
+
+[126] ABVE original 2016 release and then-current taxonomy
+Ask for a 2016-issued native monthly bulletin, association letter or
+publication record with the original categories and issue date. The 2020
+historical table and the October 2026 release are already archived.
+Send to abve@abve.org.br or use https://abve.org.br/contato/
+
+Unsent drafts and account route: /home/ec2-user/.local/state/optima/batch16/provider-requests.txt
+
+BATCH 17 | OWNER OR JOINT ACTIONS
+
+[127] SENATRAN original publication date
+Ask for the first public posting date or dated release record for
+3_Frota_Por_UF_Municipio_Combustivel_OUT_2016.xlsx. The workbook and old
+DENATRAN listing are already retained. Do not request another copy.
+Follow the Informa.BR route via the Ministry’s SIC page.
+https://www.gov.br/transportes/pt-br/acesso-a-informacao/servico-de-informacao-ao-cidadao-sic
+
+[129] FAOSTAT legacy edition as issued in 2016
+Ask FAO for a native 2016-issued FBSH ZIP, dated release manifest, or
+a dated Brazil extract with legacy rice item 2805, kcal/capita/day,
+reference year 2013, and the matching dictionary and methodology. The
+November 2026 modern FBS and March 2023 legacy republication are retained.
+Send to FAO-Statistics@fao.org or use
+https://www.fao.org/statistics/data-collection/agriculture/
+
+[148] Semantic Scholar dated citations edition
+If proceeding beyond the verified public pilot, arrange project-owned
+API or dataset access and confirm the bounded robotics scope. Use the key
+request on the API page and the existing secure credential channel.
+Reconcile the November 24, 2026 snapshot once it is authorized.
+https://www.semanticscholar.org/product/api
+
+Unsent drafts: /home/ec2-user/.local/state/optima/batch17/provider-requests.txt
+
+BATCH 18 | OWNER OR JOINT ACTIONS
+
+[155] UKRI/NERC original award announcement
+Ask for the public 2016 award notice or dated funder listing for NE/P002951/1.
+The exact GtR project and grant dates are already retained. Do not request
+another current GtR copy or nonpublic award correspondence.
+Send to researchgrants@nerc.ukri.org or use
+https://www.ukri.org/who-we-are/contact-us/contact-a-research-council/
+
+[158] Stanford technology-transfer report issue date
+Ask for the first public issue record for the Stanford FY2015–2016 report or a
+dated 2016-issued catalogue for the same Ceribell docket S11-220. The report
+bytes and docket match are already retained.
+Send to otl@stanford.edu or use https://otl.stanford.edu/about/contact-us
+
+[159] GDELT and [164] GH Archive throughput holds
+Keep the verified pilots unless a bounded time range and S3/runtime budget
+are agreed for each archive. If proceeding, name the GDELT streams separately
+and do not treat the hourly GH Archive lane as the same backfill.
+
+[163] Statcounter exact original monthly editions
+Ask for the first-release country-by-browser CSVs or their dated release record,
+starting with January 2016, United States, all devices. The existing native
+historical exports and 2016 desktop-worldwide press release are already retained.
+Send to globalstats@statcounter.com or use https://gs.statcounter.com/feedback
+
+Unsent drafts: /home/ec2-user/.local/state/optima/batch18/provider-requests.txt
+
+BATCH 19 | OWNER OR JOINT ACTIONS
+
+[166] Google Trends 2021 original Explore CSVs
+In a normal browser, export Interest over time separately for semiconductors,
+industrial robots, solar energy, and biotechnology. Use Worldwide, January 1
+through December 31, 2021, All categories, Web Search, and search term (not
+topic). Share the untouched CSVs and Explore URLs. The workspace’s standard
+browser received HTTP 429. A current export fills the observation gap, not
+the original-vintage gap. For that, use a dated copy saved at the time or ask
+Google whether a dated early export or release record survives.
+
+https://trends.google.com/trends/explore/
+Download instructions and provider feedback route:
+https://support.google.com/trends/answer/4365538
+Unsent request draft: /home/ec2-user/.local/state/optima/batch19/provider-requests.txt
+
+BATCH 20 | OWNER OR JOINT ACTIONS
+
+[179] CMF Chile issuer release date and separate bank API access
+Ask for the first CMF/SVS public posting timestamp and version for Enersis
+Chile’s consolidated March 2016 statement, RUT 76.536.353-5. Do not request
+another PDF or XBRL. The exact statement and submission receipts are retained,
+and May 20 is the separate EDGAR public release.
+https://www.cmfchile.cl/portal/principal/623/w4-article-769.html
+
+If proceeding with bank statistics, choose the report and bank scope and
+register a project-owned credential. Use the existing secure channel for the
+key. This does not block the issuer IFRS records.
+https://api.cmfchile.cl/uso-de-api-key.html
+
+[186] CCI exact public C-2016/02/377 case orders
+Ask for the public native June 6, 2016 Section 31(1) approval and the
+separate Section 43A follow-up, with public dates and linked appellate
+disposition if published. The agency file requests timed out. The retained
+case C-2016/02/373 is a different case.
+Send to combination@cci.gov.in or use https://cci.gov.in/contact-us
+
+[190] SEBI intact calendar-year Section 11B summaries
+Ask for intact Order-11B-2016.xlsx and Order-11B-2017.xlsx originals or dated
+replacement editions. The workbook contents fail integrity checks. The
+individual orders, appeal-related relief, and financial-year annual report
+have already been archived.
+https://www.sebi.gov.in/contact-us.html
+
+Unsent drafts: /home/ec2-user/.local/state/optima/batch20/provider-requests.txt
+
+BATCH 21 | OWNER OR JOINT ACTIONS
+
+[192] Eurostat PRODCOM original edition
+Ask Eurostat for the original 2016-issued German semiconductor sold-production
+release and dated catalogue. Identify the distinct first release of 2016-reference
+figures if that was in 2017. The revised 2016 observations and November 2026 CPA 2.2
+control no longer need collecting.
+Send to ESTAT-PRODCOM@ec.europa.eu
+
+[195] BLS QCEW original machine-readable quarterly file
+Ask QCEW for the California area 06000 Q1 2016 machine-readable edition that
+matches September 7, 2016, with the industry and ownership layout. The original
+bulletin and revised series are already retained.
+Use Contact QCEW under Data Users at https://www.bls.gov/cew/contact.htm
+
+[197] EPA TRI first 2016-issued Basic Plus files
+Ask EPA for the early 2016 public state ZIPs for CA, NY and TX, plus release
+evidence and the matching dictionary. The later archives of 2015 reporting have
+January 2017 members and do not close the as-issued gap.
+Send to tri.help@epa.gov
+
+[200] ENTSO-E France Actual Total Load access and first-publication evidence
+Ask ENTSO-E for a January 2016 first-publication log or contemporaneous extract.
+The retained response covers all requested hours but was generated in 2026.
+For the separate cutoff check, the account owner can provide the approved File
+Library export for France on November 27, 2026 or enable the existing secure
+authorization route. Keep response creation separate from first publication.
+Send to transparency@entsoe.eu or use
+https://transparencyplatform.zendesk.com/hc/en-us/requests/new
+
+BATCH 22 | OWNER OR JOINT ACTIONS
+
+[203] BTS T-100 Domestic Segment original
+Ask TranStats for a supported archive or native 2016 Domestic Segment CSV.
+Begin with Delta (DL), ATL–LGA both directions, and ask for the corresponding
+dated release history. The native national press tables are already retained
+and do not replace the carrier/airport-pair dataset.
+Send to answers@dot.gov
+
+[214] EudraCT exact GB first posting
+Ask EMA for the public first-posting timestamp or public version history of
+2016-001694-32/GB. The 2016 authority date and 2019 archive capture are
+verified but are not first-posting evidence.
+Submit via https://eudract.ema.europa.eu/contact.html
+
+Unsent drafts: /home/ec2-user/.local/state/optima/batches21-22/provider-requests.txt
+
+BATCH 23 | OWNER OR JOINT ACTIONS
+
+[216] EUR-Lex exact native cutoff-day index and originals
+Use the normal EUR-Lex browser or the registered webservice to export the
+27 November 2026 Official Journal L and C act index with CELEX/ELI and native
+documents. Ask the Helpdesk for the supported route and the original English
+GDPR publication in OJ L 119, 4 May 2016. The 2016 issue index, CELLAR work
+graph and matching legislative procedure are retained.
+Send to EURLEX-HELPDESK@publications.europa.eu or use
+https://eur-lex.europa.eu/content/contact/contact.html
+
+[217] Regulations.gov read-only key for the EPA child records
+Provide a project-owned read-only API key through the existing secure channel.
+The document lists already reconcile. Finish docket EPA-R09-OAR-2015-0048,
+document EPA-R09-OAR-2015-0048-0001, and comments on object
+0900006481e12155. Match the public attachments by native ID and verify the
+comment total. The demonstration key returned HTTP 429 on those requests.
+Register at https://api.data.gov/signup/ or https://open.gsa.gov/api/regulationsgov/
+
+[219] LDA historical contribution and intervening filing exports
+Ask the Senate for a supported export or registered API scope for 2016 LD-203
+and intervening filing years. Keep registration/quarterly reports separate
+from contribution reports, and preserve UUID, posting date and amendments.
+The four 2016 Senate LD-1/LD-2 ZIPs and the exact 27 November 2026 posting-day
+queries are already reconciled for their respective scopes.
+Send to lobby@sec.senate.gov or use https://lda.gov/api/
+
+Unsent drafts: /home/ec2-user/.local/state/optima/batch23/provider-requests.txt
+
+BATCH 24 | OWNER OR JOINT ACTIONS
+
+[246] ECDC Atlas original pertussis CSV
+Use the public Atlas export for annual cases and notification rates, all ages
+and sexes, for 2016 and 2024. Use EU/EEA overall if offered or one matched
+country pilot. Keep the native CSV, its indicator definitions, reporting flags
+and dashboard revision. The dated Annual Epidemiological Reports are retained.
+https://atlas.ecdc.europa.eu/public/index.aspx
+
+[247] ESAC-Net comparable dashboard consumption export
+Use the public AMC dashboard for annual ATC J01 consumption in DDD per 1,000
+inhabitants per day, for 2016–2025. Keep community and hospital separate, along
+with the country/geography, ATC/DDD edition and release metadata. The native
+2016 report and tables and the 2025 report are retained. The EARS-Net work
+remains at publication-metadata scope.
+https://amc.ecdc.europa.eu/
+Dashboard help: ESAC-Net@ecdc.europa.eu
+
+Browser export details: /home/ec2-user/.local/state/optima/batch24/provider-requests.txt

@@ -1,0 +1,98 @@
+[
+  {
+    "issuer_uuid": "64813434-58f2-51ca-9aae-7ec502729044",
+    "stock_code": "005380",
+    "corp_code": "00164742",
+    "corp_name": "현대자동차",
+    "corp_eng_name": "HYUNDAI MOTOR CO",
+    "modify_date": "20261201"
+  },
+  {
+    "issuer_uuid": "6a1fa909-59f8-543d-b1a0-092146a52bf8",
+    "stock_code": "043580",
+    "corp_code": "00222806",
+    "corp_name": "에임하이글로벌",
+    "corp_eng_name": "Aimhigh Global Corp.",
+    "modify_date": "20200228"
+  },
+  {
+    "issuer_uuid": "78271c38-6975-59e0-979c-56978849c265",
+    "stock_code": "000670",
+    "corp_code": "00141307",
+    "corp_name": "영풍",
+    "corp_eng_name": "YOUNGPOONG CORPORATION",
+    "modify_date": "20250331"
+  },
+  {
+    "issuer_uuid": "a0c26923-c88c-5a33-be52-f843f2bbaefd",
+    "stock_code": "000880",
+    "corp_code": "00160588",
+    "corp_name": "한화",
+    "corp_eng_name": "HANWHA CORP",
+    "modify_date": "20251217"
+  },
+  {
+    "issuer_uuid": "6fa9d902-e0f4-5ba4-8efa-96788ffa7a3a",
+    "stock_code": "001040",
+    "corp_code": "00148540",
+    "corp_name": "CJ",
+    "corp_eng_name": "CJ Corp.",
+    "modify_date": "20250806"
+  },
+  {
+    "issuer_uuid": "96629741-d752-5779-be86-19892f46148d",
+    "stock_code": "011810",
+    "corp_code": "00138297",
+    "corp_name": "STX",
+    "corp_eng_name": "STX CORPORATION",
+    "modify_date": "20261120"
+  },
+  {
+    "issuer_uuid": "5d3aa768-c261-5e76-b34f-978a11b8cfde",
+    "stock_code": "016170",
+    "corp_code": "00130949",
+    "corp_name": "카카오엠",
+    "corp_eng_name": "Kakao M Corp.",
+    "modify_date": "20180918"
+  },
+  {
+    "issuer_uuid": "17fd076f-58b5-541b-9311-bf27b7b40a3e",
+    "stock_code": "031390",
+    "corp_code": "00198378",
+    "corp_name": "녹십자셀",
+    "corp_eng_name": "GREEN CROSS CELL CORPORATION",
+    "modify_date": "20240628"
+  },
+  {
+    "issuer_uuid": "3df77744-47c6-5172-83c9-fa93a28d9cb2",
+    "stock_code": "032040",
+    "corp_code": "00173731",
+    "corp_name": "씨앤에스자산관리",
+    "corp_eng_name": "C&S ASSET MANAGEMENT CO., LTD.",
+    "modify_date": "20220225"
+  },
+  {
+    "issuer_uuid": "41b5d5a6-853d-565a-b9cb-c21df2925202",
+    "stock_code": "033430",
+    "corp_code": "00244419",
+    "corp_name": "디에스티",
+    "corp_eng_name": "DST Co., Ltd.",
+    "modify_date": "20230512"
+  },
+  {
+    "issuer_uuid": "66bd4aaf-5725-5aee-96e0-84158a81ca6c",
+    "stock_code": "052290",
+    "corp_code": "00348177",
+    "corp_name": "트레이스",
+    "corp_eng_name": "TRAIS Co., Ltd.",
+    "modify_date": "20181011"
+  },
+  {
+    "issuer_uuid": "de9823b9-be85-5309-8b31-6e30c7d6cf4b",
+    "stock_code": "053590",
+    "corp_code": "00355548",
+    "corp_name": "한국테크놀로지",
+    "corp_eng_name": "HANKOOK Technology Inc.",
+    "modify_date": "20241007"
+  }
+]

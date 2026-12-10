@@ -7,6 +7,17 @@ from regulatory_collection import require,SourceIssue
 from research_contract import digest
 PORTWATCH='https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/Daily_Ports_Data/FeatureServer/0/query'
 UNIDO='https://stat.unido.org/portal/dataset/'
+PORTWATCH_ROUTE_ERRORS=frozenset({'portwatch_provider_access_required','portwatch_provider_endpoint_unavailable'})
+
+def portwatch_response(response, query):
+ error=response.get('error') if isinstance(response,dict) else None
+ if not isinstance(error,dict):return
+ code=str(error.get('code',''))
+ message=error.get('message','')
+ reason=('portwatch_provider_access_required' if code in {'401','403','498','499'} else
+         'portwatch_provider_endpoint_unavailable' if code=='400' and message=='Invalid URL' else
+         'portwatch_provider_query_error')
+ raise SourceIssue(reason,diagnostics={'query':query,'provider_code':code if code.isdecimal() else None})
 
 def post_unido(client,query):
  from constellation.shared_limits import admit
@@ -27,21 +38,30 @@ def fetch(client,job,cursor,item):
  p=job['parameters'];state=json.loads(cursor)if cursor else{};start=job['start'];end=job['end']
  if job['adapter']=='additional_portwatch':
   require(p['url']==PORTWATCH,'portwatch_unreviewed_endpoint')
+  require('2019-01-01'<=start<end,'portwatch_outside_archive_coverage')
   where="date >= DATE '"+start+"' AND date < DATE '"+end+"'"
   total,_=get_json(client,PORTWATCH,{'where':where,'returnCountOnly':'true','f':'json'})
-  total=total.get('count');require(type(total)is int and total>=0,'portwatch_missing_count')
+  portwatch_response(total,'count')
+  total=total.get('count') if isinstance(total,dict) else None;require(type(total)is int and total>=0,'portwatch_missing_count')
   if state:require(state['total']==total,'source_changed_refresh_required')
   client.expected_records=total
   if total==0:return [],None
   offset=state.get('offset',0)
+  committed=getattr(client,'provider_ids',set())
+  require(type(offset) is int and 0<=offset<total and len(committed)==offset,
+          'portwatch_committed_port_date_mismatch')
   response,_=get_json(client,PORTWATCH,{'where':where,'outFields':'*','returnGeometry':'false','orderByFields':'ObjectId ASC','resultRecordCount':1000,'resultOffset':offset,'f':'json'})
-  require(not response.get('error')and isinstance(response.get('features'),list),'portwatch_invalid_features')
-  rows=[];last=state.get('last_object_id',-1)
+  portwatch_response(response,'features')
+  require(isinstance(response,dict) and not response.get('error') and isinstance(response.get('features'),list),'portwatch_invalid_features')
+  rows=[];local=set();last=state.get('last_object_id',-1)
   for feature in response['features']:
    value=feature['attributes'];day=value['date'];oid=value['ObjectId']
    require(start<=day<end and type(oid)is int and oid>last,'portwatch_date_or_order_mismatch');last=oid
    require(value.get('portid')and all(k in value for k in ('portcalls','import','export')),'portwatch_fields_missing')
-   rows.append(item(value['portid']+':'+day,value,PORTWATCH,day,basis='derived'))
+   identity=value['portid']+':'+day
+   require(identity not in committed and identity not in local,'portwatch_duplicate_port_date')
+   local.add(identity)
+   rows.append(item(identity,value,PORTWATCH,day,basis='derived'))
   following=offset+len(rows);require(rows and following<=total,'portwatch_truncated_or_changed_page')
   if following<total:
    require(response.get('exceededTransferLimit')is True,'portwatch_unexplained_partial_page')

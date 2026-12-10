@@ -104,10 +104,13 @@ def plan(profile, mode, cutoff, today):
         end = lagged + timedelta(days=1)
 
     def partitions():
+        transition = profile.get('historical_template_transition') if mode == 'historical' else None
+        transition_date = date.fromisoformat(transition['from']) if transition else None
         for left, right in boundaries(kind, start, end):
             if profile.get('weekdays') and left.weekday() >= 5:
                 continue
-            yield left.strftime('%Y-%m-%dT%H%M'), [request_url(template, left, right) for template in templates]
+            selected = transition['templates'] if transition_date and left.date() >= transition_date else templates
+            yield left.strftime('%Y-%m-%dT%H%M'), [request_url(template, left, right) for template in selected]
 
     return partitions()
 
@@ -142,7 +145,7 @@ def validated(path, profile, url):
         head = file.read(32768)
     if not head or CHALLENGE.search(head):
         raise ValueError('empty_or_access_challenge')
-    html = head.lstrip().lower().startswith((b'<!doctype html', b'<html'))
+    html = head.removeprefix(b'\xef\xbb\xbf').lstrip().lower().startswith((b'<!doctype html', b'<html'))
     if html and fmt != 'html':
         raise ValueError('provider_returned_html_instead_of_data')
     tokens = profile.get('tokens', [])
@@ -174,12 +177,28 @@ def validated(path, profile, url):
         fields = profile.get('fields', [])
         if not all(isinstance(item, dict) and all(nested(item, k.split('.')) is not None for k in fields) for item in records[:30]):
             raise ValueError('unexpected_provider_record_fields')
+        if package := profile.get('npm_daily_package'):
+            match = re.fullmatch(r'/downloads/range/(\d{4}-\d{2}-\d{2}):(\d{4}-\d{2}-\d{2})/' +
+                                 re.escape(package), urlsplit(url).path)
+            if not match or not isinstance(root, dict) or root.get('package') != package:
+                raise ValueError('unexpected_npm_download_package')
+            first, last = match.groups()
+            if (root.get('start'), root.get('end')) != (first, last):
+                raise ValueError('npm_download_response_window_mismatch')
+            start, end = date.fromisoformat(first), date.fromisoformat(last)
+            expected = [(start + timedelta(days=i)).isoformat() for i in range((end - start).days + 1)]
+            if (any(not isinstance(item, dict) or not isinstance(item.get('day'), str)
+                    or type(item.get('downloads')) is not int
+                    or item['downloads'] < 0 for item in records)
+                    or sorted(item['day'] for item in records) != expected):
+                raise ValueError('npm_download_dates_incomplete_or_duplicate')
         dates = [date_value(nested(item, key.split('.'))) for item in records for key in profile.get('dated', [])]
         if profile.get('date_from_url'):
             dates.append(date_value(urlsplit(url).path.rsplit('/', 1)[-1].split('.')[0]))
         details['records_in_response'] = len(records) if fmt == 'json' else None
         next_page = bool(root.get(profile.get('pagination_flag'))) if isinstance(root, dict) else False
-        total = root.get(profile.get('page_total')) if isinstance(root, dict) else None
+        total_key = profile.get('page_total')
+        total = nested(root, total_key.split('.')) if total_key else None
         details['pagination_incomplete'] = next_page or (str(total).isdigit() and int(total)>len(records))
     elif fmt == 'gdelt':
         with ZipFile(path) as archive:
@@ -208,6 +227,9 @@ def validated(path, profile, url):
                 workbook = archive.read('xl/workbook.xml').decode('utf-8', 'replace')
                 lookup += '\n'+workbook
             if any(not re.search(token, lookup, re.I) for token in tokens):
+                raise ValueError('expected_archive_members_missing')
+            if any(not any(re.fullmatch(pattern, name.rsplit('/', 1)[-1], re.I) for name in names)
+                   for pattern in profile.get('archive_member_patterns', [])):
                 raise ValueError('expected_archive_members_missing')
             if archive.testzip():
                 raise ValueError('archive_checksum_invalid')
@@ -357,6 +379,20 @@ def metadata_key(receipt):
     return f"{PREFIX}/athena/market-{receipt['source']}-{receipt['dataset']}-{receipt['sha256']}.jsonl"
 
 
+def clear_superseded_url_gap(state, partition, url, receipt):
+    """Clear only the stale failure for this exact now-verified receipt."""
+    if (
+        receipt.get('partition') == partition
+        and receipt.get('resource_url') == url
+        and re.fullmatch(r'[0-9a-f]{64}', receipt.get('sha256') or '')
+        and receipt.get('artifact_uri')
+        and receipt.get('validation')
+        and not receipt['validation'].get('pagination_incomplete')
+    ):
+        return state.get('gaps', {}).pop(partition + ' ' + url, None)
+    return None
+
+
 def capture(session, s3, bucket, profile, mode, url, partition, previous=None, *, verify=False):
     conditional = {}
     if previous:
@@ -503,6 +539,7 @@ def run(source, mode, limit, s3, *, now=None):
                             retain_json(s3,BUCKET,metadata_key(receipt),receipt)
                     if receipt.get('validation',{}).get('pagination_incomplete'):
                         state.setdefault('gaps',{})[partition]='additional_provider_pages_required'
+                    clear_superseded_url_gap(state,partition,url,receipt)
                     results.append({'dataset':dataset,'partition':partition,'status':'captured' if changed else receipt.get('status','checked_no_change'),'sha256':receipt.get('sha256')})
                 except (ValueError,OSError,requests.RequestException,ClientError,BadZipFile,ElementTree.ParseError) as exc:
                     reason=str(exc)[:160] if isinstance(exc,ValueError) else type(exc).__name__

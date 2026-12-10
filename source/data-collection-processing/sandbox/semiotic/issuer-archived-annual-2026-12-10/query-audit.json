@@ -1,0 +1,39 @@
+[
+  {
+    "route": "cninfo_mainland_china_company_disclosures",
+    "query_id": "62a6c5ce-0ab9-499d-b633-630252772423",
+    "state": "SUCCEEDED",
+    "bytes_scanned": 27763849
+  },
+  {
+    "route": "disclosure_documents",
+    "query_id": "8c42ebd3-5d04-41d0-9dfc-5c95fc2f28fa",
+    "state": "SUCCEEDED",
+    "bytes_scanned": 302463997
+  },
+  {
+    "route": "hkex_news",
+    "query_id": "f5081eac-4b8e-4c06-87ae-8b2663ac9aae",
+    "state": "SUCCEEDED",
+    "bytes_scanned": 277895411
+  },
+  {
+    "route": "market_source_174",
+    "query_id": "6e37f970-e41f-44b7-9cb8-f88883f1929d",
+    "state": "SUCCEEDED",
+    "bytes_scanned": 3079
+  },
+  {
+    "route": "sec_edgar",
+    "query_id": "39249594-81c1-4e46-ace3-4954a768970d",
+    "state": "SUCCEEDED",
+    "bytes_scanned": 14052833077
+  },
+  {
+    "route": "south_korea_fss_opendart",
+    "query_id": "f6097d35-5e2e-4f3d-95eb-cf0dafc43b28",
+    "state": "FAILED",
+    "bytes_scanned": 5118785260,
+    "reason": "Query timeout"
+  }
+]

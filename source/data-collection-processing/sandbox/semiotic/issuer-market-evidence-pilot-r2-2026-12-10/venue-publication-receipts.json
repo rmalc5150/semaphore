@@ -1,0 +1,17 @@
+{
+  "hm-kursblatt.pdf": {
+    "url": "https://www.boerse-hamburg.de/dokument-download/hamburg/kursblatt/Kursblatt-Hamburg-2026.12.09.pdf",
+    "sha256": "e87ba9fc5c4692f009666f77a0e43a2fa844216a933227fdb4b37c16ee998c67",
+    "bytes": 3159501
+  },
+  "ha-kursblatt.pdf": {
+    "url": "https://www.boerse-hannover.de/dokument-download/hannover/kursblatt/Kursblatt-Hannover-2026.12.09.pdf",
+    "sha256": "563727720aceb473211b9cf777b2cfa68082feffbac4666cadd3c358ee7128ff",
+    "bytes": 2535529
+  },
+  "du-kursblatt.pdf": {
+    "url": "https://www.boerse-duesseldorf.de/dokument-download/duesseldorf/kursblatt/Kursblatt-Duesseldorf-2026.12.09.pdf",
+    "sha256": "e50d39dc87dc32a7ab76f10891010cd7bb4cec647e6e1d96d6a7e0028e25d9e2",
+    "bytes": 5592405
+  }
+}

@@ -24,9 +24,27 @@ class PublicStatistics(unittest.TestCase):
  def test_portwatch_duplicate_object_rejected(self):
   with patch('additional_source_apis.get_json',side_effect=[({'count':2},''),({'features':[{'attributes':self.portrow()}]*2},'')]):
    with self.assertRaises(SourceIssue):fetch(type('C',(),{})(),self.portjob(),None,item)
+ def test_portwatch_duplicate_port_date_across_pages_rejected_even_if_oid_changes(self):
+  row=self.portrow();client=type('C',(),{'provider_ids':{'port1:2026-11-06'}})()
+  cursor=json.dumps({'offset':1,'total':2,'last_object_id':2})
+  with patch('additional_source_apis.get_json',side_effect=[({'count':2},''),({'features':[{'attributes':row}]},'')]):
+   with self.assertRaisesRegex(SourceIssue,'portwatch_duplicate_port_date'):fetch(client,self.portjob(),cursor,item)
+ def test_portwatch_prelaunch_rejected_before_request(self):
+  job=self.portjob();job['start']='2018-12-31';job['end']='2019-01-01'
+  with patch('additional_source_apis.get_json') as remote:
+   with self.assertRaisesRegex(SourceIssue,'portwatch_outside_archive'):fetch(None,job,None,item)
+   remote.assert_not_called()
  def test_portwatch_count_change_restarts(self):
   with patch('additional_source_apis.get_json',return_value=({'count':2},'')):
    with self.assertRaisesRegex(SourceIssue,'changed'):fetch(type('C',(),{})(),self.portjob(),json.dumps({'total':1}),item)
+ def test_portwatch_error_envelopes_never_become_empty_windows(self):
+  for document,reason in [({'error':{'code':499,'message':'Token Required'}},'access_required'),
+                          ({'error':{'code':400,'message':'Invalid URL'}},'endpoint_unavailable'),
+                          ({'error':{'code':400,'message':'Invalid where clause'}},'query_error')]:
+   for stage, pages in [('count',[(document,'')]),('features',[({'count':1},''),(document,'')])]:
+    with self.subTest(stage=stage,reason=reason),patch('additional_source_apis.get_json',side_effect=pages):
+     with self.assertRaisesRegex(SourceIssue,reason) as cm:fetch(type('C',(),{})(),self.portjob(),None,item)
+     self.assertEqual(cm.exception.diagnostics['query'],stage)
  def metadata(self):return {'id':879,'countries':[{'c':'840'}],'variables':[{'c':'53'},{'c':'54'}],'activities':[{'c':'C'}],'periods':['2023','2023 M01','2024']}
  def test_unido_dynamic_id_and_empty_page_continues(self):
   job={'adapter':'additional_unido','start':'2023-01-01','end':'2024-01-01','parameters':{'dataset':'IIP'}}

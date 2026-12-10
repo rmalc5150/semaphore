@@ -89,8 +89,10 @@ def run_scoped(source, cwd, *, prefer_bridge=False, yield_at=None):
         env['CONSTELLATION_CDS_VERIFY_NETCDF']='1'
         if (ROOT/'trial-specialists/cds-retrieve-only').is_file():
             env['CONSTELLATION_CDS_RETRIEVE_ONLY']='1'
-    if source == OPENDART and prefer_bridge:
-        env['CONSTELLATION_OPENDART_PREFER_BRIDGE'] = '1'
+    if source == OPENDART:
+        env['CONSTELLATION_OPENDART_PARALLEL_RESUME'] = '1'
+        if prefer_bridge:
+            env['CONSTELLATION_OPENDART_PREFER_BRIDGE'] = '1'
     pages = OPENDART_PAGES if source == OPENDART else SOURCES[source][0]
     argv = [sys.executable, '-B', 'specialist_inputs.py', '--mode', 'historical', '--lane', 'default',
             '--source', source, '--max-jobs', '1', '--pages', str(pages), '--publish', '0']

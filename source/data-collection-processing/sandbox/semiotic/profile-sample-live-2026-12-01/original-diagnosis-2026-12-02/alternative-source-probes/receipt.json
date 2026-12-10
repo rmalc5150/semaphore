@@ -1,0 +1,18 @@
+[
+  {
+    "file": "szse-2026-10-23.pdf",
+    "bytes": 109576,
+    "sha256": "2c7eb45cb5f0c0f7e0c7b238c27d93d28fb408f5d0a76f1880089fc8a42f2d3c",
+    "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-10-23/1f2f6aae-dd30-463b-8ce8-d77bb31b7963.PDF",
+    "classification": "same_event_separate_official_issuer_filing",
+    "substituted_into_frozen_cohort": false
+  },
+  {
+    "file": "cnfin-4485362.html",
+    "bytes": 61757,
+    "sha256": "d9a7e2563973b97a856171e2715b4a37452495caed902d147f4c69a50289b892",
+    "url": "https://www.cnfin.com/yw-lb/detail/20261023/4485362_1.html",
+    "classification": "publisher_page_same_title_candidate",
+    "substituted_into_frozen_cohort": false
+  }
+]

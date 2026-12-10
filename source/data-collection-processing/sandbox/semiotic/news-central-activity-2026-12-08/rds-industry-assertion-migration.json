@@ -1,0 +1,12 @@
+{
+  "table": "metadata_engine.entity_industry_assertions",
+  "existed_before": false,
+  "migration": "schemas/rds-entity-industry-assertions.sql",
+  "migration_sha256": "27b76495b18b627a0b5be792dbad9c0502909b2d89ed97b9e4e87d21673a0617",
+  "live_definition_sha256": "3532256b3fdf29cb8361e8e7bde01bb3f822cb24f4c415c74f5ea94af5a1d1d6",
+  "foreign_key_index_and_validity_check_verified": true,
+  "worker_select_verified": true,
+  "rows": 0,
+  "verified_primary_self_reported_rev5_rows": 0,
+  "checked_at": "2026-12-08T13:06:47.717353+00:00"
+}

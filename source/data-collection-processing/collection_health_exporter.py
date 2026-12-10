@@ -130,6 +130,29 @@ def daily_reconciliation_gap(key, doc, evidence):
     return None
 
 
+def news_scope_completion(key, checkpoint, evidence):
+    """Verify a caught-up lane against the current queue for its last date."""
+    last = checkpoint.get('last_result') or {}
+    day = checkpoint.get('attempted_date')
+    queue_key = last.get('queue_key')
+    if (last.get('status') != 'complete' or not day or not isinstance(queue_key, str)
+            or not queue_key.startswith('operations/news/publication-queue/')):
+        return None
+    queue, _, _ = evidence.read(queue_key)
+    end = str(date.fromisoformat(day) + timedelta(days=1))
+    if (not queue or queue.get('provider') != key.split('/')[-2]
+            or queue.get('start') != day or queue.get('end_exclusive') != end
+            or queue.get('mode') != 'daily'
+            or (key.endswith('/daily.json') and checkpoint.get('next_date') != end)):
+        return None
+    # Reconciliation can supersede the original daily queue entry for the
+    # same provider/date. Verify that newer entry before recognizing coverage.
+    verified = evidence.confirmed_news_window(queue_key, queue.get('manifests'))
+    if not verified:
+        return None
+    return {'checkpoint': key, 'manifest': verified[-1][0], 'queue_key': queue_key}
+
+
 def command(args):
     return subprocess.run(args, check=True, capture_output=True, text=True, timeout=30).stdout
 
@@ -339,6 +362,10 @@ class Evidence:
                 document, _, modified = self.read(manifest)
                 if document and document.get('status') == 'complete' and document.get('exhausted'):
                     commits.append((manifest, document.get('finished_at') or modified))
+            queue_key = value.get('queue_key')
+            if (value.get('status') == 'complete' and isinstance(queue_key, str)
+                    and queue_key.startswith('operations/news/publication-queue/')):
+                commits.extend(self.confirmed_news_window(queue_key, value.get('manifests')))
             # Only traverse outcome/evidence subtrees, not account data or raw records.
             for name in ('results', 'outcomes', 'sources', 'windows', 'last_result', 'last_attempt', 'last_complete', 'last_verified', 'universe_epochs'):
                 item = value.get(name)
@@ -346,6 +373,39 @@ class Evidence:
                     item = list(item.values())
                 if item is not None:
                     commits.extend(self.confirmed(item))
+        return commits
+
+    def confirmed_news_window(self, queue_key, manifest_keys):
+        """Prove collection recovery from a completed queue entry, not publication."""
+        queue, _, _ = self.read(queue_key)
+        if (not queue or queue_key.rsplit('/', 1)[-1] != queue.get('window_id', '')+'.json'
+                or not isinstance(manifest_keys, list) or not 1 <= len(manifest_keys) <= 64
+                or manifest_keys != queue.get('manifests')):
+            return []
+        commits = []
+        for key in manifest_keys:
+            manifest, _, modified = self.read(key)
+            if not manifest or manifest.get('status') != 'complete' or not manifest.get('exhausted'):
+                return []
+            task = manifest.get('task', {})
+            if (task.get('source') != queue.get('provider') or task.get('dataset') != 'news_articles'
+                    or task.get('mode') != queue.get('mode')
+                    or task.get('window') != {'start': queue.get('start', '')+'T00:00:00Z',
+                                             'end': queue.get('end_exclusive', '')+'T00:00:00Z'}):
+                return []
+            head, _, _ = self.read('checkpoints/'+manifest['task_id']+'/head.json')
+            if (not head or head.get('terminal_manifest') != key or not head.get('exhausted')
+                    or head.get('record_count') != manifest.get('record_count')):
+                return []
+            observed, pending = self.checkpoint_commits({'manifest': key})
+            if not observed or pending:
+                return []
+            # Finlight's terminal page is often empty. Check the preceding
+            # data too, when there is any, before treating the scope as proof.
+            data_page = next((p for p in reversed(head['pages']) if p['batches']), None)
+            if data_page:
+                self.verify_batches(data_page['batches'])
+            commits.append((key, manifest.get('finished_at') or modified))
         return commits
 
     def checkpoint_commits(self, value):
@@ -442,6 +502,7 @@ def reconcile_repaired_outcomes(value, evidence):
     reason = value.get('reason') or value.get('reason_code')
     key = value.get('manifest')
     repairable = {'disclosure_unsupported_zip', 'hkex_non_pdf_response', 'hkex_original_empty_or_oversize', 'news_source_changed_refresh_required', 'news_duplicate_page_refresh_required', 'source_http_400',
+                  'source_changed_during_pagination',
                   'scrape_gateway_http_429', 'nih_split_count_changed',
                   'sam_count_mismatch', 'sam_source_changed_refresh_required'}
     if reason in repairable and isinstance(key, str) and key.startswith('manifests/collection_runs/'):
@@ -472,6 +533,63 @@ def reconcile_repaired_outcomes(value, evidence):
         elif isinstance(child, (dict, list)):
             result[name], observed = reconcile_repaired_outcomes(child, evidence); commits.extend(observed)
     return result, commits
+
+
+def market_daily_forward_work(symbols, end, today):
+    """Separate runnable daily catch-up from evidenced empty-window cooldowns."""
+    due, cooling = 0, 0
+    for item in symbols.values():
+        if item.get('scan_next_date', item.get('next_date', '')) >= end:
+            continue
+        last = item.get('last_result', {})
+        empty = last.get('reason') == 'market_empty_price_window_unverified'
+        # Mirror the collector's exceptions for a first diagnostic and a
+        # legacy closed-month cursor that can be advanced during cooldown.
+        closed_month_due = not item.get('scan_next_date') and item.get('window_end_exclusive', today) <= today[:8]+'01'
+        if (empty and last.get('manifest') and item.get('empty_window_diagnosed') and
+                item.get('retry_after', '') > today and not closed_month_due):
+            cooling += 1
+        else:
+            due += 1
+    return {'eligible_forward_symbols': due, 'empty_window_cooldown_symbols': cooling, 'end_exclusive': end}
+
+
+def market_commit_candidates(symbols, limit=3):
+    """New failed attempts must not outrank current, successful manifests."""
+    current, retained = [], []
+    for symbol, item in symbols.items():
+        last = item.get('last_result', {})
+        if last.get('status') == 'complete' and last.get('manifest'):
+            current.append((item.get('last_attempt', ''), symbol, last))
+        elif saved := item.get('last_complete'):
+            if saved.get('manifest'):
+                retained.append((item.get('last_complete_at', ''), symbol, saved))
+    return [*sorted(current, reverse=True), *sorted(retained, reverse=True)][:limit]
+
+
+def market_daily_completion(key, end, candidates, evidence, now):
+    """Verify a current-window commit before closing a stale stall incident."""
+    for _, symbol, saved in candidates:
+        ref = saved['manifest']
+        manifest, _, _ = evidence.read(ref)
+        task = (manifest or {}).get('task', {})
+        if (task.get('source') != 'eodhd_market' or task.get('dataset') != 'market_records'
+                or task.get('mode') != 'daily' or task.get('scope', {}).get('symbol') != symbol
+                or task.get('window', {}).get('end', '')[:10] != end
+                or manifest.get('status') != 'complete' or not manifest.get('record_count')):
+            continue
+        head, _, _ = evidence.read('checkpoints/'+manifest['task_id']+'/head.json')
+        if (not head or head.get('terminal_manifest') != ref or not head.get('exhausted')
+                or head.get('task') != task or head.get('pages') != manifest.get('pages')):
+            continue
+        observed, pending = evidence.checkpoint_commits({'manifest': ref})
+        if observed and not pending:
+            price_page = (manifest.get('pages') or [{}])[0]
+            if price_page.get('batches'):
+                evidence.verify_batches(price_page['batches'])
+                return {'manifest': ref, 'checkpoint': key, 'checked_at': stamp(now),
+                        'basis': 'market_daily_forward_batch_and_provider_cooldowns'}
+    return None
 
 
 def inspect_job(unit, policy, evidence, since, now):
@@ -548,11 +666,16 @@ def inspect_job(unit, policy, evidence, since, now):
                         commits.append((key, doc['verified_at']))
                         search_verified = True
     market_states, market_registries = {}, {}
+    news_scopes = {}
     market_keys = [key for key in policy.get('progress_keys', [])
                    if key.startswith('operations/market/automation/') and key.endswith(('/daily.json', '/historical.json'))]
     for key in policy.get('progress_keys', []):
         from source_pauses import is_paused
         if '/marketaux/' in key and is_paused('marketaux'):
+            continue
+        news_lane = (key.split('/')[-1] if unit == 'optima-news-collection.service'
+                     and key.startswith('operations/news/automation/') else None)
+        if news_lane and is_paused(key.split('/')[-2]):
             continue
         doc, _, modified = evidence.read(key)
         result['evidence_keys'].append(key)
@@ -561,6 +684,7 @@ def inspect_job(unit, policy, evidence, since, now):
             continue
         if gap := daily_reconciliation_gap(key, doc, evidence):
             result.setdefault('daily_reconciliation_gaps', []).append(gap)
+            pending = True
         if key in market_keys:
             prefix, lane = key.rsplit('/', 1)
             if prefix not in market_registries:
@@ -571,6 +695,13 @@ def inspect_job(unit, policy, evidence, since, now):
         values.append((doc, modified))
         cursor = doc.get('next_date')
         end = policy.get('progress_end_exclusive', {}).get(key) or policy.get('end_exclusive') or stamp(now)[:10]
+        if news_lane in {'daily.json', 'reconcile.json'}:
+            news_scopes[key] = doc
+        if news_lane == 'reconcile.json':
+            # This lane uses a pending-date queue and UTC cycle marker.
+            # Its legacy next_date field does not advance with processed dates.
+            pending |= doc.get('pending') != [] or doc.get('last_cycle') != end
+            cursor = None
         if cursor:
             pending |= cursor < end
             tokens.append((key, cursor))
@@ -583,19 +714,30 @@ def inspect_job(unit, policy, evidence, since, now):
             if unresolved_count:
                 result['issues'].append({'code': 'unresolved_market_coverage', 'severity': 'low',
                                          'detail': f'{unresolved_count} symbols have unverified coverage in {key}', 'at': modified})
-            # Historical market work ends at the configured daily origin;
-            # excluded historical gaps must not create a permanent stall flag.
-            market_end = None
-            if key in market_keys and key.endswith('/historical.json'):
-                market_end = json.loads((ROOT/'config/market-operations.json').read_text())['daily_origin']
-            pending |= any(v.get('next_date', '') < (market_end or end) for v in doc['symbols'].values())
+            daily_market = unit == 'optima-market-collection.service' and key in market_keys
+            if daily_market and key.endswith('/historical.json'):
+                # C7 owns the historical lane. Keep its gaps above, but do not
+                # let them hide or generate a stall on the daily controller.
+                continue
+            if daily_market:
+                work = market_daily_forward_work(doc['symbols'], end, stamp(now)[:10])
+                result['market_daily_work'] = work
+                expected = max((v['listing_symbols'] for v, _ in values
+                                if isinstance(v, dict) and type(v.get('listing_symbols')) is int), default=1)
+                work['uninitialized_symbols'] = max(0, expected - len(doc['symbols']))
+                pending |= bool(work['eligible_forward_symbols'] or work['uninitialized_symbols'])
+                tokens.append((key, 'daily_work_cycle', end))
+            else:
+                pending |= any(v.get('next_date', '') < end for v in doc['symbols'].values())
             tokens.extend((key, name, item.get('next_date'), item.get('scan_next_date')) for name, item in doc['symbols'].items())
             # Confirm a bounded recent success sample; aggregate cursor tokens cover all symbols.
-            recent = sorted((v for v in doc['symbols'].values()
-                             if v.get('last_result', {}).get('status') == 'complete' or v.get('last_complete')),
-                            key=lambda v: v.get('last_attempt', ''), reverse=True)[:3]
-            for item in recent:
-                commits.extend(evidence.confirmed(item))
+            recent = market_commit_candidates(doc['symbols'])
+            for _, _, outcome in recent:
+                commits.extend(evidence.confirmed(outcome))
+            if daily_market and not pending and recent:
+                proof = market_daily_completion(key, end, recent, evidence, now)
+                if proof:
+                    result['progress_scope_complete'] = proof
         if key.endswith('latest-observation.json'):
             commits.append((str(doc.get('checked_at')), doc.get('checked_at') or modified))
     # Persisted operations reports contain nested failures omitted from terse stdout.
@@ -622,7 +764,13 @@ def inspect_job(unit, policy, evidence, since, now):
         value, repaired_commits = reconcile_repaired_outcomes(value, evidence)
         commits.extend(repaired_commits)
         for code, severity in outcome_issues(apply_document_exceptions(value, decisions)):
-            result['issues'].append({'code': code, 'severity': severity, 'detail': code, 'at': at})
+            detail, issue_at = code, at
+            if (unit == 'optima-people-collection.service' and code == 'source_http_403'
+                    and isinstance(value, dict) and value.get('feed_access_denied') and value.get('retry_after')):
+                retry = value['retry_after'][:16].replace('T', ' ') + ' UTC'
+                detail = f"{value['source']} RSS denied access. Other feeds continue. Next retry eligible {retry}."
+                issue_at = value.get('observed_at', at)
+            result['issues'].append({'code': code, 'severity': severity, 'detail': detail, 'at': issue_at})
         commits.extend(evidence.confirmed(value))
         if policy.get('checkpoint_progress') or unit in {'optima-patents-daily.service', 'optima-nmpa-inventory.service'}:
             observed, outstanding = evidence.checkpoint_commits(value)
@@ -632,7 +780,8 @@ def inspect_job(unit, policy, evidence, since, now):
         def quota(value):
             if isinstance(value, dict):
                 reason = value.get('reason', '')
-                return (reason in EXPECTED and ('quota' in reason or 'daily' in reason)) or any(quota(v) for v in value.values() if isinstance(v, (dict, list)))
+                return (reason in EXPECTED and ('quota' in reason or 'daily' in reason
+                        or reason == 'sam_hourly_request_budget')) or any(quota(v) for v in value.values() if isinstance(v, (dict, list)))
             return isinstance(value, list) and any(quota(v) for v in value)
         if quota(value):
             result['quota_wait'] = True
@@ -653,9 +802,21 @@ def inspect_job(unit, policy, evidence, since, now):
                     any(g.get('reason') == 'market_empty_price_window_unverified' for g in v.get('gaps', {}).values())
                     for v in items)
         by_lane = {}
+        ohlc_gaps = {}
         for key, state in market_states.items():
             lane = key.rsplit('/', 1)[-1].removesuffix('.json')
             by_lane[lane] = by_lane.get(lane, 0) + sum(unresolved(v) for v in state.get('symbols', {}).values())
+            for symbol, item in state.get('symbols', {}).items():
+                windows = dict(item.get('gaps', {}))
+                last = item.get('last_result', {})
+                start = item.get('window_start')
+                if start and last.get('reason') in {'market_ohlc_inconsistent', 'market_ohlc_repair_dates_missing'}:
+                    if windows.get(start, {}).get('reason') != 'market_ohlc_inconsistent':
+                        windows[start] = {**last, 'end_exclusive': item.get('window_end_exclusive'),
+                                          'last_attempt': item.get('last_attempt')}
+                for start, gap in windows.items():
+                    if gap.get('reason') in {'market_ohlc_inconsistent', 'market_ohlc_repair_dates_missing'}:
+                        ohlc_gaps[(lane, symbol, start)] = {**gap, 'lane': lane, 'symbol': symbol, 'start': start}
         result['coverage_review'] = {'excluded_windows': excluded, 'unresolved_symbols_across_lanes': outstanding,
                                      'unresolved_symbols_by_lane': by_lane,
                                      'registry_keys': [r.key for r in market_registries.values()]}
@@ -664,6 +825,16 @@ def inspect_job(unit, policy, evidence, since, now):
             clear.add('market_empty_price_window_unverified')
         if not outstanding:
             clear.add('unresolved_market_coverage')
+        if ohlc_gaps:
+            quality_gaps = list(ohlc_gaps.values())
+            result['coverage_review']['ohlc_gaps'] = quality_gaps
+            sample = ', '.join(f"{g['symbol']} {g['start']}" for g in quality_gaps[:3])
+            result['issues'] = [issue for issue in result['issues'] if issue['code'] not in
+                                {'market_ohlc_inconsistent', 'market_ohlc_repair_dates_missing'}]
+            result['issues'].append({'code': 'market_ohlc_inconsistent', 'severity': 'low',
+                'at': max((g['last_attempt'] for g in quality_gaps if g.get('last_attempt')), default=stamp(now)),
+                'detail': f'EODHD price-quality gaps in {len(quality_gaps)} windows ({sample}). '
+                          'Contradictory bars are withheld. Other windows can continue.'})
         # Current scoped checkpoints supersede older aggregate journal counts.
         result['issues'] = [issue for issue in result['issues'] if issue['code'] not in clear]
         for issue in result['issues']:
@@ -748,6 +919,16 @@ def inspect_job(unit, policy, evidence, since, now):
         completed_at = now - max(0, time.clock_gettime(time.CLOCK_BOOTTIME)-ended)
         if any(epoch(r['at']) >= now-result['last_start_age_seconds'] for r in reports):
             result['successful_execution_at'] = stamp(completed_at)
+    if news_scopes and not pending:
+        proof = [news_scope_completion(key, doc, evidence) for key, doc in news_scopes.items()]
+        if all(proof):
+            result['progress_scope_complete'] = {**proof[0], 'scopes': proof, 'checked_at': stamp(now)}
+    if unit == 'optima-news-collection.service':
+        from constellation.finlight_owner import transferred
+        if transferred() and any('/finlight/' in key for key in news_scopes):
+            owner = json.loads((CONFIG/'finlight-owner.json').read_text())
+            result['capture_owners'] = {'finlight': {'instance_id': owner['instance_id'],
+                                                    'unit': 'optima-finlight-worker-live.service'}}
     tokens.extend(key for key, _ in commits)
     result['progress'] = {'token': fingerprint(sorted(set(map(str, tokens)))) if tokens else None,
                           'pending': pending, 'last_verified_at': max((at for _, at in commits), key=epoch, default=None)}
@@ -755,7 +936,7 @@ def inspect_job(unit, policy, evidence, since, now):
     return result
 
 
-def export(config, s3, *, full_audit=False):
+def export(config, s3, *, full_audit=False, read_only_cache=False):
     now = time.time()
     watchdog = Watchdog(s3, None, config)
     previous = watchdog.get('health/latest.json') or {}
@@ -828,18 +1009,19 @@ def export(config, s3, *, full_audit=False):
         result['errors'].append('Pipeline stage inspection: '+str(exc)[:500])
     # Retain only a bounded recent cache.  It is an optimization, never an
     # authority: key/checksum/count must still match the current manifest.
-    if len(batch_cache) > 100000:
-        batch_cache = dict(sorted(batch_cache.items(), key=lambda item: (
-            item[1].get('verified_at','') if isinstance(item[1], dict) else ''), reverse=True)[:100000])
-    try:
-        cache_path.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.NamedTemporaryFile('w', dir=cache_path.parent, delete=False) as handle:
-            json.dump(batch_cache, handle, sort_keys=True)
-            handle.write('\n')
-            temporary = Path(handle.name)
-        temporary.replace(cache_path)
-    except OSError as exc:
-        result['errors'].append('Batch verification cache not persisted: '+str(exc)[:200])
+    if not read_only_cache:
+        if len(batch_cache) > 100000:
+            batch_cache = dict(sorted(batch_cache.items(), key=lambda item: (
+                item[1].get('verified_at','') if isinstance(item[1], dict) else ''), reverse=True)[:100000])
+        try:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile('w', dir=cache_path.parent, delete=False) as handle:
+                json.dump(batch_cache, handle, sort_keys=True)
+                handle.write('\n')
+                temporary = Path(handle.name)
+            temporary.replace(cache_path)
+        except OSError as exc:
+            result['errors'].append('Batch verification cache not persisted: '+str(exc)[:200])
     result['s3_batch_checks'] = evidence.batch_checks
     watchdog.put('health/latest.json', result)
     return result
@@ -849,13 +1031,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--record-alerts', action='store_true', help='Local recording while independent AWS deployment is blocked; sends no notifications.')
     parser.add_argument('--full-audit', action='store_true', help='Download and reverify every referenced checkpoint batch.')
+    parser.add_argument('--read-only-cache', action='store_true',
+                        help='Reuse the optional local cache without writing it from an audit sandbox.')
     args = parser.parse_args()
     import boto3
     config = json.loads((ROOT/'config/collection-monitoring.json').read_text())
     s3 = boto3.client('s3', region_name=config['region'])
-    result = export(config, s3, full_audit=args.full_audit)
+    result = export(config, s3, full_audit=args.full_audit, read_only_cache=args.read_only_cache)
     print(json.dumps({'checked_at': result['checked_at'], 'jobs': len(result['jobs']),
                       's3_batch_checks': result['s3_batch_checks'],
+                      'errors': result['errors'],
                       'inspection_errors': {u: j['inspection_error'] for u,j in result['jobs'].items() if 'inspection_error' in j}}))
     if args.record_alerts:
         print(json.dumps(Watchdog(s3, None, config).run(notifications=False)))

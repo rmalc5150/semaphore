@@ -102,8 +102,14 @@ class DirectoryRepair(unittest.TestCase):
   import product_search_directory as directory
   from contextlib import contextmanager
   class Cursor:
-   def execute(self,*args):pass
-   def fetchall(self):return [
+   def execute(self,sql,args=None):self.sql=sql
+   def fetchone(self):
+    if self.sql==directory.PAGE_BOUND: return {'high_id':b'\x00'*15+b'\x03','name_count':3}
+    return {'as_of':'2026-12-10 00:00:00'}
+   def fetchall(self):
+    if self.sql==directory.PRODUCT_IDS:
+     return [{'entity_id':i.to_bytes(16,'big')} for i in (1,2)]
+    return [
     {'entity_hex':'0'*31+'1','name_original':'Product A','name_kind':'canonical','review_status':'verified'},
     {'entity_hex':'0'*31+'1','name_original':'Alias A','name_kind':'alias','review_status':'candidate'},
     {'entity_hex':'0'*31+'2','name_original':'Candidate B','name_kind':'source_label','review_status':'candidate'}]
@@ -114,6 +120,22 @@ class DirectoryRepair(unittest.TestCase):
   with patch.object(directory,'Database',DB):r=directory.read_products()
   self.assertEqual(len(r['products']),2);self.assertEqual(len(p.product_queries(r)),2)
   self.assertTrue(all(x['sector_id']is None for x in r['products']));self.assertEqual(r['aliases'][0]['alias'],'Alias A')
+ def test_directory_pages_retry_same_bound_and_deduplicate(self):
+  import product_search_directory as directory
+  from pymysql.err import OperationalError
+  cur=Mock()
+  zero, one, two, three=(n.to_bytes(16,'big') for n in range(4))
+  cur.fetchone.side_effect=[{'high_id':two,'name_count':2},
+                            {'high_id':one,'name_count':1},
+                            {'high_id':two,'name_count':1},
+                            {'high_id':None,'name_count':0}]
+  cur.fetchall.side_effect=[OperationalError(3024,'statement timed out'),
+                            [{'entity_id':one}],
+                            [{'entity_id':one},{'entity_id':two}]]
+  with patch.object(directory,'PAGE_SIZE',2),patch.object(directory,'MIN_PAGE_SIZE',1):
+   self.assertEqual(directory.product_ids(cur,'cutoff',lambda:None),[one,two])
+  calls=[call.args[1] for call in cur.execute.call_args_list if call.args[0]==directory.PAGE_BOUND]
+  self.assertEqual(calls,[(zero,2),(zero,1),(two,1),(three,1)])
  def test_runner_preserves_supervisor_for_populated_directory(self):
   import product_search_runner as runner
   with patch('product_search_directory.read_products',return_value={'products':[{'id':'one'}]}),patch.object(runner.os,'execvp',side_effect=RuntimeError('exec_called'))as execute:

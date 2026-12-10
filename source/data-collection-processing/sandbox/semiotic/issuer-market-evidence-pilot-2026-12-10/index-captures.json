@@ -1,0 +1,27 @@
+{
+  "sem-official": {
+    "url": "https://www.stockexchangeofmauritius.com/listing-issuer-services/issuer-services/published-accounts/official-market",
+    "size": 1252464,
+    "sha256": "48042145f17053af1109c5a4cda0cbee617a352bd0ff1ab6c05d00f948bf798e"
+  },
+  "sem-dem": {
+    "url": "https://www.stockexchangeofmauritius.com/listing-issuer-services/issuer-services/published-accounts/dem",
+    "size": 640524,
+    "sha256": "e7b3dbab15670fe7837e0f28b129dbc1281438b71f4f4a4fa93fb06d18728eb6"
+  },
+  "sem-isin": {
+    "url": "https://www.stockexchangeofmauritius.com/cds/isins",
+    "size": 47951,
+    "sha256": "bf092a60febdd4f388082cf7167e21ee5b50a47700bcd4006f10a31ba22e0ce0"
+  },
+  "deutsche-boerse-home": {
+    "url": "https://www.cashmarket.deutsche-boerse.com/cash-en/trading/Equities/list-of-tradable-shares",
+    "size": 152473,
+    "sha256": "e4380de49fe333c5f2f2d35f531792a906b99f5d3bce03a00afbbc7a2b0b77b9"
+  },
+  "esma-reference": {
+    "url": "https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_firds",
+    "size": 175226,
+    "sha256": "b42fc58837c91bea27ed538b5787f5b4d0ce1aec3d3d401ff90d19899a46a248"
+  }
+}

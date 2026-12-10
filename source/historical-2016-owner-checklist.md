@@ -25,7 +25,6 @@ For each download, give Codex the source ID, untouched file, provider URL, date 
 - [x] **266 FERC Electric Quarterly Reports.** All 2,217 native Q1 2016 filing packages are verified in S3. Their four data tables and 35,415,400 row-level metadata records are in Athena. [FERC EQR](https://ferc.gov/power-sales-and-markets/electric-quarterly-reports-eqr)
 - [x] **189 EU Safety Gate.** Verified the earliest saved weekly report on January 8, 2016. Weekly originals and monthly XML exports are retained and queryable in Athena. [Safety Gate weekly reports](https://ec.europa.eu/safety-gate-alerts/screen/webReport)
 - [x] **235 CDC FluView.** Official ILINet and laboratory CSVs for both pilot seasons and the 2016–October 2026 extract are retained and queryable in Athena. [CDC FluView](https://gis.cdc.gov/grasp/fluview/FluPortalDashboard.html)
-- [ ] **121 Open Supply Hub.** Choose countries and a supplier or facility cohort. Confirm any existing access to an authorized 2016 archive or predecessor inventory. [Open Supply Hub API](https://info.opensupplyhub.org/api)
 - [ ] **123 Global Energy Monitor.** The current asset and entity snapshots are in Athena. Choose the trackers, geographies, and facilities for the separate 2016 ownership check. [GEM Ownership API](https://api.globalenergymonitor.org/redoc)
 
 ## Wednesday, 25 November — Dataset scope and exports

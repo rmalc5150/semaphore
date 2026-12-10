@@ -20,6 +20,7 @@ EXPECTED = {
     'market_daily_request_budget_reached', 'market_run_request_budget_reached',
     'eodhd_shared_quota_reached', 'eodhd_quota_refresh_required',
     'daily_query_budget_reached', 'daily_bytes_budget_reached',
+    'sam_daily_request_budget', 'sam_hourly_request_budget',
     'runner_already_active', 'publisher_already_active',
     'source_change_cooldown','worker_pool_memory_busy',
     'max_pages_reached', 'max_records_reached', 'page_budget_reached', 'page_limit',

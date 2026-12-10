@@ -1,0 +1,31 @@
+{
+  "records": 4,
+  "model_calls": 8,
+  "completed_two_passes": 4,
+  "processed_partial": 4,
+  "model_section_or_abstain_matches": 1,
+  "model_section_and_scope_matches": 1,
+  "existing_path_section_or_fallback_matches": 1,
+  "rejected_entity_proposals": 7,
+  "anchored_thesis": 3,
+  "anchored_tone": 0,
+  "anchored_framing": 4,
+  "focal_status": {
+    "not_needed": 2,
+    "unresolved_required": 2
+  },
+  "previous_focal_status": {
+    "not_needed": 4
+  },
+  "previous_model_section_or_abstain_matches": 2,
+  "staged_mentions": 15,
+  "entity_resolution": {
+    "needs_resolution": 15
+  },
+  "entity_types": {
+    "organization": 7,
+    "product": 7,
+    "place": 1
+  },
+  "reimport_unchanged": true
+}

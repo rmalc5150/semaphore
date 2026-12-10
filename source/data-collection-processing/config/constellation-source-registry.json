@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_entries": 269,
+  "catalog_entries": 267,
   "scope_note": "Catalog rows are not a count of independent publishers or working integrations.",
   "sources": [
     {
@@ -2539,32 +2539,6 @@
       "execution_target_note": "Placement target; implementation and route readiness are separately gated."
     },
     {
-      "catalog_entry": 94,
-      "catalog_name": "China MIIT electronics and battery statistics",
-      "source_key": "china_miit_electronics_and_battery_statistics",
-      "datasets": [],
-      "lineage": "additional",
-      "evidence_role": "publisher",
-      "readiness": "conditional",
-      "collector_status": "not_implemented",
-      "historical_start_target": "2016-01-01",
-      "verified_earliest_observation": null,
-      "verified_earliest_publication": null,
-      "historical_vintage_support": "not_audited",
-      "historical_evidence_tier": null,
-      "license": null,
-      "commercial_ml_rights": "not_audited",
-      "last_audited_at": null,
-      "historical_complete": false,
-      "missing_reason": "not_yet_audited",
-      "execution_targets": {
-        "historical": "i-06241bd1c4e91c2fc",
-        "daily": "i-070bab0b09f794629",
-        "control": "i-070bab0b09f794629"
-      },
-      "execution_target_note": "Placement target; implementation and route readiness are separately gated."
-    },
-    {
       "catalog_entry": 95,
       "catalog_name": "China NEA power statistics",
       "source_key": "china_nea_power_statistics",
@@ -3192,32 +3166,6 @@
       "catalog_entry": 120,
       "catalog_name": "Climate TRACE industrial assets and activity",
       "source_key": "climate_trace_industrial_assets_and_activity",
-      "datasets": [],
-      "lineage": "additional",
-      "evidence_role": "publisher",
-      "readiness": "conditional",
-      "collector_status": "not_implemented",
-      "historical_start_target": "2016-01-01",
-      "verified_earliest_observation": null,
-      "verified_earliest_publication": null,
-      "historical_vintage_support": "not_audited",
-      "historical_evidence_tier": null,
-      "license": null,
-      "commercial_ml_rights": "not_audited",
-      "last_audited_at": null,
-      "historical_complete": false,
-      "missing_reason": "not_yet_audited",
-      "execution_targets": {
-        "historical": "i-06241bd1c4e91c2fc",
-        "daily": "i-070bab0b09f794629",
-        "control": "i-070bab0b09f794629"
-      },
-      "execution_target_note": "Placement target; implementation and route readiness are separately gated."
-    },
-    {
-      "catalog_entry": 121,
-      "catalog_name": "Open Supply Hub production locations",
-      "source_key": "open_supply_hub_production_locations",
       "datasets": [],
       "lineage": "additional",
       "evidence_role": "publisher",

@@ -1,0 +1,8 @@
+{
+  "Status": "Success",
+  "ResponseCode": 0,
+  "StandardOutputContent": "DropInPaths=/etc/systemd/system/optima-finlight-worker-live.service.d/90-metadata-notify.conf\n",
+  "StandardErrorContent": "",
+  "ExecutionStartDateTime": "2026-12-02T13:14:26.759Z",
+  "ExecutionEndDateTime": "2026-12-02T13:14:26.759Z"
+}

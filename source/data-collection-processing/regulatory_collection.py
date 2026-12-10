@@ -42,6 +42,7 @@ class EvidenceClient:
         self.store, self.source, self.opener, self.sleep = store, source, opener, sleeper
         self.evidence = []
         self.last_request = 0
+        self.chictr_gateway_retry_used = False
 
     def save(self, raw, url, media="application/json"):
         checksum = hashlib.sha256(raw).hexdigest()
@@ -160,7 +161,8 @@ class EvidenceClient:
     def rendered(self, url, actions=None, delay=3, pending_validator=None):
         from decodo_scraping_api import ScrapeError, cached_token, scrape_content
         token = cached_token()
-        host = urlsplit(url).hostname
+        target = urlsplit(url)
+        host = target.hostname
         table_class = None
         if host == "www.chinadrugtrials.org.cn":
             table_class = "searchDetailTable" if "searchlistdetail.dhtml" in url else "searchTable"
@@ -180,9 +182,24 @@ class EvidenceClient:
                 # spend the bounded retry loop immediately repeating a 429.
                 # Leave the cursor intact for a later scheduled invocation.
                 if exc.stage == "gateway" and exc.status == 429:
-                    raise SourceIssue(str(exc), True, {"source_url": url,
+                    retry_hint = exc.retry_after
+                    is_chictr = self.source == 'chictr' and host in ('www.chictr.org.cn', 'chictr.org.cn')
+                    wait = max(45, retry_hint or 0)
+                    if (is_chictr and target.path == '/searchproj.html'
+                            and not self.chictr_gateway_retry_used and attempt < 3 and wait <= 60):
+                        # One retry per collection, and only after the gateway's
+                        # requested cooldown. Reuse the same page and admission limit.
+                        self.chictr_gateway_retry_used = True
+                        print(json.dumps({'stage': 'chictr_gateway_backoff', 'seconds': wait}), flush=True)
+                        self.sleep(wait)
+                        continue
+                    detail = {"source_url": url,
                         "stage": exc.stage, "http_status": exc.status,
-                        "attempts": attempt + 1, "retry_policy": "next_scheduled_invocation"}) from None
+                        "attempts": attempt + 1, "retry_policy": "next_scheduled_invocation"}
+                    if is_chictr:
+                        detail['retry_after'] = (datetime.now(timezone.utc)
+                                                 + timedelta(seconds=max(900, retry_hint or 0))).isoformat()
+                    raise SourceIssue(str(exc), True, detail) from None
                 # These public registries intermittently return 405 during
                 # browser initialization. One ordinary reload is bounded;
                 # verification requirements still stop collection.
@@ -335,7 +352,10 @@ def collect(store, settings, universe, taxonomy, source, start, end, mode, adapt
                              adapter, selection, sectors, page_size, remaining, True, client)
             return {**result, "refreshed_from_manifest": manifest}
         return {"status": status, "reason": exc.code, "manifest": manifest,
-                "diagnostics": diagnostics_key}
+                "diagnostics": diagnostics_key,
+                **({"retry_after": exc.diagnostics["retry_after"]}
+                   if exc.code == "scrape_gateway_http_429" and (exc.diagnostics or {}).get("retry_after")
+                   else {})}
     except KeyboardInterrupt:
         return {"status": "partial", "reason": "interrupted", "manifest": run.finish("partial", "interrupted")}
     except Conflict:

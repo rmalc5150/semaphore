@@ -1,0 +1,62 @@
+{
+  "hm-official.html": {
+    "url": "https://www.boerse-hamburg.de/kursblatt/",
+    "sha256": "9357282446cf75b1f2742d2f89509c04413648e432bceb3a4a7619999a84df9d",
+    "bytes": 155818
+  },
+  "ha-official.html": {
+    "url": "https://www.boerse-hannover.de/kursblatt/",
+    "sha256": "9f41e8fdf48d2584bf4024a5e01319cb1265136f223d4651dc984e85192553c5",
+    "bytes": 183357
+  },
+  "du-official.html": {
+    "url": "https://www.boerse-duesseldorf.de/kursblatt/",
+    "sha256": "ea95c59b329073f8ab2d30d71762abfee320a4cdc43b8dbdb6e45e1e11da31b2",
+    "bytes": 162765
+  },
+  "mu-delayed.html": {
+    "url": "https://www.boerse-muenchen.de/handel-support/kursdaten-delayed-data/",
+    "sha256": "edd7b6887cf6a36635271aef2418eb85083e196a77656a942037586ffc881983",
+    "bytes": 178618
+  },
+  "mu-bulletins.html": {
+    "url": "https://www.boerse-muenchen.de/handel-support/bekanntmachungen",
+    "sha256": "f15327e7237f7c0bef5c28bd785a46dae198028fc4d5558688dfcb2f82df06b1",
+    "bytes": 119292
+  },
+  "stuttgart-official.html": {
+    "url": "https://www.boerse-stuttgart.de/de-de/tools/produktsuche/aktien-finder/",
+    "status": "HTTPError",
+    "detail": "HTTP Error 403: Forbidden"
+  },
+  "boeag-delayed.html": {
+    "url": "https://www.boersenag.de/mifid-ii-delayed-data/",
+    "sha256": "44a50454f24ec58eab5e8b3a72e9e625c1c835db6662b0917daaa84de4177cfe",
+    "bytes": 74437
+  },
+  "iso-mic.csv": {
+    "url": "https://www.iso20022.org/sites/default/files/ISO10383_MIC/ISO10383_MIC.csv",
+    "sha256": "74cc23bb951c6cc0c2f2f8af60e97e63e36093d5f599975ad1b90311d9daea2b",
+    "bytes": 591598
+  },
+  "sem-announcements-official.html": {
+    "url": "https://www.stockexchangeofmauritius.com/listing-issuer-services/issuer-services/corporate-announcements/official-market",
+    "sha256": "217956c8c44f1500373922baa22e9a36c0814ca48a1a50b620ec88a59d0781ae",
+    "bytes": 1995987
+  },
+  "sem-announcements-dem.html": {
+    "url": "https://www.stockexchangeofmauritius.com/listing-issuer-services/issuer-services/corporate-announcements/dem",
+    "sha256": "e4e7e46c53ef514a5699552e2b00966a5a0adbc1c5963c5562fddd7e78977caf",
+    "bytes": 467500
+  },
+  "sem-sitemap.xml": {
+    "url": "https://www.stockexchangeofmauritius.com/sitemap.xml",
+    "sha256": "8d0616a6ff4cfb5ae2393ec4504bd120aa099421d1394e3fc683e9dbad70d35e",
+    "bytes": 5079
+  },
+  "africanfin-directory.html": {
+    "url": "https://africanfinancials.com/mauritius-listed-company-documents/",
+    "sha256": "55bc265b3f3328af8beb8f5fa160b5658af8afaf9f9a0185ca842786037d1aa3",
+    "bytes": 1255610
+  }
+}

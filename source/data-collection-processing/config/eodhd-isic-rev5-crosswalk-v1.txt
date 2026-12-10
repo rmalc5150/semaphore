@@ -1,0 +1,92 @@
+# Local EODHD/GICS activity concordance. Exact labels, not a claim of vendor ISIC codes.
+# Use broad codes where the labels span more than one activity. Lines prefixed ? are weak evidence only.
+01|Farm Products|Agricultural Products & Services
+02|Forestry|Forest Products
+05|Thermal Coal|Coking Coal|Coal
+06|Oil & Gas E&P|Oil & Gas Exploration & Production
+09|Oil & Gas Drilling
+07|Other Industrial Metals & Mining|Gold|Other Precious Metals & Mining|Silver|Industrial Metals & Minerals|Precious Metals & Minerals|Uranium
+B|Diversified Metals & Mining
+10|Packaged Foods|Packaged Foods & Meats|Food Products|Confectioners|Food - Major Diversified
+1103|Brewers|Beverages - Brewers
+11|Beverages|Distillers & Vintners|Beverages - Wineries & Distillers|Beverages - Wineries & Distilleries|Soft Drinks & Non-alcoholic Beverages|Beverages - Non-Alcoholic
+12|Tobacco
+13|Textiles|Textile Manufacturing
+14|Apparel Manufacturing
+15|Footwear
+16|Lumber & Wood Production
+17|Paper & Paper Products|Paper Products
+18|Commercial Printing
+20|Chemicals|Specialty Chemicals|Commodity Chemicals|Agricultural Inputs|Fertilizers & Agricultural Chemicals|Diversified Chemicals|Industrial Gases|Chemicals - Major Diversified
+21|Drug Manufacturers - Specialty & Generic|Drug Manufacturers - General|Pharmaceuticals
+23|Construction Materials
+24|Steel|Steel & Iron|Aluminum
+25|Metal Fabrication
+26|Semiconductors|Electronic Components|Consumer Electronics|Computer Hardware|Technology Hardware, Storage & Peripherals|Communications Equipment|Communication Equipment|Electronic Equipment & Instruments|Diversified Electronics|Electronic Equipment & Parts|Electronic Equipment, Instruments & Components|Scientific & Technical Instruments|Computer Based Systems|Electronic Manufacturing Services
+27|Electrical Equipment & Parts|Electrical Components & Equipment|Heavy Electrical Equipment|Household Appliances
+28|Specialty Industrial Machinery|Industrial Machinery & Supplies & Components|Farm & Heavy Construction Machinery|Agricultural & Farm Machinery|Diversified Machinery|Machinery
+29|Auto Manufacturers|Automobile Manufacturers|Auto Parts|Auto Components|Automotive Parts & Equipment|Automobiles|Automobiles & Auto Parts
+30|Motorcycle Manufacturers
+31|Home Furnishings|Home Furnishings & Fixtures
+32|Medical Instruments & Supplies|Health Care Supplies|Leisure Products
+C|Semiconductor Equipment & Materials|Semiconductor Materials & Equipment|Semiconductors & Semiconductor Equipment|Medical Devices|Health Care Equipment|Health Care Equipment & Supplies|Healthcare Equipment & Supplies|Aerospace & Defense|Packaging & Containers|Containers & Packaging|Paper & Plastic Packaging Products & Materials|Metal, Glass & Plastic Containers|Apparel, Accessories & Luxury Goods|Furnishings, Fixtures & Appliances|Machinery, Tools, Heavy Vehicles, Trains & Ships|Construction Machinery & Heavy Transportation Equipment|Building Products|Building Products & Equipment|Household Durables|Housewares & Specialties|Textiles & Apparel|Textiles, Apparel & Luxury Goods|Tires & Rubber
+35|Utilities - Renewable|Renewable Electricity|Utilities - Regulated Electric|Electric Utilities|Utilities - Regulated Gas|Gas Utilities|Natural Gas Utilities|Utilities - Independent Power Producers|Independent Power Producers & Energy Traders|Independent Power and Renewable Electricity Producers|Electrical Utilities & IPPs
+36|Water Utilities|Utilities - Regulated Water|Water & Related Utilities
+38|Waste Management
+F|Engineering & Construction|Construction & Engineering|General Contractors|Homebuilding & Construction Supplies
+41|Homebuilding|Residential Construction
+42|Civil Engineering
+46|Electronics & Computer Distribution|Technology Distributors|Industrial Distribution|Industrial Equipment Wholesale|Diversified Industrial Goods Wholesale|Trading Companies & Distributors|Distributors|Food Distribution|Food Distributors|Food Wholesale|Medical Distribution|Health Care Distributors
+47|Specialty Retail|Other Specialty Retail|Specialty Retailers|Department Stores|Internet Retail|Internet & Direct Marketing Retail|General Merchandise Stores|Discount Stores|Apparel Retail|Auto & Truck Dealerships|Automotive Retail|Drug Retail|Pharmaceutical Retailers|Grocery Stores|Food Retail|Food & Drug Retailing|Home Improvement Retail|Computer & Electronics Retail|Homefurnishing Retail|Consumer Staples Merchandise Retail
+49|Trucking|Railroads|Rail Transportation|Road & Rail
+50|Marine Shipping|Marine Transportation
+51|Airlines|Passenger Airlines
+52|Airport Services|Airports & Air Services|Marine Ports & Services|Transport Infrastructure|Infrastructure Operations|Highways & Railtracks
+H|Integrated Freight & Logistics|Freight & Logistics Services|Air Freight & Logistics|Passenger Transportation Services|Oil & Gas Storage & Transportation
+55|Lodging
+56|Restaurants
+I|Hotels, Restaurants & Leisure|Hotels, Resorts & Cruise Lines|Hotels & Entertainment Services
+58|Publishing|Application Software|Systems Software|Software - Application|Software - Infrastructure|Software|Technical & System Software|Electronic Gaming & Multimedia|Interactive Home Entertainment
+59|Movies & Entertainment
+60|Broadcasting
+J|Entertainment|Media|Media & Publishing
+61|Telecom Services|Telecommunications Services|Integrated Telecommunication Services|Wireless Communications|Wireless Telecommunication Services|Diversified Telecommunication Services|Alternative Carriers
+62|Information Technology Services|IT Consulting & Other Services|IT Services
+63|Internet Services & Infrastructure|Internet Content & Information
+K|Data Processing & Outsourced Services|Interactive Media & Services
+6419|Banks - Regional|Regional Banks|Banks - Diversified|Diversified Banks|Money Center Banks|Banks|Banking Services
+64|Credit Services|Consumer Finance|Mortgage Finance|Thrifts & Mortgage Finance|Specialized Finance|Diversified Financial Services|REIT - Mortgage|Mortgage REITs
+65|Insurance|Insurance - Diversified|Insurance - Property & Casualty|Property & Casualty Insurance|Insurance - Life|Life & Health Insurance|Multi-line Insurance
+66|Asset Management|Investment Banking & Brokerage|Insurance Brokers|Financial Exchanges & Data|Financial Data & Stock Exchanges
+L|Financial|Financial Services|Financials|Financial Conglomerates|Capital Markets|Asset Management & Custody Banks|Investment Banking & Investment Services|Diversified Capital Markets|Multi-Sector Holdings|Investment Holding Companies|Healthcare Plans|Managed Health Care|Financial Technology (Fintech) & Infrastructure
+68|Real Estate|Real Estate Services|Real Estate - Development|Real Estate Development|Real Estate - Diversified|Diversified Real Estate Activities|Real Estate Operations|Real Estate Operating Companies|Real Estate Management & Development|REIT - Retail|REIT - Diversified|REIT - Office|REIT - Residential|REIT - Industrial|REIT - Healthcare Facilities|REIT - Specialty|Residential & Commercial REITs|Retail REITs|Office REITs|Industrial REITs|Residential REITs|Health Care REITs|Specialized REITs|Diversified REITs|Equity Real Estate Investment Trusts (REITs)
+73|Advertising Agencies|Advertising
+77|Rental & Leasing Services
+78|Staffing & Employment Services|Human Resource & Employment Services
+79|Travel Services
+80|Security & Protection Services|Security & Alarm Services
+O|Diversified Support Services
+85|Education Services|Education & Training Services|Academic & Educational Services|School, College & University
+86|Medical Care Facilities|Health Care Facilities
+R|Health Care Providers & Services|Healthcare Providers & Services|Health Care Services
+92|Gambling|Casinos & Gaming|Resorts & Casinos
+93|Leisure Facilities
+96|Personal Services|Specialized Consumer Services
+?20|Personal Care Products|Personal Products|Household Products|Household & Personal Products
+?35|Utilities - Diversified|Utilities|Multi-Utilities|Multiline Utilities
+?B|Metals & Mining|Copper
+?09|Oil & Gas Equipment & Services|Oil & Gas Related Equipment and Services|Energy Equipment & Services
+?N|Research & Consulting Services|Consulting Services|Professional Services|Professional & Commercial Services
+?62|Software & IT Services|Health Information Services|Health Care Technology
+?61|Cable & Satellite|Communications & Networking
+?82|Specialty Business Services|Commercial Services & Supplies|Office Services & Supplies
+?E|Environmental & Facilities Services|Pollution & Treatment Controls
+?D|Renewable Energy
+?C|Food & Tobacco|Household Goods|Tools & Accessories|Recreational Vehicles|Office Equipment|Recreational Goods, Other
+?L|Shell Companies
+?B|Coal & Consumable Fuels
+?C|Building Materials
+?H|Oil & Gas Midstream
+?O|Environmental Services
+?19|Oil & Gas Refining & Marketing
+S|Leisure

@@ -1,6 +1,7 @@
 """EPO OPS applicant discovery and INPADOC events; current snapshots, not vintages."""
 from contextlib import contextmanager
 from datetime import date,datetime,timedelta,timezone
+from email.utils import parsedate_to_datetime
 import hashlib,json,re,time
 from urllib.parse import urlencode
 import xml.etree.ElementTree as ET
@@ -10,7 +11,10 @@ from regulatory_collection import SourceIssue,require
 BASE='https://ops.epo.org/3.2/'
 OPS='{http://ops.epo.org}'
 EX='{http://www.epo.org/exchange}'
+REFERENCE=r'[A-Z]{2}\.[A-Za-z0-9]+\.[A-Z][0-9A-Z]*'
 MAX_BYTES=8*1024**2
+ACCESS_CHALLENGE='epo_access_challenge'
+ACCESS_HOLD_SECONDS=86400
 _CONTROL=None
 _TOKEN=None
 _EXPIRES=0
@@ -63,21 +67,90 @@ def response(method,url,**kw):
     except SourceIssue:raise
     except Exception:raise SourceIssue('epo_request_failed',True) from None
 
+def header(headers, name):
+    return next((str(v) for k,v in headers.items() if k.lower()==name.lower()), '')
+
+
+def access_challenge(status, headers, body, endpoint):
+    """Recognize an access gate without following it or treating it as patent data."""
+    sample=body[:16384].lstrip().lower()
+    html=('text/html' in header(headers,'Content-Type').lower() or
+          sample.startswith((b'<!doctype html',b'<html')))
+    banner=(status in (403,429,503) and html and
+            (b'/cdn-cgi/challenge-platform/' in sample or
+             (b'cloudflare' in sample and b'just a moment' in sample)))
+    if header(headers,'cf-mitigated').strip().lower()!='challenge' and not banner:
+        return None
+    diagnostics={'category':'provider_access_challenge','http_status':status,'endpoint':endpoint,
+                 'response_bytes':len(body),'response_sha256':hashlib.sha256(body).hexdigest()}
+    ray=header(headers,'CF-Ray').strip()
+    if re.fullmatch(r'[a-fA-F0-9]{8,32}(?:-[A-Z]{3})?',ray):diagnostics['cloudflare_ray']=ray
+    retry=header(headers,'Retry-After').strip()
+    if re.fullmatch(r'[0-9]{1,8}',retry):
+        diagnostics['retry_after_seconds']=int(retry)
+    elif retry:
+        try:
+            until=parsedate_to_datetime(retry)
+            if until.tzinfo is not None:
+                diagnostics['retry_after_seconds']=max(0,int((until-datetime.now(timezone.utc)).total_seconds())+1)
+        except (ValueError,TypeError,OverflowError):pass
+    return SourceIssue(ACCESS_CHALLENGE,True,diagnostics=diagnostics)
+
+
+def access_retry_at(diagnostics, now, existing=''):
+    delay=diagnostics.get('retry_after_seconds')
+    delay=max(ACCESS_HOLD_SECONDS,delay) if type(delay) is int else ACCESS_HOLD_SECONDS
+    until=now+timedelta(seconds=delay)
+    try:
+        prior=datetime.fromisoformat(existing)
+        if prior.tzinfo is not None:until=max(until,prior)
+    except (ValueError,TypeError):pass
+    return until.astimezone(timezone.utc).isoformat(timespec='microseconds').replace('+00:00','Z')
+
+
+def defer_access_challenge(row, source_retries, now):
+    source=row['source']
+    until=access_retry_at(row.get('retry_diagnostics',{}),now,source_retries.get(source,''))
+    row.update(retry_scope='source',retry_after=until)
+    source_retries[source]=until
+
+
 def token():
     global _TOKEN,_EXPIRES
     if _TOKEN and time.monotonic()<_EXPIRES:return _TOKEN
     from additional_source_apis import credentials
     values=credentials();pair=tuple(values.get(k,'').strip() for k in ('EPO-consumer','EPO-consumer-secret'))
     require(all(pair),'epo_credentials_missing')
-    status,body,_=response('POST',BASE+'auth/accesstoken',auth=pair,data={'grant_type':'client_credentials'})
+    status,body,headers=response('POST',BASE+'auth/accesstoken',auth=pair,data={'grant_type':'client_credentials'})
+    challenge=access_challenge(status,headers,body,'auth/accesstoken')
+    if challenge:raise challenge
     require(status==200,'epo_oauth_http_'+str(status))
     try:d=json.loads(body);_TOKEN=d['access_token'];_EXPIRES=time.monotonic()+max(0,int(d['expires_in'])-60)
     except (ValueError,KeyError,TypeError):raise SourceIssue('epo_oauth_shape') from None
     return _TOKEN
 
-def xml(client,path,params=None):
-    require(path.startswith(('rest-services/published-data/search','rest-services/legal/publication/docdb/')),'epo_unreviewed_endpoint')
+def classify_fault(status, root):
+    code=next(((x.text or '').strip() for x in root.iter() if x.tag.rsplit('}',1)[-1]=='code'),'') if root is not None else ''
+    code=code if re.fullmatch(r'[A-Z]+\.[A-Za-z]+',code) else None
+    message=' '.join(root.itertext()).lower() if root is not None else ''
+    if code in ('CLIENT.InvalidReference','CLIENT.WrongReferenceFormatting'):
+        category='reference_format_or_identity'
+    elif code in ('CLIENT.EntityNotFound','SERVER.EntityNotFound') and any(s in message for s in ('no results','no data','no legal information')):
+        category='provider_reports_no_data'
+    elif status in (401,403,429) or status>=500:
+        category='provider_access_or_service'
+    else:
+        category='unresolved'
+    return {'http_status':status,'fault_code':code,'category':category}
+
+
+def xml(client,path,params=None,*, empty_is_none=True):
+    require(path=='rest-services/published-data/search'
+        or bool(re.fullmatch(r'rest-services/legal/publication/docdb/'+REFERENCE,path))
+        or bool(re.fullmatch(r'rest-services/published-data/publication/docdb/'+REFERENCE+r'/biblio',path)), 'epo_unreviewed_endpoint')
     url=BASE+path;access=token();status,body,headers=response('GET',url,params=params,headers={'Authorization':'Bearer '+access,'Accept':'application/xml','User-Agent':'ConstellationResearch/1.0 (support@optima-holdings.com)'})
+    challenge=access_challenge(status,headers,body,path)
+    if challenge:raise challenge
     if status==401:
         global _EXPIRES
         _EXPIRES=0
@@ -87,12 +160,16 @@ def xml(client,path,params=None):
         if value:body=body.replace(value.encode(),b'[REDACTED]')
     client.save(body,url+('?' +urlencode(params) if params else ''),headers.get('Content-Type','application/xml'))
     try:root=ET.fromstring(body)
-    except ET.ParseError:raise SourceIssue('epo_invalid_xml') from None
-    if status==404:
-        code=next((x.text or '' for x in root.iter() if x.tag.rsplit('}',1)[-1]=='code'),'')
-        message=' '.join(root.itertext()).lower()
-        if code in {'CLIENT.EntityNotFound','SERVER.EntityNotFound'} and ('no results' in message or 'no data' in message or 'no legal information' in message):return None
-    require(status==200,'source_http_'+str(status))
+    except ET.ParseError:root=None
+    if status!=200:
+        fault=classify_fault(status,root)
+        quota=header(headers,'X-Rejection-Reason').strip()
+        if status==403 and quota in {'IndividualQuotaPerHour','RegisteredQuotaPerWeek','RegisteredPayingQuotaPerWeek'}:
+            fault.update(category='provider_quota',provider_quota=quota)
+        if status==404 and fault['category']=='provider_reports_no_data' and empty_is_none:return None
+        fault.update(endpoint=path, evidence=client.evidence[-1] if isinstance(client.evidence,list) and client.evidence else None)
+        raise SourceIssue('source_http_'+str(status),diagnostics=fault)
+    require(root is not None,'epo_invalid_xml')
     require(root.tag==OPS+'world-patent-data','epo_response_shape')
     return root
 

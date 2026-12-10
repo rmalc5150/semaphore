@@ -1,0 +1,204 @@
+{
+  "9c77145e": [
+    {
+      "tone": "neutral",
+      "rationale": "The evaluation center describes a shift in how funds allocate technology products.",
+      "anchor": "从综合性科技主题向产业链细分方向延伸",
+      "p": 4
+    }
+  ],
+  "c6cc9974": [
+    {
+      "tone": "neutral",
+      "rationale": "The CFO states a future plan, not a completed acquisition.",
+      "anchor": "pursue external growth opportunities through",
+      "p": 4
+    },
+    {
+      "tone": "neutral",
+      "rationale": "Denies plans for a major restructuring.",
+      "anchor": "no plans for major restructuring",
+      "p": 12
+    },
+    {
+      "tone": "neutral",
+      "rationale": "Source target versus quote scope control.",
+      "anchor": "Sanofi is considering",
+      "p": 1
+    }
+  ],
+  "4878a67b": [
+    {
+      "tone": "neutral",
+      "rationale": "The published government opinion describes a commitment to expand AI application.",
+      "anchor": "全面实施“人工智能+”行动",
+      "p": 2
+    },
+    {
+      "tone": "negative",
+      "rationale": "The author explicitly criticizes performative AI adoption.",
+      "anchor": "非但无益，反而添乱",
+      "p": 6
+    }
+  ],
+  "e72fe419": [
+    {
+      "tone": "neutral",
+      "rationale": "The announcement reports completion of negotiations, not signature.",
+      "anchor": "完成自贸协定升级谈判",
+      "p": 1
+    },
+    {
+      "tone": "negative",
+      "rationale": "The same article praises cooperation while criticizing protectionism, not a mixed label for one target.",
+      "anchor": "保护主义甚嚣尘上",
+      "p": 1
+    },
+    {
+      "tone": "positive",
+      "rationale": "Positive rhetoric toward cooperation, separate from negative tone toward protectionism.",
+      "anchor": "为中瑞合作创造更广阔的空间",
+      "p": 5
+    }
+  ],
+  "61b22899": [
+    {
+      "tone": "positive",
+      "rationale": "The named government official favorably evaluates the results of cross-regional collaboration.",
+      "anchor": "实现了稳步跃升",
+      "p": 4
+    }
+  ],
+  "eade2dff": [
+    {
+      "tone": "neutral",
+      "rationale": "The company disclosed the asset removal in its own update.",
+      "anchor": "removed from the pipeline",
+      "p": 2
+    },
+    {
+      "tone": "negative",
+      "rationale": "The spokesperson expresses an unfavorable assessment of the program, not the reporter's voice.",
+      "anchor": "did not meet our high internal bar",
+      "p": 3
+    }
+  ],
+  "9a8456d0": [
+    {
+      "tone": "neutral",
+      "rationale": "The partners announce a clinical-trial service.",
+      "anchor": "partnership to offer intestinal ultrasound",
+      "p": 2
+    },
+    {
+      "tone": "positive",
+      "rationale": "The chair expresses a specifically favorable assessment of the partnership.",
+      "anchor": "partnership will deliver synergistic value",
+      "p": 4
+    }
+  ],
+  "ff3736eb": [
+    {
+      "tone": "neutral",
+      "rationale": "The company forecasts full-year sales growth, not a realized number.",
+      "anchor": "14 percent to 18 percent",
+      "p": 25
+    }
+  ],
+  "2c93b3c0": [
+    {
+      "tone": "neutral",
+      "rationale": "The company expects the changes to be implemented by Q2, without tone toward a person.",
+      "anchor": "fully implement the changes by the second quarter",
+      "p": 2
+    }
+  ],
+  "ab95aa64": [
+    {
+      "tone": "neutral",
+      "rationale": "Plain decision about a negative outcome without criticism of the program.",
+      "anchor": "decided not to advance this program",
+      "p": 3
+    },
+    {
+      "tone": "neutral",
+      "rationale": "The spokesperson says that the wider partnership is still active.",
+      "anchor": "neuroscience collaboration with Prothena continues",
+      "p": 7
+    },
+    {
+      "tone": "neutral",
+      "rationale": "A setback is not automatically negative tone.",
+      "anchor": "has scrapped a phase 1 program",
+      "p": 1
+    }
+  ],
+  "72335525": [
+    {
+      "tone": "neutral",
+      "rationale": "The foundation opens nominations rather than endorsing any entrant.",
+      "anchor": "Awards are now open",
+      "p": 3
+    }
+  ],
+  "97ce58ed": [
+    {
+      "tone": "neutral",
+      "rationale": "The data provider reports counts, not a regulator's or journalist's opinion.",
+      "anchor": "三季度以来",
+      "p": 1
+    }
+  ],
+  "c157ece3": [
+    {
+      "tone": "neutral",
+      "rationale": "The announcement states that the agreement has been entered into.",
+      "anchor": "entered into a strategic partnership",
+      "p": 3
+    },
+    {
+      "tone": "positive",
+      "rationale": "The quoted speaker shows approval of the partnership.",
+      "anchor": "extremely pleased to create this partnership",
+      "p": 7
+    }
+  ],
+  "41444fa5": [
+    {
+      "tone": "neutral",
+      "rationale": "The company states that the regulator already authorized the study.",
+      "anchor": "had authorized Alterity's Phase 2 clinical trial",
+      "p": 6
+    }
+  ],
+  "9316eadb": [
+    {
+      "tone": "positive",
+      "rationale": "The company expresses a favorable outlook toward the computing service investment.",
+      "anchor": "前期资本投入有望持续转化为营收与利润贡献",
+      "p": 14
+    }
+  ],
+  "ed156742": [
+    {
+      "tone": "positive",
+      "rationale": "The company expresses confidence in the sector and the continuing investment.",
+      "anchor": "生物医药产业将在服务健康中国建设",
+      "p": 5
+    },
+    {
+      "tone": "positive",
+      "rationale": "The company makes an expressly favorable assessment of its industrial AI opportunity.",
+      "anchor": "对工业AI产品竞争力及广阔空间的信心",
+      "p": 19
+    }
+  ],
+  "569a2dd9": [
+    {
+      "tone": "neutral",
+      "rationale": "The company states that its instrument was used in research.",
+      "anchor": "BioFlux system was used in research",
+      "p": 3
+    }
+  ]
+}

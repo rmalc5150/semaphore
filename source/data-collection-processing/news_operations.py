@@ -54,16 +54,18 @@ class NewsOperations:
                     config, provider, target, language, day, end, mode, client,
                     self.config['max_pages'], False, False)
                 if result.get('reason') in {'news_source_changed_refresh_required', 'news_duplicate_page_refresh_required'}:
+                    recovery = ({'strategy': 'finlight_six_hour_v1'} if provider == 'finlight' and mode == 'daily' else {})
                     restart_key = self.prefix + '/restarts/' + digest({
                         'provider': provider, 'target': target, 'language': language,
-                        'day': str(day), 'mode': mode, 'config': config}) + '.json'
+                        'day': str(day), 'mode': mode, 'config': config, **recovery}) + '.json'
                     previous, token = load_stored(self.store, restart_key)
                     if not previous or previous['day'] != now()[:10]:
                         write_json(self.store, restart_key, {'day': now()[:10],
                             'prior_manifest': result.get('manifest'), 'reason': result['reason']}, token)
                         result = collect(self.store, self.settings, self.universe, self.taxonomy,
                             config, provider, target, language, day, end, mode, client,
-                            self.config['max_pages'], True, False)
+                            self.config['max_pages'], True, False,
+                            **({'slice_refresh': True} if recovery else {}))
                 results.append(result)
                 if result['status'] != 'complete':
                     return {'status': result['status'], 'reason': result.get('reason'), 'results': results}
@@ -84,7 +86,7 @@ class NewsOperations:
         outcomes = []
         origin = date.fromisoformat(self.config['daily_origin'])
         history_start = date.fromisoformat(self.config['historical_start'])
-        for provider in sorted(self.daily['providers']):
+        for provider in getattr(self,'selected_providers',sorted(self.daily['providers'])):
             from source_pauses import is_paused
             if is_paused(provider):
                 continue
@@ -143,6 +145,9 @@ def main():
         except BlockingIOError: return 2
         store = settings.store()
         runner = NewsOperations(store, settings, config)
+        from constellation.finlight_owner import transferred
+        if transferred():
+            runner.selected_providers = tuple(p for p in sorted(runner.daily['providers']) if p != 'finlight')
         if args.status:
             states = {}
             for provider in daily['providers']:
@@ -164,7 +169,7 @@ def main():
             return NewsClient(store,provider,keys[pc['secret_field']],cap,config['requests_per_lane'][lane])
         report = runner.run(client, lanes=('daily','reconcile') if args.lane == 'daily' else ('historical',) if args.lane == 'historical' else ('daily','reconcile','historical'))
         from finlight_backfill import collect_archive
-        report['finlight_backfill'] = ({'status':'not_selected_daily_lane'} if args.lane == 'daily' else collect_archive(runner, keys[daily['providers']['finlight']['secret_field']]))
+        report['finlight_backfill'] = ({'status':'not_selected_daily_lane'} if args.lane == 'daily' or transferred() else collect_archive(runner, keys[daily['providers']['finlight']['secret_field']]))
         archive = report['finlight_backfill']
         archive_statuses = {state.get('last_result', {}).get('status')
                             for state in (archive, archive.get('earlier_archive', {}))}

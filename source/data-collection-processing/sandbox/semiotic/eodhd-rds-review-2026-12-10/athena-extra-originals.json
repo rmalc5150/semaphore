@@ -1,0 +1,125 @@
+{
+  "ASML.US": {
+    "observation_id": "obs_529e62e6f08545791944253fc274216e253ed438525fa8cb60cc970958989505",
+    "ingested_at": "2026-09-29T01:42:34.883206Z",
+    "raw_s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/eodhd/4ebf62e5cdda36147586bde11b8cdba9f4abda23256bf995206268e0c7ac52ff",
+    "sha256": "4ebf62e5cdda36147586bde11b8cdba9f4abda23256bf995206268e0c7ac52ff",
+    "source_evidence": {
+      "key": "source_documents/eodhd/4ebf62e5cdda36147586bde11b8cdba9f4abda23256bf995206268e0c7ac52ff",
+      "retrieved_at": "2026-09-29T01:42:34.882703Z",
+      "sha256": "4ebf62e5cdda36147586bde11b8cdba9f4abda23256bf995206268e0c7ac52ff",
+      "source_url": "https://eodhd.com/api/fundamentals/ASML.US?fmt=json&filter=General"
+    },
+    "general": {
+      "Code": "ASML",
+      "Type": "Common Stock",
+      "Name": "ASML Holding N.V. New York Registry Shares",
+      "Exchange": "NASDAQ",
+      "CurrencyCode": "USD",
+      "CurrencyName": "US Dollar",
+      "CurrencySymbol": "$",
+      "CountryName": "USA",
+      "CountryISO": "US",
+      "OpenFigi": "BBG000K6MRN4",
+      "ISIN": "USN070592100",
+      "LEI": "724500Y6DUVHQD6OXN27",
+      "PrimaryTicker": "ASML.US",
+      "CUSIP": "N07059111",
+      "CIK": "0000937966",
+      "EmployerIdNumber": "",
+      "FiscalYearEnd": "December",
+      "IPODate": "1995-03-15",
+      "InternationalDomestic": "International/Domestic",
+      "Sector": "Technology",
+      "Industry": "Semiconductor Equipment & Materials",
+      "GicSector": "Information Technology",
+      "GicGroup": "Semiconductors & Semiconductor Equipment",
+      "GicIndustry": "Semiconductors & Semiconductor Equipment",
+      "GicSubIndustry": "Semiconductor Materials & Equipment",
+      "HomeCategory": "ADR",
+      "IsDelisted": false,
+      "Description": "ASML Holding N.V. provides lithography solutions for the development, production, marketing, sales, upgrading, and servicing of advanced semiconductor equipment systems. The company offers lithography, metrology, and inspection systems. It also provides extreme ultraviolet lithography systems; and deep ultraviolet lithography systems comprising immersion and dry lithography systems solutions to manufacture various range of semiconductor nodes and technologies. In addition, the company offers metrology and inspection systems, including YieldStar optical metrology systems, a diffraction-based wafer metrology platform to assess the quality of patterns on the wafers; and HMI electron beam solutions to locate and analyze individual chip defects. Further, it provides computational lithography solutions, and lithography systems and control software solutions; and refurbishes and upgrades lithography systems, as well as offers customer support and related services. Additionally, the company offers hardware, software, and services to chipmakers to produce the patterns of integrated circuits. It operates in Japan, South Korea, Singapore, Taiwan, China, rest of Asia, the Netherlands, rest of Europe, the Middle East, Africa, and the United States. The company was formerly known as ASM Lithography Holding N.V. and changed its name to ASML Holding N.V. in 2001. ASML Holding N.V. was founded in 1984 and is headquartered in Veldhoven, the Netherlands.",
+      "Address": "De Run 6501, Veldhoven, Netherlands, 5504 DR",
+      "AddressData": {
+        "Street": "De Run 6501",
+        "City": "Veldhoven",
+        "Country": "Netherlands",
+        "ZIP": "5504 DR"
+      },
+      "Listings": {
+        "0": {
+          "Code": "0QB8",
+          "Exchange": "LSE",
+          "Name": "ASML Holding NV"
+        },
+        "1": {
+          "Code": "ASME",
+          "Exchange": "F",
+          "Name": "ASML Holding NV"
+        },
+        "2": {
+          "Code": "ASML",
+          "Exchange": "AS",
+          "Name": "ASML Holding N.V."
+        }
+      },
+      "Officers": {
+        "0": {
+          "Name": "Mr. Christophe D. Fouquet",
+          "Title": "President, CEO and Chair of the Board of Management",
+          "YearBorn": "1973"
+        },
+        "1": {
+          "Name": "Mr. Roger J. M. Dassen Ph.D.",
+          "Title": "Executive VP, CFO & Member of the Management Board",
+          "YearBorn": "1965"
+        },
+        "2": {
+          "Name": "Mr. Frederic J. M. Schneider-Maunoury",
+          "Title": "Executive VP, COO & Member of the Management Board",
+          "YearBorn": "1961"
+        },
+        "3": {
+          "Name": "Mr. James P. Koonmen",
+          "Title": "Executive VP, Chief Customer Officer & Member of Management Board",
+          "YearBorn": "1967"
+        },
+        "4": {
+          "Name": "Mr. Wayne R. Allan",
+          "Title": "Executive VP, Chief Strategic Sourcing & Procurement Officer and Member of Management Board",
+          "YearBorn": "1967"
+        },
+        "5": {
+          "Name": "Mr. Marco J. A. Pieters",
+          "Title": "Executive VP, CTO & Member of Management Board",
+          "YearBorn": "NA"
+        },
+        "6": {
+          "Name": "Jim  Kavanagh",
+          "Title": "Vice President of Investor Relations",
+          "YearBorn": "NA"
+        },
+        "7": {
+          "Name": "Ms. Cristina  Monteiro",
+          "Title": "Executive Vice President Human Resources & Organization",
+          "YearBorn": "NA"
+        },
+        "8": {
+          "Name": "Mr. Ron  Kool",
+          "Title": "Head of Business Performance Improvement",
+          "YearBorn": "NA"
+        },
+        "9": {
+          "Name": "Herman  Boom",
+          "Title": "Head of Strategic Sourcing & Procurement",
+          "YearBorn": "NA"
+        }
+      },
+      "Phone": "31 40 268 300",
+      "WebURL": "https://www.asml.com",
+      "LogoURL": "/img/logos/US/ASML.png",
+      "FullTimeEmployees": 43938,
+      "UpdatedAt": "2026-09-27"
+    }
+  }
+}

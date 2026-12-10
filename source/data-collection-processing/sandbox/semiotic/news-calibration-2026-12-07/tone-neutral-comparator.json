@@ -1,0 +1,13 @@
+{
+  "articles": 20,
+  "always_neutral_model": {
+    "label_match": 16,
+    "label_match_with_first_eligible_author_passage": 11
+  },
+  "calibrated_model": {
+    "label_match": 14,
+    "label_match_with_reviewed_evidence": 12,
+    "non_neutral_only_cases": 4,
+    "non_neutral_only_hits": 1
+  }
+}

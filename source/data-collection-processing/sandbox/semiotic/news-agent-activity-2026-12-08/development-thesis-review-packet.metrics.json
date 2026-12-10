@@ -1,0 +1,14 @@
+{
+  "agent-3-grammar-evidence": {
+    "reviewed_thesis_candidates": 22,
+    "correct_supported_agent_theses": 13,
+    "reviewed_agent_targets": 49,
+    "pending_candidates": 0
+  },
+  "agent-translation": {
+    "reviewed_thesis_candidates": 23,
+    "correct_supported_agent_theses": 13,
+    "reviewed_agent_targets": 49,
+    "pending_candidates": 0
+  }
+}

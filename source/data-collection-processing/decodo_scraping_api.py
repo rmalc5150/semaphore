@@ -6,7 +6,10 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import math
 import os
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from functools import lru_cache
 from http.client import IncompleteRead, RemoteDisconnected
 from typing import Any, Callable
@@ -20,10 +23,26 @@ DEFAULT_SECRET_ID = "proxies"
 
 class ScrapeError(RuntimeError):
     """Safe diagnostics: never include gateway bodies or authentication values."""
-    def __init__(self, stage: str, status: int | None = None):
+    def __init__(self, stage: str, status: int | None = None, *, retry_after: int | None = None):
         self.stage, self.status = stage, status
+        self.retry_after = retry_after
         self.retryable = status in {202, 429, 500, 502, 503, 504} or stage in {"transport", "incomplete_response"}
         super().__init__(f"scrape_{stage}" + (f"_http_{status}" if status is not None else ""))
+
+
+def retry_after_seconds(value: str | None) -> int | None:
+    if not value or len(value) > 80:
+        return None
+    value = value.strip()
+    if value.isascii() and value.isdecimal() and len(value) <= 9:
+        return int(value)
+    try:
+        until = parsedate_to_datetime(value)
+        if until.tzinfo is None:
+            until = until.replace(tzinfo=timezone.utc)
+        return max(0, math.ceil((until - datetime.now(timezone.utc)).total_seconds()))
+    except (TypeError, ValueError, OverflowError):
+        return None
 
 
 def parse_token(response: dict[str, Any], secret_id: str = DEFAULT_SECRET_ID) -> str:
@@ -99,7 +118,9 @@ def scrape(
         with opener(request, timeout=timeout) as response:
             result = json.loads(response.read().decode("utf-8"))
     except HTTPError as exc:
-        raise ScrapeError("gateway", exc.code) from None
+        retry = retry_after_seconds(exc.headers.get('Retry-After')) if exc.code == 429 and exc.headers else None
+        exc.close()
+        raise ScrapeError("gateway", exc.code, retry_after=retry) from None
     except (URLError, TimeoutError, IncompleteRead, RemoteDisconnected, ConnectionResetError):
         raise ScrapeError("transport") from None
     except (UnicodeDecodeError, json.JSONDecodeError):

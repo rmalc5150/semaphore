@@ -83,7 +83,10 @@ def in_scope(url, source, discovery=False):
                 and set(query) == {'id', 'export'})
     if source == MINEM:
         if parsed.hostname == 'cdn.www.gob.pe':
-            return bool(re.fullmatch(r'/uploads/document/file/\d+/[^/]*(?:bem-|boletin|minera|minero|am-20\d{2}-excel-de-anexos)[^/]*\.(?:xlsx|pdf)', path))
+            return bool(re.fullmatch(
+                r'/uploads/document/file/\d+/[^/]*(?:bem-|boletin|minera|minero|am-20\d{2}-excel-de-anexos)[^/]*\.(?:xlsx|pdf)', path)
+                or re.fullmatch(
+                r'/uploads/document/file/\d+/\d+-s(?:02-extraccion-no-metalica|03-indicadores-macroeconomicos|06-empleo-directo-mineria)-ed-(?:0?[1-9]|1[0-2])-20\d{2}\.xlsx', path))
         return discovery and bool(re.fullmatch(
             r'/institucion/minem/(?:colecciones/(?:6-boletin-estadistico-minero|[^/]*anuario[^/]*)|informes-publicaciones/\d+-[^/]*(?:boletin-estadistico-minero|anuario-minero|prepublicacion-del-bem)[^/]*)', path))
     if source == SIACAM:

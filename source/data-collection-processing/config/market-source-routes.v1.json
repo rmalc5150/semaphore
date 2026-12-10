@@ -459,7 +459,7 @@
       ],
       "fields": [],
       "path": [],
-      "link": "^/cma-cases/[a-z0-9-]+$",
+      "link": "^/cma-cases/(?!email-signup$)[a-z0-9-]+$",
       "check_days": 1,
       "metadata_eligible": true,
       "hosts": [
@@ -496,13 +496,14 @@
       "source": "market_source_184",
       "dataset": "provider_data",
       "history": [
-        "https://www.justice.gov/d9/333615.pdf"
+        "https://www.justice.gov/d9/333615.pdf",
+        "https://www.justice.gov/atr/case-document/file/910656/dl"
       ],
       "current": [
         "https://www.justice.gov/atr/antitrust-case-filings-alpha"
       ],
       "format": "document",
-      "scope": "Official DOJ antitrust case filings. Historical starting case is the Aetna–Humana merger litigation.",
+      "scope": "Official DOJ antitrust case filings. Historical seeds are the Aetna–Humana judgment and the Nexstar–Media General complaint.",
       "tokens": [],
       "fields": [],
       "path": [],
@@ -876,7 +877,7 @@
         "https://api.fdic.gov/banks/financials?filters=REPDTE%3A%5B{start_compact}+TO+{last_compact}%5D+AND+CERT%3A3510&limit=100&format=json"
       ],
       "format": "json",
-      "scope": "FDIC BankFind public records for institution CERT 3510. Branch results bounded by the first page.",
+      "scope": "FDIC BankFind quarterly financial reports for institution CERT 3510.",
       "hosts": [
         "api.fdic.gov"
       ],
@@ -889,6 +890,7 @@
       "path": [
         "data"
       ],
+      "page_total": "meta.total",
       "link": null,
       "check_days": 30,
       "metadata_eligible": true,
@@ -904,13 +906,13 @@
       "source": "market_source_205",
       "dataset": "deposits",
       "history": [
-        "https://api.fdic.gov/banks/sod?filters=YEAR%3A{year}+AND+CERT%3A3510&limit=100&format=json"
+        "https://api.fdic.gov/banks/sod?filters=YEAR%3A{year}+AND+CERT%3A3510&limit=10000&sort_by=UNINUMBR&sort_order=ASC&format=json"
       ],
       "current": [
-        "https://api.fdic.gov/banks/sod?filters=YEAR%3A{year}+AND+CERT%3A3510&limit=100&format=json"
+        "https://api.fdic.gov/banks/sod?filters=YEAR%3A{year}+AND+CERT%3A3510&limit=10000&sort_by=UNINUMBR&sort_order=ASC&format=json"
       ],
       "format": "json",
-      "scope": "FDIC BankFind public records for institution CERT 3510. Branch results bounded by the first page.",
+      "scope": "FDIC BankFind annual Summary of Deposits for CERT 3510, with branch IDs and provider totals.",
       "hosts": [
         "api.fdic.gov"
       ],
@@ -918,11 +920,13 @@
       "fields": [
         "data.CERT",
         "data.YEAR",
+        "data.UNINUMBR",
         "data.DEPSUMBR"
       ],
       "path": [
         "data"
       ],
+      "page_total": "meta.total",
       "link": null,
       "check_days": 30,
       "metadata_eligible": true,
@@ -967,11 +971,17 @@
       "history": [
         "https://apisidra.ibge.gov.br/values/t/8159/n1/all/v/11601/p/{year}{month02}/c544/129314"
       ],
+      "historical_template_transition": {
+        "from": "2023-01-01",
+        "templates": [
+          "https://apisidra.ibge.gov.br/values/t/8888/n1/all/v/11601/p/{year}{month02}/c544/129314"
+        ]
+      },
       "current": [
-        "https://apisidra.ibge.gov.br/values/t/8159/n1/all/v/11601/p/{year}{month02}/c544/129314"
+        "https://apisidra.ibge.gov.br/values/t/8888/n1/all/v/11601/p/{year}{month02}/c544/129314"
       ],
       "format": "json",
-      "scope": "IBGE SIDRA production index for the selected national activity and variable. Native dimensions retained.",
+      "scope": "Brazil national general industry month-on-month change (seasonally adjusted). Preserve SIDRA table 8159 through 2022 and table 8888 from 2023 as distinct vintages.",
       "tokens": [],
       "fields": [
         "NC",
@@ -1080,13 +1090,13 @@
       "source": "market_source_220",
       "dataset": "projects",
       "history": [
-        "https://search.worldbank.org/api/v2/projects?format=json&frmYear={year}&toYear={year}&rows=100&os=0"
+        "https://search.worldbank.org/api/v3/projects?format=json&frmYear={year}&toYear={year}&rows=1000&os=0"
       ],
       "current": [
-        "https://search.worldbank.org/api/v2/projects?format=json&frmYear={year}&toYear={year}&rows=100&os=0"
+        "https://search.worldbank.org/api/v3/projects?format=json&frmYear={year}&toYear={year}&rows=1000&os=0"
       ],
       "format": "json",
-      "scope": "World Bank project data first 100 returned rows per approval year, with source-native fields preserved.",
+      "scope": "World Bank official v3 project inventory by year. Verify returned annual total and distinguish pipeline dates from approvals.",
       "hosts": [
         "search.worldbank.org"
       ],
@@ -1144,7 +1154,8 @@
         "https://api.npmjs.org/downloads/range/{date}:{last}/express"
       ],
       "format": "json",
-      "scope": "Express package only. Conditional historical floor validated against 2016 response rows before activation.",
+      "scope": "Express package only. Verify the full requested day range and unique native day coverage.",
+      "npm_daily_package": "express",
       "hosts": [
         "api.npmjs.org"
       ],
@@ -1406,8 +1417,12 @@
       "hosts": [
         "www.cdc.gov"
       ],
-      "tokens": [
-        "\\.(txt|dat|csv)$"
+      "tokens": [],
+      "archive_member_patterns": [
+        "byarea\\.txt",
+        "bysite\\.txt",
+        "data dictionary.+\\.xlsx",
+        "uscs_ascii_input_program_.+\\.sas"
       ],
       "fields": [],
       "path": [],
@@ -1467,6 +1482,7 @@
       "path": [
         "value"
       ],
+      "pagination_flag": "@odata.nextLink",
       "link": null,
       "check_days": 30,
       "metadata_eligible": true,

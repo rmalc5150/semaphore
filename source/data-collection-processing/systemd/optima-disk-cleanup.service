@@ -1,0 +1,11 @@
+[Unit]
+Description=Prune expired EC2 caches and archived system journals
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/optima-disk-cleanup
+Nice=10
+IOSchedulingClass=idle
+ProtectSystem=full
+PrivateTmp=yes
+TimeoutStartSec=10min

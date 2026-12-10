@@ -1,10 +1,10 @@
 # Public-source collection rollout
 
-Updated **2026-11-27 12:13:16 CET**. This file refreshes every five minutes from S3 evidence.
+Updated **2026-12-10 23:00:27 CET**. This file refreshes every five minutes from S3 evidence.
 
 **Collection controls:** historical enabled; daily capture enabled on t3.
 
-**Placement:** daily capture on t3; historical worker m6a.xlarge. 15 configured workers share a 4-CPU / 6-GiB cap.
+**Placement:** daily capture on t3; historical worker m6a.large. 21 configured workers share a 2-CPU / 6-GiB cap.
 
 **Configured:** 106 public archive/document routes, 15 structured API collectors, and daily capture for the three already-running raw historical sources (USGS, NSF and arXiv). EPO OPS uses its stored credentials; the other new structured API routes are public. Paused archive rows remain visible as retained evidence; Decodo uses the existing credential.
 
@@ -16,19 +16,19 @@ Updated **2026-11-27 12:13:16 CET**. This file refreshes every five minutes from
 
 | # | Source | Daily on t3 | Historical on c7i | Current error codes |
 |---|---|---|---|---|
-| 1 | GLEIF legal entities | 0 files; 12 pages; 118 pending; 0 errors | 610 files; 678 pages; 81 pending; 81 errors | public_http_404, unreviewed_public_redirect |
-| 4 | HKEX prices | 11 files; 1 pages; 30 pending; 0 errors | 1 files; 1 pages; 0 pending; 0 errors | none |
+| 1 | GLEIF legal entities | 0 files; 12 pages; 120 pending; 0 errors | 610 files; 678 pages; 81 pending; 81 errors | public_http_404, unreviewed_public_redirect |
+| 4 | HKEX prices | 11 files; 1 pages; 17 pending; 0 errors | 1 files; 1 pages; 0 pending; 0 errors | none |
 | 7 | HKEX announcements | 0 files; 1 pages; 0 pending; 0 errors | 0 files; 1 pages; 0 pending; 0 errors | none |
 | 16 | EMA Clinical Trials Information System | 0 files; 12 pages; 41 pending; 0 errors | 0 files; 53 pages; 0 pending; 0 errors | none |
 | 23 | Chinese Clinical Trial Registry | 0 files; 1 pages; 19 pending; 11 errors | 0 files; 1 pages; 19 pending; 19 errors | public_http_405 |
 | 24 | NMPA trials | 0 files; 1 pages; 1 pending; 1 errors | 0 files; 1 pages; 2 pending; 2 errors | public_http_202 |
-| 27 | Europe PMC full text | 0 files; 7 pages; 35 pending; 5 errors | 0 files; 17 pages; 25 pending; 25 errors | SourceIssue, scrape_incomplete_response, scrape_target_http_404 |
+| 27 | Europe PMC full text | 0 files; 6 pages; 36 pending; 6 errors | 0 files; 17 pages; 25 pending; 25 errors | SourceIssue, scrape_gateway_http_429, scrape_incomplete_response, scrape_target_http_404 |
 | 28 | Crossref conference proceedings | 1 files; 0 pages; 0 pending; 0 errors | 1 files; 0 pages; 0 pending; 0 errors | none |
 | 30 | CMS coverage documents | 0 files; 1 pages; 0 pending; 0 errors | 0 files; 1 pages; 0 pending; 0 errors | none |
 | 31 | CMS payments catalog and financial records | 0 files; 1 pages; 0 pending; 0 errors | 0 files; 1 pages; 0 pending; 0 errors | none |
-| 45 | NIST robotics methods | 0 files; 11 pages; 100 pending; 1 errors | 2 files; 589 pages; 158 pending; 158 errors | public_http_405 |
+| 45 | NIST robotics methods | 0 files; 11 pages; 99 pending; 1 errors | 2 files; 589 pages; 158 pending; 158 errors | public_http_405 |
 | 49 | Trade screening lists | 4 files; 8 pages; 75 pending; 0 errors | 54 files; 87 pages; 0 pending; 0 errors | none |
-| 52 | Department of Energy storage program | 2 files; 8 pages; 50 pending; 2 errors | 27 files; 97 pages; 10 pending; 10 errors | public_http_404, scrape_gateway_http_400 |
+| 52 | Department of Energy storage program | 2 files; 8 pages; 50 pending; 2 errors | 27 files; 97 pages; 10 pending; 10 errors | public_http_404, scrape_incomplete_response |
 | 54 | EIA generator index | 10 files; 1 pages; 0 pending; 0 errors | 10 files; 1 pages; 0 pending; 0 errors | none |
 | 58 | Research Organization Registry institutions | 1 files; 0 pages; 0 pending; 0 errors | 1 files; 0 pages; 0 pending; 0 errors | none |
 | 65 | BIS SDMX API | 1 files; 0 pages; 0 pending; 0 errors | 1 files; 0 pages; 0 pending; 0 errors | none |
@@ -40,21 +40,21 @@ Updated **2026-11-27 12:13:16 CET**. This file refreshes every five minutes from
 | 83 | SEMI worldwide equipment billings | 4 files; 1 pages; 0 pending; 0 errors | 4 files; 1 pages; 0 pending; 0 errors | none |
 | 84 | International Federation of Robotics World Robotics | 1 files; 11 pages; 31 pending; 0 errors | 43 files; 41 pages; 0 pending; 0 errors | none |
 | 85 | IEA-PVPS solar deployment reports | 6 files; 6 pages; 10 pending; 0 errors | 11 files; 13 pages; 0 pending; 0 errors | none |
-| 86 | Germany G-BA drug benefit assessments | 1 files; 11 pages; 62 pending; 0 errors | 1512 files; 887 pages; 17 pending; 17 errors | public_asset_too_large |
+| 86 | Germany G-BA drug benefit assessments | 1 files; 11 pages; 61 pending; 0 errors | 1512 files; 887 pages; 17 pending; 17 errors | public_asset_too_large |
 | 87 | France HAS medicine assessment opinions | 6 files; 6 pages; 4988 pending; 0 errors | 7 files; 4993 pages; 0 pending; 0 errors | none |
 | 88 | NICE technology appraisals | PAUSED — retained prior evidence only | PAUSED — retained prior evidence only | none |
 | 89 | Canada CDA-AMC / CADTH reimbursement reviews | 0 files; 4 pages; 4 pending; 4 errors | 4 files; 4 pages; 0 pending; 0 errors | SourceIssue |
-| 90 | France Assurance Maladie Open Medic | 1 files; 11 pages; 57 pending; 0 errors | 6 files; 31 pages; 192 pending; 192 errors | openmedic_unreviewed_file |
+| 90 | France Assurance Maladie Open Medic | 11 files; 1 pages; 1 pending; 0 errors | 7 files; 31 pages; 0 pending; 0 errors | none |
 | 91 | Japan MHLW NDB Open Data | 2 files; 2 pages; 424 pending; 0 errors | 2166 files; 13 pages; 0 pending; 0 errors | none |
 | 92 | CNINFO mainland-China company disclosures | PAUSED — retained prior evidence only | PAUSED — retained prior evidence only | unreviewed_public_redirect |
 | 93 | China NBS industrial production | 1 files; 11 pages; 3 pending; 0 errors | 2 files; 14 pages; 0 pending; 0 errors | none |
-| 94 | China MIIT electronics and battery statistics | 1 files; 11 pages; 10 pending; 0 errors | 1 files; 21 pages; 0 pending; 0 errors | none |
+| 94 | China MIIT electronics and battery statistics | PAUSED — retained prior evidence only | PAUSED — retained prior evidence only | none |
 | 95 | China NEA power statistics | 3 files; 1 pages; 0 pending; 0 errors | 2 files; 1 pages; 0 pending; 0 errors | none |
 | 96 | China NHSA reimbursement and procurement | 5 files; 1 pages; 0 pending; 0 errors | 5 files; 1 pages; 0 pending; 0 errors | none |
 | 97 | China MOFCOM export controls | 1 files; 11 pages; 7 pending; 0 errors | 1 files; 72 pages; 0 pending; 0 errors | none |
 | 100 | Taiwan TWSE/MOPS issuer and revenue archives | 2 files; 0 pages; 0 pending; 0 errors | 2 files; 0 pages; 0 pending; 0 errors | none |
-| 101 | Taiwan customs trade statistics | 1 files; 0 pages; 0 pending; 0 errors | 1 files; 0 pages; 0 pending; 0 errors | none |
-| 102 | India IBM mineral production | 8 files; 1 pages; 0 pending; 0 errors | 104 files; 11 pages; 0 pending; 0 errors | none |
+| 101 | Taiwan customs trade statistics | 0 files; 0 pages; 1 pending; 1 errors | 1 files; 0 pages; 0 pending; 0 errors | ConnectTimeout |
+| 102 | India IBM mineral production | 10 files; 1 pages; 0 pending; 0 errors | 104 files; 11 pages; 0 pending; 0 errors | none |
 | 103 | Indonesia ESDM and Geological Agency mineral statistics | 1 files; 3 pages; 7 pending; 0 errors | 27 files; 33 pages; 0 pending; 0 errors | none |
 | 104 | Brazil ANM mineral yearbook | 11 files; 1 pages; 16 pending; 0 errors | 27 files; 1 pages; 0 pending; 0 errors | none |
 | 105 | Brazil ANM CFEM mining royalties | 1 files; 0 pages; 0 pending; 0 errors | 3 files; 0 pages; 0 pending; 0 errors | none |
@@ -63,17 +63,17 @@ Updated **2026-11-27 12:13:16 CET**. This file refreshes every five minutes from
 | 108 | Chile SERNAGEOMIN mining yearbooks | 3 files; 1 pages; 16 pending; 0 errors | 18 files; 1 pages; 0 pending; 0 errors | none |
 | 109 | Chile SMA SNIFA environmental compliance | 1 files; 0 pages; 0 pending; 0 errors | 1 files; 0 pages; 0 pending; 0 errors | none |
 | 110 | Peru MINEM mining bulletins and yearbooks | 1 files; 3 pages; 54 pending; 0 errors | 229 files; 237 pages; 0 pending; 0 errors | none |
-| 111 | Argentina SIACAM mining indicators | 2 files; 0 pages; 1 pending; 1 errors | 3 files; 0 pages; 0 pending; 0 errors | ConnectTimeout |
+| 111 | Argentina SIACAM mining indicators | 0 files; 0 pages; 3 pending; 3 errors | 3 files; 0 pages; 0 pending; 0 errors | ConnectTimeout |
 | 112 | Brazil ANM SIGMINE and Cadastro Mineiro | 2 files; 2 pages; 39 pending; 0 errors | 2 files; 0 pages; 0 pending; 0 errors | none |
 | 113 | Peru INGEMMET GEOCATMIN | 1 files; 0 pages; 0 pending; 0 errors | 1 files; 0 pages; 0 pending; 0 errors | none |
 | 119 | Eurostat Comext goods trade | 8 files; 0 pages; 0 pending; 0 errors | 8 files; 0 pages; 0 pending; 0 errors | none |
 | 120 | Climate TRACE industrial assets and activity | 5 files; 0 pages; 0 pending; 0 errors | 5 files; 0 pages; 0 pending; 0 errors | none |
 | 122 | OpenStreetMap / Overpass industrial facilities | 0 files; 0 pages; 1 pending; 1 errors | 0 files; 0 pages; 1 pending; 1 errors | public_http_502 |
 | 123 | Global Energy Monitor asset and ownership API | 0 files; 1 pages; 0 pending; 0 errors | 0 files; 1 pages; 0 pending; 0 errors | none |
-| 124 | European Environment Agency industrial facilities | 0 files; 0 pages; 4 pending; 4 errors | 4 files; 0 pages; 0 pending; 0 errors | ConnectTimeout |
+| 124 | European Environment Agency industrial facilities | 0 files; 0 pages; 4 pending; 4 errors | 4 files; 0 pages; 0 pending; 0 errors | public_http_503 |
 | 126 | Brazil ABVE electric vehicle registrations | 0 files; 1 pages; 0 pending; 0 errors | 0 files; 14 pages; 0 pending; 0 errors | none |
 | 127 | Brazil SENATRAN vehicle fleet | 8 files; 4 pages; 386 pending; 0 errors | 0 files; 1 pages; 0 pending; 0 errors | none |
-| 128 | IEA Global EV Data Explorer and Outlook | 0 files; 12 pages; 564 pending; 0 errors | 0 files; 1229 pages; 3771 pending; 3771 errors | public_rendered_page_too_large, scrape_gateway_http_400, scrape_gateway_http_429, scrape_incomplete_response |
+| 128 | IEA Global EV Data Explorer and Outlook | 0 files; 12 pages; 565 pending; 0 errors | 0 files; 1229 pages; 3771 pending; 3771 errors | public_rendered_page_too_large, scrape_gateway_http_400, scrape_gateway_http_429, scrape_gateway_http_502, scrape_incomplete_response, scrape_target_http_10001 |
 | 129 | FAOSTAT food balances | 1 files; 0 pages; 0 pending; 0 errors | 1 files; 0 pages; 0 pending; 0 errors | none |
 | 136 | Y Combinator company directory and cohorts | 0 files; 1 pages; 0 pending; 0 errors | 0 files; 1 pages; 0 pending; 0 errors | none |
 | 137 | Techstars portfolio and cohorts | 0 files; 1 pages; 0 pending; 0 errors | 0 files; 1 pages; 0 pending; 0 errors | none |
@@ -83,12 +83,12 @@ Updated **2026-11-27 12:13:16 CET**. This file refreshes every five minutes from
 | 144 | OpenAIRE Graph projects and research products | 1 files; 0 pages; 0 pending; 0 errors | 1 files; 0 pages; 0 pending; 0 errors | none |
 | 146 | Open Science Framework projects and preregistrations | 1 files; 0 pages; 0 pending; 0 errors | 1 files; 0 pages; 0 pending; 0 errors | none |
 | 148 | Semantic Scholar citation context | 0 files; 0 pages; 1 pending; 1 errors | 0 files; 0 pages; 1 pending; 1 errors | public_http_429 |
-| 149 | France theses.fr doctoral theses | 0 files; 11 pages; 15 pending; 1 errors | 0 files; 32 pages; 1 pending; 1 errors | scrape_gateway_http_429, scrape_incomplete_response |
-| 150 | Brazil CAPES theses and dissertations | 4 files; 1 pages; 0 pending; 0 errors | 9 files; 2 pages; 0 pending; 0 errors | none |
+| 149 | France theses.fr doctoral theses | 0 files; 11 pages; 17 pending; 1 errors | 0 files; 32 pages; 1 pending; 1 errors | scrape_gateway_http_429, scrape_incomplete_response |
+| 150 | Brazil CAPES theses and dissertations | 4 files; 0 pages; 1 pending; 1 errors | 9 files; 2 pages; 0 pending; 0 errors | scrape_gateway_http_400 |
 | 152 | European Commission CORDIS | 2 files; 0 pages; 0 pending; 0 errors | 2 files; 0 pages; 0 pending; 0 errors | none |
-| 154 | Brazil FAPESP PIPE and grants | 0 files; 12 pages; 23 pending; 0 errors | 0 files; 52 pages; 0 pending; 0 errors | none |
+| 154 | Brazil FAPESP PIPE and grants | 0 files; 12 pages; 30 pending; 0 errors | 0 files; 52 pages; 0 pending; 0 errors | none |
 | 155 | UKRI Gateway to Research | 4 files; 0 pages; 0 pending; 0 errors | 4 files; 0 pages; 0 pending; 0 errors | none |
-| 158 | University technology-transfer catalogs and reports | 10 files; 1 pages; 16 pending; 1 errors | 25 files; 1 pages; 1 pending; 1 errors | public_http_404 |
+| 158 | University technology-transfer catalogs and reports | 10 files; 1 pages; 16 pending; 0 errors | 25 files; 1 pages; 1 pending; 1 errors | public_http_404 |
 | 78 | UCDP organized violence | 3 files; 1 pages; 0 pending; 0 errors | 3 files; 1 pages; 0 pending; 0 errors | none |
 | 162 | Wikimedia per-article pageviews | waiting for first attempt | waiting for first attempt | none |
 | 169 | Hacker News public stories and comments | waiting for first attempt | waiting for first attempt | none |
@@ -130,20 +130,20 @@ Daily task windows record when a snapshot was observed; `job.parameters.data_sta
 | # | Source | Daily on t3 | Historical on c7i |
 |---|---|---|---|
 | 76 | nasa_power_weather_and_solar_resource | 120 complete; 0 partial; 0 failed; 840 captured observations | 88 complete; 0 partial; 0 failed; 31,608 captured observations |
-| 143 | datacite_dissertations_datasets_software_and_usage | 1 complete; 33 partial; 58 failed; 23,201 captured observations | 214 complete; 164 partial; 12 failed; 1,862,376 captured observations |
-| 145 | biorxiv_medrxiv_preprints | 0 complete; 7 partial; 28 failed; 140 captured observations | 105 complete; 90 partial; 47 failed; 338,621 captured observations |
-| 147 | zenodo_research_artifacts_and_usage | 0 complete; 95 partial; 128 failed; 11,025 captured observations | 1982 complete; 1756 partial; 301 failed; 1,956,362 captured observations |
-| 156 | hugging_face_hub_models_and_datasets | 18 complete; 12 partial; 0 failed; 439,471 captured observations | 1 complete; 0 partial; 1 failed; 1,101,139 captured observations |
-| 74 | epo_ops_patent_legal_events | 1357 complete; 520 partial; 23 failed; 2,255 captured observations | 4761 complete; 1189 partial; 2 failed; 125,564 captured observations |
-| 51 | un_comtrade | 908 complete; 0 partial; 0 failed; 429 captured observations | 660 complete; 0 partial; 0 failed; 562 captured observations |
-| 70 | ember_electricity_demand_and_generation | 1050 complete; 0 partial; 0 failed; 738,839 captured observations | 260 complete; 0 partial; 0 failed; 167,484 captured observations |
-| 71 | wto_timeseries_api | 735 complete; 258 partial; 22 failed; 524,245 captured observations | 170 complete; 61 partial; 21 failed; 252,547 captured observations |
-| 72 | wto_quantitative_restrictions_api | 60 complete; 0 partial; 0 failed; 3,430 captured observations | 22 complete; 0 partial; 0 failed; 1,834 captured observations |
-| 73 | wto_eping_sps_tbt_notifications | 17 complete; 0 partial; 0 failed; 5,485 captured observations | 130 complete; 0 partial; 0 failed; 60,736 captured observations |
-| 75 | copernicus_era5_era5_land | 357 complete; 0 partial; 31 failed; 357 captured observations | 30 complete; 2047 partial; 3 failed; 30 captured observations |
-| 118 | us_census_international_trade_api | 638 complete; 0 partial; 1647 failed; 63,110 captured observations | 1290 complete; 10 partial; 0 failed; 119,041 captured observations |
+| 143 | datacite_dissertations_datasets_software_and_usage | 2 complete; 81 partial; 65 failed; 42,170 captured observations | 230 complete; 124 partial; 36 failed; 2,262,790 captured observations |
+| 145 | biorxiv_medrxiv_preprints | 0 complete; 23 partial; 38 failed; 240 captured observations | 105 complete; 273 partial; 60 failed; 243,071 captured observations |
+| 147 | zenodo_research_artifacts_and_usage | 0 complete; 133 partial; 181 failed; 15,500 captured observations | 3038 complete; 792 partial; 209 failed; 2,901,398 captured observations |
+| 156 | hugging_face_hub_models_and_datasets | 11 complete; 19 partial; 0 failed; 389,016 captured observations | 1 complete; 0 partial; 1 failed; 1,101,139 captured observations |
+| 74 | epo_ops_patent_legal_events | 1164 complete; 585 partial; 88 failed; 2,769 captured observations | 4971 complete; 794 partial; 187 failed; 208,773 captured observations |
+| 51 | un_comtrade | 661 complete; 0 partial; 4 failed; 323 captured observations | 660 complete; 0 partial; 0 failed; 562 captured observations |
+| 70 | ember_electricity_demand_and_generation | 1068 complete; 0 partial; 0 failed; 753,843 captured observations | 260 complete; 0 partial; 0 failed; 167,484 captured observations |
+| 71 | wto_timeseries_api | 766 complete; 420 partial; 25 failed; 696,720 captured observations | 304 complete; 110 partial; 35 failed; 450,892 captured observations |
+| 72 | wto_quantitative_restrictions_api | 60 complete; 0 partial; 0 failed; 3,486 captured observations | 22 complete; 0 partial; 0 failed; 1,834 captured observations |
+| 73 | wto_eping_sps_tbt_notifications | 24 complete; 0 partial; 0 failed; 4,126 captured observations | 130 complete; 0 partial; 0 failed; 60,736 captured observations |
+| 75 | copernicus_era5_era5_land | 240 complete; 0 partial; 1 failed; 240 captured observations | 855 complete; 1219 partial; 6 failed; 855 captured observations |
+| 118 | us_census_international_trade_api | 1172 complete; 0 partial; 1739 failed; 108,284 captured observations | 1300 complete; 0 partial; 0 failed; 120,030 captured observations |
 | 125 | usda_fas_production_supply_and_distribution | 150 complete; 0 partial; 0 failed; 234,030 captured observations | 55 complete; 0 partial; 0 failed; 86,261 captured observations |
-| 92 | cninfo_mainland_china_company_disclosures | 0 complete; 10 partial; 0 failed; 2,695 captured observations | 0 complete; 130 partial; 0 failed; 4,508 captured observations |
+| 92 | cninfo_mainland_china_company_disclosures | 0 complete; 25 partial; 4 failed; 6,939 captured observations | 0 complete; 122 partial; 8 failed; 11,402 captured observations |
 
 USGS and NSF daily capture share the historical collectors’ request budgets and defer when those budgets are exhausted. arXiv daily capture shares the cross-host single-connection lock and four-second pacing. These daily captures retain raw responses and source records in S3 under `research-data/constellation-backfill/daily-raw/`; no Athena publication of these new daily records is claimed here.
 

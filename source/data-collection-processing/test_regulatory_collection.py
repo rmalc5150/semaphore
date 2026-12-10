@@ -62,6 +62,34 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(error.exception.code, "scrape_target_http_502")
         self.assertEqual(error.exception.diagnostics["attempts"], 4)
 
+    def test_chictr_gateway_retries_same_listing_once_after_delay(self):
+        from decodo_scraping_api import ScrapeError
+        listing = 'https://www.chictr.org.cn/searchproj.html?page=2'
+        client = core.EvidenceClient(self.store, 'chictr', sleeper=Mock())
+        throttle = ScrapeError('gateway', 429, retry_after=55)
+        with patch('decodo_scraping_api.cached_token', return_value='secret'), patch(
+                'decodo_scraping_api.scrape_content', side_effect=[throttle, '<table>trial</table>', throttle]) as fetch:
+            self.assertEqual(client.rendered(listing), '<table>trial</table>')
+            with self.assertRaisesRegex(core.SourceIssue, 'scrape_gateway_http_429') as failure:
+                client.rendered(listing)
+        self.assertEqual([c.args[0] for c in fetch.call_args_list], [listing] * 3)
+        self.assertEqual(sum(c.args == (55,) for c in client.sleep.call_args_list), 1)
+        self.assertIn('retry_after', failure.exception.diagnostics)
+
+    def test_chictr_long_gateway_backoff_is_deferred_without_sleeping(self):
+        from datetime import datetime, timezone
+        from decodo_scraping_api import ScrapeError
+        client = core.EvidenceClient(self.store, 'chictr', sleeper=Mock())
+        with patch('decodo_scraping_api.cached_token', return_value='secret'), patch(
+                'decodo_scraping_api.scrape_content',
+                side_effect=ScrapeError('gateway', 429, retry_after=3600)) as fetch:
+            with self.assertRaisesRegex(core.SourceIssue, 'scrape_gateway_http_429') as failure:
+                client.rendered('https://www.chictr.org.cn/searchproj.html?page=2')
+        self.assertEqual(fetch.call_count, 1)
+        client.sleep.assert_called_once_with(3)
+        until = datetime.fromisoformat(failure.exception.diagnostics['retry_after'])
+        self.assertGreater((until - datetime.now(timezone.utc)).total_seconds(), 3500)
+
     def test_nmpa_empty_body_retries_until_trial_table_is_present(self):
         client = core.EvidenceClient(self.store, "nmpa_trials", sleeper=Mock())
         trial = '<table class="searchDetailTable"><tr><th>登记号</th><td>CTR20240001</td></tr></table>'

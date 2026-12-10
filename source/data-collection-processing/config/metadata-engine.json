@@ -787,41 +787,6 @@
       "source_key": "chile_sma_snifa_environmental_compliance",
       "state": "enabled"
     },
-    "china_miit_electronics_and_battery_statistics": {
-      "adapter": "api_records",
-      "adapter_version": "2.0.3",
-      "allowed_hosts": [
-        "www.miit.gov.cn",
-        "wap.miit.gov.cn"
-      ],
-      "catalog_entries": [
-        94
-      ],
-      "completeness_scope": "Exact native row or complete source-scoped original release/file; filing originals required where applicable. No complete historical coverage, original vintage or unperformed numerical/XBRL extraction asserted.",
-      "contract_version": "2.0.3",
-      "datasets": [
-        "public_documents"
-      ],
-      "license_policy_id": "source-rights-review-required",
-      "raw_requirements": {
-        "forbidden_shortcuts": [
-          "unmatched_native_row",
-          "unverified_file",
-          "navigation_as_release",
-          "image_as_dataset",
-          "index_without_required_filing_original",
-          "inferred_historical_coverage"
-        ],
-        "minimum_completeness": "complete",
-        "required_artifact_kinds": [
-          "provider_record"
-        ],
-        "version": "2.0.3"
-      },
-      "record_kind": "official_source_release",
-      "source_key": "china_miit_electronics_and_battery_statistics",
-      "state": "enabled"
-    },
     "china_mofcom_export_controls": {
       "adapter": "api_records",
       "adapter_version": "2.0.3",
@@ -7027,33 +6992,6 @@
       "source_key": "open_science_framework_projects_and_preregistrations",
       "state": "enabled"
     },
-    "open_supply_hub_production_locations": {
-      "adapter": "api_records",
-      "adapter_version": "2.0.2",
-      "allowed_hosts": [],
-      "catalog_entries": [
-        121
-      ],
-      "contract_version": "2.0.2",
-      "datasets": [],
-      "license_policy_id": "source-rights-review-required",
-      "raw_requirements": {
-        "forbidden_shortcuts": [
-          "abstract_only",
-          "index_only",
-          "title_date_only",
-          "third_party_metadata_only"
-        ],
-        "minimum_completeness": "complete",
-        "required_artifact_kinds": [
-          "provider_record"
-        ],
-        "version": "2.0.2"
-      },
-      "record_kind": "source_record",
-      "source_key": "open_supply_hub_production_locations",
-      "state": "enabled"
-    },
     "openaire_graph_projects_and_research_products": {
       "adapter": "publications",
       "adapter_version": "2.0.2",
@@ -8504,7 +8442,6 @@
     "chile_cochilco_production_and_mining_economics": "queue_by_source_date",
     "chile_sernageomin_mining_yearbooks": "queue_by_source_date",
     "chile_sma_snifa_environmental_compliance": "queue_by_source_date",
-    "china_miit_electronics_and_battery_statistics": "queue_by_source_date",
     "china_mofcom_export_controls": "queue_by_source_date",
     "china_nbs_industrial_production": "queue_by_source_date",
     "china_nea_power_statistics": "queue_by_source_date",

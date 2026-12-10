@@ -6,7 +6,7 @@ import unittest
 from metadata_engine.census_trade import native_table
 from metadata_engine.evidence import RawFailure
 from metadata_engine.trade_mining import native_rows
-from trade_mining_sources import MDIC, COMEXT, SNIFA, in_scope, request_seeds
+from trade_mining_sources import MDIC, COMEXT, MINEM, SNIFA, in_scope, request_seeds
 
 
 class TradeAndMiningEvidence(unittest.TestCase):
@@ -41,3 +41,17 @@ class TradeAndMiningEvidence(unittest.TestCase):
     def test_snifa_does_not_trust_unrelated_drive_documents(self):
         self.assertTrue(in_scope('https://drive.usercontent.google.com/download?id=1hPEwmUFZpmD7xFbJy-kjhhzjplnUB1mH&export=download',SNIFA))
         self.assertFalse(in_scope('https://drive.usercontent.google.com/download?id=some_other_file&export=download',SNIFA))
+
+    def test_minem_accepts_only_the_missing_official_advance_sheet_patterns(self):
+        cases = (
+            '10975743/8834165-s02-extraccion-no-metalica-ed-09-2026.xlsx',
+            '10975744/8834165-s03-indicadores-macroeconomicos-ed-09-2026.xlsx',
+            '10975747/8834165-s06-empleo-directo-mineria-ed-09-2026.xlsx',
+        )
+        prefix = 'https://cdn.www.gob.pe/uploads/document/file/'
+        for suffix in cases:
+            with self.subTest(suffix=suffix):
+                self.assertTrue(in_scope(prefix+suffix+'?v=1794949399', MINEM))
+                self.assertFalse(in_scope(prefix+suffix.replace('-09-','-13-'), MINEM))
+                self.assertFalse(in_scope(prefix.replace('cdn.www.gob.pe','unrelated.example')+suffix, MINEM))
+        self.assertFalse(in_scope(prefix+'10975744/8834165-s04-indicadores-macroeconomicos-ed-09-2026.xlsx', MINEM))

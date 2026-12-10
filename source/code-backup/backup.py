@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 from datetime import datetime, timezone
 
@@ -21,23 +22,55 @@ EXTENSIONS = {'.py', '.sh', '.bash', '.sql', '.md', '.txt', '.json', '.yaml', '.
 NAMES = {'Dockerfile', 'Makefile', 'Procfile', 'LICENSE', 'Pipfile', 'poetry.lock', 'uv.lock', 'package-lock.json', '.gitignore', '.dockerignore'}
 SKIP = {'node_modules', '__pycache__', 'venv', 'env', 'dist', 'build', 'target', 'reports', 'certs', 'site-packages', 'mlperf-evidence-cache', 'ted-package-cache'}
 # Generated or downloaded artifacts; the source that recreates them is backed up.
+SEMIOTIC = Path('data-collection-processing/sandbox/semiotic')
+PROFILE_SAMPLE = SEMIOTIC / 'profile-sample-50-2026-12-05'
 GENERATED = {Path('data-collection-processing/constellation/expansion/public-status.json'),
              Path('data-collection-processing/constellation/status/current-source-evidence.json'),
+             Path('data-collection-processing/state/s3-rollout-followup-2026-11-27.json'),
              # Downloaded by hybrid-assets/stage.py.
              Path('data-collection-processing/sandbox/semiotic/hybrid-assets/assets/e5/tokenizer.json')}
 GENERATED_DIRS = {Path('data-collection-processing/constellation/status'),
                   # Local pip install targets, not project source.
                   Path('data-collection-processing/sandbox/semiotic/hybrid-assets/nlp'),
-                  Path('data-collection-processing/sandbox/semiotic/hybrid-assets/packages')}
+                  Path('data-collection-processing/sandbox/semiotic/hybrid-assets/packages'),
+                  # Generated research handoffs and downloaded originals contain data, not source.
+                  SEMIOTIC / 'news-agent-paragraph-2026-12-08/new-handoffs',
+                  SEMIOTIC / 'news-agent-paragraph-2026-12-08/refreshed-handoffs',
+                  SEMIOTIC / 'eodhd-industry-recovery-2026-12-10/source-originals'} | {
+    PROFILE_SAMPLE / subdir / 'handoffs'
+    for subdir in ('', 'supplement', 'sample50-recovery-a', 'wider-frame', 'sample50-resumed',
+                   'sample50-recovery-b', 'sample50-resumed-pdf-fast', 'sample50-resumed-doi',
+                   'sample50-archive-retry')
+}
 SECRET = re.compile(r'-----BEGIN (?:RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b|\bgh[pousr]_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}|(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_-]{24,}|(?i:(?:password|passwd|api[_-]?key|secret[_-]?key|access[_-]?token)\s*[=:]\s*[\"\x27])[^\"\x27\n]{12,}[\"\x27]')
 
 def run(*args, **kwargs):
     return subprocess.run(args, check=True, **kwargs)
 
+def read_local_source(path, relative):
+    """Read the local source file, not its namesake in the worker's S3 workspace."""
+    limit = 10 * 1024 * 1024
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except FileNotFoundError:
+        return None  # A disposable file can disappear after the directory scan.
+    with os.fdopen(fd, 'rb') as handle:
+        before = os.fstat(handle.fileno())
+        if not stat.S_ISREG(before.st_mode):
+            return None
+        if before.st_size > limit:
+            raise RuntimeError(f'Source file exceeds 10 MiB; review selection: {relative}')
+        data = handle.read(limit + 1)
+        after = os.fstat(handle.fileno())
+        if (len(data) != before.st_size or after.st_size != before.st_size
+                or after.st_mtime_ns != before.st_mtime_ns or after.st_ctime_ns != before.st_ctime_ns):
+            raise RuntimeError(f'Source file changed during backup: {relative}')
+        return data, before.st_mode & 0o111
+
 def collect():
     files = []
     for directory, dirs, names in os.walk(ROOT, followlinks=False):
-        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in SKIP and not d.endswith('-build') and not (Path(directory) / d).is_symlink() and (Path(directory)/d).relative_to(ROOT) not in GENERATED_DIRS)
+        dirs[:] = sorted(d for d in dirs if not d.startswith('.') and d not in SKIP and not d.endswith('-build') and not os.path.islink(Path(directory) / d) and (Path(directory)/d).relative_to(ROOT) not in GENERATED_DIRS)
         for name in sorted(names):
             path = Path(directory) / name
             relative=path.relative_to(ROOT)
@@ -51,19 +84,20 @@ def collect():
                 continue
             if name.startswith(('company-universe.v', 'company-id-registry.', 'company-admission-ledger.')) or name in {'bls-release-vintages.json', 'bls-release-bootstrap.json', 'source-schedule-inventory.json', 'patent_pilot_companies.json', 'china-verification-status.json'}:
                 continue
-            if path.is_symlink() or (name.startswith('.') and name not in NAMES):
+            if os.path.islink(path) or (name.startswith('.') and name not in NAMES):
                 continue
             if name not in NAMES and path.suffix.lower() not in EXTENSIONS:
                 continue
             if any(x in name.lower() for x in ('credentials', 'secrets', '.env', 'token.json')):
                 continue
-            if path.stat().st_size > 10 * 1024 * 1024:
-                raise RuntimeError(f'Source file exceeds 10 MiB; review selection: {path.relative_to(ROOT)}')
-            data = path.read_bytes()
+            local = read_local_source(path, relative)
+            if local is None:
+                continue
+            data, executable = local
             matches = SECRET.finditer(data.decode('utf-8', errors='replace'))
             if any(m.group() != 'api_key="secret-test-value"' for m in matches):
                 raise RuntimeError(f'Possible embedded credential; move it to an excluded environment file first: {path.relative_to(ROOT)}')
-            files.append((path.relative_to(ROOT), data, path.stat().st_mode & 0o111))
+            files.append((relative, data, executable))
     return files
 
 def main():

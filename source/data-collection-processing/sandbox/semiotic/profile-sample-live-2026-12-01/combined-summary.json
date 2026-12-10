@@ -1,0 +1,60 @@
+{
+  "target_sources": 54,
+  "target_records": 1080,
+  "catalogue_sources_available": 53,
+  "selected": 801,
+  "sources_with_twenty_selected": 38,
+  "sources_with_twenty_processed": 19,
+  "sources_with_outputs": 24,
+  "profiles_with_outputs": 18,
+  "staged_with_verified_artifact": 730,
+  "status_counts": {
+    "blocked": 162,
+    "not_run": 211,
+    "processed_partial": 380,
+    "intake_only": 48
+  },
+  "checks": {
+    "observation_identity:pass": 590,
+    "raw_sha256:pass": 590,
+    "evidence_references:pass": 590,
+    "sandbox_publication:pass": 590,
+    "mapped_source_ISIC:pass": 428,
+    "typed_ISIC_provenance:fail": 428
+  },
+  "profile_specific_value_counts": {
+    "at_least_one_native_profile_field": 49,
+    "ME-05": 20,
+    "ME-08": 1,
+    "ME-15": 20,
+    "ME-17": 8
+  },
+  "field_paths_populated_counts": {
+    "sec.accession_number": 20,
+    "sec.cik": 20,
+    "sec.form_type": 20,
+    "sec.filed_on": 20,
+    "sec.exhibit_types": 5,
+    "pdf.page_count": 1,
+    "delimited.delimiter": 20,
+    "delimited.header_row": 20,
+    "delimited.logical_row_number": 20,
+    "delimited.column_names": 20,
+    "package.container_type": 8,
+    "package.member_count": 8,
+    "package.valid_member_count": 8,
+    "package.rejected_member_count": 8,
+    "package.member_records": 8
+  },
+  "unprocessed_reason_counts": {
+    "full_original_identity_not_reviewed": 119,
+    "unsupported_format": 122,
+    "archived_original_not_staged": 71,
+    "missing_or_ambiguous_bound_original": 21,
+    "native_geospatial_feature_required": 40
+  },
+  "observation_files": [
+    "audit/observations.jsonl",
+    "retry/audit/observations.jsonl"
+  ]
+}

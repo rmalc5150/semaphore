@@ -15,7 +15,7 @@ from botocore.stub import Stubber
 
 from collection_storage import (
     AlreadyComplete, CollectionRun, Conflict, LocalStore, S3Store, StorageSettings,
-    advance_watermark, read_watermark, task_spec, write_checked,
+    advance_watermark, read_watermark, task_spec, write_checked, write_json,
 )
 from research_contract import ROOT, load_json, seal_record
 
@@ -154,6 +154,42 @@ class CollectionStorageTests(unittest.TestCase):
             self.start(resume=True)
         self.assertEqual(self.head(run)["status"], "complete")
 
+    def interrupted_final_before_later_page(self, **overrides):
+        run = self.start()
+        run.commit_page([self.record(run, 'one')], next_cursor='second')
+        before = self.head(run)
+        run.commit_page([self.record(run, 'two')], next_cursor='third')
+        key = before['manifest_prefix'] + '/final.json'
+        stale = {**before, 'status': 'partial', 'base_revision': before['revision'],
+                 'reason_code': 'interrupted', 'expected_records': None, **overrides}
+        write_json(self.store, key, stale)
+        return run, key
+
+    def test_late_interrupted_final_does_not_hide_newer_committed_pages(self):
+        run, key = self.interrupted_final_before_later_page()
+        original = self.store.get(key).body
+        resumed = self.start(resume=True, track_provider_ids=True)
+        self.assertEqual(resumed.provider_ids, ['one', 'two'])
+        self.assertEqual(resumed.cursor, 'third')
+        self.assertEqual(resumed.state['resumed_from_run_id'], run.run_id)
+        self.assertEqual(resumed.state['stale_interrupted_terminal']['manifest'], key)
+        self.assertNotIn(key, resumed.state['terminal_history'])
+        self.assertEqual(self.store.get(key).body, original)
+
+    def test_disagreeing_stale_terminal_and_corrupt_suffix_still_fail_closed(self):
+        run, _ = self.interrupted_final_before_later_page(cursor='wrong')
+        with self.assertRaisesRegex(Conflict, 'terminal manifest and checkpoint disagree'):
+            self.start(resume=True)
+        self.assertEqual(self.head(run)['record_count'], 2)
+
+    def test_reconciled_interruption_verifies_newer_batch_checksum(self):
+        run, _ = self.interrupted_final_before_later_page()
+        batch = run.state['pages'][-1]['batches'][0]
+        stored = self.store.get(batch['key'])
+        self.store.put(batch['key'], b'corrupt', expected=stored.token)
+        with self.assertRaisesRegex(Conflict, 'missing or corrupt committed batch'):
+            self.start(resume=True)
+
     def test_finalization_retry_preserves_identical_manifest(self):
         run = self.start()
         run.commit_page([], exhausted=True)
@@ -273,6 +309,19 @@ class CollectionStorageTests(unittest.TestCase):
         self.store.put(key, b"corrupt", expected=original.token)
         with self.assertRaises(Conflict):
             self.start(resume=True)
+        with self.assertRaises(Conflict):
+            self.start(resume=True, resume_verify_workers=4)
+
+    def test_parallel_resume_preserves_checkpoint_and_observation_ids(self):
+        run = self.start()
+        records = [self.record(run, str(n)) for n in range(21)]
+        for n, record in enumerate(records):
+            run.commit_page([record], next_cursor=f"page-{n}")
+        run.finish("partial", "page_budget")
+        resumed = self.start(resume=True, resume_verify_workers=4)
+        self.assertEqual(resumed.cursor, "page-20")
+        self.assertEqual(resumed.seen, {record['observation_id'] for record in records})
+        self.assertEqual(resumed.state['record_count'], len(records))
 
     def test_watermark_requires_complete_and_contiguous_coverage(self):
         run = self.start()

@@ -15,6 +15,8 @@ def unit_pause(unit):
         return {'reason': 'Retired at account owner request: abandoned tracking registry', 'retired': True}
     sources = {'optima-reddit-collection.service': 'reddit', 'optima-reddit-access.service': 'reddit',
                'optima-social-daily.service': 'bluesky_search', 'optima-bluesky-companies.service': 'bluesky_company_posts',
-               'optima-github-company-mapping.service': 'github_sdk', 'optima-marketaux-content-backfill.service': 'marketaux'}
+               'optima-github-company-mapping.service': 'github_sdk', 'optima-marketaux-content-backfill.service': 'marketaux',
+               'constellation-specialist-england_nhsbsa_prescribing_data.service': 'england_nhsbsa_prescribing_data',
+               'constellation-public-england_nhsbsa_prescribing_data.service': 'england_nhsbsa_prescribing_data'}
     source = sources.get(unit)
     return {'source': source, 'reason': 'Paused at account owner request'} if source and is_paused(source) else None

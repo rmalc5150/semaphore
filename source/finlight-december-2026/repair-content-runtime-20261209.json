@@ -1,0 +1,8 @@
+{
+  "Status": "Success",
+  "ResponseCode": 0,
+  "StandardOutputContent": "Finlight service-user extraction verified with Trafilatura 2.3.1\nActiveState=activating\nSubState=start\nDropInPaths=/etc/systemd/system/optima-finlight-worker-content.service.d/30-content-deps.conf\n/opt/constellation/finlight/content-deps.PTWnlpDJ\n",
+  "StandardErrorContent": "/opt/constellation/finlight/content-deps.PTWnlpDJ/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies\n  warnings.warn(\n/usr/lib/systemd/system/acpid.socket:6: ListenStream= references a path below legacy directory /var/run/, updating /var/run/acpid.socket \u2192 /run/acpid.socket; please update the unit file accordingly.\n",
+  "ExecutionStartDateTime": "2026-12-09T11:45:56.001Z",
+  "ExecutionEndDateTime": "2026-12-09T11:45:57.001Z"
+}

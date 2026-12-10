@@ -1,0 +1,71 @@
+Finlight December 2026 cutover
+=============================
+
+Owner host: i-08311762628a9830f, us-east-1. All times UTC.
+Runtime: /opt/constellation/finlight/current
+Worker state: /var/lib/optima-finlight (persisted SQLite body queue and lock files)
+Services/timers: optima-finlight-worker-{live,archive,content,publication,pilot}
+The original controller keeps its other sources and its timer. Its Finlight owner
+marker is config/finlight-owner.json. Backups of changed controller files and
+parked historical invocations are under /var/lib/optima-finlight-controller/2026-12-02.
+
+Collection and receipts
+-----------------------
+The three canonical S3 cursor identities are checked before any writes. The
+news publisher reads deterministic Finlight window IDs and uses the same validated
+release and Athena receipt format. The December sprint runs the archive every
+10 minutes with a 63 / 42 date target for the earlier and later ranges. Live runs
+every five minutes and the archive does not spend credits while the live cursor
+is behind. Empty searches are still required to exhaust all eight scopes.
+The body worker reuses checksum-verified content, queues distinct URLs from
+committed batches, and retains final gaps instead of treating article summaries
+as full text. No Finlight body credit is used without a qualified publisher list.
+The independent publisher-host requests have the existing 1,000 per UTC day cap.
+Do not infer that article bodies are all available or that the archive is complete
+from the discovery cursor alone.
+
+The content systemd unit uses a service-readable copy of the pinned extractor
+dependencies at /opt/constellation/finlight/content-deps-current. The installer
+tests HTML extraction as ec2-user before switching that path. Root-only import
+tests do not establish service readiness. Reinstalling the content dependency
+path does not reset the SQLite queue or change the other worker lanes.
+
+Credits
+-------
+The user reported 0 used out of 50,000 on December 2. The deployment assumes no
+second billing reset and uses at most 45,000 collector reservations over
+December 2 through 31. Earlier reservations on December 2 are counted. The
+daily cap is the remaining campaign credits divided by remaining UTC dates,
+with at most 1,600 total per day. Archive leaves 150 daily reservations for live
+work. This is the internal worker ledger, not a real-time Finlight billing total
+for other applications. Do not open a new campaign after a provider quota 429
+without checking the dashboard. Daily continues after December, while the
+December archive burst stops. No subscription settings were changed.
+
+Pilot
+-----
+The first report is scheduled for December 3 shortly after 13:07 UTC. It records
+dates collected, credits reserved, publication advances and the forecast. On a
+miss, one at-most-70-credit replay compares batched and retained daily searches
+without changing production checkpoints or coverage. Its receipt must be
+reviewed before replacing the existing daily search scopes with batched capture.
+
+S3 evidence keys under research-data/operations/news/finlight-december-2026/
+  pilot-start.json
+  pilot-24h.json
+  latest-review.json
+  multi-day-comparison.json (only if triggered)
+  /paces/YYYY-MM-DD.json
+  content.json
+  content-receipts/
+  provider-cooldown.json (only on a provider throttle)
+
+Verification and rollback
+-------------------------
+Check named units with systemctl list-timers and journalctl. Verify saved
+collection dates and receipt hashes from S3. Check host load before increasing
+concurrency. The deployment retained prior releases. To roll back code on the
+same host, atomically repoint current to the previously tested release. To move
+ownership back, first stop and drain the five dedicated timers/services, then
+restore the controller marker and retired route behavior from the saved cutover
+material. No S3 checkpoints need to be deleted or reset.

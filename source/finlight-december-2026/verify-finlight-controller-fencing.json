@@ -1,0 +1,8 @@
+{
+  "Status": "Success",
+  "ResponseCode": 0,
+  "StandardOutputContent": "controller_delegated True\n{\"unit\": \"optima-news-collection-historical.service\", \"status\": \"delegated_to_trial\", \"instance_id\": \"i-08311762628a9830f\"}\n{\"unit\": \"optima-finlight-content-backfill.service\", \"status\": \"delegated_to_trial\", \"instance_id\": \"i-08311762628a9830f\"}\nworker_key_same_as_previous_live_key True\nactive\n",
+  "StandardErrorContent": "",
+  "ExecutionStartDateTime": "2026-12-02T13:14:30.043Z",
+  "ExecutionEndDateTime": "2026-12-02T13:14:31.043Z"
+}

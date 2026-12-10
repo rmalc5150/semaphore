@@ -1,0 +1,98 @@
+[
+  {
+    "catalog_id": "011",
+    "source_key": "finlight",
+    "profile": "1",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 64,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {},
+    "frame": "bounded_index"
+  },
+  {
+    "catalog_id": "027",
+    "source_key": "europe_pmc_fulltext",
+    "profile": "3",
+    "job_candidates": 120,
+    "jobs_loaded": 34,
+    "distinct_candidates": 34,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {},
+    "frame": "bounded_index"
+  },
+  {
+    "catalog_id": "142",
+    "source_key": "openalex_scholarly_graph",
+    "profile": "4",
+    "job_candidates": 120,
+    "jobs_loaded": 1,
+    "distinct_candidates": 128,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {},
+    "frame": "bounded_index"
+  },
+  {
+    "catalog_id": "005",
+    "source_key": "sec_edgar",
+    "profile": "5",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 36,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {},
+    "frame": "bounded_index"
+  },
+  {
+    "catalog_id": "008",
+    "source_key": "edinet_filings",
+    "profile": "6",
+    "job_candidates": 120,
+    "jobs_loaded": 34,
+    "distinct_candidates": 34,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {},
+    "frame": "bounded_index"
+  },
+  {
+    "catalog_id": "020",
+    "source_key": "uk_mhra",
+    "profile": "16",
+    "job_candidates": 120,
+    "jobs_loaded": 3,
+    "distinct_candidates": 34,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {},
+    "frame": "bounded_index"
+  },
+  {
+    "catalog_id": "056",
+    "source_key": "caiso_prices",
+    "profile": "20",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 64,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {},
+    "frame": "bounded_index"
+  },
+  {
+    "catalog_id": "003",
+    "source_key": "eodhd_market",
+    "profile": "20",
+    "job_candidates": 120,
+    "jobs_loaded": 3,
+    "distinct_candidates": 52,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {},
+    "frame": "bounded_index"
+  }
+]

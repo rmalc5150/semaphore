@@ -1,10 +1,10 @@
 # API credentials and access checklist — October 26, 2026
 
-**Credential progress.** Your register lists nine obtained priority groups, including Census and USDA. EPO OAuth and a legal-data request were validated on 26 October 2026 at 20:51 CET. EPO historical and daily collection are active with verified S3 captures. Nine of the 18 priority groups in scope remain unrecorded as obtained.
+**Credential progress.** Your register lists nine obtained priority groups, including Census and USDA. EPO OAuth and a legal-data request were validated on 26 October 2026 at 20:51 CET. EPO historical and daily collection are active with verified S3 captures. Eight of the 17 priority groups in scope remain unrecorded as obtained.
 
-This checklist covers the 156 original catalogue entries still in scope. Entries share credentials and many public download routes need none. The list contains no secret values.
+This checklist covers the 154 original catalogue entries still in scope. Entries share credentials and many public download routes need none. The list contains no secret values.
 
-There are **18 priority credential/account groups**, **9 commercial or conditional groups**, and **5 optional upgrade groups**. Some priority groups require app approval or a licence. WTO product subscriptions can issue separate keys.
+There are **17 priority credential/account groups**, **9 commercial or conditional groups**, and **5 optional upgrade groups**. Some priority groups require app approval or a licence. WTO product subscriptions can issue separate keys.
 
 “New” means not configured in the audited integration secrets; use a credential you already own elsewhere if appropriate. Stored means a nonempty field was found, not that a new authentication or entitlement test passed. Public-route classifications do not certify a public API, historical completeness or commercial reuse rights.
 
@@ -29,7 +29,6 @@ There are **18 priority credential/account groups**, **9 commercial or condition
 | x_ads (134) | Stored `X-bearer` | Tested 2026-10-27: public lookup HTTP 402/credits depleted; Ads Repository HTTP 403/code 453/access level excludes endpoint. Product access must be enabled separately from funding ordinary API reads. Capture inactive. [Official source](https://help.x.com/en/business-and-advertising/ads-transparency) |
 | openalex (142) | Verified-email API key for bulk/cursor access | Create an account, verify the email, and obtain a key from settings. Current cursor access beyond page one requires a key. [Official source](https://help.openalex.org/api/authentication/) |
 | kaken (153) | NII/CiNii application ID | Register the application ID used by KAKEN; describe commercial use to NII as required by their guidance. [Official source](https://support.nii.ac.jp/en/kaken/api/api_outline) |
-| opensupplyhub (121) | Approved API access + token | Apply for API access; after approval generate a token in My Account > Settings > API. Confirm commercial terms. [Official source](https://info.opensupplyhub.org/resources/api-documentation) |
 
 ## Commercial or conditional access
 
@@ -187,7 +186,6 @@ For a public file/report route, “no key” does not promise a supported API. W
 | 91 | Japan MHLW NDB Open Data | No API key for the selected public route (public_route_no_key) | Use public metadata, files, reports or approved web retrieval. This is not a claim that an undocumented/private API is available. [Source](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177182.html) |
 | 92 | CNINFO mainland-China company disclosures | Provider-issued credentials if the commercial API is chosen (commercial_conditional) | Public filing downloads are an alternative. No self-service key requirement has been verified for the chosen public route; request approved API access if needed. [Source](https://webapi.cninfo.com.cn/) |
 | 93 | China NBS industrial production | No API key for the selected public route (public_route_no_key) | Use public metadata, files, reports or approved web retrieval. This is not a claim that an undocumented/private API is available. [Source](https://data.stats.gov.cn/english/) |
-| 94 | China MIIT electronics and battery statistics | No API key for the selected public route (public_route_no_key) | Use public metadata, files, reports or approved web retrieval. This is not a claim that an undocumented/private API is available. [Source](https://www.miit.gov.cn/) |
 | 95 | China NEA power statistics | No API key for the selected public route (public_route_no_key) | Use public metadata, files, reports or approved web retrieval. This is not a claim that an undocumented/private API is available. [Source](https://www.nea.gov.cn/) |
 | 96 | China NHSA reimbursement and procurement | No API key for the selected public route (public_route_no_key) | Use public metadata, files, reports or approved web retrieval. This is not a claim that an undocumented/private API is available. [Source](https://www.nhsa.gov.cn/) |
 | 97 | China MOFCOM export controls | No API key for the selected public route (public_route_no_key) | Use public metadata, files, reports or approved web retrieval. This is not a claim that an undocumented/private API is available. [Source](https://www.mofcom.gov.cn/) |
@@ -213,7 +211,6 @@ For a public file/report route, “no key” does not promise a supported API. W
 | 118 | US Census International Trade API | Census API key (obtain) | Request and activate a Census key. Plan a keyed production collector; older keyless examples are not an access guarantee. [Source](https://api.census.gov/data/key_signup.html) |
 | 119 | Eurostat Comext goods trade | No API key for the selected public route (public_route_no_key) | Use public metadata, files, reports or approved web retrieval. This is not a claim that an undocumented/private API is available. [Source](https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access) |
 | 120 | Climate TRACE industrial assets and activity | No API key for the selected public route (public_route_no_key) | Use public metadata, files, reports or approved web retrieval. This is not a claim that an undocumented/private API is available. [Source](https://climatetrace.org/data) |
-| 121 | Open Supply Hub production locations | Approved API access + token (obtain) | Apply for API access; after approval generate a token in My Account > Settings > API. Confirm commercial terms. [Source](https://info.opensupplyhub.org/resources/api-documentation) |
 | 122 | OpenStreetMap / Overpass industrial facilities | No API key for the selected public route (public_route_no_key) | Use public metadata, files, reports or approved web retrieval. This is not a claim that an undocumented/private API is available. [Source](https://wiki.openstreetmap.org/wiki/Overpass_API) |
 | 123 | Global Energy Monitor asset and ownership API | No API key for the selected public route (public_route_no_key) | Use public metadata, files, reports or approved web retrieval. This is not a claim that an undocumented/private API is available. [Source](https://api.globalenergymonitor.org/redoc) |
 | 124 | European Environment Agency industrial facilities | No API key for the selected public route (public_route_no_key) | Use public metadata, files, reports or approved web retrieval. This is not a claim that an undocumented/private API is available. [Source](https://www.eea.europa.eu/en/datahub) |

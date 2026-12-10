@@ -1,4 +1,19 @@
 """Monitoring policies for independently scheduled source lanes."""
+
+
+def track_chictr_progress(jobs):
+    # ChiCTR uses the same universe epochs as core capture, under a separate
+    # service. Its pending dates need to remain visible when the journal ages out.
+    core = jobs.get('optima-collection-daily.service', {})
+    closed = core.get('progress_end_exclusive', {})
+    keys = {key: key.replace('/daily/sec/', '/daily/chictr/')
+            for key in core.get('progress_keys', []) if '/daily/sec/progress-' in key}
+    if keys:
+        jobs['optima-chictr-daily.service'].update(
+            progress_keys=list(keys.values()),
+            progress_end_exclusive={chictr: closed[key] for key, chictr in keys.items() if key in closed})
+
+
 def extend(config):
     config.setdefault('daily_health_required',True)
     jobs=config['jobs']
@@ -21,6 +36,7 @@ def extend(config):
         if name in {'authenticated-daily','authenticated-historical','specialist-daily',
                     'specialist-historical','social-daily','chictr-daily','core-historical'}:
             jobs[unit]['checkpoint_progress'] = True
+    track_chictr_progress(jobs)
     jobs['optima-search-capture.service']['timer']='optima-search-capture.timer'
     jobs['optima-search-capture.service']['max_start_gap_seconds']=8*86400
     jobs['optima-search-capture.service']['stale_progress_seconds']=9*86400

@@ -34,6 +34,10 @@ class Response:
 
 class NewsTests(unittest.TestCase):
     def setUp(self):
+        # Fixtures use fake transports and must not inherit production pauses.
+        pause = patch('source_pauses.is_paused', return_value=False)
+        pause.start()
+        self.addCleanup(pause.stop)
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
@@ -42,6 +46,8 @@ class NewsTests(unittest.TestCase):
         self.universe = load_json(ROOT / "examples/sec-filings/universe.json")
         self.taxonomy = load_json(ROOT / "config/sectors.v1.json")
         self.config = load_json(ROOT / "config/news-collection.json")
+        self.config["providers"]["finlight"].update(
+            historical_access="observed_archive", history_start="2021-01-01", history_evidence="fixture")
         self.target = news.targets(self.config, self.universe, ["energy_storage"], [])[0]
         self.calls = []
         self.pages = {1: market([article()])}
@@ -209,7 +215,37 @@ class NewsTests(unittest.TestCase):
         self.assertEqual(json.loads(self.calls[0].data)["language"], "zh")
         self.assertEqual(json.loads(self.calls[0].data)["orderBy"], "publishDate")
 
+    def test_finlight_slice_recovery_resumes_until_all_four_intervals_exhaust(self):
+        def row(name, hour):
+            return {"link": "https://example.org/" + name, "title": name,
+                    "publishDate": f"2026-09-23T{hour:02d}:00:00Z"}
+
+        boundary = row("boundary", 6)
+        rows = {6: [row("first", 1), boundary], 12: [boundary], 18: [], 0: [row("last", 23)]}
+
+        def opener(request, **kwargs):
+            params = json.loads(request.data)
+            hour = int(params["to"][11:13])
+            page = params["page"]
+            articles = rows[hour] if page == 1 else []
+            return Response({"status": "ok", "page": page, "pageSize": len(articles), "articles": articles})
+
+        def run(**kwargs):
+            client = news.NewsClient(self.store, "finlight", "secret-token-which-is-not-in-payload", 40,
+                                     opener=opener, sleeper=lambda _: None, capture_full_text=False)
+            return self.collect(provider="finlight", language="zh", client=client, **kwargs)
+
+        result = run(max_pages=1, refresh=True, slice_refresh=True)
+        self.assertEqual(result["status"], "partial")
+        cursor = json.loads(json.loads(self.store.get(result["manifest"]).body)["cursor"])
+        self.assertEqual(cursor["slice_start"], "2026-09-23T06:00:00+00:00")
+        result = run()
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual([r["source_record_id"].rsplit("/", 1)[-1] for r in self.rows(result)],
+                         ["first", "boundary", "last"])
+
     def test_finlight_pro_light_old_history_is_explicitly_unavailable(self):
+        self.config["providers"]["finlight"]["historical_access"] = "recent_only"
         client = news.NewsClient(self.store, "finlight", "SECRET_TOKEN_12345", 40, opener=self.opener, sleeper=lambda _: None, capture_full_text=False)
         result = self.collect(provider="finlight", language="en", client=client,
             mode="historical", start=date(2015, 1, 1), end=date(2015, 2, 1), probe_history=True)

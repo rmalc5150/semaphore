@@ -1,0 +1,51 @@
+{
+  "c6cc9974": [
+    {
+      "paragraph": 1,
+      "p": "P1-S1",
+      "start": 0,
+      "end": 6,
+      "text": "Sanofi",
+      "type": "organization",
+      "score": 1.0,
+      "origin": "verified_company_alias"
+    },
+    {
+      "paragraph": 2,
+      "p": "P2-S1",
+      "start": 112,
+      "end": 118,
+      "text": "Sanofi",
+      "type": "organization",
+      "score": 1.0,
+      "origin": "verified_company_alias"
+    },
+    {
+      "paragraph": 3,
+      "p": "P3-S1",
+      "start": 75,
+      "end": 81,
+      "text": "Sanofi",
+      "type": "organization",
+      "score": 1.0,
+      "origin": "verified_company_alias"
+    },
+    {
+      "paragraph": 10,
+      "p": "P10-S1",
+      "start": 0,
+      "end": 6,
+      "text": "Sanofi",
+      "type": "organization",
+      "score": 1.0,
+      "origin": "verified_company_alias"
+    }
+  ],
+  "4878a67b": [],
+  "e72fe419": [],
+  "eade2dff": [],
+  "ba3ad3b9": [],
+  "2c93b3c0": [],
+  "ab95aa64": [],
+  "3c8ec6ca": []
+}

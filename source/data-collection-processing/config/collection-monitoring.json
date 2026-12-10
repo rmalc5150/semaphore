@@ -368,7 +368,16 @@
       "execution_timeout_seconds": 7200,
       "max_start_gap_seconds": 129600,
       "stale_progress_seconds": 129600,
-      "checkpoint_progress": true
+      "checkpoint_progress": true,
+      "progress_keys": [
+        "operations/streams/656fe06ba4c7d922ad513e4d7f0c104eff4ddcf51cc5ec9f22bfa1afc46c2406/daily/chictr/progress-2026-09-21.json",
+        "operations/streams/8bd2ae6e8d00cd017a01f252b4008b1fb07510eb1eb77fae653a6fee4aed022a/daily/chictr/progress-2026-09-24.json",
+        "operations/streams/935af362e43726fe97e95f4c6848b591ce8083c6cdf1ec5843bef67f9ae9d53f/daily/chictr/progress-2026-09-25.json"
+      ],
+      "progress_end_exclusive": {
+        "operations/streams/656fe06ba4c7d922ad513e4d7f0c104eff4ddcf51cc5ec9f22bfa1afc46c2406/daily/chictr/progress-2026-09-21.json": "2026-09-24",
+        "operations/streams/8bd2ae6e8d00cd017a01f252b4008b1fb07510eb1eb77fae653a6fee4aed022a/daily/chictr/progress-2026-09-24.json": "2026-09-25"
+      }
     },
     "optima-core-historical.service": {
       "serialized": true,

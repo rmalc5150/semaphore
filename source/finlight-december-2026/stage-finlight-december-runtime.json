@@ -1,0 +1,8 @@
+{
+  "Status": "Success",
+  "ResponseCode": 0,
+  "StandardOutputContent": "/tmp/finlight-202612.YVbOwmov.tar.gz: OK\n{\"caps\": {\"archive\": 1350, \"cap\": 1500, \"content\": 1350, \"live\": 1500, \"live_reserve\": 150, \"prior\": 0, \"remaining_at_start_of_day\": 45000}, \"content\": null, \"live\": \"2026-12-02\", \"provider_cooldown\": null, \"ranges\": {\"early\": {\"collection\": \"2016-08-28\", \"end_exclusive\": \"2021-01-01\", \"publication\": \"2016-01-01\"}, \"recent\": {\"collection\": \"2024-01-19\", \"end_exclusive\": \"2026-10-11\", \"publication\": \"2023-08-26\"}}, \"recorded_at\": \"2026-12-02T13:06:12.069132Z\", \"requests_today\": 335}\n",
+  "StandardErrorContent": "ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\nbotocore 1.43.127 requires python-dateutil<3.0.0,>=2.1, but you have python-dateutil 4.0.0 which is incompatible.\n",
+  "ExecutionStartDateTime": "2026-12-02T13:06:03.894Z",
+  "ExecutionEndDateTime": "2026-12-02T13:06:11.894Z"
+}

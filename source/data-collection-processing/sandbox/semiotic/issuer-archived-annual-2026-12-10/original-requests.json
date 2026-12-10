@@ -1,0 +1,20 @@
+{
+  "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/disclosure_documents/2805e561c8985985a21de3c3942496e3c9a2fd14d93004075d0217c33e0e8989": {
+    "uri": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/disclosure_documents/2805e561c8985985a21de3c3942496e3c9a2fd14d93004075d0217c33e0e8989",
+    "sha256": "2805e561c8985985a21de3c3942496e3c9a2fd14d93004075d0217c33e0e8989",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1576873/0001078782-18-000039.txt",
+    "bytes": null
+  },
+  "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/disclosure_content/720be0732716b46af83870bca1252bc3bcb5c1410c135abcf8446f7921fa6119": {
+    "uri": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/disclosure_content/720be0732716b46af83870bca1252bc3bcb5c1410c135abcf8446f7921fa6119",
+    "sha256": "720be0732716b46af83870bca1252bc3bcb5c1410c135abcf8446f7921fa6119",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1576873/0001078782-18-000039.txt",
+    "bytes": 251887
+  },
+  "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/cninfo_mainland_china_company_disclosures/b9f0351a2721fc67afdd119010d15566ad8e0a92d0466be64cfb8a74639fe389": {
+    "uri": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/cninfo_mainland_china_company_disclosures/b9f0351a2721fc67afdd119010d15566ad8e0a92d0466be64cfb8a74639fe389",
+    "sha256": "b9f0351a2721fc67afdd119010d15566ad8e0a92d0466be64cfb8a74639fe389",
+    "source_url": "https://static.cninfo.com.cn/finalpage/2024-03-30/1219488813.PDF",
+    "bytes": null
+  }
+}

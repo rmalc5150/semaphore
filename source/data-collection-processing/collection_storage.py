@@ -260,6 +260,36 @@ def task_spec(source, dataset, mode, start, end, scope, collector_version, unive
             "universe_hash": digest(universe), "taxonomy_hash": digest(taxonomy)}
 
 
+def interrupted_prefix(final, head):
+    """Recognize an interrupted final written before a committed in-flight page."""
+    pages, saved = head['pages'], final.get('pages')
+    if (final.get('status') != 'partial' or final.get('reason_code') != 'interrupted'
+            or final.get('exhausted') is not False or final.get('expected_records') is not None
+            or final.get('task_id') != head['task_id'] or final.get('run_id') != head['run_id']
+            or final.get('task') != head['task'] or not isinstance(saved, list)
+            or type(final.get('base_revision')) is not int
+            or not 0 < len(pages) - len(saved) == head['revision'] - final['base_revision']
+            or saved != pages[:len(saved)]):
+        return False
+    cursor = saved[-1]['cursor_after'] if saved else None
+    if final.get('cursor') != cursor:
+        return False
+    records, duplicates = final.get('record_count'), final.get('duplicates_dropped')
+    if (records != sum(p['record_count'] for p in saved)
+            or duplicates != sum(p['duplicates_dropped'] for p in saved)):
+        return False
+    following = pages[len(saved):]
+    for i, page in enumerate(following, start=len(saved)):
+        if (page['sequence'] != i or page['run_id'] != head['run_id']
+                or page['cursor_before'] != cursor or (page['exhausted'] and i != len(pages) - 1)):
+            return False
+        cursor = page['cursor_after']
+        records += page['record_count']
+        duplicates += page['duplicates_dropped']
+    return (cursor == head['cursor'] and head['exhausted'] == following[-1]['exhausted']
+            and records == head['record_count'] and duplicates == head['duplicates_dropped'])
+
+
 class CollectionRun:
     """A bounded task attempt. Checkpoints advance only after durable batches.
 
@@ -268,7 +298,8 @@ class CollectionRun:
     """
 
     @classmethod
-    def start(cls, store, spec, universe, taxonomy, settings=None, resume=False, refresh=False):
+    def start(cls, store, spec, universe, taxonomy, settings=None, resume=False, refresh=False,
+              resume_verify_workers=1, track_provider_ids=False):
         self = cls()
         self.store, self.settings = store, settings or StorageSettings()
         self.spec, self.universe = copy.deepcopy(spec), copy.deepcopy(universe)
@@ -278,6 +309,8 @@ class CollectionRun:
             raise ValueError("task spec does not match the supplied configuration")
         if resume and refresh:
             raise ValueError("choose resume or refresh, not both")
+        if type(resume_verify_workers) is not int or not 1 <= resume_verify_workers <= 4:
+            raise ValueError("resume verification requires one to four readers")
         # Preserve the exact matching configuration alongside the immutable runs.
         write_json(store, f"manifests/configurations/universe/{digest(universe)}.json", universe)
         write_json(store, f"manifests/configurations/taxonomy/{digest(taxonomy)}.json", taxonomy)
@@ -285,18 +318,27 @@ class CollectionRun:
         self.checkpoint_key = f"checkpoints/{self.task_id}/head.json"
         stored = store.get(self.checkpoint_key)
         previous = json.loads(stored.body) if stored else None
+        stale_interrupted = None
         # Recover a crash between writing a terminal manifest and updating head.
         if previous and previous["status"] == "running":
             terminal = store.get(previous["manifest_prefix"] + "/final.json")
             if terminal:
                 final = json.loads(terminal.body)
-                if final["base_revision"] != previous["revision"] or final["task"] != spec:
+                if final["base_revision"] == previous["revision"] and final["task"] == spec:
+                    recovered = {**previous, "revision": previous["revision"] + 1,
+                                 "status": final["status"], "terminal_manifest": previous["manifest_prefix"] + "/final.json",
+                                 "terminal_history": previous["terminal_history"] + [previous["manifest_prefix"] + "/final.json"]}
+                    token = write_json(store, self.checkpoint_key, recovered, stored.token)
+                    previous, stored = recovered, Stored(canonical_json(recovered) + b"\n", token)
+                elif resume and previous['task'] == spec and interrupted_prefix(final, previous):
+                    # Do not commit or rewrite the stale terminal manifest. The
+                    # newer CAS head remains authoritative, and standard resume
+                    # still verifies every committed batch before moving it.
+                    stale_interrupted = {'manifest': previous['manifest_prefix'] + '/final.json',
+                                         'manifest_revision': final['base_revision'],
+                                         'resumed_revision': previous['revision']}
+                else:
                     raise Conflict("terminal manifest and checkpoint disagree")
-                recovered = {**previous, "revision": previous["revision"] + 1,
-                             "status": final["status"], "terminal_manifest": previous["manifest_prefix"] + "/final.json",
-                             "terminal_history": previous["terminal_history"] + [previous["manifest_prefix"] + "/final.json"]}
-                token = write_json(store, self.checkpoint_key, recovered, stored.token)
-                previous, stored = recovered, Stored(canonical_json(recovered) + b"\n", token)
         if previous:
             if previous["task"] != spec:
                 raise Conflict("checkpoint task identity mismatch")
@@ -319,14 +361,40 @@ class CollectionRun:
             "pages": copy.deepcopy(inherited["pages"]) if inherited else [],
             "record_count": inherited["record_count"] if inherited else 0,
             "duplicates_dropped": inherited["duplicates_dropped"] if inherited else 0}
+        if stale_interrupted:
+            self.state['stale_interrupted_terminal'] = stale_interrupted
         self.seen = set()
+        self.provider_ids = []
         # Validate already-committed data before letting a resume skip it.
-        for page in self.state["pages"]:
-            for batch in page["batches"]:
-                obj = store.get(batch["key"])
-                if obj is None or hashlib.sha256(obj.body).hexdigest() != batch["sha256"]:
-                    raise Conflict("missing or corrupt committed batch: " + batch["key"])
-                self.seen.update(json.loads(line)["observation_id"] for line in obj.body.splitlines())
+        def verify(batch):
+            obj = store.get(batch["key"])
+            if obj is None or hashlib.sha256(obj.body).hexdigest() != batch["sha256"]:
+                raise Conflict("missing or corrupt committed batch: " + batch["key"])
+            records = map(json.loads, obj.body.splitlines())
+            if track_provider_ids:
+                return [(row['observation_id'], row['source_record_id']) for row in records]
+            return [row['observation_id'] for row in records]
+
+        def inherit(identities):
+            if track_provider_ids:
+                for observation, native in identities:
+                    self.seen.add(observation)
+                    self.provider_ids.append(native)
+            else:
+                self.seen.update(identities)
+
+        batches = (batch for page in self.state["pages"] for batch in page["batches"])
+        if resume_verify_workers == 1:
+            for identities in map(verify, batches):
+                inherit(identities)
+        else:
+            from concurrent.futures import ThreadPoolExecutor
+            from itertools import islice
+            # Avoid unbounded submission and return only IDs, never batch bodies.
+            with ThreadPoolExecutor(max_workers=resume_verify_workers) as readers:
+                while group := list(islice(batches, resume_verify_workers * 4)):
+                    for identities in readers.map(verify, group):
+                        inherit(identities)
         write_json(store, prefix + "/started.json", self.state)
         self.token = write_json(store, self.checkpoint_key, self.state, stored.token if stored else None)
         self.closed = False

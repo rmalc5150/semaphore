@@ -1,0 +1,17 @@
+{
+  "anchored_candidate": 20,
+  "rejected_or_failed": 7,
+  "not_run_original_not_admitted": 2,
+  "articles_or_skips": 29,
+  "originals_admitted": 27,
+  "anchored_candidates_when_baseline_was_source_fallback": 18,
+  "median_worker_inference_seconds": 41.581,
+  "reviewed_cases": 12,
+  "reviewed_content_labels": 8,
+  "reviewed_section_matches_or_abstentions": 5,
+  "reviewed_baseline_section_matches_or_fallbacks": 6,
+  "reviewed_model_section_and_scope_matches": 4,
+  "clear_reviewed_cases": 9,
+  "clear_reviewed_section_matches_or_abstentions": 5,
+  "reviewed_false_positive_on_expected_abstention": 4
+}

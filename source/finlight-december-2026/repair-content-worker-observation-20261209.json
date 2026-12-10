@@ -1,0 +1,5 @@
+{
+  "status": "Success",
+  "check_command_id": "b2799977-e91e-418a-939a-1b1cc8bae1bc",
+  "output": "Result=success\nExecMainStartTimestamp=Wed 2026-12-09 11:45:57 UTC\nExecMainExitTimestamp=\nExecMainStatus=0\nActiveState=activating\nSubState=start\nResult=success\nExecMainStatus=0\nId=optima-finlight-worker-archive.service\nActiveState=inactive\n\nResult=success\nExecMainStatus=0\nId=optima-finlight-worker-publication.service\nActiveState=inactive\nrun_counts []\nerrors []\nqueue_counts [[\"historical\", \"check_existing\", 2104], [\"historical\", \"gap_final\", 3], [\"historical\", \"pending\", 91329], [\"later\", \"captured\", 1040], [\"later\", \"check_existing\", 9823], [\"later\", \"gap_final\", 5], [\"later\", \"pending\", 34207]]\nsample_ids []\n"
+}

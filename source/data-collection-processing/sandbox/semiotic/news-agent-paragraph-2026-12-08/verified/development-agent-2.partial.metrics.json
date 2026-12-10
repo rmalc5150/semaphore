@@ -1,0 +1,15 @@
+{
+  "agent-2-exact-llm": {
+    "articles": 7,
+    "target_present": 7,
+    "target_retrieved": 5,
+    "target_grounded": 5,
+    "target_grounded_by_ud": 5,
+    "tone_eligible": 7,
+    "tone_match": 5,
+    "target_thesis_candidate": 5,
+    "submitted": 87,
+    "original_passages": 95,
+    "llm_accepted_responses": 7
+  }
+}

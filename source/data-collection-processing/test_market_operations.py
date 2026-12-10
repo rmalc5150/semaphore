@@ -128,4 +128,31 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(result['status'], 'partial')
         self.assertEqual(result['symbols_with_unresolved_windows']['historical'], 1)
 
+    def test_ohlc_gap_keeps_forward_collection_and_only_retries_after_its_own_cooldown(self):
+        self.runner.symbols = {'A.US': ['listing-a']}
+        key = self.runner.prefix+'/historical.json'
+        write_json(self.store, key, {'symbols': {'A.US': {'next_date': '2025-01-01'}}})
+        history = []
+        def collect(*args, **kwargs):
+            if args[7] == 'daily':
+                return {'status': 'complete', 'manifest': 'daily'}
+            history.append((str(args[5]), kwargs))
+            if len(history) == 1:
+                return {'status': 'failed', 'reason': 'market_ohlc_inconsistent', 'manifest': 'bad-ohlc',
+                        'required_price_dates': ['2025-01-03']}
+            return {'status': 'complete', 'manifest': 'validated'}
+        with patch('market_operations.collect_eodhd', side_effect=collect), patch('market_operations.enqueue'):
+            for day in (27, 28, 29):
+                self.runner.run(None, date(2026,9,day))
+            saved = load_stored(self.store, key)[0]['symbols']['A.US']
+            self.assertEqual(saved['scan_next_date'], '2026-09-01')
+            self.assertEqual(saved['gaps']['2025-01-01']['manifest'], 'bad-ohlc')
+            self.assertEqual(saved['gaps']['2025-01-01']['retry_after'], '2026-10-04')
+            self.runner.run(None, date(2026,10,1), lanes=('daily',))
+            self.runner.run(None, date(2026,10,4))
+        saved = load_stored(self.store, key)[0]['symbols']['A.US']
+        self.assertEqual(history, [('2025-01-01', {}), ('2026-01-01', {}),
+                                   ('2025-01-01', {'required_price_dates': ['2025-01-03']})])
+        self.assertEqual(saved['gaps'], {})
+
 if __name__=='__main__':unittest.main()

@@ -19,6 +19,8 @@ from research_contract import ROOT, digest, load_json, seal_record
 import hkex_historical_prices as hkex
 
 VERSION='market-collection-1.0'
+OHLC_INCONSISTENT = 'market_ohlc_inconsistent'
+OHLC_DATES_MISSING = 'market_ohlc_repair_dates_missing'
 
 
 def number(value, positive=False):
@@ -40,7 +42,7 @@ def normalize(row,kind,start,end):
         require(all(data[k] is not None for k in ('open','high','low','close','volume')),'market_missing_ohlcv')
         if not (Decimal(data['low'])<=min(Decimal(data['open']),Decimal(data['close']))<=
                 max(Decimal(data['open']),Decimal(data['close']))<=Decimal(data['high'])):
-            raise SourceIssue('market_ohlc_inconsistent', False, {
+            raise SourceIssue(OHLC_INCONSISTENT, False, {
                 'date': str(day), 'provider_ohlc': {k:data[k] for k in ('open','high','low','close')},
                 'required_order': 'low <= open/close <= high',
                 'action': 'Provider correction required; do not substitute adjusted_close or invent a price.'})
@@ -56,6 +58,21 @@ def normalize(row,kind,start,end):
         data['share_multiplier']=str(Decimal(data['numerator'])/Decimal(data['denominator']))
     else: raise ValueError('unknown market kind')
     return data
+
+
+def review_price_rows(data, start, end):
+    """Separate contradictory bars without relaxing any other validation."""
+    valid, invalid, seen = [], [], set()
+    for row in data:
+        try:
+            valid.append(normalize(row, 'prices', start, end))
+        except SourceIssue as exc:
+            if exc.code != OHLC_INCONSISTENT:
+                raise
+            invalid.append(exc.diagnostics)
+        require(row['date'] not in seen, 'market_duplicate_date_requires_review')
+        seen.add(row['date'])
+    return valid, invalid, seen
 
 
 def record(run,symbol,kind,data,url,evidence,candidates=()):
@@ -76,8 +93,30 @@ def spec(universe,taxonomy,source,start,end,mode,scope):
     return task_spec(source,'market_records',mode,instant(start),instant(end),scope,VERSION,universe,taxonomy)
 
 
-def collect_eodhd(store,settings,universe,taxonomy,symbol,start,end,mode,client,candidates=(),refresh=False,symbol_mapping=None):
+def reviewed_price_exclusions(symbol, candidates, requests):
+    """Match owner-reviewed dates to the exact listing and provider segment."""
+    policy = load_json(ROOT/'config/market-reviewed-price-exclusions.json')
+    require(policy.get('version') == 1 and policy.get('source') == 'eodhd_market' and
+            policy.get('kind') == 'prices', 'market_invalid_reviewed_price_policy')
+    reviews = []
+    for decision in policy['decisions']:
+        if decision['symbol'] != symbol or sorted(decision['listing_ids']) != sorted(candidates):
+            continue
+        for provider, start, end in requests:
+            if decision['provider_symbol'] != provider:
+                continue
+            days = sorted({day for day in decision['dates'] if start <= date.fromisoformat(day) < end})
+            if days:
+                reviews.append({**decision, 'dates': days, 'reviewed_on': policy['reviewed_on'],
+                                'reviewer': policy['reviewer'], 'reason': policy['reason']})
+    return reviews
+
+
+def collect_eodhd(store,settings,universe,taxonomy,symbol,start,end,mode,client,candidates=(),refresh=False,symbol_mapping=None,required_price_dates=()):
     require(start<end and (end-start).days<=366,'market_window_must_be_bounded_to_one_year')
+    required_dates = set(required_price_dates)
+    require(all(start <= date.fromisoformat(day) < end for day in required_dates),
+            'market_required_price_date_outside_window')
     scope={'symbol':symbol,'kinds':['prices','dividends','splits'],'candidate_listing_ids':sorted(candidates),'end_policy':'exclusive'}
     from market_symbol_mappings import segments, validate as validate_mapping
     if symbol_mapping:
@@ -86,6 +125,9 @@ def collect_eodhd(store,settings,universe,taxonomy,symbol,start,end,mode,client,
     mapped = any(request_symbol != symbol for request_symbol, _, _ in requests)
     if mapped:
         scope['reviewed_symbol_mapping'] = symbol_mapping
+    price_reviews = reviewed_price_exclusions(symbol, candidates, requests)
+    if price_reviews:
+        scope['reviewed_price_exclusions'] = price_reviews
     try: run=CollectionRun.start(store,spec(universe,taxonomy,'eodhd_market',start,end,mode,scope),universe,taxonomy,settings,resume=not refresh,refresh=refresh)
     except AlreadyComplete as exc: return {'status':'complete','manifest':str(exc),'already_complete':True}
     evidence=EvidenceClient(store,'eodhd_market')
@@ -99,10 +141,22 @@ def collect_eodhd(store,settings,universe,taxonomy,symbol,start,end,mode,client,
                 evidence.evidence = []
                 data,raw,url=client.get(path+'/'+quote(request_symbol,safe=''),{'from':str(segment_start),'to':str(segment_end-timedelta(days=1)),'order':'a'})
                 require(isinstance(data,list),'market_response_not_list'); evidence.save(raw,url)
-                rows=[normalize(r,kind,segment_start,segment_end) for r in data]
-                dates=[r['date'] for r in rows];require(len(dates)==len(set(dates)),'market_duplicate_date_requires_review')
+                if kind == 'prices':
+                    skipped = {day for review in price_reviews if review['provider_symbol'] == request_symbol
+                               for day in review['dates'] if segment_start <= date.fromisoformat(day) < segment_end}
+                    to_validate = [row for row in data if not (isinstance(row, dict) and row.get('date') in skipped)]
+                    rows, invalid, present = review_price_rows(to_validate, segment_start, segment_end)
+                    missing = sorted(day for day in required_dates - present - skipped
+                                     if segment_start <= date.fromisoformat(day) < segment_end)
+                    if invalid or missing:
+                        raise SourceIssue(OHLC_INCONSISTENT if invalid else OHLC_DATES_MISSING, False,
+                            {**(invalid[0] if invalid else {}), 'invalid_bars': invalid, 'missing_dates': missing,
+                             'provider_symbol': request_symbol})
+                else:
+                    rows=[normalize(r,kind,segment_start,segment_end) for r in data]
+                    dates=[r['date'] for r in rows];require(len(dates)==len(set(dates)),'market_duplicate_date_requires_review')
                 # An empty price history is not evidence that a listing had no sessions.
-                if kind == 'prices' and not rows:
+                if kind == 'prices' and not rows and len(skipped) != (segment_end - segment_start).days:
                     # Empty windows may precede listing or follow the last available
                     # quote. Preserve a bounded source-history probe for diagnosis,
                     # while keeping this window incomplete rather than inventing prices.
@@ -127,7 +181,13 @@ def collect_eodhd(store,settings,universe,taxonomy,symbol,start,end,mode,client,
                     records.append(result)
             offset+=1;run.commit_page(records,next_cursor=str(offset) if offset<len(jobs) else None,exhausted=offset==len(jobs))
         return {'status':'complete','records':run.state['record_count'],'manifest':run.finish('complete',expected_records=run.state['record_count'])}
-    except (Exception,KeyboardInterrupt) as exc: return finish_error(run,exc,evidence.evidence)
+    except (Exception,KeyboardInterrupt) as exc:
+        result = finish_error(run,exc,evidence.evidence)
+        if result.get('reason') in {OHLC_INCONSISTENT, OHLC_DATES_MISSING}:
+            proof = exc.diagnostics
+            reviewed_days = {day for review in price_reviews for day in review['dates']}
+            result['required_price_dates'] = sorted((required_dates - reviewed_days) | {r['date'] for r in proof['invalid_bars']})
+        return result
 
 
 def collect_hkex(store,settings,universe,taxonomy,day,mode,loader=None,max_boards=2):

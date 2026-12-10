@@ -55,6 +55,29 @@ class ResearchFeedTests(unittest.TestCase):
             feeds.kaken_page(b'<error>Forbidden</error>', 2016, 1)
         with self.assertRaisesRegex(feeds.FeedError, 'xml_declaration'):
             feeds.kaken_page(b'<!DOCTYPE doc><grantAwards />', 2016, 1)
+        with self.assertRaisesRegex(feeds.Deferred, 'kaken_provider_zero_without_pagination'):
+            feeds.kaken_page(b'<grantAwards><totalResults>0</totalResults></grantAwards>', 2025, 1)
+
+    def test_openalex_reports_budget_deferral_without_advancing_cursor(self):
+        class Evidence:
+            def state(self, key):
+                if '/quotas/' in '/' + key:
+                    return {'used': 2100}, None
+                if key == feeds.BRIDGE_REPAIR_KEY:
+                    return {'scanned_to': '2026-11-04', 'windows': {}}, None
+                return ({'next': '2026-12-02' if key.endswith('/daily.json') else '2026-11-04'}, None)
+
+            def save(self, *args):
+                raise AssertionError('A deferred bridge must not advance state')
+
+        def api_window(evidence, source, mode, window, scope, credential, pages, session, reserve):
+            self.assertFalse(reserve(20))
+            return {'records': 20000, 'pages': 200, 'exhausted': False}
+
+        with patch.object(feeds, 'api_window', side_effect=api_window):
+            result = feeds.run_openalex_api(Evidence(), date(2026, 12, 3), 20, None, 'key')
+        self.assertEqual(result['bridge'], {'window': '2026-11-04', 'status': 'deferred_daily_page_budget',
+                                            'records': 20000, 'pages': 200})
 
     def test_kaken_start_year_is_valid_when_project_end_is_absent(self):
         body = b'''<grantAwards>

@@ -1,0 +1,39 @@
+{
+  "phase_counts": {
+    "initial": 30,
+    "finlight-capture-replay": 11,
+    "final-replay": 28,
+    "translation-budget-replay": 7
+  },
+  "unique_observations": 35,
+  "stats": {
+    "processed_partial": 33,
+    "rhetorical_focus": 30,
+    "entity_mentions": 22,
+    "origin_geography": 3,
+    "geographic_coverage": 3,
+    "english_thesis": 3,
+    "tone": 0,
+    "author_geography": 0,
+    "article_object_isic": 3,
+    "source_fallback_isic": 30,
+    "original_was_previously_blocked_or_skipped": 23,
+    "skipped_original_review": 1,
+    "blocked": 1
+  },
+  "previous_status": {
+    "skipped_original_review": 7,
+    "processed_partial": 11,
+    "blocked": 17
+  },
+  "by_source": {
+    "finlight": {
+      "processed_partial": 6,
+      "blocked": 1
+    },
+    "people_rss": {
+      "processed_partial": 27,
+      "skipped_original_review": 1
+    }
+  }
+}

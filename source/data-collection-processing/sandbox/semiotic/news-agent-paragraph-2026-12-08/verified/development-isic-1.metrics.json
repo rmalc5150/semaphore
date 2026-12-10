@@ -1,0 +1,17 @@
+{
+  "isic-1-frequency": {
+    "articles": 50,
+    "primary_match": 11,
+    "grounded_primary_match": 11,
+    "expected_abstain": 7,
+    "valid_abstain": 0,
+    "content_when_abstain_expected": 7,
+    "primary_votes": 255,
+    "tie_on_raw_frequency": 11,
+    "secondary_expected": 10,
+    "secondary_emitted": 91,
+    "grounded_secondary_matches": 1,
+    "numbered_paragraphs": 682,
+    "paragraphs_counted": 682
+  }
+}

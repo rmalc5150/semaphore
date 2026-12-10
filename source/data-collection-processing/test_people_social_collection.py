@@ -2,11 +2,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from collection_storage import StorageSettings
-from people_social_collection import collect_feed, collect_social, event_timestamp
-from regulatory_collection import EvidenceClient
+from people_social_collection import capture_publisher, collect_feed, collect_social, event_timestamp, outcomes_exit_code
+from regulatory_collection import EvidenceClient, SourceIssue
 from research_contract import ROOT, canonical_json, load_json
 from source_observation_athena import prepare
 
@@ -41,6 +41,38 @@ class SourceTests(unittest.TestCase):
 
     def test_html_error_is_not_empty_feed(self):
         self.assertEqual(self.feed(b'<html><body>Access denied</body></html>')['status'], 'failed')
+
+    def test_publisher_403_defers_only_its_own_scope_until_retry(self):
+        clock = Mock(return_value=datetime.now(timezone.utc))
+        args = (self.store, self.settings, self.u, self.t)
+        refused = {'status': 'failed', 'reason': 'source_http_403', 'manifest': '403.json',
+                   'feed_access_denied': True}
+        healthy = {'status': 'complete', 'manifest': 'feed.json'}
+        with patch('people_social_collection.collect_feed', side_effect=[refused, healthy, healthy]) as collect:
+            failed = capture_publisher(*args, 'Denied', 'https://example.com/denied', self.day, clock)
+            wait = capture_publisher(*args, 'Denied', 'https://example.com/denied', self.day, clock)
+            self.assertEqual(failed['status'], 'partial')
+            self.assertTrue(wait['waiting_for_retry'])
+            self.assertEqual(wait['manifest'], '403.json')
+            self.assertEqual(collect.call_count, 1)
+            other = capture_publisher(*args, 'Other', 'https://example.com/other', self.day, clock)
+            self.assertEqual(outcomes_exit_code([wait, other]), 2)
+            clock.return_value += timedelta(hours=25)
+            recovered = capture_publisher(*args, 'Denied', 'https://example.com/denied', self.day, clock)
+        self.assertEqual(outcomes_exit_code([recovered, other]), 0)
+
+    def test_feed_fetch_denial_preserves_failed_manifest_but_other_403_is_not_downgraded(self):
+        client = EvidenceClient(self.store, 'people_rss')
+        with patch.object(client, 'get', side_effect=SourceIssue('source_http_403')):
+            r = collect_feed(self.store, self.settings, self.u, self.t, 'test',
+                             'https://example.com/feed', self.day, client, capture_full_text=False)
+        self.assertTrue(r['feed_access_denied'])
+        self.assertEqual(r['status'], 'failed')
+        with patch('people_social_collection.collect_feed', return_value={'status': 'failed',
+                   'reason': 'source_http_403', 'manifest': 'article-failure.json'}):
+            result = capture_publisher(self.store, self.settings, self.u, self.t, 'test',
+                                       'https://example.com/feed', self.day)
+        self.assertEqual(outcomes_exit_code([result]), 1)
 
     def test_no_backdating(self):
         with self.assertRaises(Exception):

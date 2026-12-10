@@ -1,0 +1,1 @@
+{"eligible_distinct":1594,"frame_records":1601,"preselection_verified_artifacts":1054,"reasons":{"full_original_identity_not_reviewed":3,"no_admissible_full_text":1,"original_exceeds_sandbox_byte_budget":2,"unreadable_xlsx:TypeError":1},"selected":1000,"statuses":{"admitted":1594,"blocked":1,"failed":1,"not_run":2,"skipped_original_review":3}}

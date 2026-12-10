@@ -5,13 +5,14 @@ from datetime import datetime, timezone
 RETRY = {'authenticated_source_request_failed', 'source_http_429', 'scrape_gateway_http_429',
          'source_http_500', 'source_http_502', 'source_http_503', 'source_http_504',
          'source_changed_refresh_required', 'news_source_changed_refresh_required', 'source_retries_exhausted'}
-COVERAGE = {'historical_designation_date_unavailable', 'market_empty_price_window_unverified',
+COVERAGE = {'historical_designation_date_unavailable', 'market_empty_price_window_unverified', 'market_ohlc_inconsistent',
             'unresolved_market_coverage', 'github_release_archive_cap'}
 ACTIONS = {
     'github_release_archive_cap': 'Use a verified archive route for older releases beyond the provider result cap.',
     'historical_designation_date_unavailable': 'Find a dated original designation record or document the exact unavailable period.',
     'market_empty_price_window_unverified': 'Check the affected tickers, listings and trading dates against EODHD coverage.',
     'unresolved_market_coverage': 'Correct ticker and listing mappings, and replay the affected EODHD windows.',
+    'market_ohlc_inconsistent': 'Request corrected raw bars from EODHD, then replay the listed symbol windows.',
     'record_limit': 'Split the capped search into smaller date or entity scopes.',
     'nih_result_cap_split_scope_required': 'Split the affected NIH searches below the result cap.',
     'prerequisite_incomplete': 'Complete the upstream inventory or document window and replay the dependent dates.',

@@ -1,0 +1,27 @@
+{
+  "international_federation_of_robotics_world_robotics": {
+    "catalog_id": "084",
+    "profile_id": "ME-02@1.1.0",
+    "original_attested": true,
+    "artifact_sha256": "69ddedf34318f4d3b80e26d7727d948822b14e265382ffa84d2598b351e8eb15"
+  },
+  "china_miit_electronics_and_battery_statistics": {
+    "catalog_id": "094",
+    "profile_id": "ME-09@1.1.0",
+    "original_attested": true,
+    "allow_body_text": true,
+    "artifact_sha256": "2562c45c918c98fcad8aa4192637b68b3cf963c2155a7e2c7734b9d4e5806aaf"
+  },
+  "fred_alfred_series_and_vintages": {
+    "catalog_id": "066",
+    "profile_id": "ME-12@1.1.0",
+    "artifact_sha256": "b837658a2a8731bc2d027e5b2a790c69561b2cc6f1cccfe89a35c9d846823baf",
+    "measurement_fields": [{"metric_key": "DTWEXBGS", "value_pointer": "/observations/0/value"}]
+  },
+  "iea_pvps_solar_deployment_reports": {
+    "catalog_id": "085",
+    "profile_id": "ME-08@1.1.0",
+    "original_attested": true,
+    "artifact_sha256": "c464fb7d762c8779aca455b10de0659668e74805dd77a68acc2b991242448b21"
+  }
+}

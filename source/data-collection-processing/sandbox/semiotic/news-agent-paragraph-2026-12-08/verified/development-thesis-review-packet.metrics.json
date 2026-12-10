@@ -1,0 +1,20 @@
+{
+  "agent-1-extractive": {
+    "reviewed_thesis_candidates": 12,
+    "correct_supported_agent_theses": 7,
+    "reviewed_agent_targets": 49,
+    "pending_candidates": 0
+  },
+  "agent-2-exact-llm": {
+    "reviewed_thesis_candidates": 19,
+    "correct_supported_agent_theses": 13,
+    "reviewed_agent_targets": 49,
+    "pending_candidates": 0
+  },
+  "agent-3-grammar-evidence": {
+    "reviewed_thesis_candidates": 22,
+    "correct_supported_agent_theses": 13,
+    "reviewed_agent_targets": 49,
+    "pending_candidates": 0
+  }
+}

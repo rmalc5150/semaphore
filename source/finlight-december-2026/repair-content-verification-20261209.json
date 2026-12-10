@@ -1,0 +1,48 @@
+{
+  "command_id": "98d62d70-5282-4c3c-99ca-e4506d3e6f21",
+  "output": "{\"s3_worker_summary\": {\"updated_at\": \"2026-12-02T23:57:07.785205Z\", \"counts\": {\"captured\": 1032, \"check_existing\": 11927, \"pending\": 97439}, \"this_run\": {}, \"publisher_requests_this_run\": 0, \"archive_counts\": {\"check_existing\": 2104, \"pending\": 68684}}, \"historic_before_oct11\": {\"check_existing\": 1683, \"gap_final\": 3, \"pending\": 88730}, \"verified_new_bodies\": [{\"event_date\": \"2026-11-29\", \"capture_basis\": \"publisher_html\", \"characters\": 2689, \"verified_at\": \"2026-12-09T11:46:02.455402Z\", \"artifact_sha256\": \"446535a69ede2eb6da43ebd5876b052dce57d48d848bf67d0ae15b4e941390f3\"}, {\"event_date\": \"2026-11-29\", \"capture_basis\": \"publisher_html\", \"characters\": 2106, \"verified_at\": \"2026-12-09T11:46:10.086653Z\", \"artifact_sha256\": \"a7813c208afa4984b44794d29d78e0e3fc29013b87ed96a8dfb48d661b4cc6a7\"}, {\"event_date\": \"2026-11-29\", \"capture_basis\": \"publisher_html\", \"characters\": 2658, \"verified_at\": \"2026-12-09T11:46:16.403615Z\", \"artifact_sha256\": \"28c2beb3f6387bc00d57ff88d7dea064c77bf55e4ab9420a4c97f4cc6ccb615d\"}]}\nResult=success\nExecMainExitTimestamp=\nExecMainStatus=0\nActiveState=activating\nSubState=start\n",
+  "result": {
+    "s3_worker_summary": {
+      "updated_at": "2026-12-02T23:57:07.785205Z",
+      "counts": {
+        "captured": 1032,
+        "check_existing": 11927,
+        "pending": 97439
+      },
+      "this_run": {},
+      "publisher_requests_this_run": 0,
+      "archive_counts": {
+        "check_existing": 2104,
+        "pending": 68684
+      }
+    },
+    "historic_before_oct11": {
+      "check_existing": 1683,
+      "gap_final": 3,
+      "pending": 88730
+    },
+    "verified_new_bodies": [
+      {
+        "event_date": "2026-11-29",
+        "capture_basis": "publisher_html",
+        "characters": 2689,
+        "verified_at": "2026-12-09T11:46:02.455402Z",
+        "artifact_sha256": "446535a69ede2eb6da43ebd5876b052dce57d48d848bf67d0ae15b4e941390f3"
+      },
+      {
+        "event_date": "2026-11-29",
+        "capture_basis": "publisher_html",
+        "characters": 2106,
+        "verified_at": "2026-12-09T11:46:10.086653Z",
+        "artifact_sha256": "a7813c208afa4984b44794d29d78e0e3fc29013b87ed96a8dfb48d661b4cc6a7"
+      },
+      {
+        "event_date": "2026-11-29",
+        "capture_basis": "publisher_html",
+        "characters": 2658,
+        "verified_at": "2026-12-09T11:46:16.403615Z",
+        "artifact_sha256": "28c2beb3f6387bc00d57ff88d7dea064c77bf55e4ab9420a4c97f4cc6ccb615d"
+      }
+    ]
+  }
+}

@@ -29,7 +29,7 @@ def admit(url):
         from constellation.control import Control
         _CONTROL = Control()
     name = provider(url)
-    interval=5 if name=='oasis.caiso.com' else 95 if name=='api.github.com' else 1
+    interval=3 if name=='zenodo.org' else 5 if name=='oasis.caiso.com' else 95 if name=='api.github.com' else 1
     # Conservative aggregate pacing across the t3 and c7i. Each original
     # collector's daily allowance remains enforced separately.
     while True:

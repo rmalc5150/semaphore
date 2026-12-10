@@ -18,6 +18,26 @@ import pymysql
 
 ROOT = Path(__file__).resolve().parents[1]
 TERMINAL = {'succeeded', 'blocked', 'permanently_unavailable'}
+PRIORITY_SPECIALISTS = ('edinet_filings', 'zenodo_research_artifacts_and_usage')
+PRIORITY_SOURCE_KEYS = tuple('legacy:constellation-specialist-'+source+'.service' for source in PRIORITY_SPECIALISTS)
+
+
+def worker_memory_at_limit(threshold, membership=Path('/proc/self/cgroup'),
+                           cgroup_root=Path('/sys/fs/cgroup')):
+    """Check the shared slice, not the per-unit cgroup or a flat guessed path."""
+    try:
+        for line in membership.read_text().splitlines():
+            if not line.startswith('0::'):
+                continue
+            parts = Path(line[3:].lstrip('/')).parts
+            if 'constellation-workers.slice' not in parts:
+                return False  # Non-systemd/manual callers are not members of this pool.
+            index = parts.index('constellation-workers.slice') + 1
+            memory = cgroup_root.joinpath(*parts[:index], 'memory.current')
+            return int(memory.read_text()) >= float(threshold) * 1024**3
+    except (OSError, ValueError):
+        return True  # If a worker slice cannot be measured, admit no new work.
+    return False
 
 
 def canonical(value):
@@ -124,8 +144,7 @@ class Control:
         # Keep idle/network-bound concurrency without admitting more work when
         # the shared pool is already approaching its memory allowance.
         threshold=self.config.get('worker_pool',{}).get('admission_memory_high_gib') if os.environ.get('CONSTELLATION_ROLE')=='worker' else None
-        memory=Path('/sys/fs/cgroup/constellation-workers.slice/memory.current')
-        if threshold and memory.exists() and int(memory.read_text())>=float(threshold)*1024**3:
+        if threshold and worker_memory_at_limit(threshold):
             return None
         # SKIP LOCKED allows workers to claim independent rows without waiting.
         # A single UPDATE fences prior owners by replacing the random lease token.
@@ -143,7 +162,8 @@ class Control:
         if kind=='public':
             extra += ' AND source_key LIKE %s'
             values.append('legacy:constellation-public-%')
-        if os.environ.get('CONSTELLATION_ROLE')=='worker' and Path('/opt/constellation/historical-only').is_file():
+        historical_worker = os.environ.get('CONSTELLATION_ROLE')=='worker' and Path('/opt/constellation/historical-only').is_file()
+        if historical_worker:
             extra += " AND source_key <> '__lease_check__'"
             if kind in {'legacy','public'}:
                 from constellation.legacy_routes import manifest
@@ -157,9 +177,16 @@ class Control:
         if not state.get('enabled'):
             extra += ' AND job_id IN (' + ','.join(['%s'] * len(pilot_ids)) + ')'
             values.extend(pilot_ids)
+        order = ' ORDER BY attempts,updated_at,job_id'
+        if historical_worker and kind == 'legacy':
+            # Keep other eligible routes moving even if both priority lanes
+            # are always ready. The existing per-source lease cap stays at one.
+            order = (' ORDER BY CASE WHEN updated_at <= UNIX_TIMESTAMP()-180 THEN 0 '
+                     'WHEN source_key IN (%s,%s) THEN 1 ELSE 2 END, attempts,updated_at,job_id')
+            values.extend(PRIORITY_SOURCE_KEYS)
         with self.db() as cursor:
             cursor.execute("SELECT * FROM backfill_jobs WHERE status IN ('pending','retryable_failed','running') AND lease_until < UNIX_TIMESTAMP() AND next_attempt_at <= UNIX_TIMESTAMP() AND attempts < 3" + extra +
-                ' ORDER BY attempts,updated_at,job_id LIMIT 1 FOR UPDATE SKIP LOCKED', values)
+                order + ' LIMIT 1 FOR UPDATE SKIP LOCKED', values)
             row = cursor.fetchone()
             if not row:
                 return None

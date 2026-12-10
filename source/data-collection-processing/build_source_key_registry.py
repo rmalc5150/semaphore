@@ -12,9 +12,8 @@ from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parent
 INVENTORY = ROOT.parent / "data-source-overview.txt"
-OUTPUT = ROOT / "config/key.registry.json"
+OUTPUT = ROOT.parent / "key.registry.json"
 CONTROLLER = "i-070bab0b09f794629"
-SHARED_PATH = "/srv/optima/key.registry.json"
 HEADER = re.compile(r"^(\d{3}|D\d{2}) (.+?) \[([^\]\n]+)\] *$", re.M)
 PROFILE = r"ME-\d{2}@\d+\.\d+\.\d+"
 DAY = r"\d{4}-\d{2}-\d{2}"
@@ -203,7 +202,7 @@ def build(inventory=INVENTORY):
     return {
         "schema_version": "1.0.0",
         "controller_instance_id": CONTROLLER,
-        "controller_shared_path": SHARED_PATH,
+        "controller_shared_path": str(OUTPUT),
         "source_count": len(sources),
         "provenance": {
             "source_inventory": inventory.name, "source_inventory_sha256": sha256(raw).hexdigest(),

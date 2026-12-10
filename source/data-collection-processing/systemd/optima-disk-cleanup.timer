@@ -1,0 +1,10 @@
+[Unit]
+Description=Run EC2 disk cleanup daily
+
+[Timer]
+OnCalendar=*-*-* 04:30:00 UTC
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

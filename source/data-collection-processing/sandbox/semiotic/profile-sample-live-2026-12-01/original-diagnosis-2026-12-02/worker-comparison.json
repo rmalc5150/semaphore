@@ -1,0 +1,71 @@
+{
+  "instance": "i-0bc32e0dd5683f801",
+  "cohort": 801,
+  "target_observations": 1080,
+  "before": {
+    "not_run": 103,
+    "processed_partial": 589,
+    "blocked": 33,
+    "intake_only": 76
+  },
+  "after": {
+    "not_run": 30,
+    "processed_partial": 643,
+    "intake_only": 104,
+    "blocked": 24
+  },
+  "recovered_count": 82,
+  "regressions": 0,
+  "sources_with_20_outputs": 32,
+  "checks": {
+    "evidence_references:pass": 771,
+    "mapped_source_ISIC:pass": 747,
+    "observation_identity:pass": 771,
+    "raw_sha256:pass": 771,
+    "sandbox_publication:pass": 771,
+    "typed_ISIC_provenance:pass": 747
+  },
+  "ilostat_native_table": {
+    "compression": "gzip",
+    "table": 1,
+    "row_count": 91692,
+    "columns": [
+      "ref_area",
+      "source",
+      "indicator",
+      "sex",
+      "classif1",
+      "time",
+      "obs_value",
+      "obs_status",
+      "best_source"
+    ]
+  },
+  "unresolved_reasons": {
+    "copernicus_era5_era5_land": {
+      "native_geospatial_feature_required": 20
+    },
+    "eurostat_comext_goods_trade": {
+      "unsupported_format": 1
+    },
+    "finlight": {
+      "full_original_identity_not_reviewed": 20
+    },
+    "international_federation_of_robotics_world_robotics": {
+      "full_original_identity_not_reviewed": 7
+    },
+    "market_source_167": {
+      "full_original_identity_not_reviewed": 1
+    },
+    "mlperf_results": {
+      "native_repository_blob_hash_mismatch": 2
+    },
+    "nist_robotics_documents": {
+      "full_original_identity_not_reviewed": 1,
+      "no_admissible_full_text": 1
+    },
+    "south_korea_fss_opendart": {
+      "missing_or_ambiguous_bound_original": 1
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "balance_at": "2026-12-02",
+  "campaign_end_exclusive": "2027-01-01",
+  "campaign_credit_limit": 45000,
+  "max_total_per_utc_day": 1600,
+  "live_priority_reserve": 150,
+  "content_credit_reserve": 0,
+  "content_provider_hosts": [],
+  "publisher_daily_cap": 1000,
+  "publisher_same_host_interval_seconds": 5,
+  "worker_secret_id": "dataSourceAPIkeys",
+  "dates_per_day": {"early": 63, "recent": 42},
+  "dates_per_invocation": {"early": 3, "recent": 2},
+  "requests_per_range_invocation": {"early": 70, "recent": 105},
+  "expected_live_identity": "4c4eae3c5cc353c83c299b3080b1c54dd90b8dbc541e1929abca34a2a8870b63",
+  "expected_archive_identities": {
+    "early": "daf629e2316dc9fbbb9f772a3621cf812871defb422d98de8fdebd3f6a307b34",
+    "recent": "d7e3965534e56c9bbe50cedf38dcdee247772f5cdc1cb4a9c45fa26ee677d42d"
+  }
+}

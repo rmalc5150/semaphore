@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "worker_median_per_article_s": 32.2255,
+    "worker_p95_per_article_s": 45.136,
+    "exact_ner": {
+      "name": "exact_ner",
+      "tp": 122,
+      "fp": 68,
+      "fn": 54,
+      "precision": 0.6421,
+      "recall": 0.6932,
+      "f1": 0.6667,
+      "by_language": {
+        "en": {
+          "name": "en",
+          "tp": 121,
+          "fp": 55,
+          "fn": 24,
+          "precision": 0.6875,
+          "recall": 0.8345,
+          "f1": 0.7539
+        },
+        "zh": {
+          "name": "zh",
+          "tp": 1,
+          "fp": 13,
+          "fn": 30,
+          "precision": 0.0714,
+          "recall": 0.0323,
+          "f1": 0.0444
+        }
+      }
+    },
+    "with_supplements": {
+      "name": "with_supplements",
+      "tp": 122,
+      "fp": 68,
+      "fn": 54,
+      "precision": 0.6421,
+      "recall": 0.6932,
+      "f1": 0.6667,
+      "by_language": {
+        "en": {
+          "name": "en",
+          "tp": 121,
+          "fp": 55,
+          "fn": 24,
+          "precision": 0.6875,
+          "recall": 0.8345,
+          "f1": 0.7539
+        },
+        "zh": {
+          "name": "zh",
+          "tp": 1,
+          "fp": 13,
+          "fn": 30,
+          "precision": 0.0714,
+          "recall": 0.0323,
+          "f1": 0.0444
+        }
+      }
+    },
+    "roles": {
+      "total": 25,
+      "labeled": 25,
+      "correct": 9,
+      "correct_and_found_by_ner": 6,
+      "accuracy_with_correct_mentions": 0.36,
+      "with_mention_detection": 0.24
+    },
+    "articles": 8
+  }
+}

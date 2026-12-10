@@ -1,0 +1,58 @@
+{
+  "availability_basis": "unknown",
+  "availability_evidence": [],
+  "available_at": null,
+  "company_ids": [],
+  "dataset": "specialist_inputs",
+  "document_type": "collected_record",
+  "entity_match_status": "unresolved",
+  "event_at": {
+    "precision": "day",
+    "source_timezone": null,
+    "value": "2020-12-01"
+  },
+  "ingested_at": "2026-10-27T09:22:47.295955Z",
+  "listing_ids": [],
+  "observation_id": "obs_5945068e90d95dfee87dfd28b0ffe0753fb13e646fecd37adb210ce0aaab9719",
+  "payload": {
+    "coverage_note": "All-company monthly filing index including corrections, date and receipt identifiers since 2016; original report downloads and financial-statement extraction are separate.",
+    "data": {
+      "corp_cls": "K",
+      "corp_code": "00961507",
+      "corp_name": "케일럼",
+      "flr_nm": "케일럼",
+      "rcept_dt": "20201201",
+      "rcept_no": "20201130001781",
+      "report_nm": "[기재정정]주요사항보고서(전환사채권발행결정)",
+      "rm": "정",
+      "stock_code": "258610"
+    },
+    "entity_link_status": "unreviewed",
+    "point_in_time_eligible": false,
+    "scope": {
+      "url": "https://opendart.fss.or.kr/api/list.json"
+    },
+    "source_date_precision": "day",
+    "source_evidence": [
+      {
+        "key": "source_documents/south_korea_fss_opendart/e313e2b0d779a4342a6dc4537c6679640fac5e77b4047575d5a3cb416d72f47f",
+        "retrieved_at": "2026-10-27T09:22:47.271890Z",
+        "sha256": "e313e2b0d779a4342a6dc4537c6679640fac5e77b4047575d5a3cb416d72f47f",
+        "source_url": "https://opendart.fss.or.kr/api/list.json?bgn_de=20201201&end_de=20201231&page_no=1&page_count=100&sort=date&sort_mth=asc"
+      }
+    ],
+    "source_id": "C098"
+  },
+  "payload_hash": "sha256:422d2c2ed58000f4c29af374d2faba544eeb48b25b4e5c83e0e76b98cf0a67a5",
+  "person_ids": [],
+  "product_ids": [],
+  "record_id": "rec_1df60b142220c6959a54ebddaecf0be17ca510c756ab4346c10a7e47ee91528e",
+  "run_id": "run_00783cbe-d43d-4c8f-a4d0-e8ddee18d3d4",
+  "schema_version": "1.0",
+  "source": "south_korea_fss_opendart",
+  "source_record_id": "20201130001781",
+  "source_record_id_basis": "provider",
+  "source_updated_at": null,
+  "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20201130001781",
+  "universe_version": "0.5.0"
+}

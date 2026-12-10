@@ -8,6 +8,7 @@ import argparse
 import csv
 import io
 import json
+import os
 import re
 import time
 import zipfile
@@ -24,6 +25,66 @@ from regulatory_collection import EvidenceClient, SourceIssue, require, stamp
 VERSION = 'specialist-inputs-1.2'
 PLAN = ROOT / 'config/specialist-inputs.json'
 OUT = ROOT / 'reports/specialist-expansion-2026-10-09'
+
+WINDOW_RETRY_SOURCES = {'datacite_dissertations_datasets_software_and_usage',
+    'zenodo_research_artifacts_and_usage', 'epo_ops_patent_legal_events',
+    'wto_timeseries_api', 'biorxiv_medrxiv_preprints'}
+TRANSIENT_HTTP = {500, 502, 503, 504}
+TRANSPORT_ERRORS = {'ReadTimeout', 'ConnectTimeout', 'Timeout', 'ConnectionError',
+    'ChunkedEncodingError', 'ProtocolError', 'ReadTimeoutError', 'ConnectTimeoutError'}
+
+
+def retry_time(instant):
+    return instant.isoformat(timespec='microseconds').replace('+00:00', 'Z')
+
+
+def specialist_retry(row, state, current):
+    """Assign non-global retries only for proven transient failures on reviewed lanes."""
+    source, reason = row['source'], row.get('reason') or ''
+    detail = row.get('retry_diagnostics', {})
+    if source == 'epo_ops_patent_legal_events' and reason == 'epo_access_challenge':
+        from epo_ops import defer_access_challenge
+        defer_access_challenge(row, state['source_retries'], current)
+        return
+    status = detail.get('last_http_status') or detail.get('http_status')
+    if re.fullmatch(r'source_http_[45][0-9]{2}', reason):
+        status = int(reason[-3:])
+    server_delay = detail.get('retry_after_seconds')
+    explicit_hold = (type(server_delay) is int and server_delay > 0 and status in {429, 503})
+    timeout = (reason == 'additional_request_failed'
+               and detail.get('stage') == 'http_request'
+               and detail.get('exception_type') in TRANSPORT_ERRORS)
+    if (source in WINDOW_RETRY_SOURCES and not explicit_hold and
+            (timeout or status in TRANSIENT_HTTP)):
+        prior = state['jobs'].get(row['job_id'], {})
+        streak = min(5, prior.get('transient_attempts', 0) + 1)
+        delay = min(120, 5 * 3 ** (streak - 1))
+        row.update(retry_scope='window', transient_attempts=streak,
+                   retry_after=retry_time(current + timedelta(minutes=delay)))
+        # A burst across distinct windows is different from one bad response.
+        # Keep a short source breaker for that case, without delaying stable sources.
+        recent = retry_time(current - timedelta(minutes=10))
+        others = sum(1 for key, saved in state['jobs'].items()
+                     if key != row['job_id'] and saved.get('source') == source
+                     and saved.get('retry_scope') == 'window'
+                     and saved.get('last_attempt', '') >= recent)
+        if others >= 2:
+            state['source_retries'][source] = retry_time(current + timedelta(minutes=15))
+        return
+    delay = max(86400, server_delay or 0) if explicit_hold else 86400
+    row['retry_after'] = retry_time(current + timedelta(seconds=delay))
+    if (explicit_hold or status in {401, 403, 429} or
+            reason.startswith(('source_retries_', 'retry_deferred', 'source_http_5'))
+            or reason in {'additional_request_failed', 'copernicus_request_failed'}):
+        state['source_retries'][source] = row['retry_after']
+
+
+def safe_retry_diagnostics(exc):
+    if not isinstance(exc, SourceIssue):
+        return {}
+    detail = exc.diagnostics or {}
+    return {k: detail[k] for k in ('last_http_status', 'http_status', 'retry_after_seconds',
+            'stage', 'exception_type', 'category', 'cloudflare_ray', 'provider_quota') if k in detail}
 
 
 class SpecialistClient(EvidenceClient):
@@ -494,10 +555,12 @@ def nih_refresh_required(store, spec, job):
              str(state.get('cursor', '')).isdigit() and int(state['cursor']) > 0))
     reasons={'nih_split_count_changed', 'nih_duplicate_page_refresh_required', 'nih_split_final_count_mismatch'} if job['adapter']=='nih' else {'source_changed_refresh_required'}
     if job['adapter']=='additional_biorxiv':reasons|={'additional_duplicate_provider_ids','biorxiv_cursor_identity_upgrade_required'}
+    if job['adapter']=='additional_portwatch':reasons|={'portwatch_duplicate_port_date','portwatch_committed_port_date_mismatch'}
+    if job['adapter']=='additional_cninfo':reasons|={'cninfo_repeated_filing_id','cninfo_cursor_identity_mismatch'}
     return result.get('status') == 'failed' and result.get('reason_code') in reasons
 
 
-def collect(job, store, settings, universe, taxonomy, page_budget):
+def collect(job, store, settings, universe, taxonomy, page_budget, *, window_stop=None):
     from source_pauses import is_paused
     if is_paused(job["source"]):
         return {"status": "paused_by_user", "source": job["source"]}
@@ -529,17 +592,53 @@ def collect(job, store, settings, universe, taxonomy, page_budget):
         + ('-caiso-market-evidence-v1' if job['adapter'] == 'caiso' else ''), universe, taxonomy)
     try:
         refresh = nih_refresh_required(store, spec, job)
-        run = CollectionRun.start(store, spec, universe, taxonomy, settings, resume=not refresh, refresh=refresh)
+        track_provider_ids = (job['adapter'] == 'additional_portwatch' or
+                              (job['mode'] == 'historical' and job['adapter'] == 'additional_cninfo'))
+        if (job['adapter'] == 'additional_dart' and job['mode'] == 'historical'
+                and os.environ.get('CONSTELLATION_OPENDART_PARALLEL_RESUME') == '1'):
+            verify_started = time.monotonic()
+            run = CollectionRun.start(store, spec, universe, taxonomy, settings, resume=not refresh,
+                                      refresh=refresh, resume_verify_workers=4)
+            print(json.dumps({'source': job['source'], 'stage': 'opendart_resume_verified',
+                              'records': run.state['record_count'], 'elapsed_seconds':
+                              round(time.monotonic() - verify_started, 2)}), flush=True)
+        else:
+            options = {'track_provider_ids': True} if track_provider_ids else {}
+            if job['adapter'] == 'additional_huggingface' and job['parameters'].get('category') == 'models':
+                options['resume_verify_workers'] = 4
+            run = CollectionRun.start(store, spec, universe, taxonomy, settings,
+                                      resume=not refresh, refresh=refresh, **options)
     except AlreadyComplete as exc:
         return {'status': 'complete', 'manifest': str(exc), 'already_complete': True}
     client = SpecialistClient(store, job['source'])
+    if track_provider_ids:
+        client.provider_order = run.provider_ids
+        client.provider_ids = set(run.provider_ids)
+    if window_stop is not None:
+        client.window_stop = window_stop
+        client.zenodo_requests = 0
+        client.zenodo_min_remaining = None
+
+    def request_metrics():
+        if window_stop is None:
+            return {}
+        return {'provider_requests': client.zenodo_requests,
+                'lowest_remaining': client.zenodo_min_remaining}
+
     if job['adapter']=='additional_dart' and job['mode']=='historical':
         client.dart_batch_size=8
     try:
         pages = 0
         while not run.exhausted and pages < page_budget:
+            if window_stop is not None and window_stop.is_set():
+                raise SourceIssue('zenodo_canary_yield')
             # NIH >=1 sec; others use a conservative one-second floor too.
             time.sleep(1)
+            if (job['adapter'] == 'additional_dart' and job['mode'] == 'historical'
+                    and os.environ.get('CONSTELLATION_OPENDART_PARALLEL_RESUME') == '1'):
+                # Commit the first original separately. A slow download must not
+                # make a bounded slice discard seven more requests' worth of work.
+                client.dart_batch_size = 1 if pages == 0 else 8
             client.evidence.clear()
             rows, cursor = fetch_page(client, job, run.cursor)
             if getattr(client,'empty_scope_evidence',None):
@@ -549,6 +648,9 @@ def collect(job, store, settings, universe, taxonomy, page_budget):
                 require(run.state['record_count']+len(rows)==expected,'additional_total_count_mismatch')
             run.commit_page((normalized(r, run, r.get('filing_evidence',list(client.evidence))) for r in rows),
                             next_cursor=cursor, exhausted=cursor is None)
+            if track_provider_ids:
+                client.provider_order.extend(r['id'] for r in rows)
+                client.provider_ids.update(r['id'] for r in rows)
             if job['adapter']=='additional_epo':
                 from epo_ops import after_commit
                 after_commit(client,job)
@@ -556,17 +658,22 @@ def collect(job, store, settings, universe, taxonomy, page_budget):
             if job['adapter']=='additional_copernicus' and cursor is not None:break
         status = 'complete' if run.exhausted else 'partial'
         manifest = run.finish(status, None if run.exhausted else 'page_budget', expected_records=run.state['record_count'] if run.exhausted else None)
-        return {'status': status, 'manifest': manifest, 'records': run.state['record_count'], 'pages': pages, 'reason': None if run.exhausted else 'page_budget'}
+        return {'status': status, 'manifest': manifest, 'records': run.state['record_count'], 'pages': pages, 'reason': None if run.exhausted else 'page_budget', **request_metrics()}
     except (Exception, KeyboardInterrupt) as exc:
         status = 'partial' if isinstance(exc, KeyboardInterrupt) or (job['adapter'] == 'ted' and isinstance(exc, SourceIssue) and exc.code == 'ted_daily_xml_pending') or (job['adapter']=='additional_copernicus' and isinstance(exc,SourceIssue) and exc.code=='copernicus_queue_wait') or (job['adapter']=='additional_nhsbsa' and isinstance(exc,SourceIssue) and exc.code=='nhsbsa_release_not_yet_published') or (job['adapter']=='additional_census' and isinstance(exc,SourceIssue) and exc.code=='census_period_not_yet_published') else 'failed'
         code = exc.code if isinstance(exc, SourceIssue) else 'interrupted' if isinstance(exc, KeyboardInterrupt) else 'collection_error'
+        if code == 'zenodo_canary_yield':
+            status = 'partial'
         if job['adapter']=='additional_biorxiv' and code=='decodo_web_data_daily_budget':status='partial'
         if isinstance(exc,SourceIssue) and code in {'pdf_proxy_daily_budget','pdf_proxy_url_cooldown','pdf_proxy_client_budget'}:status='partial'
         if isinstance(exc, SourceIssue) and exc.diagnostics:
             write_json(store, run.state['manifest_prefix'] + '/failure.json',
                        {'reason': code, 'diagnostics': exc.diagnostics, 'evidence': client.evidence})
+        retry_diagnostics = safe_retry_diagnostics(exc)
         return {'status': status, 'manifest': run.finish(status, code),
-                'reason': str(exc)[:200], 'error_type': type(exc).__name__, 'records':run.state['record_count']}
+                'reason': str(exc)[:200], 'error_type': type(exc).__name__, 'records':run.state['record_count'],
+                **({'retry_diagnostics': retry_diagnostics} if retry_diagnostics else {}),
+                **({'pages': pages} if window_stop is not None else {}), **request_metrics()}
 
 
 def main():
@@ -611,6 +718,24 @@ def main():
     if worker_scope:
         state['jobs']={k:v for k,v in state.get('jobs',{}).items() if (v.get('job') or {}).get('source',v.get('source')) in args.source and (v.get('job') or {}).get('mode')==args.mode}
     state.setdefault('source_retries', {})
+    repair_plan = None
+    if args.mode == 'historical' and args.source in (['edinet_filings'], ['epo_ops_patent_legal_events']) and worker_scope:
+        from specialist_recovery_trials import EPO, load as load_recovery_trial, probe_epo
+        repair_plan = load_recovery_trial(args.source[0], args.mode, worker_scope)
+        if args.source == [EPO] and repair_plan:
+            deferred = None
+            try:
+                deferred = probe_epo(store, repair_plan, state['source_retries'],
+                                     os.environ.get('CONSTELLATION_OPERATION_RECEIPT_PREFIX', ''))
+            except Exception as exc:
+                print(json.dumps({'stage': 'epo_legal_trial_diagnostic_error',
+                                  'error_type': type(exc).__name__}), flush=True)
+            if deferred:
+                from collection_storage import Stored
+                state['source_retries'][EPO] = deferred
+                state['updated_at'] = now()
+                token = write_json(store, state_key, state, stored.token if stored else None)
+                stored = Stored(b'', token)
     if args.mode == 'daily':
         cutoff = (today - timedelta(days=14)).isoformat()
         # Immutable manifests/execution receipts retain the audit history;
@@ -670,6 +795,50 @@ def main():
     # Stable fairness: one attempt per source before a second. Old failures do
     # not starve unattempted providers, and committed pages always resume.
     candidates.sort(key=lambda r: (r[0], r[2]['start'], r[2]['source'], r[1]))
+    if args.mode == 'historical' and args.source == ['imf_portwatch_shipping_activity']:
+        # Take one already failed, eligible day before opening more dates.
+        repair = next((i for i, r in enumerate(candidates) if state['jobs'].get(r[1], {}).get('reason')
+                       in {'source_changed_refresh_required','portwatch_duplicate_port_date',
+                           'portwatch_committed_port_date_mismatch'}), None)
+        if repair is not None:
+            candidates.insert(0, candidates.pop(repair))
+    if args.mode == 'historical' and args.source and len(args.source) == 1 and args.source[0] in WINDOW_RETRY_SOURCES:
+        # In an isolated lane, reserve one slot for an eligible retry so new
+        # historical windows cannot keep a failed scope waiting indefinitely.
+        retry = next((i for i, row in enumerate(candidates)
+                      if state['jobs'].get(row[1], {}).get('retry_scope') == 'window'), None)
+        if retry is not None:
+            candidates.insert(0, candidates.pop(retry))
+    if args.mode == 'historical' and args.source == ['edinet_filings']:
+        if worker_scope and os.environ.get('CONSTELLATION_ROLE') == 'worker':
+            # Spend more of each historical lease on committed filings, with
+            # the same one-writer lease and cross-host HTTP pacing.
+            args.pages = max(args.pages, 12)
+            print(json.dumps({'stage': 'edinet_historical_budget', 'pages_per_window': args.pages,
+                              'max_windows': args.max_jobs}), flush=True)
+        # Each page is one filing. Prefer resuming dates with durable filings
+        # over opening another date. Failed windows still get their own retry.
+        def edinet_candidate(row):
+            prior = state['jobs'].get(row[1], {})
+            count = (prior.get('records') or 0) if prior.get('status') == 'partial' else 0
+            return (-count, row[2]['start'], row[0], row[1])
+        candidates.sort(key=edinet_candidate)
+        if repair_plan:
+            from specialist_recovery_trials import edinet_first
+            candidates = edinet_first(candidates, state, repair_plan)
+        # Convert one already-exhausted legacy inventory per slice. Its saved
+        # cursor is verified before any skip and does not replay the listing.
+        conversion = next((i for i, row in enumerate(candidates)
+                           if state['jobs'].get(row[1], {}).get('reason') == 'edinet_missing_originals'), None)
+        if conversion is not None:
+            candidates.insert(0, candidates.pop(conversion))
+        # Give one eligible pre-fix format failure a turn. Recheck only at the
+        # pinned cursor and skip only if the new response proves a format gap.
+        if args.max_jobs > 1 or conversion is None:
+            invalid = next((i for i, row in enumerate(candidates)
+                            if state['jobs'].get(row[1], {}).get('reason') == 'edinet_document_format_invalid'), None)
+            if invalid is not None:
+                candidates.insert(int(conversion is not None), candidates.pop(invalid))
     if args.mode == 'historical' and args.source == ['south_korea_fss_opendart'] and args.max_jobs>0:
         # The page budget is spent on one filing plus its original at a time,
         # so round-robin over months left almost every window partially open.
@@ -723,26 +892,49 @@ def main():
             ordered.append(row); used.add(row[2]['source'])
     selected = {r[1] for r in ordered}
     ordered += [r for r in candidates if r[1] not in selected]
-    outcomes = []
-    for _, identity, job in ordered[:args.max_jobs]:
-        if state['source_retries'].get(job['source'], '') > now():
-            continue
+    from specialist_window_parallel import SOURCE as CANARY_SOURCE, execute as parallel_windows, phase_for
+    phase = phase_for(args.mode, args.source, worker_scope) if args.source == [CANARY_SOURCE] else None
+    phase_started = now() if phase else None
+
+    def eligible(candidate):
+        return state['source_retries'].get(candidate[2]['source'], '') <= now()
+
+    def capture(candidate, stop=None):
+        _, identity, job = candidate
         # Emit scope identity before capture: an OOM kill cannot write a failure
         # receipt, and the preceding successful source is not the failed one.
         print(json.dumps({'stage': 'capture_started', 'source': job['source'],
                           'job_id': identity, 'start': job['start'], 'end_exclusive': job['end']}), flush=True)
         try:
-            result = collect(job, store, settings, universe, taxonomy, args.pages)
+            options = {'window_stop': stop} if stop is not None else {}
+            return collect(job, store, settings, universe, taxonomy, args.pages, **options)
         except Conflict:
             # A fenced checkpoint failure belongs to this exact provider scope.
-            result = {'status': 'failed', 'reason': 'collection_checkpoint_conflict'}
+            if stop is not None:
+                stop.set()
+            return {'status': 'failed', 'reason': 'collection_checkpoint_conflict'}
+
+    selected = ordered[:args.max_jobs]
+    if phase:
+        print(json.dumps({'stage': 'zenodo_window_canary', 'started_at': phase_started, **phase}), flush=True)
+        runs = parallel_windows(selected, phase, capture, eligible)
+    else:
+        runs = ((candidate, capture(candidate), 1) for candidate in selected if eligible(candidate))
+    outcomes = []
+    for (_, identity, job), result, width in runs:
         row = {**result, 'job_id': identity, 'source': job['source'], 'source_id': job['source_id'],
                'start': job['start'], 'end_exclusive': job['end'], 'last_attempt': now(), 'job': job}
+        if phase:
+            row['trial'] = {'phase': phase['phase'], 'width': width}
         if result['status'] == 'failed':
-            row['retry_after'] = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat().replace('+00:00', 'Z')
-            reason = result.get('reason', '')
-            if reason.startswith(('source_retries_', 'retry_deferred', 'source_http_5')) or reason in {'source_http_401', 'source_http_403', 'source_http_429','additional_request_failed','copernicus_request_failed'}:
-                state['source_retries'][job['source']] = row['retry_after']
+            specialist_retry(row, state, datetime.now(timezone.utc))
+            reason = result.get('reason') or ''
+            if job['adapter'] == 'additional_portwatch':
+                from public_statistics_apis import PORTWATCH_ROUTE_ERRORS
+                if reason in PORTWATCH_ROUTE_ERRORS:
+                    # Date rotation cannot fix an unavailable or private layer.
+                    row['retry_after'] = (datetime.now(timezone.utc) + timedelta(hours=6)).isoformat().replace('+00:00', 'Z')
+                    state['source_retries'][job['source']] = row['retry_after']
             if reason in {'sam_daily_request_budget', 'sam_hourly_request_budget'}:
                 current = datetime.now(timezone.utc)
                 retry = ((current + timedelta(days=1)).replace(hour=0, minute=5, second=0, microsecond=0)
@@ -794,6 +986,8 @@ def main():
               'accepted_unavailable_jobs': sum(r.get('status') == 'accepted_unavailable' for r in state['jobs'].values()),
               'failed_jobs': sum(r.get('status') == 'failed' for r in state['jobs'].values()),
               'remaining_jobs': sum(state['jobs'].get(digest({'job': j, 'universe_hash': universe_hash, 'version': VERSION}), {}).get('status') not in {'complete', 'accepted_unavailable'} for j in all_jobs)}
+    if phase:
+        report['trial'] = {'started_at': phase_started, **phase}
     (OUT / ((args.lane + '-' if args.lane != 'default' else '') + args.mode + '-latest.json')).write_text(json.dumps(report, indent=2) + '\n')
     report_key=os.environ.get('CONSTELLATION_OPERATION_RECEIPT_PREFIX','operations/specialists')+'/executions/'+digest(report)+'.json'
     write_json(store, report_key, report)

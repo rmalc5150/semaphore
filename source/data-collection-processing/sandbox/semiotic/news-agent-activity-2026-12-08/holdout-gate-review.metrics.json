@@ -1,0 +1,25 @@
+{
+  "articles": 20,
+  "full_scope": {
+    "paragraphs": 439,
+    "admitted": 282,
+    "paragraphs_with_gate_errors": 0,
+    "paragraphs_with_all_gate_decisions_missing": 0
+  },
+  "statuses_by_paragraph": {
+    "substantive_action": 282,
+    "outcome_without_economic_operation": 132,
+    "background_or_boilerplate": 23,
+    "specific_plan": 2
+  },
+  "windows": {
+    "completed": 46
+  },
+  "review_sample": {
+    "paragraphs": 40,
+    "tp": 12,
+    "fn": 2,
+    "fp": 11,
+    "tn": 15
+  }
+}

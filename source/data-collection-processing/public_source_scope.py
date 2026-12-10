@@ -20,7 +20,8 @@ CAPES_PACKAGES = {
 EIA_860 = re.compile(r'/electricity/data/eia860/(?:archive/)?xls/eia860(20\d{2})\.zip')
 HKEX_QUOTATION = re.compile(r'/eng/stat/smstat/dayquot(?:_12m)?/d(\d{6})e\.htm')
 HKEX_QUOTATION_INDEX = '/eng/stat/smstat/dayquot/qtn.asp'
-STRICT_NATIVE_ROUTES = {'eia_generator_index', 'brazil_capes_theses_and_dissertations', 'hkex_prices'}
+STRICT_NATIVE_ROUTES = {'eia_generator_index', 'brazil_capes_theses_and_dissertations', 'hkex_prices',
+                        'france_assurance_maladie_open_medic'}
 
 REVIEWED=REGIONAL_KEYS|TRADE_MINING_SOURCES|STRICT_NATIVE_ROUTES|{'ucdp_organized_violence','sia_wsts_public_semiconductor_sales','international_federation_of_robotics_world_robotics','iea_pvps_solar_deployment_reports','germany_g_ba_drug_benefit_assessments','france_has_medicine_assessment_opinions','canada_cda_amc_cadth_reimbursement_reviews','france_assurance_maladie_open_medic','semi_worldwide_equipment_billings'}
 
@@ -37,6 +38,20 @@ def capes_download(path):
 
 def verify_expected_asset(source, url, file, first):
  path = urlsplit(url).path.lower()
+ if source == 'france_assurance_maladie_open_medic':
+  from open_medic_download import complete_archive_year
+  if year := complete_archive_year(url):
+   try:
+    with ZipFile(file) as archive:
+     members=archive.namelist()
+     if len(members)==1 and members[0].upper()==f'OPEN_MEDIC_{year}.CSV':
+      with archive.open(members[0]) as data:
+       header=set(data.readline(8192).strip().lstrip(b'\xef\xbb\xbf').upper().split(b';'))
+      if {b'ATC5',b'CIP13',b'BOITES',b'REM',b'BSE'}<=header:
+       return {'dataset':'open_medic_complete','reference_year':int(year),'native_member':members[0]}
+   except (BadZipFile,KeyError,OSError):
+    pass
+   raise ValueError('openmedic_complete_zip_member_or_header_mismatch')
  if source == 'hkex_prices' and (match := HKEX_QUOTATION.fullmatch(path)):
   with open(file, 'rb') as report:
    header = report.read(128 * 1024)
@@ -99,7 +114,10 @@ def in_scope(url,source,discovery=False):
   or(discovery and (p=='/api/1/datasets/evaluation-des-medicaments/'or re.fullmatch(r'/jcms/[cp]_\d+/?',p)or re.fullmatch(r'/jcms/[^/]+/fr/(?:avis-et-decisions-sur-les-medicaments|open-data|.+-avis-ct.+)',p))))
  if key=='canada_cda_amc_cadth_reimbursement_reviews':return bool((p.startswith('/sites/default/files/')and p.endswith('.pdf')and any(k in p for k in ('/drr/','/cdr/','/sr','reimbursement','recommendation')))
   or(discovery and any(k in p for k in ('reimbursement-review','/projects/'))))
- if key=='france_assurance_maladie_open_medic':return bool((u.hostname=='open-data-assurance-maladie.ameli.fr'and p.startswith('/medicaments/'))or(p.startswith('/api/1/datasets/open-medic-')))
+ if key=='france_assurance_maladie_open_medic':
+  from open_medic_download import complete_archive_year
+  return bool(complete_archive_year(url) or (discovery and u.hostname in ('data.gouv.fr','www.data.gouv.fr')
+              and p.rstrip('/')=='/api/1/datasets/open-medic-base-complete-sur-les-depenses-de-medicaments-interregimes'))
  if key=='sia_wsts_public_semiconductor_sales':return bool((p.startswith('/esracms/extension/media/')and p.endswith(('.pdf','.xls','.xlsx','.csv'))and any(k in p for k in ('monthly','billings','data','histor')))
   or(discovery and p=='/67/historical-billings-report'))
  if key=='international_federation_of_robotics_world_robotics':return bool(((p.startswith('/downloads/')or p.startswith('/img/worldrobotics/'))and p.endswith('.pdf'))or(discovery and(p.startswith('/ifr-press-releases/')or p.startswith('/worldrobotics'))))
@@ -112,6 +130,6 @@ def canonical_link(href,url,source):
   u=urlsplit(url);return u.scheme+'://'+u.netloc+'/'+href
  target=urljoin(url,href)
  if source['source']=='france_assurance_maladie_open_medic':
-  from open_medic_download import stable_public_url
-  target=stable_public_url(target)
+  from open_medic_download import canonical_complete_link
+  target=canonical_complete_link(target)
  return target

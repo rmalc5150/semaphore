@@ -1,0 +1,8 @@
+{
+  "id": "agent-2-exact-llm",
+  "agent_mode": "llm",
+  "min_english": 0.52,
+  "require_dependency_if_available": false,
+  "allow_llm_only_subject": true,
+  "min_nonneutral_weight": 0
+}

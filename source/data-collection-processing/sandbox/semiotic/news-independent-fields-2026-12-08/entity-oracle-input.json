@@ -1,0 +1,159 @@
+{
+  "c6cc9974": {
+    "roles": [
+      {
+        "p": "P1-S1",
+        "text": "Sanofi",
+        "type": "organization"
+      },
+      {
+        "p": "P1-S1",
+        "text": "François-Xavier Roger",
+        "type": "person"
+      },
+      {
+        "p": "P10-S1",
+        "text": "Dupixent",
+        "type": "product"
+      },
+      {
+        "p": "P11-S1",
+        "text": "Regeneron",
+        "type": "organization"
+      }
+    ]
+  },
+  "4878a67b": {
+    "roles": [
+      {
+        "p": "P2-S1",
+        "text": "国务院",
+        "type": "organization"
+      },
+      {
+        "p": "P2-S1",
+        "text": "中共中央办公厅",
+        "type": "organization"
+      },
+      {
+        "p": "P2-S1",
+        "text": "国务院办公厅",
+        "type": "organization"
+      }
+    ]
+  },
+  "e72fe419": {
+    "roles": [
+      {
+        "p": "P1-S1",
+        "text": "中国",
+        "type": "place"
+      },
+      {
+        "p": "P1-S1",
+        "text": "瑞士",
+        "type": "place"
+      },
+      {
+        "p": "P2-S1",
+        "text": "习近平",
+        "type": "person"
+      }
+    ]
+  },
+  "eade2dff": {
+    "roles": [
+      {
+        "p": "P1-S1",
+        "text": "Eli Lilly",
+        "type": "organization"
+      },
+      {
+        "p": "P1-S1",
+        "text": "mevidalen",
+        "type": "product"
+      },
+      {
+        "p": "P3-S1",
+        "text": "Fierce Biotech",
+        "type": "organization"
+      }
+    ]
+  },
+  "ba3ad3b9": {
+    "roles": [
+      {
+        "p": "P2-S1",
+        "text": "Enveric Biosciences",
+        "type": "organization"
+      },
+      {
+        "p": "P2-S2",
+        "text": "Joseph Tucker",
+        "type": "person"
+      },
+      {
+        "p": "P3-S1",
+        "text": "Neena Bitritto-Garg",
+        "type": "person"
+      }
+    ]
+  },
+  "2c93b3c0": {
+    "roles": [
+      {
+        "p": "P1-S1",
+        "text": "Molecular Partners",
+        "type": "organization"
+      },
+      {
+        "p": "P4-S1",
+        "text": "MP0712",
+        "type": "product"
+      },
+      {
+        "p": "P4-S1",
+        "text": "Novartis",
+        "type": "organization"
+      }
+    ]
+  },
+  "ab95aa64": {
+    "roles": [
+      {
+        "p": "P1-S1",
+        "text": "Bristol Myers Squibb",
+        "type": "organization"
+      },
+      {
+        "p": "P1-S1",
+        "text": "Prothena",
+        "type": "organization"
+      },
+      {
+        "p": "P5-S1",
+        "text": "FDA",
+        "type": "organization"
+      }
+    ]
+  },
+  "3c8ec6ca": {
+    "roles": [
+      {
+        "p": "P1-S1",
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "p": "P2-S1",
+        "text": "AZD9750",
+        "type": "product"
+      },
+      {
+        "p": "P3-S1",
+        "text": "Pfizer",
+        "type": "organization"
+      }
+    ]
+  }
+}

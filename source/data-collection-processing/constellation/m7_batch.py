@@ -322,6 +322,11 @@ def tick_historical(state, settings, now, ec2, lifecycle):
                      wake_reason='historical_work_threshold' if phase == 'starting' else 'existing_or_external_start')
         save(state)
     deadline = state['started_at'] + settings['session_hours'] * 3600
+    # A planned resize reboots the instance but is still part of the same
+    # historical session. Scope the old cutoff to the exact replacement boot.
+    cap = state.get('resize_session_cap', {})
+    if cap.get('launch_at') == launched and isinstance(cap.get('deadline'), (int, float)):
+        deadline = min(deadline, cap['deadline'])
     resumed = state.get('last_checked_at', 0) >= state['started_at']
     work = None
     requests = runnable_requests(state, historical_only=True)

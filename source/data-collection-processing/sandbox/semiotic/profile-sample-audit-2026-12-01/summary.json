@@ -1,0 +1,28 @@
+{
+  "seed": "optima-metadata-sampling-2026-12-01",
+  "profile_count": 27,
+  "target_source_slots": 54,
+  "target_observations": 1080,
+  "assigned_source_slots": 53,
+  "data_source_keys": 53,
+  "selected_local_observations": 55,
+  "per_source_target": 20,
+  "retained_snapshot_is_not_live_population": true,
+  "athena_coverage_snapshot_as_of": "2026-11-24T23:10:11+00:00",
+  "status_counts": {
+    "not_run": 46,
+    "processed_partial": 8,
+    "blocked": 1
+  },
+  "checks": {
+    "evidence_references:pass": 9,
+    "mapped_source_ISIC:pass": 8,
+    "observation_identity:pass": 9,
+    "raw_sha256:pass": 9,
+    "sandbox_publication:pass": 9,
+    "typed_ISIC_provenance:fail": 8
+  },
+  "completed_sources": 0,
+  "sources_with_any_processed": 8,
+  "inventory_sha256": "389def5b681784dec6727d3b4b599c738b5ed0f22bc645ba1725cdb07e10ae51"
+}

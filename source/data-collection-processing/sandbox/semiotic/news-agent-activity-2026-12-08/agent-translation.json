@@ -1,0 +1,15 @@
+{
+  "id": "agent-translation",
+  "agent_mode": "llm",
+  "min_english": 0.66,
+  "require_dependency_if_available": true,
+  "allow_llm_only_subject": true,
+  "dependency_backfill": true,
+  "min_nonneutral_weight": 0.29,
+  "use_targeted_tone": true,
+  "thesis_numbers_must_match": true,
+  "thesis_require_attribution_on_quotes": true,
+  "dedupe_explicit_acronyms": true,
+  "thesis_preserve_reported_uncertainty": true,
+  "translate_theses": true
+}

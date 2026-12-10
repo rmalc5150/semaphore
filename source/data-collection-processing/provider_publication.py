@@ -74,7 +74,7 @@ def values_at(node, path):
         yield from values_at(node[field], remaining)
 
 
-def evidence(values, as_of, scope, not_before):
+def evidence(values, as_of, scope, not_before, *, latest=False):
     dated = []
     for basis, value in values:
         if basis.endswith('.ENFORCEMENTREPORTDT') and isinstance(value, str):
@@ -92,7 +92,7 @@ def evidence(values, as_of, scope, not_before):
             dated.append((*parsed, basis))
     if not dated:
         return None
-    value, precision, basis = min(dated)
+    value, precision, basis = (max if latest else min)(dated)
     return {'value': value, 'precision': precision, 'basis': basis, 'scope': scope}
 
 
@@ -119,7 +119,7 @@ class PublicationMeta(HTMLParser):
             self.head = False
 
 
-def from_bytes(source, body, content_format, *, as_of=None, not_before=None):
+def from_bytes(source, body, content_format, *, as_of=None, not_before=None, latest=False):
     """Return a publication claim backed by the original bytes when available."""
     as_of = as_of or datetime.now(timezone.utc).date()
     if content_format == 'html':
@@ -134,7 +134,7 @@ def from_bytes(source, body, content_format, *, as_of=None, not_before=None):
                         release = datetime.strptime(days[0], '%m/%d/%Y').date().isoformat()
                     except ValueError:
                         return None
-                    return evidence([('A3 article calendar', release)], as_of, 'document', not_before)
+                    return evidence([('A3 article calendar', release)], as_of, 'document', not_before, latest=latest)
         fields = HTML_FIELDS | (REGIONAL_HTML_FIELDS if source in REGIONAL_SOURCES else set())
         parser = PublicationMeta(fields)
         try:
@@ -143,7 +143,7 @@ def from_bytes(source, body, content_format, *, as_of=None, not_before=None):
         except ValueError:
             return None
         dates = {parsed[0] for _, value in parser.values if (parsed := publication_date(value, as_of))}
-        return evidence(parser.values, as_of, 'document', not_before) if len(dates) == 1 else None
+        return evidence(parser.values, as_of, 'document', not_before, latest=latest) if len(dates) == 1 else None
 
     fields = JSON_FIELDS.get(source)
     if content_format != 'json' or (not fields and source != 'google_patents_bigquery') or len(body) > MAX_BYTES:
@@ -161,7 +161,7 @@ def from_bytes(source, body, content_format, *, as_of=None, not_before=None):
             return None
     else:
         values = ((field, value) for field in fields for value in values_at(document, field.split('.')))
-    return evidence(values, as_of, 'record_in_file', not_before)
+    return evidence(values, as_of, 'record_in_file', not_before, latest=latest)
 
 
 def from_path(source, path, content_format):

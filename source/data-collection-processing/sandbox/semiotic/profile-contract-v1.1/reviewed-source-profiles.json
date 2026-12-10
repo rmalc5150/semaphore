@@ -1,0 +1,87 @@
+{
+  "international_federation_of_robotics_world_robotics": {
+    "catalog_id": "084",
+    "profile_id": "ME-02@1.1.0",
+    "original_attested": true,
+    "artifact_sha256": "69ddedf34318f4d3b80e26d7727d948822b14e265382ffa84d2598b351e8eb15",
+    "nlp_max_passages": 1,
+    "nlp_review_focus": "Menschenähnliche Roboter gelten als die nächste",
+    "reviewed_graph": {
+      "artifact_sha256": "69ddedf34318f4d3b80e26d7727d948822b14e265382ffa84d2598b351e8eb15",
+      "annotations": [
+        {
+          "quote": "Menschenähnliche Roboter gelten als die nächste \ngroße Innovation in der Robotik",
+          "predicate": "describes_industry_expectation",
+          "literal_value": "große Innovation in der Robotik"
+        },
+        {
+          "quote": "Humanoide Roboter: „Vision und Realität“ – neues IFR-\nPositionspapier \nFrankfurt am Main, 14. August 2025",
+          "predicate": "announces_position_paper",
+          "literal_value": "Positionspapier",
+          "event": {
+            "event_type": "document.release",
+            "canonical_key": [
+              "IFR",
+              "Humanoide Roboter: Vision und Realität"
+            ],
+            "identity_anchors": [
+              "Humanoide Roboter:",
+              "Positionspapier",
+              "14. August 2025"
+            ],
+            "effective_at": "2025-08-14"
+          }
+        }
+      ]
+    }
+  },
+  "china_miit_electronics_and_battery_statistics": {
+    "catalog_id": "094",
+    "profile_id": "ME-09@1.1.0",
+    "original_attested": true,
+    "allow_body_text": true,
+    "artifact_sha256": "2562c45c918c98fcad8aa4192637b68b3cf963c2155a7e2c7734b9d4e5806aaf",
+    "nlp_max_passages": 1,
+    "nlp_review_focus": "规模以上电子信息制造业增加值同比增长15.7%，增速较去年同期高4.9个百分点。",
+    "reviewed_graph": {
+      "artifact_sha256": "2562c45c918c98fcad8aa4192637b68b3cf963c2155a7e2c7734b9d4e5806aaf",
+      "annotations": [
+        {
+          "quote": "规模以上电子信息制造业增加值同比增长15.7%，增速较去年同期高4.9个百分点。",
+          "predicate": "reports_year_over_year_value_added_growth",
+          "literal_value": "同比增长15.7%"
+        }
+      ]
+    }
+  },
+  "fred_alfred_series_and_vintages": {
+    "catalog_id": "066",
+    "profile_id": "ME-12@1.1.0",
+    "artifact_sha256": "b837658a2a8731bc2d027e5b2a790c69561b2cc6f1cccfe89a35c9d846823baf",
+    "measurement_fields": [
+      {
+        "metric_key": "DTWEXBGS",
+        "value_pointer": "/observations/0/value",
+        "period_start_pointer": "/observations/0/date",
+        "period_end_pointer": "/observations/0/date"
+      }
+    ]
+  },
+  "iea_pvps_solar_deployment_reports": {
+    "catalog_id": "085",
+    "profile_id": "ME-08@1.1.0",
+    "original_attested": true,
+    "artifact_sha256": "c464fb7d762c8779aca455b10de0659668e74805dd77a68acc2b991242448b21",
+    "nlp_max_passages": 2,
+    "nlp_review_focus": "the market to at least 75 GW",
+    "pdf_tables": {
+      "pages": [
+        15
+      ],
+      "ranked_capacity": {
+        "title": "TABLE 2: ANNUAL AND CUMULATIVE INSTALLED PV POWER 2016"
+      }
+    },
+    "table_methodology_quote": "PVPS countries ’ data are issued by \nnational experts."
+  }
+}

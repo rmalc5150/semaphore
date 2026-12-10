@@ -97,6 +97,31 @@ class HealthRepairTests(unittest.TestCase):
         evidence.verify_batch(batch, '"one"')
         s3.get_object.assert_not_called()
 
+    def test_news_recovery_requires_queue_and_current_completed_scope(self):
+        key = 'operations/news/publication-queue/test.json'
+        manifest_key = 'manifests/collection_runs/source=finlight/dataset=news_articles/run_test/final.json'
+        start, end = '2026-11-27', '2026-11-28'
+        task = {'source': 'finlight', 'dataset': 'news_articles', 'mode': 'daily',
+                'window': {'start': start+'T00:00:00Z', 'end': end+'T00:00:00Z'}}
+        evidence = StoredEvidence(Mock(), 'bucket', 'data')
+        rows = {
+            key: {'window_id': 'test', 'provider': 'finlight', 'mode': 'daily', 'start': start,
+                  'end_exclusive': end, 'manifests': [manifest_key]},
+            manifest_key: {'status': 'complete', 'exhausted': True, 'record_count': 1,
+                           'task_id': 'task_test', 'task': task, 'finished_at': end+'T00:00:00Z'},
+            'checkpoints/task_test/head.json': {'terminal_manifest': manifest_key, 'record_count': 1,
+                                               'exhausted': True, 'pages': [{'batches': [{'records': 1}]}]},
+        }
+        outcome = {'status': 'complete', 'queue_key': key, 'manifests': [manifest_key]}
+        with patch.object(evidence, 'read', side_effect=lambda k: (rows.get(k), None, None)), \
+             patch.object(evidence, 'checkpoint_commits', return_value=([('page', end+'T00:00:00Z')], False)), \
+             patch.object(evidence, 'verify_batches') as verify:
+            self.assertEqual(evidence.confirmed(outcome), [(manifest_key, end+'T00:00:00Z')])
+            verify.assert_called_once_with([{'records': 1}])
+            self.assertFalse(evidence.confirmed({**outcome, 'manifests': ['different']}))
+            rows['checkpoints/task_test/head.json']['terminal_manifest'] = 'superseded'
+            self.assertFalse(evidence.confirmed(outcome))
+
     def test_grouped_batch_listing_reuses_matching_etags_and_downloads_changed_objects(self):
         raw = b'{}\n'
         sha = hashlib.sha256(raw).hexdigest()
@@ -289,6 +314,34 @@ class HealthRepairTests(unittest.TestCase):
             policy = {'progress_keys': ['old-epoch'], 'progress_end_exclusive': {'old-epoch': '2026-09-24'}}
             self.assertFalse(self.inspect({}, [], policy)['progress']['pending'])
             self.assertTrue(self.inspect({}, [], {'progress_keys': ['old-epoch']})['progress']['pending'])
+
+    def test_news_reconciliation_uses_current_cycle_and_durable_completion(self):
+        prefix = 'operations/news/automation/test/finlight/'
+        daily, reconcile = prefix+'daily.json', prefix+'reconcile.json'
+        q = 'operations/news/publication-queue/window.json'
+        today, yesterday = '2026-09-27', '2026-09-26'
+        last = {'status': 'complete', 'queue_key': q, 'manifests': ['old-original']}
+        doc = {'attempted_date': yesterday, 'last_result': last}
+        docs = {daily: {**doc, 'next_date': today},
+                reconcile: {**doc, 'next_date': '2026-09-23', 'last_cycle': today, 'pending': []},
+                q: {'provider': 'finlight', 'start': yesterday, 'end_exclusive': today,
+                    'mode': 'daily', 'manifests': ['reconciled']}}
+        with patch.object(Evidence, 'read', side_effect=lambda key: (docs.get(key), None, today+'T00:00:00Z')), \
+             patch.object(Evidence, 'confirmed_news_window', create=True,
+                          return_value=[('reconciled', today+'T00:00:00Z')]) as verified, \
+             patch('source_pauses.is_paused', return_value=False), \
+             patch('constellation.finlight_owner.transferred', return_value=False):
+            policy = {'progress_keys': [daily, reconcile]}
+            unit = 'optima-news-collection.service'
+            report = self.inspect({}, [], policy, unit)
+            self.assertFalse(report['progress']['pending'])
+            self.assertEqual(len(report['progress_scope_complete']['scopes']), 2)
+            verified.assert_called_with(q, ['reconciled'])
+            for cycle, pending in ((yesterday, []), (today, [yesterday])):
+                docs[reconcile].update(last_cycle=cycle, pending=pending)
+                report = self.inspect({}, [], policy, unit)
+                self.assertTrue(report['progress']['pending'])
+                self.assertNotIn('progress_scope_complete', report)
 
     def test_success_requires_completed_process_and_verified_invocation_output(self):
         props = {'ActiveState': 'inactive', 'Result': 'success', 'ExecMainStatus': '0',

@@ -1,0 +1,1683 @@
+{
+  "c6cc9974": {
+    "mentions": [
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 187,
+        "end": 208,
+        "text": "François-Xavier Roger",
+        "type": "person"
+      },
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 0,
+        "end": 6,
+        "text": "Sanofi",
+        "type": "organization"
+      },
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 218,
+        "end": 224,
+        "text": "Fierce",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 56,
+        "end": 64,
+        "text": "Dupixent",
+        "type": "product"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 112,
+        "end": 118,
+        "text": "Sanofi",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 9,
+        "end": 13,
+        "text": "U.S.",
+        "type": "place"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 75,
+        "end": 81,
+        "text": "Sanofi",
+        "type": "organization"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 86,
+        "end": 91,
+        "text": "Roger",
+        "type": "person"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 138,
+        "end": 143,
+        "text": "Roger",
+        "type": "person"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 123,
+        "end": 129,
+        "text": "Fierce",
+        "type": "organization"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 6,
+        "end": 11,
+        "text": "Roger",
+        "type": "person"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 26,
+        "end": 31,
+        "text": "Paris",
+        "type": "place"
+      },
+      {
+        "paragraph": 8,
+        "p": "P8-S1",
+        "start": 58,
+        "end": 63,
+        "text": "Roger",
+        "type": "person"
+      },
+      {
+        "paragraph": 10,
+        "p": "P10-S1",
+        "start": 66,
+        "end": 75,
+        "text": "Regeneron",
+        "type": "organization"
+      },
+      {
+        "paragraph": 10,
+        "p": "P10-S1",
+        "start": 86,
+        "end": 94,
+        "text": "Dupixent",
+        "type": "product"
+      },
+      {
+        "paragraph": 10,
+        "p": "P10-S1",
+        "start": 0,
+        "end": 6,
+        "text": "Sanofi",
+        "type": "organization"
+      },
+      {
+        "paragraph": 11,
+        "p": "P11-S1",
+        "start": 75,
+        "end": 87,
+        "text": "Belén Garijo",
+        "type": "person"
+      },
+      {
+        "paragraph": 11,
+        "p": "P11-S1",
+        "start": 148,
+        "end": 157,
+        "text": "Regeneron",
+        "type": "organization"
+      },
+      {
+        "paragraph": 12,
+        "p": "P12-S1",
+        "start": 116,
+        "end": 128,
+        "text": "balinatunfib",
+        "type": "product"
+      },
+      {
+        "paragraph": 12,
+        "p": "P12-S1",
+        "start": 103,
+        "end": 114,
+        "text": "amlitelimab",
+        "type": "product"
+      },
+      {
+        "paragraph": 12,
+        "p": "P12-S1",
+        "start": 133,
+        "end": 143,
+        "text": "itepekimab",
+        "type": "product"
+      },
+      {
+        "paragraph": 12,
+        "p": "P12-S1",
+        "start": 6,
+        "end": 12,
+        "text": "Garijo",
+        "type": "person"
+      },
+      {
+        "paragraph": 12,
+        "p": "P12-S1",
+        "start": 144,
+        "end": 149,
+        "text": "Roger",
+        "type": "person"
+      },
+      {
+        "paragraph": 14,
+        "p": "P14-S1",
+        "start": 81,
+        "end": 95,
+        "text": "Fierce Biotech",
+        "type": "organization"
+      },
+      {
+        "paragraph": 14,
+        "p": "P14-S1",
+        "start": 119,
+        "end": 125,
+        "text": "London",
+        "type": "place"
+      }
+    ],
+    "roles": [
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 0,
+        "end": 6,
+        "text": "Sanofi",
+        "type": "organization",
+        "gold_role": "actor"
+      },
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 187,
+        "end": 208,
+        "text": "François-Xavier Roger",
+        "type": "person",
+        "gold_role": "speaker"
+      },
+      {
+        "paragraph": 10,
+        "p": "P10-S1",
+        "start": 86,
+        "end": 94,
+        "text": "Dupixent",
+        "type": "product",
+        "gold_role": "mentioned"
+      },
+      {
+        "paragraph": 11,
+        "p": "P11-S1",
+        "start": 148,
+        "end": 157,
+        "text": "Regeneron",
+        "type": "organization",
+        "gold_role": "counterparty"
+      }
+    ]
+  },
+  "4878a67b": {
+    "mentions": [
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 56,
+        "end": 63,
+        "text": "中共中央办公厅",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 64,
+        "end": 70,
+        "text": "国务院办公厅",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 9,
+        "end": 12,
+        "text": "国务院",
+        "type": "organization"
+      },
+      {
+        "paragraph": 10,
+        "p": "P10-S1",
+        "start": 98,
+        "end": 100,
+        "text": "中国",
+        "type": "place"
+      }
+    ],
+    "roles": [
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 9,
+        "end": 12,
+        "text": "国务院",
+        "type": "organization",
+        "gold_role": "speaker|actor"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 56,
+        "end": 63,
+        "text": "中共中央办公厅",
+        "type": "organization",
+        "gold_role": "speaker|actor"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 64,
+        "end": 70,
+        "text": "国务院办公厅",
+        "type": "organization",
+        "gold_role": "speaker|actor"
+      }
+    ]
+  },
+  "e72fe419": {
+    "mentions": [
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 5,
+        "end": 7,
+        "text": "中国",
+        "type": "place"
+      },
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 8,
+        "end": 10,
+        "text": "瑞士",
+        "type": "place"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 7,
+        "end": 10,
+        "text": "新中国",
+        "type": "place"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 75,
+        "end": 78,
+        "text": "习近平",
+        "type": "person"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 0,
+        "end": 2,
+        "text": "瑞士",
+        "type": "place"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 86,
+        "end": 88,
+        "text": "瑞士",
+        "type": "place"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 146,
+        "end": 148,
+        "text": "瑞士",
+        "type": "place"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 154,
+        "end": 156,
+        "text": "中国",
+        "type": "place"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 188,
+        "end": 196,
+        "text": "中瑞科技合作计划",
+        "type": "project"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 156,
+        "end": 159,
+        "text": "苏黎世",
+        "type": "place"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 21,
+        "end": 23,
+        "text": "中国",
+        "type": "place"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 78,
+        "end": 80,
+        "text": "瑞士",
+        "type": "place"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 116,
+        "end": 118,
+        "text": "中国",
+        "type": "place"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 127,
+        "end": 129,
+        "text": "瑞士",
+        "type": "place"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 133,
+        "end": 135,
+        "text": "中国",
+        "type": "place"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 163,
+        "end": 165,
+        "text": "中国",
+        "type": "place"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 70,
+        "end": 73,
+        "text": "亚投行",
+        "type": "organization"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 5,
+        "end": 7,
+        "text": "中国",
+        "type": "place"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 14,
+        "end": 16,
+        "text": "欧洲",
+        "type": "place"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 21,
+        "end": 23,
+        "text": "瑞士",
+        "type": "place"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 40,
+        "end": 42,
+        "text": "瑞士",
+        "type": "place"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 48,
+        "end": 50,
+        "text": "中国",
+        "type": "place"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 59,
+        "end": 61,
+        "text": "欧洲",
+        "type": "place"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 92,
+        "end": 94,
+        "text": "瑞士",
+        "type": "place"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 98,
+        "end": 100,
+        "text": "中国",
+        "type": "place"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 131,
+        "end": 133,
+        "text": "中国",
+        "type": "place"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 140,
+        "end": 142,
+        "text": "瑞士",
+        "type": "place"
+      }
+    ],
+    "roles": [
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 5,
+        "end": 7,
+        "text": "中国",
+        "type": "place",
+        "gold_role": "actor|counterparty"
+      },
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 8,
+        "end": 10,
+        "text": "瑞士",
+        "type": "place",
+        "gold_role": "actor|counterparty"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 75,
+        "end": 78,
+        "text": "习近平",
+        "type": "person",
+        "gold_role": "mentioned"
+      }
+    ]
+  },
+  "eade2dff": {
+    "mentions": [
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 0,
+        "end": 9,
+        "text": "Eli Lilly",
+        "type": "organization"
+      },
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 66,
+        "end": 75,
+        "text": "mevidalen",
+        "type": "product"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 92,
+        "end": 101,
+        "text": "mevidalen",
+        "type": "product"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 103,
+        "end": 112,
+        "text": "LY3154207",
+        "type": "product"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 0,
+        "end": 5,
+        "text": "Lilly",
+        "type": "organization"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 123,
+        "end": 137,
+        "text": "Fierce Biotech",
+        "type": "organization"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 279,
+        "end": 288,
+        "text": "mevidalen",
+        "type": "product"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 99,
+        "end": 104,
+        "text": "Lilly",
+        "type": "organization"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 169,
+        "end": 174,
+        "text": "Lilly",
+        "type": "organization"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 89,
+        "end": 98,
+        "text": "mevidalen",
+        "type": "product"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 46,
+        "end": 51,
+        "text": "Lilly",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 0,
+        "end": 9,
+        "text": "Mevidalen",
+        "type": "product"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 96,
+        "end": 105,
+        "text": "mevidalen",
+        "type": "product"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 76,
+        "end": 81,
+        "text": "Lilly",
+        "type": "organization"
+      },
+      {
+        "paragraph": 7,
+        "p": "P7-S1",
+        "start": 51,
+        "end": 56,
+        "text": "Lilly",
+        "type": "organization"
+      },
+      {
+        "paragraph": 8,
+        "p": "P8-S1",
+        "start": 65,
+        "end": 89,
+        "text": "Centessa Pharmaceuticals",
+        "type": "organization"
+      },
+      {
+        "paragraph": 8,
+        "p": "P8-S1",
+        "start": 9,
+        "end": 14,
+        "text": "Lilly",
+        "type": "organization"
+      },
+      {
+        "paragraph": 9,
+        "p": "P9-S1",
+        "start": 261,
+        "end": 278,
+        "text": "Johnson & Johnson",
+        "type": "organization"
+      },
+      {
+        "paragraph": 9,
+        "p": "P9-S1",
+        "start": 76,
+        "end": 87,
+        "text": "AtaiBeckley",
+        "type": "organization"
+      },
+      {
+        "paragraph": 9,
+        "p": "P9-S1",
+        "start": 21,
+        "end": 26,
+        "text": "Lilly",
+        "type": "organization"
+      },
+      {
+        "paragraph": 9,
+        "p": "P9-S1",
+        "start": 229,
+        "end": 234,
+        "text": "Lilly",
+        "type": "organization"
+      },
+      {
+        "paragraph": 10,
+        "p": "P10-S1",
+        "start": 125,
+        "end": 144,
+        "text": "QurCan Therapeutics",
+        "type": "organization"
+      },
+      {
+        "paragraph": 10,
+        "p": "P10-S1",
+        "start": 232,
+        "end": 238,
+        "text": "QurCan",
+        "type": "organization"
+      },
+      {
+        "paragraph": 10,
+        "p": "P10-S1",
+        "start": 0,
+        "end": 5,
+        "text": "Lilly",
+        "type": "organization"
+      },
+      {
+        "paragraph": 11,
+        "p": "P11-S1",
+        "start": 123,
+        "end": 130,
+        "text": "Kisunla",
+        "type": "product"
+      },
+      {
+        "paragraph": 11,
+        "p": "P11-S1",
+        "start": 29,
+        "end": 34,
+        "text": "Lilly",
+        "type": "organization"
+      }
+    ],
+    "roles": [
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 0,
+        "end": 9,
+        "text": "Eli Lilly",
+        "type": "organization",
+        "gold_role": "actor"
+      },
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 66,
+        "end": 75,
+        "text": "mevidalen",
+        "type": "product",
+        "gold_role": "target"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 123,
+        "end": 137,
+        "text": "Fierce Biotech",
+        "type": "organization",
+        "gold_role": "mentioned"
+      }
+    ]
+  },
+  "ba3ad3b9": {
+    "mentions": [
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 43,
+        "end": 62,
+        "text": "Enveric Biosciences",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S2",
+        "start": 378,
+        "end": 397,
+        "text": "Enveric Biosciences",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S2",
+        "start": 336,
+        "end": 349,
+        "text": "Joseph Tucker",
+        "type": "person"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 80,
+        "end": 87,
+        "text": "Enveric",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 0,
+        "end": 6,
+        "text": "NAPLES",
+        "type": "place"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 64,
+        "end": 70,
+        "text": "NASDAQ",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 8,
+        "end": 12,
+        "text": "Fla.",
+        "type": "place"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 99,
+        "end": 118,
+        "text": "Neena Bitritto-Garg",
+        "type": "person"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 0,
+        "end": 4,
+        "text": "Citi",
+        "type": "organization"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 120,
+        "end": 124,
+        "text": "Citi",
+        "type": "organization"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 0,
+        "end": 19,
+        "text": "Aegis Capital Corp.",
+        "type": "organization"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 185,
+        "end": 190,
+        "text": "Aegis",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 203,
+        "end": 232,
+        "text": "KCSA Strategic Communications",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 80,
+        "end": 87,
+        "text": "Enveric",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 147,
+        "end": 152,
+        "text": "Aegis",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 139,
+        "end": 143,
+        "text": "Citi",
+        "type": "organization"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 6,
+        "end": 25,
+        "text": "Enveric Biosciences",
+        "type": "organization"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 26,
+        "end": 45,
+        "text": "Enveric Biosciences",
+        "type": "organization"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S2",
+        "start": 290,
+        "end": 297,
+        "text": "Enveric",
+        "type": "organization"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 47,
+        "end": 53,
+        "text": "NASDAQ",
+        "type": "organization"
+      },
+      {
+        "paragraph": 7,
+        "p": "P7-S1",
+        "start": 7,
+        "end": 26,
+        "text": "Enveric Biosciences",
+        "type": "organization"
+      }
+    ],
+    "roles": [
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 43,
+        "end": 62,
+        "text": "Enveric Biosciences",
+        "type": "organization",
+        "gold_role": "speaker|actor"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S2",
+        "start": 336,
+        "end": 349,
+        "text": "Joseph Tucker",
+        "type": "person",
+        "gold_role": "actor"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 99,
+        "end": 118,
+        "text": "Neena Bitritto-Garg",
+        "type": "person",
+        "gold_role": "counterparty|actor"
+      }
+    ]
+  },
+  "2c93b3c0": {
+    "mentions": [
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 0,
+        "end": 18,
+        "text": "Molecular Partners",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 116,
+        "end": 134,
+        "text": "Molecular Partners",
+        "type": "organization"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 13,
+        "end": 31,
+        "text": "Molecular Partners",
+        "type": "organization"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 292,
+        "end": 310,
+        "text": "Molecular Partners",
+        "type": "organization"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 0,
+        "end": 6,
+        "text": "Zurich",
+        "type": "place"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 252,
+        "end": 270,
+        "text": "Molecular Partners",
+        "type": "organization"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 395,
+        "end": 403,
+        "text": "Novartis",
+        "type": "organization"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 405,
+        "end": 413,
+        "text": "Pluvicto",
+        "type": "product"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 79,
+        "end": 85,
+        "text": "MP0712",
+        "type": "product"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 318,
+        "end": 340,
+        "text": "zocilurtatug pelitecan",
+        "type": "product"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 0,
+        "end": 18,
+        "text": "Molecular Partners",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 294,
+        "end": 303,
+        "text": "Imdelltra",
+        "type": "product"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 308,
+        "end": 315,
+        "text": "Zai Lab",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 195,
+        "end": 201,
+        "text": "MP0712",
+        "type": "product"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 286,
+        "end": 291,
+        "text": "Amgen",
+        "type": "organization"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 38,
+        "end": 44,
+        "text": "MP0726",
+        "type": "product"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 143,
+        "end": 149,
+        "text": "MP0730",
+        "type": "product"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 236,
+        "end": 242,
+        "text": "MP0730",
+        "type": "product"
+      },
+      {
+        "paragraph": 7,
+        "p": "P7-S1",
+        "start": 80,
+        "end": 98,
+        "text": "Molecular Partners",
+        "type": "organization"
+      },
+      {
+        "paragraph": 7,
+        "p": "P7-S1",
+        "start": 265,
+        "end": 283,
+        "text": "Molecular Partners",
+        "type": "organization"
+      },
+      {
+        "paragraph": 7,
+        "p": "P7-S1",
+        "start": 194,
+        "end": 200,
+        "text": "MP0533",
+        "type": "product"
+      },
+      {
+        "paragraph": 7,
+        "p": "P7-S1",
+        "start": 220,
+        "end": 226,
+        "text": "MP0317",
+        "type": "product"
+      }
+    ],
+    "roles": [
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 0,
+        "end": 18,
+        "text": "Molecular Partners",
+        "type": "organization",
+        "gold_role": "actor"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 79,
+        "end": 85,
+        "text": "MP0712",
+        "type": "product",
+        "gold_role": "target"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 395,
+        "end": 403,
+        "text": "Novartis",
+        "type": "organization",
+        "gold_role": "mentioned"
+      }
+    ]
+  },
+  "ab95aa64": {
+    "mentions": [
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 0,
+        "end": 20,
+        "text": "Bristol Myers Squibb",
+        "type": "organization"
+      },
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 69,
+        "end": 77,
+        "text": "Prothena",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 20,
+        "end": 30,
+        "text": "BMS-986495",
+        "type": "product"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 109,
+        "end": 117,
+        "text": "Prothena",
+        "type": "organization"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 2,
+        "end": 5,
+        "text": "BMS",
+        "type": "organization"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 132,
+        "end": 135,
+        "text": "BMS",
+        "type": "organization"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 23,
+        "end": 31,
+        "text": "Prothena",
+        "type": "organization"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 207,
+        "end": 215,
+        "text": "Prothena",
+        "type": "organization"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 49,
+        "end": 52,
+        "text": "BMS",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 9,
+        "end": 17,
+        "text": "Prothena",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 125,
+        "end": 133,
+        "text": "Prothena",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 97,
+        "end": 103,
+        "text": "PRX019",
+        "type": "product"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 0,
+        "end": 3,
+        "text": "BMS",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 109,
+        "end": 112,
+        "text": "FDA",
+        "type": "organization"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 54,
+        "end": 63,
+        "text": "moponetug",
+        "type": "product"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 211,
+        "end": 215,
+        "text": "U.S.",
+        "type": "place"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 136,
+        "end": 139,
+        "text": "BMS",
+        "type": "organization"
+      },
+      {
+        "paragraph": 7,
+        "p": "P7-S1",
+        "start": 186,
+        "end": 196,
+        "text": "BMS-986446",
+        "type": "product"
+      },
+      {
+        "paragraph": 7,
+        "p": "P7-S1",
+        "start": 166,
+        "end": 175,
+        "text": "moponetug",
+        "type": "product"
+      },
+      {
+        "paragraph": 7,
+        "p": "P7-S1",
+        "start": 128,
+        "end": 136,
+        "text": "Prothena",
+        "type": "organization"
+      },
+      {
+        "paragraph": 7,
+        "p": "P7-S1",
+        "start": 2,
+        "end": 5,
+        "text": "BMS",
+        "type": "organization"
+      },
+      {
+        "paragraph": 8,
+        "p": "P8-S1",
+        "start": 203,
+        "end": 220,
+        "text": "Orum Therapeutics",
+        "type": "organization"
+      },
+      {
+        "paragraph": 8,
+        "p": "P8-S2",
+        "start": 268,
+        "end": 276,
+        "text": "ORM-6151",
+        "type": "product"
+      },
+      {
+        "paragraph": 8,
+        "p": "P8-S1",
+        "start": 52,
+        "end": 55,
+        "text": "BMS",
+        "type": "organization"
+      },
+      {
+        "paragraph": 8,
+        "p": "P8-S1",
+        "start": 132,
+        "end": 135,
+        "text": "BMS",
+        "type": "organization"
+      }
+    ],
+    "roles": [
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 0,
+        "end": 20,
+        "text": "Bristol Myers Squibb",
+        "type": "organization",
+        "gold_role": "actor"
+      },
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 69,
+        "end": 77,
+        "text": "Prothena",
+        "type": "organization",
+        "gold_role": "counterparty"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 109,
+        "end": 112,
+        "text": "FDA",
+        "type": "organization",
+        "gold_role": "regulator"
+      }
+    ]
+  },
+  "3c8ec6ca": {
+    "mentions": [
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 0,
+        "end": 11,
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 177,
+        "end": 188,
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 298,
+        "end": 309,
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 30,
+        "end": 37,
+        "text": "AZD9750",
+        "type": "product"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 106,
+        "end": 113,
+        "text": "AZD9750",
+        "type": "product"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 0,
+        "end": 11,
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 231,
+        "end": 238,
+        "text": "AZD9750",
+        "type": "product"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 101,
+        "end": 107,
+        "text": "Pfizer",
+        "type": "organization"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 131,
+        "end": 137,
+        "text": "Xtandi",
+        "type": "product"
+      },
+      {
+        "paragraph": 4,
+        "p": "P4-S1",
+        "start": 101,
+        "end": 112,
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 68,
+        "end": 79,
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 33,
+        "end": 40,
+        "text": "AZD8359",
+        "type": "product"
+      },
+      {
+        "paragraph": 5,
+        "p": "P5-S1",
+        "start": 157,
+        "end": 164,
+        "text": "AZD8359",
+        "type": "product"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 0,
+        "end": 7,
+        "text": "AZD8359",
+        "type": "product"
+      },
+      {
+        "paragraph": 6,
+        "p": "P6-S1",
+        "start": 306,
+        "end": 313,
+        "text": "AZD8359",
+        "type": "product"
+      },
+      {
+        "paragraph": 7,
+        "p": "P7-S1",
+        "start": 36,
+        "end": 47,
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "paragraph": 7,
+        "p": "P7-S1",
+        "start": 197,
+        "end": 208,
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "paragraph": 8,
+        "p": "P8-S1",
+        "start": 74,
+        "end": 85,
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "paragraph": 8,
+        "p": "P8-S1",
+        "start": 138,
+        "end": 145,
+        "text": "AZD2962",
+        "type": "product"
+      },
+      {
+        "paragraph": 8,
+        "p": "P8-S1",
+        "start": 324,
+        "end": 330,
+        "text": "Pfizer",
+        "type": "organization"
+      },
+      {
+        "paragraph": 8,
+        "p": "P8-S1",
+        "start": 335,
+        "end": 341,
+        "text": "Gilead",
+        "type": "organization"
+      },
+      {
+        "paragraph": 9,
+        "p": "P9-S1",
+        "start": 57,
+        "end": 68,
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "paragraph": 9,
+        "p": "P9-S1",
+        "start": 239,
+        "end": 250,
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "paragraph": 9,
+        "p": "P9-S1",
+        "start": 0,
+        "end": 7,
+        "text": "AZD8421",
+        "type": "product"
+      },
+      {
+        "paragraph": 10,
+        "p": "P10-S1",
+        "start": 32,
+        "end": 43,
+        "text": "AstraZeneca",
+        "type": "organization"
+      },
+      {
+        "paragraph": 10,
+        "p": "P10-S1",
+        "start": 249,
+        "end": 256,
+        "text": "AZD8421",
+        "type": "product"
+      }
+    ],
+    "roles": [
+      {
+        "paragraph": 1,
+        "p": "P1-S1",
+        "start": 0,
+        "end": 11,
+        "text": "AstraZeneca",
+        "type": "organization",
+        "gold_role": "actor"
+      },
+      {
+        "paragraph": 2,
+        "p": "P2-S1",
+        "start": 30,
+        "end": 37,
+        "text": "AZD9750",
+        "type": "product",
+        "gold_role": "target"
+      },
+      {
+        "paragraph": 3,
+        "p": "P3-S1",
+        "start": 101,
+        "end": 107,
+        "text": "Pfizer",
+        "type": "organization",
+        "gold_role": "mentioned"
+      }
+    ]
+  }
+}

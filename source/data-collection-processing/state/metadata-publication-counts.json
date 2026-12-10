@@ -682,7 +682,7 @@
     }
   },
   "receipts": {
-    "as_of": "2026-11-25T05:30:07+00:00",
+    "as_of": "2026-12-10T21:45:57+00:00",
     "basis": "verified_publication_receipt_ledger",
     "sources": {
       "500_global_portfolio_and_cohorts": {
@@ -711,9 +711,9 @@
         "rows": 19
       },
       "arxiv": {
-        "latest_verified_at": "2026-11-24T23:19:29.492866+00:00",
-        "releases": 40374,
-        "rows": 1063168
+        "latest_verified_at": "2026-11-25T23:48:19.887253+00:00",
+        "releases": 89305,
+        "rows": 2226713
       },
       "biorxiv_medrxiv_preprints": {
         "latest_verified_at": "2026-11-23T18:17:49.566813+00:00",
@@ -721,9 +721,9 @@
         "rows": 140
       },
       "bis_sdmx_api": {
-        "latest_verified_at": "2026-11-19T16:17:34.208025+00:00",
-        "releases": 14,
-        "rows": 14
+        "latest_verified_at": "2026-11-25T11:51:33.208785+00:00",
+        "releases": 15,
+        "rows": 15
       },
       "bls_wages": {
         "latest_verified_at": "2026-11-20T17:49:11.190537+00:00",
@@ -746,9 +746,9 @@
         "rows": 7
       },
       "brazil_anm_mineral_yearbook": {
-        "latest_verified_at": "2026-11-24T16:21:11.939669+00:00",
-        "releases": 32,
-        "rows": 33
+        "latest_verified_at": "2026-11-25T19:33:48.540620+00:00",
+        "releases": 33,
+        "rows": 34
       },
       "brazil_anm_sigmine_and_cadastro_mineiro": {
         "latest_verified_at": "2026-11-20T11:44:20.705836+00:00",
@@ -766,19 +766,19 @@
         "rows": 0
       },
       "brazil_mdic_comex_stat_api": {
-        "latest_verified_at": "2026-11-24T16:21:09.435000+00:00",
-        "releases": 6,
-        "rows": 100
+        "latest_verified_at": "2026-11-25T17:26:44.223846+00:00",
+        "releases": 9,
+        "rows": 162
       },
       "brazil_senatran_vehicle_fleet": {
-        "latest_verified_at": "2026-11-23T19:17:48.774823+00:00",
-        "releases": 106,
-        "rows": 106
+        "latest_verified_at": "2026-11-25T12:08:45.359659+00:00",
+        "releases": 109,
+        "rows": 110
       },
       "caiso_prices": {
-        "latest_verified_at": "2026-11-20T18:29:08.837676+00:00",
-        "releases": 532,
-        "rows": 17024
+        "latest_verified_at": "2026-11-25T12:41:17.534812+00:00",
+        "releases": 632,
+        "rows": 20216
       },
       "canada_cda_amc_cadth_reimbursement_reviews": {
         "latest_verified_at": "2026-11-21T10:36:47.637856+00:00",
@@ -796,14 +796,14 @@
         "rows": 94
       },
       "chile_cochilco_production_and_mining_economics": {
-        "latest_verified_at": "2026-11-22T21:01:33.989422+00:00",
-        "releases": 7,
-        "rows": 7
+        "latest_verified_at": "2026-11-25T11:51:38.755836+00:00",
+        "releases": 8,
+        "rows": 8
       },
       "chile_sernageomin_mining_yearbooks": {
-        "latest_verified_at": "2026-11-24T20:33:30.789162+00:00",
-        "releases": 7,
-        "rows": 7
+        "latest_verified_at": "2026-11-25T11:51:41.305106+00:00",
+        "releases": 8,
+        "rows": 8
       },
       "chile_sma_snifa_environmental_compliance": {
         "latest_verified_at": "2026-11-23T10:40:12.898226+00:00",
@@ -826,19 +826,19 @@
         "rows": 4
       },
       "china_nea_power_statistics": {
-        "latest_verified_at": "2026-11-24T22:26:08.713430+00:00",
-        "releases": 4,
-        "rows": 4
+        "latest_verified_at": "2026-11-25T11:51:49.628247+00:00",
+        "releases": 6,
+        "rows": 6
       },
       "china_nhsa_reimbursement_and_procurement": {
-        "latest_verified_at": "2026-11-24T20:16:57.956962+00:00",
-        "releases": 27,
-        "rows": 27
+        "latest_verified_at": "2026-11-25T20:52:44.904954+00:00",
+        "releases": 28,
+        "rows": 28
       },
       "climate_trace_industrial_assets_and_activity": {
-        "latest_verified_at": "2026-11-23T10:39:51.378415+00:00",
-        "releases": 4,
-        "rows": 4
+        "latest_verified_at": "2026-11-25T22:59:12.161065+00:00",
+        "releases": 5,
+        "rows": 5
       },
       "clinicaltrials_gov": {
         "latest_verified_at": "2026-11-20T19:22:46.403761+00:00",
@@ -861,9 +861,9 @@
         "rows": 1160
       },
       "cninfo_mainland_china_company_disclosures": {
-        "latest_verified_at": "2026-11-24T23:04:28.501565+00:00",
-        "releases": 4082,
-        "rows": 4082
+        "latest_verified_at": "2026-11-25T23:23:04.363244+00:00",
+        "releases": 4734,
+        "rows": 4734
       },
       "copernicus_era5_era5_land": {
         "latest_verified_at": "2026-11-24T11:23:21.721672+00:00",
@@ -876,9 +876,9 @@
         "rows": 1267
       },
       "crossref_proceedings": {
-        "latest_verified_at": "2026-11-24T23:19:50.126428+00:00",
-        "releases": 43871,
-        "rows": 1384704
+        "latest_verified_at": "2026-11-25T23:54:28.847446+00:00",
+        "releases": 99533,
+        "rows": 3149116
       },
       "datacite_dissertations_datasets_software_and_usage": {
         "latest_verified_at": null,
@@ -921,14 +921,14 @@
         "rows": 241
       },
       "doe_storage_program": {
-        "latest_verified_at": "2026-11-24T20:08:50.363372+00:00",
-        "releases": 68,
-        "rows": 68
+        "latest_verified_at": "2026-11-25T18:34:35.308762+00:00",
+        "releases": 71,
+        "rows": 71
       },
       "drugsfda_applications": {
-        "latest_verified_at": "2026-11-20T21:15:07.617882+00:00",
-        "releases": 120,
-        "rows": 3700
+        "latest_verified_at": "2026-11-25T15:15:03.879981+00:00",
+        "releases": 220,
+        "rows": 6880
       },
       "edinet_filings": {
         "latest_verified_at": "2026-11-20T21:28:59.871407+00:00",
@@ -961,19 +961,19 @@
         "rows": 3623
       },
       "ember_electricity_demand_and_generation": {
-        "latest_verified_at": "2026-11-24T18:20:27.847082+00:00",
-        "releases": 45725,
-        "rows": 1407649
+        "latest_verified_at": "2026-11-25T13:19:40.738108+00:00",
+        "releases": 47329,
+        "rows": 1457187
       },
       "england_nhsbsa_prescribing_data": {
-        "latest_verified_at": "2026-11-24T23:19:08.195742+00:00",
-        "releases": 41346,
-        "rows": 1299600
+        "latest_verified_at": "2026-11-25T23:12:58.089951+00:00",
+        "releases": 71520,
+        "rows": 2235000
       },
       "eodhd": {
-        "latest_verified_at": "2026-11-24T22:31:54.002113+00:00",
-        "releases": 61598,
-        "rows": 1909861
+        "latest_verified_at": "2026-11-25T23:53:01.937657+00:00",
+        "releases": 77009,
+        "rows": 2374031
       },
       "eodhd_market": {
         "latest_verified_at": "2026-11-11T20:06:37.811069+00:00",
@@ -981,9 +981,9 @@
         "rows": 9912
       },
       "epo_ops_patent_legal_events": {
-        "latest_verified_at": "2026-11-24T16:01:43.834783+00:00",
-        "releases": 7861,
-        "rows": 62087
+        "latest_verified_at": "2026-11-25T23:39:01.909790+00:00",
+        "releases": 8291,
+        "rows": 65994
       },
       "euromonitor_passport_statistics_api_paid_candidate": {
         "latest_verified_at": null,
@@ -1021,9 +1021,9 @@
         "rows": 16
       },
       "fda_dd_compliance_actions": {
-        "latest_verified_at": "2026-11-21T13:39:34.796364+00:00",
-        "releases": 111,
-        "rows": 3442
+        "latest_verified_at": "2026-11-25T17:02:59.605075+00:00",
+        "releases": 211,
+        "rows": 5815
       },
       "fda_dd_import_refusals": {
         "latest_verified_at": "2026-11-21T14:03:24.438512+00:00",
@@ -1066,9 +1066,9 @@
         "rows": 81
       },
       "finlight": {
-        "latest_verified_at": "2026-11-22T18:07:51.353753+00:00",
-        "releases": 677,
-        "rows": 15471
+        "latest_verified_at": "2026-11-25T18:17:01.438352+00:00",
+        "releases": 777,
+        "rows": 17935
       },
       "france_assurance_maladie_open_medic": {
         "latest_verified_at": "2026-11-21T10:36:49.586201+00:00",
@@ -1076,9 +1076,9 @@
         "rows": 9
       },
       "france_has_medicine_assessment_opinions": {
-        "latest_verified_at": "2026-11-24T18:08:34.463692+00:00",
-        "releases": 32,
-        "rows": 33
+        "latest_verified_at": "2026-11-25T12:21:39.200116+00:00",
+        "releases": 34,
+        "rows": 35
       },
       "france_theses_fr_doctoral_theses": {
         "latest_verified_at": null,
@@ -1086,14 +1086,14 @@
         "rows": 0
       },
       "fred_alfred_series_and_vintages": {
-        "latest_verified_at": "2026-11-24T13:51:34.991466+00:00",
-        "releases": 3302,
-        "rows": 87297
+        "latest_verified_at": "2026-11-25T15:05:59.909813+00:00",
+        "releases": 3309,
+        "rows": 87325
       },
       "germany_g_ba_drug_benefit_assessments": {
-        "latest_verified_at": "2026-11-24T22:49:36.538369+00:00",
-        "releases": 1165,
-        "rows": 1165
+        "latest_verified_at": "2026-11-25T22:59:12.230773+00:00",
+        "releases": 1206,
+        "rows": 1206
       },
       "github_sdk": {
         "latest_verified_at": null,
@@ -1111,9 +1111,9 @@
         "rows": 0
       },
       "google_patents_bigquery": {
-        "latest_verified_at": "2026-11-24T23:19:54.312043+00:00",
-        "releases": 55479,
-        "rows": 1733445
+        "latest_verified_at": "2026-11-25T23:53:01.773798+00:00",
+        "releases": 76220,
+        "rows": 2382281
       },
       "hkex_news": {
         "latest_verified_at": "2026-11-21T16:36:40.867007+00:00",
@@ -1126,9 +1126,9 @@
         "rows": 142
       },
       "hugging_face_hub_models_and_datasets": {
-        "latest_verified_at": "2026-11-21T17:12:21.639874+00:00",
-        "releases": 5,
-        "rows": 160
+        "latest_verified_at": "2026-11-25T19:29:13.723829+00:00",
+        "releases": 105,
+        "rows": 3360
       },
       "iea_global_ev_data_explorer_and_outlook": {
         "latest_verified_at": null,
@@ -1136,19 +1136,19 @@
         "rows": 0
       },
       "iea_pvps_solar_deployment_reports": {
-        "latest_verified_at": "2026-11-24T18:08:41.693030+00:00",
-        "releases": 78,
-        "rows": 79
+        "latest_verified_at": "2026-11-25T20:32:10.367629+00:00",
+        "releases": 81,
+        "rows": 82
       },
       "ilostat_labor_statistics": {
-        "latest_verified_at": "2026-11-21T10:37:14.477720+00:00",
-        "releases": 18,
-        "rows": 18
+        "latest_verified_at": "2026-11-25T11:48:00.579910+00:00",
+        "releases": 19,
+        "rows": 19
       },
       "imf_portwatch_shipping_activity": {
-        "latest_verified_at": "2026-11-24T23:20:16.183546+00:00",
-        "releases": 48890,
-        "rows": 1536282
+        "latest_verified_at": "2026-11-25T22:37:49.170612+00:00",
+        "releases": 81580,
+        "rows": 2549266
       },
       "importgenius_international_shipments": {
         "latest_verified_at": null,
@@ -1161,14 +1161,14 @@
         "rows": 0
       },
       "india_ibm_mineral_production": {
-        "latest_verified_at": "2026-11-24T11:26:28.502835+00:00",
-        "releases": 48,
-        "rows": 48
+        "latest_verified_at": "2026-11-25T22:20:47.621393+00:00",
+        "releases": 51,
+        "rows": 52
       },
       "indonesia_esdm_and_geological_agency_mineral_statistics": {
-        "latest_verified_at": "2026-11-24T13:55:32.938127+00:00",
-        "releases": 14,
-        "rows": 14
+        "latest_verified_at": "2026-11-25T21:09:53.698125+00:00",
+        "releases": 16,
+        "rows": 16
       },
       "international_federation_of_robotics_world_robotics": {
         "latest_verified_at": "2026-11-24T11:26:10.783878+00:00",
@@ -1181,9 +1181,9 @@
         "rows": 0
       },
       "japan_mhlw_ndb_open_data": {
-        "latest_verified_at": "2026-11-24T23:08:57.695223+00:00",
-        "releases": 578,
-        "rows": 578
+        "latest_verified_at": "2026-11-25T22:20:50.488893+00:00",
+        "releases": 627,
+        "rows": 627
       },
       "japan_pmda": {
         "latest_verified_at": "2026-11-21T17:48:27.584505+00:00",
@@ -1204,6 +1204,11 @@
         "latest_verified_at": null,
         "releases": 0,
         "rows": 0
+      },
+      "market_source_123": {
+        "latest_verified_at": "2026-11-25T13:30:36.377318+00:00",
+        "releases": 4,
+        "rows": 85706
       },
       "market_source_159": {
         "latest_verified_at": "2026-11-24T14:39:52.073308+00:00",
@@ -1285,6 +1290,11 @@
         "releases": 1,
         "rows": 1
       },
+      "market_source_189": {
+        "latest_verified_at": "2026-11-25T12:59:49.454095+00:00",
+        "releases": 7,
+        "rows": 89466
+      },
       "market_source_190": {
         "latest_verified_at": "2026-11-22T11:44:53.143978+00:00",
         "releases": 2,
@@ -1311,9 +1321,9 @@
         "rows": 2
       },
       "market_source_204": {
-        "latest_verified_at": "2026-11-22T13:21:07.221922+00:00",
-        "releases": 5,
-        "rows": 5
+        "latest_verified_at": "2026-11-25T22:25:57.953661+00:00",
+        "releases": 12,
+        "rows": 12
       },
       "market_source_205": {
         "latest_verified_at": "2026-11-22T13:37:59.777666+00:00",
@@ -1355,15 +1365,30 @@
         "releases": 1,
         "rows": 1
       },
+      "market_source_222": {
+        "latest_verified_at": "2026-12-05T09:55:09.897670+00:00",
+        "releases": 1,
+        "rows": 232361
+      },
       "market_source_229": {
         "latest_verified_at": "2026-11-22T16:10:23.326889+00:00",
         "releases": 3,
         "rows": 3
       },
+      "market_source_230": {
+        "latest_verified_at": "2026-12-08T19:57:46.234298+00:00",
+        "releases": 1,
+        "rows": 16
+      },
       "market_source_234": {
         "latest_verified_at": "2026-11-22T16:23:01.521770+00:00",
         "releases": 1,
         "rows": 1
+      },
+      "market_source_235": {
+        "latest_verified_at": "2026-11-25T12:59:55.304827+00:00",
+        "releases": 11,
+        "rows": 212119
       },
       "market_source_236": {
         "latest_verified_at": "2026-11-22T16:43:10.961733+00:00",
@@ -1416,9 +1441,24 @@
         "rows": 1
       },
       "market_source_253": {
-        "latest_verified_at": "2026-11-24T19:26:12.388659+00:00",
+        "latest_verified_at": "2026-11-25T23:43:31.123787+00:00",
+        "releases": 102,
+        "rows": 3264
+      },
+      "market_source_254": {
+        "latest_verified_at": "2026-11-25T13:30:38.278550+00:00",
         "releases": 2,
-        "rows": 64
+        "rows": 87936
+      },
+      "market_source_255": {
+        "latest_verified_at": "2026-11-25T13:30:40.132142+00:00",
+        "releases": 6,
+        "rows": 15484
+      },
+      "market_source_256": {
+        "latest_verified_at": "2026-11-25T13:30:43.100211+00:00",
+        "releases": 10,
+        "rows": 286937
       },
       "market_source_264": {
         "latest_verified_at": "2026-11-22T19:37:30.193461+00:00",
@@ -1429,6 +1469,11 @@
         "latest_verified_at": "2026-11-22T20:22:17.777588+00:00",
         "releases": 2,
         "rows": 2
+      },
+      "market_source_266": {
+        "latest_verified_at": "2026-11-25T13:41:31.792949+00:00",
+        "releases": 214,
+        "rows": 5208377092
       },
       "market_source_268": {
         "latest_verified_at": "2026-11-22T20:45:10.083500+00:00",
@@ -1466,9 +1511,9 @@
         "rows": 4243
       },
       "nasa_power_weather_and_solar_resource": {
-        "latest_verified_at": "2026-11-24T11:25:38.152982+00:00",
-        "releases": 1291,
-        "rows": 33640
+        "latest_verified_at": "2026-11-25T11:47:58.531817+00:00",
+        "releases": 1299,
+        "rows": 33696
       },
       "nice_technology_appraisals": {
         "latest_verified_at": null,
@@ -1476,19 +1521,19 @@
         "rows": 0
       },
       "nih_reporter": {
-        "latest_verified_at": "2026-11-24T11:52:59.802958+00:00",
-        "releases": 23365,
-        "rows": 688097
+        "latest_verified_at": "2026-11-25T12:17:23.209318+00:00",
+        "releases": 23368,
+        "rows": 688119
       },
       "nist_robotics_documents": {
-        "latest_verified_at": "2026-11-24T23:05:32.852801+00:00",
-        "releases": 658,
-        "rows": 658
+        "latest_verified_at": "2026-11-25T23:38:56.306666+00:00",
+        "releases": 781,
+        "rows": 781
       },
       "nist_robotics_methods": {
-        "latest_verified_at": "2026-11-24T23:08:50.976710+00:00",
-        "releases": 708,
-        "rows": 708
+        "latest_verified_at": "2026-11-25T23:03:35.781193+00:00",
+        "releases": 712,
+        "rows": 712
       },
       "nmpa_trials": {
         "latest_verified_at": "2026-11-24T17:15:45.287073+00:00",
@@ -1516,9 +1561,9 @@
         "rows": 0
       },
       "openalex_scholarly_graph": {
-        "latest_verified_at": "2026-11-25T05:28:52.599128+00:00",
-        "releases": 25303,
-        "rows": 3215373
+        "latest_verified_at": "2026-11-26T12:00:15.488923+00:00",
+        "releases": 44297,
+        "rows": 5636110
       },
       "openstreetmap_overpass_industrial_facilities": {
         "latest_verified_at": null,
@@ -1541,9 +1586,9 @@
         "rows": 9
       },
       "peru_minem_mining_bulletins_and_yearbooks": {
-        "latest_verified_at": "2026-11-24T12:56:58.062539+00:00",
-        "releases": 32,
-        "rows": 32
+        "latest_verified_at": "2026-11-25T20:12:43.014723+00:00",
+        "releases": 38,
+        "rows": 38
       },
       "pubmed_abstracts": {
         "latest_verified_at": "2026-11-24T19:07:11.142349+00:00",
@@ -1561,9 +1606,9 @@
         "rows": 145
       },
       "sam_gov_opportunities": {
-        "latest_verified_at": "2026-11-24T22:49:07.263507+00:00",
-        "releases": 7707,
-        "rows": 240374
+        "latest_verified_at": "2026-11-25T12:19:01.351231+00:00",
+        "releases": 8083,
+        "rows": 252090
       },
       "sec_companyfacts": {
         "latest_verified_at": "2026-11-23T12:42:15.641966+00:00",
@@ -1581,9 +1626,9 @@
         "rows": 0
       },
       "semi_worldwide_equipment_billings": {
-        "latest_verified_at": "2026-11-24T20:33:30.893111+00:00",
-        "releases": 19,
-        "rows": 20
+        "latest_verified_at": "2026-11-25T11:52:17.889596+00:00",
+        "releases": 20,
+        "rows": 21
       },
       "sensor_tower_pathmatics_advertising_intelligence_paid_candidate": {
         "latest_verified_at": null,
@@ -1591,14 +1636,14 @@
         "rows": 0
       },
       "sia_wsts_public_semiconductor_sales": {
-        "latest_verified_at": "2026-11-20T12:02:44.952656+00:00",
-        "releases": 37,
-        "rows": 37
+        "latest_verified_at": "2026-11-25T11:48:24.455653+00:00",
+        "releases": 38,
+        "rows": 38
       },
       "south_korea_fss_opendart": {
-        "latest_verified_at": "2026-11-24T23:17:44.814730+00:00",
-        "releases": 6042,
-        "rows": 6042
+        "latest_verified_at": "2026-11-25T23:39:09.918145+00:00",
+        "releases": 7193,
+        "rows": 7193
       },
       "south_korea_kosis_statistical_openapi": {
         "latest_verified_at": null,
@@ -1611,9 +1656,9 @@
         "rows": 459
       },
       "taiwan_twse_mops_issuer_and_revenue_archives": {
-        "latest_verified_at": "2026-11-23T19:46:12.028359+00:00",
-        "releases": 1422,
-        "rows": 44823
+        "latest_verified_at": "2026-11-25T12:09:52.443550+00:00",
+        "releases": 1491,
+        "rows": 47012
       },
       "techstars_portfolio_and_cohorts": {
         "latest_verified_at": null,
@@ -1621,9 +1666,9 @@
         "rows": 0
       },
       "ted_notices": {
-        "latest_verified_at": "2026-11-24T21:13:27.753447+00:00",
-        "releases": 31007,
-        "rows": 782234
+        "latest_verified_at": "2026-11-25T22:40:45.211764+00:00",
+        "releases": 31084,
+        "rows": 784146
       },
       "tiktok_commercial_content_api": {
         "latest_verified_at": null,
@@ -1636,9 +1681,9 @@
         "rows": 681280
       },
       "ucdp_organized_violence": {
-        "latest_verified_at": "2026-11-21T19:48:46.496082+00:00",
-        "releases": 17,
-        "rows": 17
+        "latest_verified_at": "2026-11-25T17:58:56.510785+00:00",
+        "releases": 18,
+        "rows": 18
       },
       "uk_mhra": {
         "latest_verified_at": "2026-11-24T20:31:56.186031+00:00",
@@ -1651,14 +1696,14 @@
         "rows": 4
       },
       "un_comtrade": {
-        "latest_verified_at": "2026-11-24T14:10:35.386002+00:00",
-        "releases": 1402,
-        "rows": 1402
+        "latest_verified_at": "2026-11-25T12:55:29.521167+00:00",
+        "releases": 1440,
+        "rows": 1440
       },
       "unido_iip_and_indstat": {
-        "latest_verified_at": "2026-11-24T20:51:10.491396+00:00",
-        "releases": 8010,
-        "rows": 234507
+        "latest_verified_at": "2026-11-25T22:35:54.351529+00:00",
+        "releases": 9867,
+        "rows": 290925
       },
       "university_technology_transfer_catalogs_and_reports": {
         "latest_verified_at": "2026-11-24T21:12:32.322998+00:00",
@@ -1666,14 +1711,14 @@
         "rows": 179
       },
       "us_census_international_trade_api": {
-        "latest_verified_at": "2026-11-24T22:49:13.080402+00:00",
-        "releases": 2848,
-        "rows": 79203
+        "latest_verified_at": "2026-11-25T22:58:57.173561+00:00",
+        "releases": 2992,
+        "rows": 83114
       },
       "usa_spending": {
-        "latest_verified_at": "2026-11-24T23:20:16.934080+00:00",
-        "releases": 61253,
-        "rows": 1602620
+        "latest_verified_at": "2026-11-25T20:02:45.185114+00:00",
+        "releases": 77350,
+        "rows": 1863537
       },
       "usda_fas_production_supply_and_distribution": {
         "latest_verified_at": null,
@@ -1681,9 +1726,9 @@
         "rows": 0
       },
       "usgs_earthquakes": {
-        "latest_verified_at": "2026-11-24T23:20:37.146917+00:00",
-        "releases": 46840,
-        "rows": 1474484
+        "latest_verified_at": "2026-11-25T17:45:00.438702+00:00",
+        "releases": 57325,
+        "rows": 1769506
       },
       "usgs_minerals": {
         "latest_verified_at": "2026-11-08T21:41:05.039441+00:00",
@@ -1691,14 +1736,14 @@
         "rows": 84
       },
       "uspto_assignment_histories": {
-        "latest_verified_at": "2026-11-24T12:04:08.803407+00:00",
-        "releases": 172,
-        "rows": 341
+        "latest_verified_at": "2026-11-25T12:28:20.175940+00:00",
+        "releases": 180,
+        "rows": 356
       },
       "uspto_odp": {
-        "latest_verified_at": "2026-11-24T23:18:23.751564+00:00",
-        "releases": 83075,
-        "rows": 2213542
+        "latest_verified_at": "2026-11-25T23:53:11.798079+00:00",
+        "releases": 101180,
+        "rows": 2734798
       },
       "wefunder_and_republic_crowdfunding_campaigns": {
         "latest_verified_at": null,
@@ -1706,19 +1751,19 @@
         "rows": 0
       },
       "wto_eping_sps_tbt_notifications": {
-        "latest_verified_at": "2026-11-24T11:26:06.802965+00:00",
-        "releases": 2794,
-        "rows": 69738
+        "latest_verified_at": "2026-11-25T11:48:29.474826+00:00",
+        "releases": 2808,
+        "rows": 70096
       },
       "wto_quantitative_restrictions_api": {
-        "latest_verified_at": "2026-11-24T11:26:01.993333+00:00",
-        "releases": 371,
-        "rows": 8416
+        "latest_verified_at": "2026-11-25T11:48:11.333328+00:00",
+        "releases": 381,
+        "rows": 8647
       },
       "wto_timeseries_api": {
-        "latest_verified_at": "2026-11-24T23:14:59.791861+00:00",
-        "releases": 26406,
-        "rows": 818691
+        "latest_verified_at": "2026-11-25T23:28:23.081978+00:00",
+        "releases": 26773,
+        "rows": 830092
       },
       "x_ads_repository_dsa_api": {
         "latest_verified_at": null,
@@ -1737,9 +1782,9 @@
       }
     },
     "totals": {
-      "releases": 719162,
-      "rows": 22870551,
-      "source_count": 168
+      "releases": 994384,
+      "rows": 5241906421,
+      "source_count": 177
     }
   },
   "report_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/monitoring/health/metadata-publication-counts.json",

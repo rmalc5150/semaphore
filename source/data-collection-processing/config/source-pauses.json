@@ -10,7 +10,10 @@
     "marketaux",
     "market_source_165",
     "market_source_191",
-    "south_korea_kosis_statistical_openapi"
+    "south_korea_kosis_statistical_openapi",
+    "england_nhsbsa_prescribing_data",
+    "open_supply_hub_production_locations",
+    "china_miit_electronics_and_battery_statistics"
   ],
   "resume_requires_user_request": true
 }

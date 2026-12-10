@@ -1,0 +1,15 @@
+{
+  "hkex_news": {
+    "catalog_id": "007",
+    "profile_id": "ME-02@1.1.0",
+    "original_attested": true,
+    "max_pdf_text_pages": 5,
+    "pdf_table_page_budget": 5,
+    "artifact_sha256": "6bc8f47c35f1b647fb56131fd7d92af91fe4d91be1569802fe58cbafea3e86e2"
+  },
+  "finlight": {
+    "catalog_id": "011",
+    "profile_id": "ME-01@1.1.0",
+    "artifact_sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae"
+  }
+}

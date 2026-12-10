@@ -1,0 +1,64 @@
+{
+  "version": "metadata-multipass@1.0.0",
+  "default_passes": ["admit_original", "native_parse", "native_metadata", "identity_and_fallback", "field_audit"],
+  "profiles": {
+    "ME-01": {
+      "mode": "publisher_news",
+      "passes": ["admit_original", "publisher_body", "language", "industry_object", "entity_type_and_salience", "geographic_roles", "thesis_and_tone", "field_audit"],
+      "minimum_body_words": 65,
+      "minimum_paragraphs": 2,
+      "semantic_paragraphs": 20,
+      "english_translation_passages": 2
+    }
+  },
+  "sources": {
+    "011": {"source_key": "finlight", "discovery_route": "Finlight API", "expected_original": "publisher_html"},
+    "013": {"source_key": "people_rss", "discovery_route": "People RSS", "expected_original": "publisher_html"}
+  },
+  "publishers": {
+    "robohub.org": {"body_classes": ["singlepost"], "name": "Robohub"},
+    "therobotreport.com": {"body_classes": ["entry-content"], "name": "The Robot Report"},
+    "biospace.com": {"body_classes": ["RichTextArticleBody"], "name": "BioSpace", "country": "US", "region": "US-IA",
+      "reference": "https://www.biospace.com/contact-us"},
+    "fiercebiotech.com": {"body_classes": ["article-body"], "name": "Fierce Biotech"},
+    "cnbc.com": {"body_classes": ["ArticleBody-articleBody"], "name": "CNBC"},
+    "finance.eastmoney.com": {"body_classes": ["contentbox"], "name": "Eastmoney",
+      "article_identity": {"path": "/a/([0-9]{15,20})\\.html", "marker": "_NewsId\\s*=\\s*['\"]([0-9]{15,20})['\"]"}},
+    "yicai.com": {"body_classes": ["m-content"], "name": "Yicai",
+      "article_identity": {"path": "/news/([0-9]{6,12})\\.html", "marker": "\\[\\s*['\"]aid['\"]\\s*,\\s*['\"]([0-9]{6,12})['\"]\\s*\\]"}},
+    "energy-storage.news": {"body_classes": ["elementor-widget-theme-post-content"], "name": "Energy-Storage.News", "country": "GB",
+      "reference": "https://www.energy-storage.news/terms-of-use/"}
+  },
+  "activity_rules": [
+    {"id": "goods_manufacturing", "section": "C", "object": "manufacturing of goods",
+      "pattern": "\\b(?:manufactur(?:es|ed|ing|e)|mass[- ]produc(?:es|ed|ing|e|tion)|serial production)\\b.{0,65}\\b(?:robots?|robotic arms?|semiconductors?|chips?|batteries|battery cells|vehicles|medicines|drugs|vaccines|machinery)\\b|\\b(?:robots?|robotic arms?|semiconductors?|chips?|batteries|battery cells|vehicles|medicines|drugs|vaccines|machinery)\\b.{0,45}\\b(?:are|is|were|was|being|be) manufactured\\b"},
+    {"id": "therapeutic_manufacturing", "section": "C", "object": "manufacturing of therapeutics",
+      "pattern": "\\b(?:gene (?:therap(?:y|ies))|cell therap(?:y|ies)|vaccine|pharmaceutical|biologics) manufacturing\\b|\\bproduction of (?:gene therapies|cell therapies|vaccines|therapeutics)\\b"},
+    {"id": "research_trials", "section": "N", "object": "pharmaceutical or medical research",
+      "pattern": "\\b(?:began|initiated|launched|conduct(?:s|ed|ing)?|evaluat(?:es|ed|ing|e)|test(?:s|ed|ing)?)\\b.{0,60}\\b(?:clinical|phase [1-4IV]+) (?:research|trial|stud(?:y|ies))\\b|\\b(?:clinical|phase [1-4IV]+) (?:trial|stud(?:y|ies))\\b.{0,40}\\b(?:evaluat(?:es|ed|ing|e)|enroll(?:s|ed|ing)?|test(?:s|ed|ing)?)\\b"},
+    {"id": "reported_scientific_research", "section": "N", "object": "experimental or scientific research",
+      "pattern": "\\b(?:researchers?|scientists?|research team)\\b.{0,45}\\b(?:tested|experimented|ran an experiment|developed a prototype|conducted a study)\\b|\\b(?:new research|new study|this study)\\b.{0,28}\\b(?:examines|investigates|evaluates|tested|found|shows|demonstrates)\\b"},
+    {"id": "power_operations", "section": "D", "object": "electric power generation, grid supply or storage operation",
+      "pattern": "\\b(?:operat(?:es|ed|ing|e)|commission(?:s|ed|ing)?|generat(?:es|ed|ing|e)|supply|supplies)\\b.{0,55}\\b(?:power plant|electricity|battery energy storage (?:facility|system)|grid[- ]scale battery|solar farm|wind farm)\\b"},
+    {"id": "construction", "section": "F", "object": "construction of a facility or infrastructure",
+      "pattern": "\\b(?:construction of|began construction|build(?:s|ing)?|broke ground on)\\b.{0,55}\\b(?:warehouse|facility|factory|bridge|railway|power plant|data cent[er]+)\\b"},
+    {"id": "freight_and_warehousing", "section": "H", "object": "freight or warehousing operations",
+      "pattern": "\\b(?:operat(?:es|ed|ing|e)|provid(?:es|ed|ing|e))\\b.{0,55}\\b(?:warehousing services|freight services|rail freight|cargo transport|distribution cent[er]+)\\b"},
+    {"id": "extraction", "section": "B", "object": "mineral extraction",
+      "pattern": "\\b(?:min(?:es|ed|ing)|extract(?:s|ed|ing)?)\\b.{0,45}\\b(?:lithium|bauxite|copper ore|iron ore|coal|rare earth ore)\\b"},
+    {"id": "financial_services", "section": "L", "object": "provision of financial or insurance services",
+      "pattern": "\\b(?:underwrit(?:es|ing|e)|provid(?:es|ed|ing|e)|offer(?:s|ed|ing)?)\\b.{0,45}\\b(?:insurance coverage|insurance policies|mortgage lending|consumer loans|payments processing services)\\b"},
+    {"id": "public_equity_listing", "section": "L", "object": "public equity issuance or stock-market trading",
+      "pattern": "\\b(?:initial public offerings?|(?:began|begins|begun|began|started|starts|start) trading on (?:the )?(?:Nasdaq|NYSE|New York Stock Exchange)|(?:apply|appl(?:ies|ied)|file(?:s|d)) for an? IPO|stock[- ]market (?:debut|listing)|(?:shares|stock) (?:began |begins )?trad(?:e|ed|es|ing) on (?:the )?(?:Nasdaq|NYSE|New York Stock Exchange))\\b"},
+    {"id": "healthcare_delivery", "section": "R", "object": "delivery of healthcare services",
+      "pattern": "\\b(?:provid(?:es|ed|ing|e)|deliv(?:ers|ered|ering)|offer(?:s|ed|ing)?)\\b.{0,45}\\b(?:patient care|inpatient care|emergency care|clinical care|hospital services)\\b"},
+    {"id": "software_services", "section": "K", "object": "development or operation of software services",
+      "pattern": "\\b(?:develop(?:s|ed|ing)?|operat(?:es|ed|ing|e)|provid(?:es|ed|ing|e))\\b.{0,50}\\b(?:software services|cloud computing services|software platform|data hosting services|robotics software)\\b"},
+    {"id":"chinese_goods_manufacturing","language":"zh","section":"C","object":"industrial goods manufacturing",
+      "pattern":"(?:量产|制造|批量生产)[^。；，]{0,14}(?:机器人|半导体|芯片|电池|汽车|设备)|(?:机器人|半导体|芯片|电池|汽车)[^。；，]{0,12}(?:实现量产|投入生产|制造产线)"},
+    {"id":"chinese_public_listing","language":"zh","section":"L","object":"public equity issuance or trading",
+      "pattern":"首次公开发行(?:股票|股份)|(?:提交|递交)[^。；，]{0,10}(?:上市申请|招股说明书)|(?:在|于)[^。；，]{0,14}(?:证券交易所|纳斯达克|港交所)[^。；，]{0,11}(?:挂牌上市|挂牌交易|开始交易)"},
+    {"id":"chinese_grid_operation","language":"zh","section":"D","object":"power generation or grid storage operation",
+      "pattern":"(?:储能电站|光伏电站|风电场)[^。；，]{0,14}(?:并网发电|投运|投入运行)|(?:并网|投入运行)[^。；，]{0,14}(?:储能电站|光伏电站|风电场)"}
+  ]
+}

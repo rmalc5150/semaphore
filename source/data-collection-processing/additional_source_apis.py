@@ -1,7 +1,9 @@
 """Bounded official API pages with secret-safe evidence and explicit pagination."""
 from datetime import date,datetime,timedelta,timezone
+from email.utils import parsedate_to_datetime
 from functools import lru_cache
 import json
+import math
 import re
 from urllib.parse import urlsplit,urlencode,urlunsplit,parse_qsl
 import requests
@@ -30,6 +32,9 @@ def validated_url(url,host=None):
 
 def get_json(client,url,params=None,key_field=None,key_parameter='api_key',key_header=None,allow_empty=False):
     validated_url(url)
+    stop = getattr(client, '__dict__', {}).get('window_stop') if urlsplit(url).hostname == 'zenodo.org' else None
+    if stop is not None and stop.is_set():
+        raise SourceIssue('zenodo_canary_yield')
     public=dict(params or {});query=dict(public);key=None
     if key_field:
         key=credentials().get(key_field);require(isinstance(key,str) and bool(key.strip()),'additional_key_missing')
@@ -38,9 +43,21 @@ def get_json(client,url,params=None,key_field=None,key_parameter='api_key',key_h
     if key_header:headers[key_header]=key.strip()
     from constellation.shared_limits import admit
     admit(url)
+    if stop is not None:
+        if stop.is_set():
+            raise SourceIssue('zenodo_canary_yield')
+        client.zenodo_requests += 1
     stage='http_request'
     try:
         with requests.get(url,params=query,headers=headers,timeout=(10,30),stream=True,allow_redirects=False) as r:
+            if stop is not None:
+                remaining = r.headers.get('X-RateLimit-Remaining', '')
+                if remaining.isascii() and remaining.isdecimal() and len(remaining) <= 6:
+                    value = int(remaining)
+                    old = client.zenodo_min_remaining
+                    client.zenodo_min_remaining = value if old is None else min(old, value)
+                if r.status_code in (401, 403, 429) or r.status_code >= 500:
+                    stop.set()
             pieces=[];size=0
             for chunk in r.iter_content(65536):
                 size+=len(chunk);require(size<=16*1024**2,'additional_response_too_large_split_scope');pieces.append(chunk)
@@ -63,6 +80,22 @@ def get_json(client,url,params=None,key_field=None,key_parameter='api_key',key_h
                 except ValueError: message = ''
                 if 'series does not exist in ALFRED' in message:
                     raise SourceIssue('fred_vintage_unavailable')
+            if r.status_code in (429, 503):
+                delay = r.headers.get('Retry-After', '').strip()
+                seconds = None
+                if re.fullmatch(r'[0-9]{1,9}', delay):
+                    seconds = int(delay)
+                elif delay:
+                    try:
+                        until = parsedate_to_datetime(delay)
+                        if until.tzinfo is not None:
+                            seconds = max(0, math.ceil((until - datetime.now(timezone.utc)).total_seconds()))
+                    except (TypeError, ValueError, OverflowError):
+                        pass
+                detail = {'http_status': r.status_code}
+                if seconds is not None:
+                    detail['retry_after_seconds'] = seconds
+                raise SourceIssue('source_http_'+str(r.status_code), True, detail)
             require(r.status_code==200,'source_http_'+str(r.status_code))
             try:
                 try:data=json.loads(body)
@@ -74,6 +107,8 @@ def get_json(client,url,params=None,key_field=None,key_parameter='api_key',key_h
             return data,r.links.get('next',{}).get('url')
     except SourceIssue:raise
     except Exception as exc:
+        if stop is not None:
+            stop.set()
         # Exception strings may include an authenticated URL. Retain only safe
         # failure classification so transport and archive failures are distinct.
         diagnostics={'stage':stage,'host':urlsplit(url).hostname,'exception_type':type(exc).__name__}

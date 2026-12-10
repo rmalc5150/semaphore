@@ -20,6 +20,7 @@ import disclosure_collection as disclosure
 import sec_filings as sec
 
 VERSION = "collection-operations-1.0"
+CHICTR_DAILY_COOLDOWN_KEY = "operations/chictr/daily-gateway-cooldown.json"
 ORDER = ("sec", "clinicaltrials", "fda", "ema", "uk", "japan", "chictr",
          "hkex-filings", "documents", *disclosure.CATEGORIES)
 DEPENDENCIES = {"documents": ("sec", "hkex-filings"),
@@ -163,6 +164,17 @@ class Operations:
     def window(self, source, start, end, mode, refresh=False):
         key = self.outcome_key(source, start, end, mode)
         prior, token = load_stored(self.store, key)
+        if source == 'chictr' and mode == 'daily':
+            # Multiple universe epochs use the same ChiCTR gateway. A terminal
+            # 429 must pause subsequent epochs too, not trigger another burst.
+            cooldown, cooldown_token = load_stored(self.store, CHICTR_DAILY_COOLDOWN_KEY)
+            if cooldown and datetime.now(timezone.utc) < datetime.fromisoformat(cooldown['retry_after']):
+                return {'status': 'deferred', 'reason': 'chictr_gateway_cooldown',
+                        'retry_after': cooldown['retry_after'], 'throttled_window': cooldown['start']}
+        if (source == 'chictr' and prior and prior.get('reason') == 'scrape_gateway_http_429'
+                and prior.get('retry_after')
+                and datetime.now(timezone.utc) < datetime.fromisoformat(prior['retry_after'])):
+            return prior  # Preserve the same checkpoint and UTC retry gate.
         inputs = []
         for parent in DEPENDENCIES.get(source, ()):
             result, _ = load_stored(self.store, self.outcome_key(parent, start, end, mode))
@@ -209,6 +221,11 @@ class Operations:
         write_json(self.store, receipt, result)
         result["attempt_receipt"] = receipt
         write_json(self.store, key, result, token)
+        if (source == 'chictr' and mode == 'daily' and result.get('reason') == 'scrape_gateway_http_429'
+                and result.get('retry_after')):
+            write_json(self.store, CHICTR_DAILY_COOLDOWN_KEY,
+                       {k: result[k] for k in ('start', 'end', 'finished_at', 'retry_after', 'attempt_receipt')},
+                       cooldown_token)
         if mode == "daily" and result["status"] == "complete":
             # This verified result consumes the current prerequisite manifests.
             # Clear an old invalidation even when the one-window budget is used.
@@ -235,11 +252,29 @@ class Operations:
             retained_gaps = list((progress or {}).get("accepted_gaps",[]))
             continue_daily = mode == "daily" and self.config.get("daily_gap_continuation") is True
             results, attempted = [], 0
+            # ChiCTR's year-wide discovery can take many runs for one date.
+            # Alternate its pending and forward dates within the existing budget.
+            chictr_pending = (sorted(v for v in self.pending_dates(source)
+                                     if str(origin) <= v < str(min(cursor, end)))
+                              if continue_daily and source == "chictr" and cursor < end else [])
+            if chictr_pending and progress.get("chictr_last_lane") != "reconciliation":
+                after = progress.get("reconciliation_after", "")
+                value = min(chictr_pending, key=lambda day: (day <= after, day))
+                day = date.fromisoformat(value)
+                result = self.window(source, day, day + timedelta(days=1), mode)
+                results.append({"start": value, "end": str(day + timedelta(days=1)), **result})
+                attempted += 1
+                if result['status'] != 'deferred':
+                    progress.update(next_date=str(cursor), origin=str(origin), reconciliation_after=value,
+                                    chictr_last_lane="reconciliation", updated_at=now())
+                    token = write_json(self.store, progress_key, progress, token)
+            forward_attempted = False
             while cursor < end and attempted < max_windows:
                 following = following_window(cursor, end, mode)
                 result = self.window(source, cursor, following, mode)
                 results.append({"start": str(cursor), "end": str(following), **result})
                 attempted += 1
+                forward_attempted |= result['status'] != 'deferred'
                 print(json.dumps({"source": source, "start": str(cursor), "status": result["status"],
                     "manifest": result.get("manifest"), "reason": result.get("reason")}), flush=True)
                 if result["status"] != "complete":
@@ -260,6 +295,10 @@ class Operations:
                 if result["status"] == "complete" or mode == "historical":
                     progress["last_manifest"] = result.get("manifest")
                 token = write_json(self.store, progress_key, progress, token)
+            if chictr_pending and forward_attempted and progress.get("chictr_last_lane") != "forward":
+                progress.update(next_date=str(cursor), origin=str(origin),
+                                chictr_last_lane="forward", updated_at=now())
+                token = write_json(self.store, progress_key, progress, token)
             if mode == "daily" and cursor >= end:
                 recent = {str(end - timedelta(days=n)) for n in range(1, reconcile_days + 1)
                           if end - timedelta(days=n) >= origin}
@@ -271,19 +310,20 @@ class Operations:
                     day = date.fromisoformat(value)
                     if day >= end or attempted >= max_windows:
                         break
-                    if not any(r["start"] == str(day) for r in results):
-                        self.set_pending(source, day, True)
-                        result = self.window(source, day, day + timedelta(days=1), mode, refresh=True)
-                        results.append({"start": str(day), "end": str(day + timedelta(days=1)), **result})
-                        attempted += 1
-                        if continue_daily and (result["status"] == "complete" or result.get("reason") in DAILY_WINDOW_GAPS):
-                            progress.update(next_date=str(cursor), origin=str(origin),
-                                            reconciliation_after=str(day), updated_at=now())
-                            token = write_json(self.store, progress_key, progress, token)
-                        if result["status"] != "complete":
-                            if continue_daily and result.get("reason") in DAILY_WINDOW_GAPS:
-                                continue
-                            break
+                    if any(r["start"] == str(day) for r in results):
+                        continue  # Never clear a date attempted above unless its window completed.
+                    self.set_pending(source, day, True)
+                    result = self.window(source, day, day + timedelta(days=1), mode, refresh=True)
+                    results.append({"start": str(day), "end": str(day + timedelta(days=1)), **result})
+                    attempted += 1
+                    if continue_daily and (result["status"] == "complete" or result.get("reason") in DAILY_WINDOW_GAPS):
+                        progress.update(next_date=str(cursor), origin=str(origin),
+                                        reconciliation_after=str(day), updated_at=now())
+                        token = write_json(self.store, progress_key, progress, token)
+                    if result["status"] != "complete":
+                        if continue_daily and result.get("reason") in DAILY_WINDOW_GAPS:
+                            continue
+                        break
                     self.set_pending(source, day, False)
             pending = sorted(self.pending_dates(source)) if mode == "daily" else []
             report["sources"][source] = {"next_date": str(cursor), "windows": results,

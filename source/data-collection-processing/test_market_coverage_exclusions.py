@@ -194,6 +194,81 @@ class ExclusionTests(unittest.TestCase):
         alerts, _ = evaluate(snapshot, prior, config, NOW)
         self.assertIn(unit + ':unresolved_market_coverage', alerts)
 
+    def test_later_success_does_not_hide_an_ohlc_gap(self):
+        from collection_health_exporter import inspect_job
+        from monitoring_overview import COVERAGE
+        from datetime import datetime, timezone
+        keys = [self.runner.prefix + '/' + lane + '.json' for lane in ('daily', 'historical')]
+        docs = {keys[0]: {'symbols': {}}, keys[1]: {'symbols': {'A.US': {
+            'next_date': '2025-01-01', 'scan_next_date': '2026-09-01', 'last_result': {'status': 'complete'},
+            'gaps': {'2025-01-01': {'reason': 'market_ohlc_inconsistent', 'end_exclusive': '2026-01-01',
+                     'manifest': 'old', 'required_price_dates': ['2025-01-03'], 'retry_after': '2026-10-03'}}}}}}
+        class Evidence:
+            def read(self, key):
+                return docs.get(key), None, '2026-09-27T18:00:00Z'
+            def confirmed(self, value):
+                return []
+        props = [{'ActiveState': 'inactive', 'Result': 'success', 'ExecMainStatus': '0'},
+                 {'UnitFileState': 'enabled', 'ActiveState': 'active'}]
+        with patch('collection_health_exporter.properties', side_effect=props), patch(
+                'collection_health_exporter.json_reports', return_value=([], [], None)):
+            result = inspect_job('optima-market-collection.service', {'progress_keys': keys}, Evidence(), 0,
+                                 datetime(2026,9,27,20,tzinfo=timezone.utc).timestamp())
+        quality = next(issue for issue in result['issues'] if issue['code'] == 'market_ohlc_inconsistent')
+        self.assertEqual(quality['severity'], 'low')
+        self.assertIn(quality['code'], COVERAGE)
+        self.assertIn('A.US 2025-01-01', quality['detail'])
+        self.assertEqual(result['coverage_review']['ohlc_gaps'][0]['required_price_dates'], ['2025-01-03'])
+
+    def test_daily_market_closes_stall_with_verified_forward_prices_but_keeps_empty_gaps(self):
+        from collection_health_exporter import inspect_job
+        from collection_alerts import evaluate, stamp
+        from test_collection_alerts import health, CONFIG, UNIT, NOW
+        from unittest.mock import Mock
+        unit = 'optima-market-collection.service'
+        end = stamp(NOW)[:10]
+        daily, historical = [self.runner.prefix + '/' + lane + '.json' for lane in ('daily', 'historical')]
+        prices = {'status': 'complete', 'manifest': 'verified'}
+        empty = {'status': 'partial', 'reason': 'market_empty_price_window_unverified', 'manifest': 'empty'}
+        batch = {'key': 'price-batch'}
+        manifest = {'status': 'complete', 'record_count': 4, 'task_id': 'current', 'pages': [{'batches': [batch]}],
+                    'task': {'source': 'eodhd_market', 'dataset': 'market_records', 'mode': 'daily',
+                             'scope': {'symbol': 'A.US'}, 'window': {'end': end+'T00:00:00Z'}}}
+        docs = {daily: {'symbols': {'A.US': {'next_date': end, 'last_result': prices}, **{f'B{i}.US': {
+            'next_date': '2026-09-01', 'scan_next_date': '2026-09-01', 'last_attempt': '2026-10-10T00:00:00Z',
+            'empty_window_diagnosed': True, 'retry_after': '2026-11-01', 'last_result': empty,
+            'last_complete': {'status': 'complete', 'manifest': f'old{i}'}} for i in range(4)}}},
+                historical: {'symbols': {'X.US': self.state()['symbols']['A.US']}}, 'verified': manifest,
+                'checkpoints/current/head.json': {'task': manifest['task'], 'exhausted': True,
+                    'pages': manifest['pages'], 'terminal_manifest': 'verified'}}
+        evidence = Mock()
+        evidence.read.side_effect = lambda key: (docs.get(key), None, stamp(NOW-60))
+        evidence.confirmed.side_effect = lambda val: [('verified', stamp(NOW-20*3600))] if val == prices else []
+        evidence.checkpoint_commits.return_value = ([('page', stamp(NOW-20*3600))], False)
+        props = [{'ActiveState': 'inactive', 'Result': 'success', 'ExecMainStatus': '2'},
+                 {'UnitFileState': 'enabled', 'ActiveState': 'active'}]
+        def inspect():
+            with patch('collection_health_exporter.properties', side_effect=props), patch(
+                    'collection_health_exporter.json_reports', return_value=([], [], None)):
+                return inspect_job(unit, {'progress_keys': [daily, historical]}, evidence, 0, NOW)
+        job = inspect()
+        self.assertFalse(job['progress']['pending'])
+        self.assertEqual(job['market_daily_work']['empty_window_cooldown_symbols'], 4)
+        self.assertEqual(job['progress_scope_complete']['manifest'], 'verified')
+        evidence.verify_batches.assert_called_once_with([batch])
+        self.assertIn('unresolved_market_coverage', {i['code'] for i in job['issues']})
+        config = deepcopy(CONFIG); config['jobs'][unit] = config['jobs'].pop(UNIT)
+        snapshot = health(); snapshot['jobs'] = {unit: job}
+        incident = unit+':progress_stalled'
+        state = {'active': {incident: {'unit': unit, 'code': 'progress_stalled', 'severity': 'low',
+                                      'evidence_at': stamp(NOW-60)}}}
+        self.assertNotIn(incident, evaluate(snapshot, state, config, NOW)[0])
+        # An expired cooldown is real work again. Never clear on that basis.
+        docs[daily]['symbols']['B0.US']['retry_after'] = end
+        pending = inspect()
+        self.assertTrue(pending['progress']['pending'])
+        self.assertNotIn('progress_scope_complete', pending)
+
     def test_tampered_registry_rejected_and_repeated_apply_idempotent(self):
         identity = self.registry.add(self.decision)
         first = self.registry.document['latest_event']

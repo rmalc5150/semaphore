@@ -1,0 +1,60 @@
+{
+  "sha": "f7759baf2fdb9e17d97f07326db6d461d6dc1ef2",
+  "url": "https://api.github.com/repos/mlcommons/inference_results_v1.0/git/trees/f7759baf2fdb9e17d97f07326db6d461d6dc1ef2",
+  "tree": [
+    {
+      "path": ".DS_Store",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "deea4785116606ecb86e4f38689cfb86d3c8891a",
+      "size": 6148,
+      "url": "https://api.github.com/repos/mlcommons/inference_results_v1.0/git/blobs/deea4785116606ecb86e4f38689cfb86d3c8891a"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "47c118bca6fba13a28f1d8c336647e4180bba3e3",
+      "url": "https://api.github.com/repos/mlcommons/inference_results_v1.0/git/trees/47c118bca6fba13a28f1d8c336647e4180bba3e3"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31be198d46388344fab54c403658154e9dac3bc9",
+      "size": 2359,
+      "url": "https://api.github.com/repos/mlcommons/inference_results_v1.0/git/blobs/31be198d46388344fab54c403658154e9dac3bc9"
+    },
+    {
+      "path": "LICENSE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "size": 10174,
+      "url": "https://api.github.com/repos/mlcommons/inference_results_v1.0/git/blobs/f433b1a53f5b830a205fd2df78e2b34974656c7b"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80e53cf4b17d8e88e0ebcf3acee712c4807b88d0",
+      "size": 246,
+      "url": "https://api.github.com/repos/mlcommons/inference_results_v1.0/git/blobs/80e53cf4b17d8e88e0ebcf3acee712c4807b88d0"
+    },
+    {
+      "path": "closed",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "213bb771523f6226cdaab2aa2090667eed6e61d5",
+      "url": "https://api.github.com/repos/mlcommons/inference_results_v1.0/git/trees/213bb771523f6226cdaab2aa2090667eed6e61d5"
+    },
+    {
+      "path": "open",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2fd7a2b2743144fac3882a2754371be667218976",
+      "url": "https://api.github.com/repos/mlcommons/inference_results_v1.0/git/trees/2fd7a2b2743144fac3882a2754371be667218976"
+    }
+  ],
+  "truncated": false
+}

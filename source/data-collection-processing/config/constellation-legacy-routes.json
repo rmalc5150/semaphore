@@ -2305,9 +2305,11 @@
       "end_exclusive": "2026-10-26",
       "cadence_seconds": 300,
       "timeout_seconds": 900,
-      "execution_enabled": true,
+      "execution_enabled": false,
       "activation_staged": false,
-      "remaining_requirements": [],
+      "remaining_requirements": [
+        "owner_retired"
+      ],
       "validation_basis": "Public archive discovery and linked raw documents; dated coverage and structured extraction require separate verification."
     },
     {
@@ -3251,7 +3253,7 @@
       ],
       "start_target": "2016-01-01",
       "end_exclusive": "2026-10-26",
-      "cadence_seconds": 60,
+      "cadence_seconds": 300,
       "timeout_seconds": 1800,
       "execution_enabled": true,
       "remaining_requirements": [],

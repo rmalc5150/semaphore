@@ -58,7 +58,6 @@ GROUPS = [
  ('semi',[83],'license_not_key','Report/data licence; no general API key confirmed','Use public releases; request a licence if detailed historical equipment data are required.','https://www.semi.org/en/products-services/market-data'),
  ('ifr',[84],'license_not_key','World Robotics report/dataset licence','Public summaries are not the full licensed dataset; ask for machine-readable access and permitted use.','https://ifr.org/worldrobotics/'),
  ('iea_ev',[128],'license_not_key','IEA account/terms if the selected download requires them','The current Global EV Data Explorer is CC BY 4.0. A free IEA account may be used for downloads; no general API key is established for this public route.','https://www.iea.org/data-and-statistics/data-tools/global-ev-data-explorer'),
- ('opensupplyhub',[121],'obtain','Approved API access + token','Apply for API access; after approval generate a token in My Account > Settings > API. Confirm commercial terms.','https://info.opensupplyhub.org/resources/api-documentation'),
 ]
 
 PUBLIC = {

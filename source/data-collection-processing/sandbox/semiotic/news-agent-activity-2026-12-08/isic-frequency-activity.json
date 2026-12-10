@@ -1,0 +1,10 @@
+{
+  "id": "isic-frequency-activity",
+  "isic_min_similarity": 0,
+  "isic_min_margin": 0,
+  "isic_deduplicate": false,
+  "isic_quote_guard": false,
+  "isic_min_primary_votes": 1,
+  "isic_min_secondary_votes": 1,
+  "isic_require_activity": true
+}

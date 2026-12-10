@@ -61,7 +61,6 @@ Work through these as the corresponding datasets are needed. For each, send the 
 | Source | What you can provide |
 | --- | --- |
 | MarineTraffic | Confirm entitlement to historical vessel tracks and port calls, along with the date range, vessel or port scope, and allowed use. [MarineTraffic historical track documentation](https://servicedocs.marinetraffic.com/tag/Vessel-Historical-Track/) |
-| Open Supply Hub | Confirm the desired geographic and date scope. Supply approved production API access or authorize a dated export that covers the required locations. [Open Supply Hub API](https://info.opensupplyhub.org/api) |
 | Global Energy Monitor | Request access to the asset and ownership API, or approve named public tracker exports limited to their documented scope. [GEM Ownership Tracing API](https://api.globalenergymonitor.org/redoc) |
 | IEA Global EV Data Explorer and Outlook | Confirm which countries and measures you need. If using the bulk Outlook 2026 product, confirm the applicable use terms and provide the authorized provider download. [IEA Global EV Outlook data product](https://www.iea.org/data-and-statistics/data-product/global-ev-outlook-2026) |
 | Euromonitor Passport | Confirm Statistics API entitlement, series, markets, archive years, and permission for the intended use. [Euromonitor Passport API](https://www.euromonitor.com/solutions/passport/connect/api) |

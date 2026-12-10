@@ -1,0 +1,324 @@
+{
+  "9c77145e": {
+    "tone": [
+      {
+        "claim": "科技产品线布局，是公募赋能科创的最直观体现。天相投顾基金评价中心（下称“天相投顾”）对证券时报记者表示，公募的科创产品布局已从综合性科技主题向产业链细分方向延伸，形成了主动管理与指数化投资并行、宽基与细分赛道互补的产品格局，覆盖半导体、人工智能、高端制造、生物医药、新能源等领域。其中，ETF的发展极大提升了科技资产的可投资性。",
+        "speaker": "天相投顾基金评价中心",
+        "target": "公募的科创产品布局",
+        "voice": "attributed_paraphrase",
+        "p": 4
+      }
+    ],
+    "claim_passages": [
+      4
+    ]
+  },
+  "c6cc9974": {
+    "tone": [
+      {
+        "claim": "We will pursue external growth opportunities through [business development] and M&A, leveraging our strong cash flow and balance sheet,",
+        "speaker": "Roger",
+        "target": "外部增长",
+        "voice": "direct_statement",
+        "p": 4
+      },
+      {
+        "claim": "no plans for major restructuring.",
+        "speaker": "Roger",
+        "target": "Sanofi",
+        "voice": "direct_statement",
+        "p": 12
+      },
+      {
+        "claim": "Sanofi is considering “moonshot” treatments among the potential acquisition targets needed for the French pharma to urgently replenish its pipeline, the company’s Chief Financial Officer François-Xavier Roger has told Fierce.",
+        "speaker": "",
+        "target": "Sanofi",
+        "voice": "journalist_reporting",
+        "p": 1
+      }
+    ],
+    "claim_passages": [
+      4,
+      12
+    ]
+  },
+  "4878a67b": {
+    "tone": [
+      {
+        "claim": "10月16日召开的国务院常务会议指出，注重以落地应用牵引技术创新，不断深化拓展“人工智能+”行动。10月21日，中共中央办公厅、国务院办公厅发布的《关于推动科技创新和产业创新深度融合的意见》提出，全面实施“人工智能+”行动，推动人工智能全方位赋能千行百业。",
+        "speaker": "中共中央办公厅",
+        "target": "人工智能+行动",
+        "voice": "attributed_paraphrase",
+        "p": 2
+      },
+      {
+        "claim": "第一关是“审题”，选准场景。应用牵引创新，前提是找到真正值得应用的场景。上市公司深耕产业，最清楚生产链条上哪里效率低、哪里成本高、哪里质量不稳，这些地方正是最有文章可做之处。反过来，若为应用而应用，把人工智能生硬贴到业务上，展览会上热闹、生产线上哑火，所谓应用就成了摆设，非但无益，反而添乱。场景选得准，这道题就答对了一半。",
+        "speaker": "",
+        "target": "把人工智能生硬贴到业务上",
+        "voice": "journalist_reporting",
+        "p": 6
+      }
+    ],
+    "claim_passages": [
+      2
+    ]
+  },
+  "e72fe419": {
+    "tone": [
+      {
+        "claim": "今年8月，中国和瑞士宣布完成自贸协定升级谈判。在两国领导人关心和推动下，双方正各自履行内部程序，积极推动签署自贸协定升级议定书。今年恰逢中瑞建立创新战略伙伴关系10周年，在当前保护主义甚嚣尘上的背景下，中瑞这一战略选择释放了两国携手支持自由贸易的积极信号，充分彰显了两国关系敢为人先、开拓创新的鲜明特质。",
+        "speaker": "中国和瑞士",
+        "target": "自贸协定升级谈判",
+        "voice": "attributed_paraphrase",
+        "p": 1
+      },
+      {
+        "claim": "今年8月，中国和瑞士宣布完成自贸协定升级谈判。在两国领导人关心和推动下，双方正各自履行内部程序，积极推动签署自贸协定升级议定书。今年恰逢中瑞建立创新战略伙伴关系10周年，在当前保护主义甚嚣尘上的背景下，中瑞这一战略选择释放了两国携手支持自由贸易的积极信号，充分彰显了两国关系敢为人先、开拓创新的鲜明特质。",
+        "speaker": "",
+        "target": "保护主义",
+        "voice": "journalist_reporting",
+        "p": 1
+      },
+      {
+        "claim": "中瑞关系之所以能实现高水平发展，根本原因在于双方尊重彼此核心利益和重大关切，坚持通过交流对话增进相互理解，凝聚合作共识，实现互惠互利。这不仅切实造福两国和两国人民，也在不断丰富创新战略伙伴关系内涵，为中瑞合作创造更广阔的空间。面对当前变乱交织的国际形势，中瑞同为多边主义和经济全球化的支持者，进一步加强理念融通、政策沟通、合作联通、民心相通，携手反对单边主义和阵营对抗，不仅有利于双方更好发展，还将为全球和平、稳定和繁荣注入更多正能量。",
+        "speaker": "",
+        "target": "中瑞合作",
+        "voice": "journalist_reporting",
+        "p": 5
+      }
+    ],
+    "claim_passages": [
+      1
+    ]
+  },
+  "61b22899": {
+    "tone": [
+      {
+        "claim": "据统计，鲁甘协作以来，山东累计投入财政援助资金112.33亿元，选派挂职干部212人、专业技术人才4282人，引导落地企业704家，帮助甘肃31万名农村劳动力就业。甘肃省政府副秘书长、山东省协作甘肃干部管理组组长李江涛介绍，10年来，鲁甘协作在产业能级、就业质量、市场通道、智力支撑、民生福祉等方面实现了稳步跃升。",
+        "speaker": "李江涛",
+        "target": "鲁甘协作",
+        "voice": "attributed_paraphrase",
+        "p": 4
+      }
+    ],
+    "claim_passages": [
+      4
+    ]
+  },
+  "eade2dff": {
+    "tone": [
+      {
+        "claim": "removed from the pipeline.",
+        "speaker": "Lilly",
+        "target": "mevidalen",
+        "voice": "attributed_paraphrase",
+        "p": 2
+      },
+      {
+        "claim": "did not meet our high internal bar for success,",
+        "speaker": "a Lilly spokesperson",
+        "target": "Eli Lilly",
+        "voice": "direct_statement",
+        "p": 3
+      }
+    ],
+    "claim_passages": [
+      2,
+      3
+    ]
+  },
+  "9a8456d0": {
+    "tone": [
+      {
+        "claim": "LONDON, ON, Jan. 27, 2022 /PRNewswire/ - The International Bowel Ultrasound (IBUS) Group e.V. and Alimentiv Inc. announced today a partnership to offer intestinal ultrasound (IUS) central reading services in clinical trials of adults and children with inflammatory bowel disease (IBD).",
+        "speaker": "The International Bowel Ultrasound (IBUS) Group e.V.",
+        "target": "partnership",
+        "voice": "attributed_paraphrase",
+        "p": 2
+      },
+      {
+        "claim": "This partnership will deliver synergistic value to IBD research by combining expertise in clinical trial design and intestinal ultrasound,",
+        "speaker": "Christian Maaser",
+        "target": "partnership",
+        "voice": "direct_statement",
+        "p": 4
+      }
+    ],
+    "claim_passages": [
+      2,
+      4
+    ]
+  },
+  "ff3736eb": {
+    "tone": [
+      {
+        "claim": "Sartorius Stedim Biotech expects dynamic performance for the full year of 2022 as well. Consolidated sales revenue is thus projected to increase by about 14 percent to 18 percent. Initial consolidation of the acquisitions closed or agreed upon in 2021 is estimated to contribute about 1 percentage point to this increase. Following the jump in profitability in 2021, the company expects its underlying EBITDA margin to stay at a similar high level and to reach more than 35 percent.",
+        "speaker": "Sartorius Stedim Biotech",
+        "target": "Consolidated sales revenue",
+        "voice": "attributed_paraphrase",
+        "p": 25
+      }
+    ],
+    "claim_passages": [
+      25
+    ]
+  },
+  "2c93b3c0": {
+    "tone": [
+      {
+        "claim": "The layoffs could affect up to 55 positions. As required under Swiss law, the biotech is consulting with employees. Molecular Partners expects to fully implement the changes by the second quarter of 2027—and to feel the full effects of the reduction in costs in the second half of that year.",
+        "speaker": "Molecular Partners",
+        "target": "the changes",
+        "voice": "attributed_paraphrase",
+        "p": 2
+      }
+    ],
+    "claim_passages": [
+      2
+    ]
+  },
+  "ab95aa64": {
+    "tone": [
+      {
+        "claim": "Following review of Phase 1 data, we have decided not to advance this program.",
+        "speaker": "A BMS spokesperson",
+        "target": "this program",
+        "voice": "direct_statement",
+        "p": 3
+      },
+      {
+        "claim": "Our neuroscience collaboration with Prothena continues, including through moponetug (formerly BMS-986446) in Alzheimer's disease.",
+        "speaker": "A BMS spokesperson",
+        "target": "neuroscience collaboration",
+        "voice": "direct_statement",
+        "p": 7
+      },
+      {
+        "claim": "Bristol Myers Squibb has scrapped a phase 1 program it licensed from Prothena for $80 million.",
+        "speaker": "",
+        "target": "Bristol Myers Squibb",
+        "voice": "journalist_reporting",
+        "p": 1
+      }
+    ],
+    "claim_passages": [
+      3,
+      7
+    ]
+  },
+  "72335525": {
+    "tone": [
+      {
+        "claim": "er global institution dedicated to honoring innovators in life sciences, today announced nominations for the 2022 Prix Galien USA Awards are now open. The five award categories, \"Best Biotechnology Product,\" \"Best Pharmaceutical Agent,\" \"Best Medical Technology,\" \"Best Digital Health Product,\" and new this year, \"Incubators, Accelerators and Equity – Foundational Support for Health Innovation\" recognize excellence in biopharmaceutical and medical technology innovations that improve the human condition. Winners will be announced at the 2022 Pri",
+        "speaker": "The Galien Foundation",
+        "target": "nominations",
+        "voice": "attributed_paraphrase",
+        "p": 3
+      }
+    ],
+    "claim_passages": [
+      3
+    ]
+  },
+  "97ce58ed": {
+    "tone": [
+      {
+        "claim": "A股IPO撤否节奏近期有所提速。Wind数据显示，2026年以来券商已有77个IPO项目撤否（含联合保荐），其中三季度以来多达40个，企查查、博华科技、汇禾医疗等知名项目接连终止审核。随着监管持续压实“看门人”责任，投行执业理念正从“通道思维”向“价值发现”深度转型，从源头把好资本市场入口关。",
+        "speaker": "Wind",
+        "target": "IPO撤否",
+        "voice": "attributed_paraphrase",
+        "p": 1
+      }
+    ],
+    "claim_passages": [
+      1,
+      2
+    ]
+  },
+  "c157ece3": {
+    "tone": [
+      {
+        "claim": "NASHVILLE, Tenn., Jan. 27, 2022 /PRNewswire/ -- Cryoport, Inc. (Nasdaq: CYRX) (\"Cryoport\" or the \"Company\"), a global leader in temperature-controlled supply chain solutions for the life sciences industry, today announced that it has entered into a strategic partnership with Cell Matters, S.A. to deliver to the life sciences industry end-to-end cryopreservation services for leukapheresis derived therapies supporting both autologous and allogeneic cell therapies. The companies will jointly develop the commercial approach for marketing these services.",
+        "speaker": "Cryoport, Inc.",
+        "target": "Cell Matters",
+        "voice": "attributed_paraphrase",
+        "p": 3
+      },
+      {
+        "claim": "As cryopreservation is a key component of the supply chain, we are extremely pleased to create this partnership with Cryoport Systems, the global leader in temperature-controlled supply chain solutions. Together, we can combine our respective technologies and expertise to offer true end-to-end cryopreservation services to the Cell Therapy clients.",
+        "speaker": "Delphine Connan",
+        "target": "Cryoport Systems",
+        "voice": "direct_statement",
+        "p": 7
+      }
+    ],
+    "claim_passages": [
+      3,
+      7
+    ]
+  },
+  "41444fa5": {
+    "tone": [
+      {
+        "claim": "On 14th December, Alterity announced that the New Zealand Medicines and Medical Devices Safety Authority (Medsafe) had authorized Alterity's Phase 2 clinical trial for ATH434 in MSA to be recruited in that country. This is the first jurisdiction to authorize the trial with further countries to follow this year. Alterity expects to launch the trial in the first quarter of 2022.",
+        "speaker": "Alterity",
+        "target": "ATH434",
+        "voice": "attributed_paraphrase",
+        "p": 6
+      }
+    ],
+    "claim_passages": [
+      6
+    ]
+  },
+  "9316eadb": {
+    "tone": [
+      {
+        "claim": "弘信电子表示，随着前期采购算力设备陆续到货交付，Token工厂运营、算力综合服务等业务将逐步落地，前期资本投入有望持续转化为营收与利润贡献。",
+        "speaker": "弘信电子",
+        "target": "Token工厂运营",
+        "voice": "attributed_paraphrase",
+        "p": 14
+      }
+    ],
+    "claim_passages": [
+      14
+    ]
+  },
+  "ed156742": {
+    "tone": [
+      {
+        "claim": "作为行业龙头企业，恒瑞医药的信心体现在行动上：保持高强度研发投入，深耕创新研发。我们相信，随着创新驱动战略深入推进，生物医药产业将在服务健康中国建设、支撑经济高质量发展中发挥更大作用。",
+        "speaker": "恒瑞医药",
+        "target": "生物医药产业",
+        "voice": "direct_statement",
+        "p": 5
+      },
+      {
+        "claim": "公司工业AI业务已经从技术验证走向多行业、多装置的规模化落地。2026年初，公司做了规模最大的一次股权激励，把工业AI业务收入作为主要考核指标，这是基于对工业AI产品竞争力及广阔空间的信心。我们有信心用持续落地的经营成果，让市场和广大投资者看到工业AI这条发展道路的长期价值。",
+        "speaker": "中控技术",
+        "target": "工业AI业务",
+        "voice": "direct_statement",
+        "p": 19
+      }
+    ],
+    "claim_passages": [
+      5,
+      19
+    ]
+  },
+  "569a2dd9": {
+    "tone": [
+      {
+        "claim": "ALAMEDA, Calif., Jan. 27, 2022 /PRNewswire/ -- Fluxion Biosciences announced that its BioFlux system was used in research on COVID-19 and its ability to lead to high levels of platelet coagulation and an increased risk of thrombosis. The first study, published by a team at the University of Pennsylvania School of Medicine, was released in May 2021 as a preprint in bioRxiv, and is titled \"Signaling through FcgRIIA and the C5a-C5aR pathway mediates platelet hyperactivation in COVID-19\". The second publication, publish",
+        "speaker": "Fluxion Biosciences",
+        "target": "its BioFlux system",
+        "voice": "attributed_paraphrase",
+        "p": 3
+      }
+    ],
+    "claim_passages": [
+      3
+    ]
+  }
+}

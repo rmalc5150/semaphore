@@ -1,0 +1,26 @@
+[
+  {
+    "catalog_id": "011",
+    "source_key": "finlight",
+    "profile": "1",
+    "job_candidates": 180,
+    "jobs_loaded": 2,
+    "distinct_candidates": 64,
+    "selected": 50,
+    "selected_with_verified_original": 0,
+    "reasons": {},
+    "frame": "latest_published"
+  },
+  {
+    "catalog_id": "013",
+    "source_key": "people_rss",
+    "profile": "1",
+    "job_candidates": 180,
+    "jobs_loaded": 10,
+    "distinct_candidates": 63,
+    "selected": 50,
+    "selected_with_verified_original": 0,
+    "reasons": {},
+    "frame": "latest_published"
+  }
+]

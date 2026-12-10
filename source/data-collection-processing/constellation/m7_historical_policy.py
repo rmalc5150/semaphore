@@ -60,6 +60,7 @@ def eligible_work(now, settings):
     from constellation.control import Control
     from constellation.legacy_routes import manifest
     from constellation.research_feeds import Evidence, OPENALEX, KAKEN, FLOOR, JAPAN, fiscal_year
+    from constellation.specialist_wake_work import ready_windows
     from datetime import datetime
     from source_pauses import is_paused, unit_pause
 
@@ -95,6 +96,13 @@ def eligible_work(now, settings):
                 ready[source] = int(row['ready'])
             result['leased'] += int(row['leased'] or 0)
     result['ready'] = sum(ready.values())
+    specialist = ready_windows(control, routes.values(), now)
+    result['specialist_ready_windows'] = sum(x['ready'] for x in specialist.values())
+    result['specialist_sources'] = {x['source']: x for x in specialist.values() if 'source' in x}
+    for key, work in specialist.items():
+        if work['ready']:
+            # A queued invocation represents one of these windows, not new work.
+            ready[key] = max(work['ready'], ready.get(key, 0))
     result['queue_estimated_seconds'] = pool_estimate(ready, settings)
     result['estimated_seconds'] = result['queue_estimated_seconds']
     evidence = Evidence(control)
@@ -111,7 +119,8 @@ def eligible_work(now, settings):
             if year < fiscal_year(datetime.fromtimestamp(now, JAPAN).date()):
                 cp, _ = evidence.state(f'checkpoints/{KAKEN}/historical/fy-{year}.json')
                 result['kaken_pending'] = not (cp and cp.get('exhausted') and cp.get('coverage_status') == 'partial')
-    result['has_work'] = bool(result['ready'] or result['leased'] or result.get('openalex', {}).get('parts')
+    result['has_work'] = bool(result['ready'] or result['leased'] or result['specialist_ready_windows']
+                             or result.get('openalex', {}).get('parts')
                              or result.get('kaken_pending'))
     return result
 

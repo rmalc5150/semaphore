@@ -1,0 +1,215 @@
+{
+  "live": {
+    "industry_assertion_table": "metadata_engine.entity_industry_assertions",
+    "industry_lookup_available": true,
+    "verified_self_reported_assertions_matched": 0,
+    "real_articles": 8,
+    "real_articles_with_available_at": 5,
+    "reviewed_mention_occurrences": 176,
+    "linked_mentions": 4,
+    "matched_rds_names": 0,
+    "links": [
+      {
+        "id": "c6cc9974",
+        "p": "P1-S1",
+        "name": "Sanofi",
+        "type": "organization",
+        "rds": {
+          "status": "unresolved",
+          "entity_uuid": null
+        },
+        "company": {
+          "company_uuid": "e391d99e-8238-484e-9a7c-0b02b38b80fb",
+          "company_id": "cmp_e391d99e-8238-484e-9a7c-0b02b38b80fb",
+          "observed_at": "2026-09-22T18:04:24.081358Z",
+          "company_observed_at": "2026-09-22T18:04:24.081358Z",
+          "valid_from": null,
+          "valid_to": null,
+          "matched_name": "SANOFI",
+          "registry_release": "90aaf4c6b90e35629635238249a80a62d2484314d17685aa7b25898cced34637",
+          "reference": "s3://data-collection-059416028963-us-east-1-an/research-data/curated/company_universe/releases/90aaf4c6b90e35629635238249a80a62d2484314d17685aa7b25898cced34637/tables/universe_companies/"
+        }
+      },
+      {
+        "id": "c6cc9974",
+        "p": "P2-S1",
+        "name": "Sanofi",
+        "type": "organization",
+        "rds": {
+          "status": "unresolved",
+          "entity_uuid": null
+        },
+        "company": {
+          "company_uuid": "e391d99e-8238-484e-9a7c-0b02b38b80fb",
+          "company_id": "cmp_e391d99e-8238-484e-9a7c-0b02b38b80fb",
+          "observed_at": "2026-09-22T18:04:24.081358Z",
+          "company_observed_at": "2026-09-22T18:04:24.081358Z",
+          "valid_from": null,
+          "valid_to": null,
+          "matched_name": "SANOFI",
+          "registry_release": "90aaf4c6b90e35629635238249a80a62d2484314d17685aa7b25898cced34637",
+          "reference": "s3://data-collection-059416028963-us-east-1-an/research-data/curated/company_universe/releases/90aaf4c6b90e35629635238249a80a62d2484314d17685aa7b25898cced34637/tables/universe_companies/"
+        }
+      },
+      {
+        "id": "c6cc9974",
+        "p": "P3-S1",
+        "name": "Sanofi",
+        "type": "organization",
+        "rds": {
+          "status": "unresolved",
+          "entity_uuid": null
+        },
+        "company": {
+          "company_uuid": "e391d99e-8238-484e-9a7c-0b02b38b80fb",
+          "company_id": "cmp_e391d99e-8238-484e-9a7c-0b02b38b80fb",
+          "observed_at": "2026-09-22T18:04:24.081358Z",
+          "company_observed_at": "2026-09-22T18:04:24.081358Z",
+          "valid_from": null,
+          "valid_to": null,
+          "matched_name": "SANOFI",
+          "registry_release": "90aaf4c6b90e35629635238249a80a62d2484314d17685aa7b25898cced34637",
+          "reference": "s3://data-collection-059416028963-us-east-1-an/research-data/curated/company_universe/releases/90aaf4c6b90e35629635238249a80a62d2484314d17685aa7b25898cced34637/tables/universe_companies/"
+        }
+      },
+      {
+        "id": "c6cc9974",
+        "p": "P10-S1",
+        "name": "Sanofi",
+        "type": "organization",
+        "rds": {
+          "status": "unresolved",
+          "entity_uuid": null
+        },
+        "company": {
+          "company_uuid": "e391d99e-8238-484e-9a7c-0b02b38b80fb",
+          "company_id": "cmp_e391d99e-8238-484e-9a7c-0b02b38b80fb",
+          "observed_at": "2026-09-22T18:04:24.081358Z",
+          "company_observed_at": "2026-09-22T18:04:24.081358Z",
+          "valid_from": null,
+          "valid_to": null,
+          "matched_name": "SANOFI",
+          "registry_release": "90aaf4c6b90e35629635238249a80a62d2484314d17685aa7b25898cced34637",
+          "reference": "s3://data-collection-059416028963-us-east-1-an/research-data/curated/company_universe/releases/90aaf4c6b90e35629635238249a80a62d2484314d17685aa7b25898cced34637/tables/universe_companies/"
+        }
+      }
+    ],
+    "precision": "not estimable without independently adjudicated expected live IDs where coverage is absent"
+  },
+  "fixture": {
+    "cases": [
+      {
+        "name": "MODERNA, INC.",
+        "type": "organization",
+        "expected": "c088e562-cf66-4021-8d55-2ca4630525ac",
+        "actual": "c088e562-cf66-4021-8d55-2ca4630525ac",
+        "reason": "exact verified name or alias in committed release"
+      },
+      {
+        "name": "BioNTech SE",
+        "type": "organization",
+        "expected": "372861ed-214d-4fa7-912d-3376d572bf1a",
+        "actual": "372861ed-214d-4fa7-912d-3376d572bf1a",
+        "reason": "exact verified name or alias in committed release"
+      },
+      {
+        "name": "ASML Holding N.V.",
+        "type": "organization",
+        "expected": "f7fd53f5-0ef5-402d-8109-bdeb3f210055",
+        "actual": "f7fd53f5-0ef5-402d-8109-bdeb3f210055",
+        "reason": "exact verified name or alias in committed release"
+      },
+      {
+        "name": "HUTCHMED (CHINA) LIMITED",
+        "type": "organization",
+        "expected": "f2bac9cd-264c-4b14-b4fd-7db79eea6802",
+        "actual": "f2bac9cd-264c-4b14-b4fd-7db79eea6802",
+        "reason": "exact verified name or alias in committed release"
+      },
+      {
+        "name": "SAMSUNG DISPLAY Co., Ltd.",
+        "type": "organization",
+        "expected": "40b8d265-7909-4270-82a3-dd48b047f9ff",
+        "actual": "40b8d265-7909-4270-82a3-dd48b047f9ff",
+        "reason": "exact verified name or alias in committed release"
+      },
+      {
+        "name": "LG Energy Solution, Ltd.",
+        "type": "organization",
+        "expected": "748e0d14-b440-460f-80f8-e857c94025e3",
+        "actual": "748e0d14-b440-460f-80f8-e857c94025e3",
+        "reason": "exact verified name or alias in committed release"
+      },
+      {
+        "name": "MODERNA, INC.",
+        "type": "product",
+        "expected": null,
+        "actual": null,
+        "reason": "company-versus-product type collision"
+      },
+      {
+        "name": "ASML Holding N.V.",
+        "type": "organization",
+        "expected": null,
+        "actual": null,
+        "reason": "future registry name must not link"
+      },
+      {
+        "name": "HUTCHMED (CHINA) LIMITED subsidiaries",
+        "type": "organization",
+        "expected": null,
+        "actual": null,
+        "reason": "corporate group mention not the legal entity"
+      },
+      {
+        "name": "Samsung Display Research Unit",
+        "type": "organization",
+        "expected": null,
+        "actual": null,
+        "reason": "subsidiary-like name not canonical alias"
+      },
+      {
+        "name": "BioNTech vaccine",
+        "type": "product",
+        "expected": null,
+        "actual": null,
+        "reason": "product of a verified parent is not the parent"
+      },
+      {
+        "name": "BMS-986495",
+        "type": "product",
+        "expected": null,
+        "actual": null,
+        "reason": "named drug code is not a corporate identifier"
+      },
+      {
+        "name": "Casey Lee",
+        "type": "person",
+        "expected": null,
+        "actual": null,
+        "reason": "synthetic namesake collision, no link"
+      },
+      {
+        "name": "Casey Lee",
+        "type": "person",
+        "expected": "00000000-0000-0000-0000-000000000001",
+        "actual": "00000000-0000-0000-0000-000000000001",
+        "reason": "synthetic unambiguous person, link"
+      }
+    ],
+    "metrics": {
+      "provided_mentions": 14,
+      "positive": 7,
+      "negative": 7,
+      "attempted": 7,
+      "correct_links": 7,
+      "precision": 1.0,
+      "overall_link_coverage": 0.5,
+      "positive_recall": 1.0,
+      "correct_negative": 7
+    }
+  },
+  "supplements": {
+    "verified_company_alias": 4
+  }
+}

@@ -41,6 +41,16 @@ class DecodoScrapingApiTests(unittest.TestCase):
         self.assertEqual(str(error.exception), "scrape_gateway_http_503")
         self.assertTrue(error.exception.retryable)
 
+    def test_gateway_throttle_retains_only_retry_hint(self):
+        body = io.BytesIO(b"private-provider-response")
+        opener = Mock(side_effect=HTTPError('https://example.test', 429, 'error',
+                                            {'Retry-After': '55'}, body))
+        with self.assertRaises(decodo_scraping_api.ScrapeError) as error:
+            decodo_scraping_api.scrape('https://example.test', 'secret', opener=opener)
+        self.assertEqual(error.exception.retry_after, 55)
+        self.assertEqual(str(error.exception), 'scrape_gateway_http_429')
+        self.assertTrue(body.closed)
+
     def test_target_failure_is_distinct_from_gateway(self):
         with patch.object(decodo_scraping_api, "scrape", return_value={"results": [{"status_code": 403}]}):
             with self.assertRaises(decodo_scraping_api.ScrapeError) as error:

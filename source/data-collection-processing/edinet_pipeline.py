@@ -39,6 +39,23 @@ FORMATS = [('1', 'xbrlFlag', 'main_report'), ('2', 'pdfFlag', 'pdf'),
 # unchanged total expansion ceiling; never disable archive size checks.
 MAX_MEMBER_BYTES = 64 * 1024 * 1024
 MAX_EXPANDED_BYTES = 128 * 1024 * 1024
+DOCUMENT_NOT_FOUND = 'edinet_original_provider_404'
+DOCUMENT_FORMAT_INVALID = 'edinet_document_format_invalid'
+INVENTORY_WITH_GAPS = 'edinet_inventory_with_unavailable_originals'
+
+
+def document_error_status(raw, media):
+    """EDINET can return its documented JSON error envelope with HTTP 200."""
+    if not raw or len(raw) > 64 * 1024:
+        return None
+    if media != 'application/json' and not (media in ('', 'application/octet-stream') and raw.lstrip().startswith(b'{')):
+        return None
+    try:
+        metadata = json.loads(raw)['metadata']
+        status = str(metadata['status'])
+        return status if re.fullmatch(r'[45][0-9]{2}', status) else None
+    except (ValueError, UnicodeError, TypeError, KeyError):
+        return None
 
 
 def repair_japanese(value):
@@ -81,6 +98,13 @@ def download(client, doc_id, kind):
     require(kind in {f[0] for f in FORMATS}, 'edinet_invalid_document_type')
     key, = credentials('edinet')
     public = API + '/documents/' + doc_id + '?type=' + kind
+
+    def not_found(raw, http_status):
+        # Verified provider response, never added to the captured original's evidence.
+        client.save(raw.replace(key.encode(), b'[REDACTED]'), public, 'application/json')
+        return SourceIssue(DOCUMENT_NOT_FOUND, diagnostics={'doc_id': doc_id, 'format': kind,
+                           'http_status': http_status, 'provider_status': '404', 'evidence': client.evidence.pop()})
+
     # Do not stringify network exceptions: they may contain the private query string.
     try:
         time.sleep(max(0, 1 - (time.monotonic() - client.last_request)))
@@ -91,16 +115,38 @@ def download(client, doc_id, kind):
                 headers={'User-Agent': 'Optima/1.0 (support@optima-holdings.com)', 'Accept-Encoding': 'identity'}), timeout=60) as response:
             raw = response.read(64 * 1024 * 1024 + 1)
             length = response.headers.get('Content-Length')
+            media = response.headers.get('Content-Type', '').split(';', 1)[0].strip().lower()
         require(len(raw) <= 64 * 1024 * 1024, 'edinet_document_too_large')
         require(length is None or int(length) == len(raw), 'edinet_document_truncated')
-        require(raw.startswith(b'%PDF-') if kind == '2' else zipfile.is_zipfile(io.BytesIO(raw)), 'edinet_document_format_invalid')
+        status = document_error_status(raw, media)
+        if status:
+            if status == '404':
+                raise not_found(raw, 200)
+            raise SourceIssue('edinet_document_api_' + status)
+        if not (raw.startswith(b'%PDF-') if kind == '2' else zipfile.is_zipfile(io.BytesIO(raw))):
+            # A gateway/login/maintenance page is a request failure, not proof
+            # that this particular original has an invalid format.
+            sample = raw[:512].lstrip(b'\xef\xbb\xbf \r\n\t').lower()
+            if (media in {'text/html', 'application/xhtml+xml', 'application/json'}
+                    or media.endswith('+json') or sample.startswith((b'<', b'{', b'['))):
+                raise SourceIssue('edinet_document_unexpected_response', True)
+            raise SourceIssue(DOCUMENT_FORMAT_INVALID, diagnostics={'doc_id': doc_id, 'format': kind,
+                              'body_bytes': len(raw), 'body_sha256': hashlib.sha256(raw).hexdigest(),
+                              'source_url': public, 'content_type': media})
         client.save(raw, public, 'application/pdf' if kind == '2' else 'application/zip')
         return raw
     except SourceIssue:
         raise
     except HTTPError as exc:
         status = exc.code
-        exc.close()
+        try:
+            if status == 404:
+                body = exc.read(64 * 1024 + 1)
+                media = exc.headers.get('Content-Type', '').split(';', 1)[0].strip().lower()
+                if document_error_status(body, media) == '404':
+                    raise not_found(body, status) from None
+        finally:
+            exc.close()
         raise SourceIssue('edinet_document_http_' + str(status), status in (429, 500, 502, 503, 504)) from None
     except Exception:
         raise SourceIssue('edinet_document_request_failed', True) from None
@@ -257,17 +303,45 @@ class Matcher:
             'role': 'filer; fund and subject/issuer companies are not inferred to be the filer'}
 
 
+def original_gap_status(gap, doc, kind):
+    require(gap.get('doc_id') == doc and gap.get('format') == kind,
+            'edinet_original_gap_identity_mismatch')
+    url = API + '/documents/' + doc + '?type=' + kind
+    if gap.get('reason') == DOCUMENT_FORMAT_INVALID:
+        require(gap.get('source_url') == url and type(gap.get('body_bytes')) is int
+                and 0 <= gap['body_bytes'] <= 64 * 1024 * 1024
+                and bool(re.fullmatch('[a-f0-9]{64}', gap.get('body_sha256', ''))),
+                'edinet_original_gap_identity_mismatch')
+        return 'invalid_format'
+    evidence = gap.get('evidence') or {}
+    require(gap.get('provider_status') == '404' and bool(evidence.get('sha256'))
+            and evidence.get('source_url') == url, 'edinet_original_gap_identity_mismatch')
+    return 'provider_unavailable'
+
+
 def record(run, raw_row, client, listing_evidence, matcher, downloader=download):
     row = repair_japanese(raw_row)
     links = matcher.match(row)
     client.evidence = []
-    documents = []
+    documents, missing = [], []
     unavailable = row.get('disclosureStatus') not in (None, '0') or row.get('withdrawalStatus') == '2'
     for kind, flag, label in FORMATS:
         if unavailable or row.get(flag) != '1':
             continue
         before = len(client.evidence)
-        raw = downloader(client, row['docID'], kind)
+        try:
+            raw = downloader(client, row['docID'], kind)
+        except SourceIssue as exc:
+            if (run.spec['mode'] != 'historical' or exc.code not in {DOCUMENT_NOT_FOUND, DOCUMENT_FORMAT_INVALID}
+                    or not exc.diagnostics):
+                raise
+            gap = {**exc.diagnostics, 'reason': exc.code}
+            status = original_gap_status(gap, row['docID'], kind)
+            key = run.state['manifest_prefix'] + '/original-repair/' + row['docID'] + '.' + kind + '.json'
+            write_json(run.store, key, {'status': status, 'source': 'edinet_filings',
+                       'inventory_date': run.spec['window']['start'][:10], 'task_id': run.task_id, **gap})
+            missing.append({**gap, 'repair_receipt': key})
+            continue
         refs = list(client.evidence[before:])
         require(len(refs) == 1, 'edinet_document_evidence_missing')
         print(json.dumps({'stage':'edinet_document_extraction','doc_id':row['docID'],
@@ -295,7 +369,8 @@ def record(run, raw_row, client, listing_evidence, matcher, downloader=download)
         del raw, extracted, packed, output
         gc.collect()
     chars = sum(d['extraction']['text_characters'] for d in documents)
-    capture_status = 'captured' if documents else 'source_unavailable' if unavailable else 'no_advertised_documents'
+    capture_status = ('originals_missing' if missing else 'captured' if documents else
+                      'source_unavailable' if unavailable else 'no_advertised_documents')
     payload = {'source_id': 'S10', 'data': row, 'scope': run.spec['scope']['parameters'], 'coverage_note': COVERAGE,
         'source_evidence': list(listing_evidence) + client.evidence, 'pipeline_version': VERSION,
         'decoding': {'policy': 'strict_utf8_or_declared_encoding; lossless_mojibake_repair',
@@ -304,6 +379,8 @@ def record(run, raw_row, client, listing_evidence, matcher, downloader=download)
         'content_extraction_status': 'extracted' if chars else 'no_extractable_text' if documents else 'source_unavailable',
         'textless_pdf_pages': sum(d['extraction']['textless_pdf_pages'] for d in documents),
         'point_in_time_eligible': False, **{k: v for k, v in links.items() if k != 'company_ids'}}
+    if missing:
+        payload['missing_originals'] = missing
     submitted = row.get('submitDateTime')
     event = {'value': submitted.replace(' ', 'T') + ':00+09:00', 'precision': 'second', 'source_timezone': 'Asia/Tokyo'} if submitted else None
     return seal_record({'document_type': 'collected_record', 'schema_version': '1.0', 'source': 'edinet_filings',
@@ -313,6 +390,64 @@ def record(run, raw_row, client, listing_evidence, matcher, downloader=download)
         'entity_match_status': 'matched' if links['company_ids'] else 'unresolved', 'event_at': event,
         'available_at': None, 'source_updated_at': None, 'ingested_at': now(), 'availability_basis': 'unknown',
         'availability_evidence': [], 'run_id': run.run_id, 'payload': payload})
+
+
+def close_inventory_with_gaps(run, snapshot, cursor):
+    """Close the inventory job without marking missing originals as captured."""
+    from disclosure_collection import get_bytes
+
+    gaps = {}
+    rows = snapshot['data']['results']
+    formats = {kind: flag for kind, flag, _ in FORMATS}
+    for page in run.state['pages']:
+        before = json.loads(page.get('cursor_before') or '{}')
+        after = json.loads(page.get('cursor_after') or '{}')
+        if after.get('missing_originals', 0) <= before.get('missing_originals', 0):
+            continue
+        offset = before.get('offset', 0)
+        require(after.get('offset') == offset + 1 and 0 <= offset < len(rows),
+                'edinet_gap_inventory_offset_mismatch')
+        row = rows[offset]
+        for batch in page['batches']:
+            for raw in get_bytes(run.store, batch['key'], batch['sha256']).splitlines():
+                entry = json.loads(raw)
+                for gap in entry['payload'].get('missing_originals', []):
+                    doc, kind = gap['doc_id'], gap['format']
+                    require(doc == row['docID'] == entry['source_record_id'] and kind in formats
+                            and row.get(formats[kind]) == '1',
+                            'edinet_gap_original_identity_mismatch')
+                    status = original_gap_status(gap, doc, kind)
+                    if status == 'provider_unavailable':
+                        ref = gap['evidence']
+                        evidence = get_bytes(run.store, ref['key'], ref['sha256'])
+                        require(document_error_status(evidence, 'application/json') == '404',
+                                'edinet_gap_response_not_confirmed')
+                    else:
+                        saved = run.store.get(gap['repair_receipt'])
+                        receipt = json.loads(saved.body) if saved else {}
+                        require(receipt.get('status') == status and receipt.get('task_id') == run.task_id
+                                and receipt.get('inventory_date') == run.spec['window']['start'][:10]
+                                and all(receipt.get(k) == v for k, v in gap.items() if k != 'repair_receipt'),
+                                'edinet_gap_response_not_confirmed')
+                    identity = (doc, kind)
+                    require(identity not in gaps, 'edinet_gap_duplicate_identity')
+                    gaps[identity] = gap
+    count = cursor['missing_originals']
+    require(cursor['offset'] == len(rows) == run.state['record_count'] and len(gaps) == count,
+            'edinet_gap_inventory_not_reconciled')
+    key = run.state['manifest_prefix'] + '/inventory-with-unavailable-originals.json'
+    write_json(run.store, key, {'source': 'edinet_filings', 'task_id': run.task_id,
+               'inventory_date': run.spec['window']['start'][:10],
+               'inventory_key': cursor['snapshot_key'], 'inventory_sha256': cursor['snapshot_sha256'],
+               'inventory_rows': len(rows), 'inventory_complete': True,
+               'original_coverage': 'partial', 'missing_originals': list(gaps.values()),
+               'disposition': ('skip_confirmed_invalid_or_unavailable_originals'
+                               if any(g.get('reason') == DOCUMENT_FORMAT_INVALID for g in gaps.values())
+                               else 'skip_confirmed_provider_unavailable_originals')})
+    return {'status': 'accepted_unavailable', 'reason': INVENTORY_WITH_GAPS,
+            'records': run.state['record_count'], 'missing_originals': count,
+            'gap_receipt': key, 'manifest': run.finish('partial', INVENTORY_WITH_GAPS,
+                                                     expected_records=len(rows))}
 
 
 def collect(job, store, settings, universe, taxonomy, page_budget, client=None, requester=None, downloader=download):
@@ -361,21 +496,30 @@ def collect(job, store, settings, universe, taxonomy, page_budget, client=None, 
             snapshot_sha = hashlib.sha256(store.get(snapshot_key).body).hexdigest()
         rows = snapshot['data']['results']
         offset = cursor['offset'] if cursor else 0
+        missing_originals = cursor.get('missing_originals', 0) if cursor else 0
         require(0 <= offset <= len(rows), 'edinet_invalid_cursor')
         matcher = Matcher(universe)
         if not rows and not run.exhausted:
             run.commit_page([], exhausted=True)
         pages = 0
-        while not run.exhausted and pages < page_budget:
+        while not run.exhausted and offset < len(rows) and pages < page_budget:
             entry = record(run, rows[offset], client, snapshot['evidence'], matcher, downloader)
+            missing_originals += len(entry['payload'].get('missing_originals', []))
             offset += 1
-            following = json.dumps({'offset': offset, 'snapshot_key': snapshot_key, 'snapshot_sha256': snapshot_sha})
-            run.commit_page([entry], next_cursor=following if offset < len(rows) else None, exhausted=offset == len(rows))
+            following = json.dumps({'offset': offset, 'snapshot_key': snapshot_key,
+                'snapshot_sha256': snapshot_sha, 'missing_originals': missing_originals})
+            complete = offset == len(rows) and not missing_originals
+            run.commit_page([entry], next_cursor=None if complete else following, exhausted=complete)
             pages += 1
+        if offset == len(rows) and missing_originals:
+            return close_inventory_with_gaps(run, snapshot, json.loads(run.cursor))
         status = 'complete' if run.exhausted else 'partial'
         return {'status': status, 'records': run.state['record_count'], 'manifest': run.finish(status,
             None if run.exhausted else 'page_budget', expected_records=run.state['record_count'] if run.exhausted else None)}
     except (Exception, KeyboardInterrupt) as exc:
         code = exc.code if isinstance(exc, SourceIssue) else 'interrupted' if isinstance(exc, KeyboardInterrupt) else 'edinet_collection_error'
+        if isinstance(exc, SourceIssue) and exc.diagnostics:
+            write_json(store, run.state['manifest_prefix'] + '/failure.json',
+                       {'reason': code, 'diagnostics': exc.diagnostics})
         return {'status': 'partial' if isinstance(exc, KeyboardInterrupt) else 'failed', 'reason': code,
             'manifest': run.finish('partial' if isinstance(exc, KeyboardInterrupt) else 'failed', code)}

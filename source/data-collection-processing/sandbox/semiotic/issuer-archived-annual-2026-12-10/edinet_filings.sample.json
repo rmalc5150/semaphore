@@ -1,0 +1,78 @@
+{
+  "availability_basis": "unknown",
+  "availability_evidence": [],
+  "available_at": null,
+  "company_ids": [],
+  "dataset": "specialist_inputs",
+  "document_type": "collected_record",
+  "entity_match_status": "unresolved",
+  "event_at": {
+    "precision": "day",
+    "source_timezone": null,
+    "value": "2021-01-05"
+  },
+  "ingested_at": "2026-10-11T20:03:38.283353Z",
+  "listing_ids": [],
+  "observation_id": "obs_2a47712f3145108c1b067bcd98147f34e66f920031fbf1cb69d2056239e6e1f2",
+  "payload": {
+    "coverage_note": "EDINET daily filing metadata inventory; all issuers, unresolved company links; original filings require separate document download",
+    "data": {
+      "JCN": null,
+      "attachDocFlag": "0",
+      "csvFlag": "0",
+      "currentReportReason": null,
+      "disclosureStatus": "0",
+      "docDescription": null,
+      "docID": "S100KC76",
+      "docInfoEditStatus": "0",
+      "docTypeCode": null,
+      "edinetCode": null,
+      "englishDocFlag": "0",
+      "filerName": null,
+      "formCode": null,
+      "fundCode": null,
+      "issuerEdinetCode": null,
+      "legalStatus": "0",
+      "opeDateTime": null,
+      "ordinanceCode": null,
+      "parentDocID": null,
+      "pdfFlag": "0",
+      "periodEnd": null,
+      "periodStart": null,
+      "secCode": null,
+      "seqNumber": 1,
+      "subjectEdinetCode": null,
+      "submitDateTime": null,
+      "subsidiaryEdinetCode": null,
+      "withdrawalStatus": "0",
+      "xbrlFlag": "0"
+    },
+    "entity_link_status": "unreviewed",
+    "point_in_time_eligible": false,
+    "scope": {
+      "date": "2021-01-05",
+      "url": "https://api.edinet-fsa.go.jp/api/v2/documents.json"
+    },
+    "source_evidence": [
+      {
+        "key": "source_documents/edinet_filings/777d20df168f3b89667960966eed9fbeb159464dd96434b2cd32a21e112e2a4f",
+        "retrieved_at": "2026-10-11T20:03:38.242356Z",
+        "sha256": "777d20df168f3b89667960966eed9fbeb159464dd96434b2cd32a21e112e2a4f",
+        "source_url": "https://api.edinet-fsa.go.jp/api/v2/documents.json?date=2021-01-05&type=2"
+      }
+    ],
+    "source_id": "S10"
+  },
+  "payload_hash": "sha256:3c719e8b353163c9692b61b3cbb8b979778171589ce9a319d5c89f6c0640f9b3",
+  "person_ids": [],
+  "product_ids": [],
+  "record_id": "rec_dad00c1edf8e704a668feeb7729d23b30f497aa219a3ca393b2ed86de199e4e9",
+  "run_id": "run_1d36b47a-1d4e-46f7-a7b7-fb39e7353726",
+  "schema_version": "1.0",
+  "source": "edinet_filings",
+  "source_record_id": "S100KC76",
+  "source_record_id_basis": "provider",
+  "source_updated_at": null,
+  "source_url": "https://api.edinet-fsa.go.jp/api/v2/documents.json",
+  "universe_version": "0.5.0"
+}

@@ -25,10 +25,14 @@ SOURCE_HEADING = re.compile(r'^(?:\d{3}|D\d{2}) .+ \[([a-z0-9_]+)\]$')
 LEGACY_COUNT = re.compile(r'^\s*[\d,]+ labelled rows / [\d,]+ verified metadata releases\s*$')
 OLD_BASIS = 'Labelled counts cover optima_metadata_engine.source_observations and use Athena queries or verified publication receipts.'
 BASIS = 'Labelled metadata counts are source-wide and come from the saved verified publication ledger, not from per-source Athena scans.'
+SCOPED_BASIS = 'Labelled counts are source-wide where indicated and come from the saved verified publication ledger. Archive-specific counts use their publication receipts and state the dataset scope.'
 REPORT_HEADER = 'Saved metadata publication counts '
 ATHENA_HEADER = 'Grouped metadata Athena verification '
 ROW_LABEL = '    Labelled    '
 ATHENA_ROW_LABEL = '    Athena grouped '
+SOURCE_WIDE_COUNT = re.compile(r'^    Labelled    [\d,]+ rows / [\d,]+ verified metadata releases \(source-wide\)$')
+METADATA_STATUS = re.compile(r'^    Metadata {2,}')
+ATHENA_COUNTS = re.compile(r'^    Athena {2,}')
 JOB_ID = re.compile(r'[0-9a-f]{64}')
 IDENTIFIER = re.compile(r'[a-zA-Z_][a-zA-Z0-9_]*')
 
@@ -178,10 +182,10 @@ def render_overview(text, report, uri):
     lines = []
     inserted_header = False
     for line in text.splitlines():
-        if line.startswith((ROW_LABEL, ATHENA_ROW_LABEL, REPORT_HEADER, ATHENA_HEADER)):
+        if line.startswith((ATHENA_ROW_LABEL, REPORT_HEADER, ATHENA_HEADER)) or SOURCE_WIDE_COUNT.fullmatch(line):
             continue
-        if line == OLD_BASIS or line == BASIS:
-            lines.append(BASIS)
+        if line in (OLD_BASIS, BASIS, SCOPED_BASIS):
+            lines.append(SCOPED_BASIS if line == SCOPED_BASIS else BASIS)
             lines.append(f"{REPORT_HEADER}{routine['as_of']} — {uri}")
             if grouped:
                 lines.append(f"{ATHENA_HEADER}{grouped['as_of']} — {grouped['query_execution_id']}")
@@ -191,13 +195,15 @@ def render_overview(text, report, uri):
         if heading:
             heading_count += 1
             source = heading[1]
-        if source is not None and line.startswith('    Athena'):
-            label = line.split('Athena', 1)[1].strip()
-            items = [item for item in label.split(' · ') if not LEGACY_COUNT.fullmatch(item)]
-            if items:
-                lines.append('    Athena      ' + ' · '.join(items))
+        if source is not None and (athena_label := ATHENA_COUNTS.match(line)):
+            original = line[athena_label.end():].split(' · ')
+            items = [item for item in original if not LEGACY_COUNT.fullmatch(item)]
+            if items == original:
+                lines.append(line)
+            elif items:
+                lines.append(athena_label[0] + ' · '.join(items))
             continue
-        if source is not None and line.startswith('    Metadata'):
+        if source is not None and METADATA_STATUS.match(line):
             count = routine['sources'].get(source)
             if count is not None:
                 lines.append(f"{ROW_LABEL}{count['rows']:,} rows / {count['releases']:,} verified metadata releases (source-wide)")

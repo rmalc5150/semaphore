@@ -1,0 +1,29 @@
+{
+  "round-3": {
+    "articles": 4,
+    "primary_match": 2,
+    "scope_match": 2,
+    "anchored_primary_match": 2,
+    "expected_abstain": 1,
+    "correct_abstain": 1,
+    "false_content_on_abstain": 0,
+    "secondary_expected": 1,
+    "secondary_actual": 1,
+    "secondary_section_hits": 1,
+    "secondary_grounded_hits": 0,
+    "entity_targets": 12,
+    "entity_targets_found": 7,
+    "entity_unique_emitted": 24,
+    "entity_type_errors": 1,
+    "entity_rejected": 3,
+    "entity_extra_unique": 16,
+    "tone_match": 1,
+    "anchored_tone_match": 1,
+    "completion_calls": 8,
+    "evidence_integrity_failures": 0,
+    "thesis_anchored": 4,
+    "framing_anchored": 3,
+    "worker_errors": 0,
+    "worker_median_seconds": 311.31
+  }
+}

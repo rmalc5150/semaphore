@@ -584,9 +584,10 @@
       "max_depth": 3,
       "decodo": true,
       "scope_note": "Official statistical HTML releases and original same-release figures; numerical text retained, formal series extraction and complete history not asserted.",
-      "enabled": true,
+      "enabled": false,
       "raw_content_revision": "review-20261118",
-      "reviewed_document_discovery": true
+      "reviewed_document_discovery": true,
+      "pause_reason": "Retired at the owner’s request on December 8, 2026 after the archive request presented an eligibility barrier."
     },
     {
       "catalog_entry": 95,
@@ -1417,7 +1418,7 @@
       "source": "university_technology_transfer_catalogs_and_reports",
       "name": "University technology-transfer catalogs and reports",
       "seeds": [
-        "https://otl.stanford.edu/annual-report",
+        "https://otl.stanford.edu/about/annual-reports",
         "https://tlo.mit.edu/about/annual-reports"
       ],
       "hosts": [

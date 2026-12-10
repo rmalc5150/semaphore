@@ -1,0 +1,1854 @@
+OPTIMA HISTORICAL BACKFILL | BATCH WORKLIST
+Target coverage from January 1, 2016 through November 27, 2026 UTC.
+235 source work items in 26 batches. [x] means the listed task is verified, not that the whole source is complete.
+A batch stays unchecked until every listed task in it is complete.
+Closed items leave their slots open. Notes reflect saved run evidence, not live checkpoints.
+Earlier progress notes use the baseline worklist appendix in historical-backfill/run-report.txt.
+The 3 December no-Athena audit and unresolved operational items are in the appendix below.
+
+Read the label. Recheck recorded gaps against the current checkpoint before retrying.
+Coverage verification is not a finding of missing data. Compare native observation or
+filing dates with the provider’s actual publication cadence and reviewed scope.
+A known publication date is evidence of that release, not proof of the full interval.
+A source is done only after verified recovery, demonstrated coverage, or a documented limitation.
+When closing a recovery, also verify its recurring collection on the intended daily or monthly cadence.
+Use historical-backfill-holds.tsv for paused, paid, or already reported-covered sources.
+Existing paid exclusions, launch floors, and accepted unavailable periods remain in effect.
+The TSV includes the gap job ID when one already exists and preserves full actions and official references.
+
+[ ] Batch 01
+    Evidence: historical-backfill/run-report.txt (Batches 01–02)
+01. [ ] [039] Google Patents BigQuery — Continue active backfill
+    Read the current BigQuery month checkpoint. Resume the first missing eligible month through 2020
+    under the existing query caps. Reconcile the later year windows separately.
+    Note: Published through July 2019. Resume August 2019 when the query cap permits. Verify later
+      month completeness separately from published partition counts.
+02. [ ] [011] Finlight news — Continue active backfill
+    Check the separate 2016–2020 cursor. Resume the oldest incomplete Finlight date and verify full
+    originals from the configured language and sector queries.
+    Note: The saved cursor reached August 2, 2016. Three August 1 article bodies are missing after
+      Reuters returned HTTP 401. Recheck the current cursor and obtain full originals.
+03. [ ] [008] Japan EDINET corporate filings — Continue active backfill
+    Keep the reviewed EDINET 2016 exclusions. Finish the oldest recoverable filing window from 2017
+    onward and match the native listing to the ZIP or PDF originals.
+    Note: January 16, 2017 remains open with three missing originals. Retry on the assigned lane
+      after checking the live checkpoint. Keep the 2016 exclusions.
+04. [ ] [098] South Korea FSS OpenDART — Continue active backfill
+    OpenDART’s filing index is already verified from 2016 into November 2026. Work on missing originals
+    by receipt number on the assigned worker and leave invalid ZIP or XML files in repair.
+    Note: January 2016 originals reached 4,520 of 11,006 in the saved checkpoint. Continue on the
+      assigned worker and keep receipt 20160113000338 in repair for malformed XML.
+05. [ ] [142] OpenAlex scholarly graph — Continue active backfill
+    Read the shared OpenAlex snapshot cursor, keep just one writer, and verify the snapshot-to-daily
+    bridge separately instead of resubmitting snapshot parts.
+    Note: All 1,898 pinned snapshot parts are retained. Reconcile the October 29–30 bridge counts
+      separately. Do not resubmit the snapshot.
+06. [ ] [143] DataCite dissertations, datasets, software and usage — Recheck recorded gap
+    Resume the oldest still-open DataCite creation-date window after its provider cooldown. Reconcile
+    page totals and retain DOI publication years separately.
+    Note: January 2016 creation-date scope remains open at 17,400 committed against the earlier
+      60,793 total. Recheck the provider count and cooldown before resuming.
+07. [ ] [147] Zenodo research artifacts and usage — Recheck recorded gap
+    Resume the oldest Zenodo window that remains incomplete in its checkpoint. Verify native deposit IDs
+    and compare the provider count with committed rows.
+    Note: Verified 450 distinct deposit IDs and saved the next 25-ID page as evidence. The production
+      cursor was not advanced. Resume the open January 1, 2016 window on its assigned worker.
+08. [ ] [074] EPO OPS patent legal events — Continue active backfill
+    Review the oldest runnable EPO legal-event window. Resume the pinned checkpoint as quota permits.
+    Keep the official event date separate from the publication date.
+    Note: Provider HTTP 404 and 500 responses left the pinned scope open. Check the current retry
+      gate and resume within quota. Keep legal-event dates separate.
+09. [ ] [071] WTO Timeseries API — Recheck recorded gap
+    Check the newest WTO Timeseries checkpoint, then repair one still-open period at its exact indicator,
+    economy and unit scope.
+    Note: HS_A_0040 for 2016 remains at 3,000 of 16,276 rows. The HS_P_0070 failure is a separate
+      2021 scope. Check the live retry gate before replaying.
+10. [ ] [145] bioRxiv / medRxiv preprints — Recheck recorded gap
+    Reconcile the current bioRxiv and medRxiv receipts separately. Repair duplicate DOI/version paging or
+    use an official permitted release. Keep the reviewed prelaunch medRxiv exclusion.
+    Note: January 2016 bioRxiv has 60 of 293 listing entries on a legacy cursor. Reconcile
+      DOI/version paging and permitted originals. Check medRxiv separately and keep its prelaunch
+      exclusions.
+
+[ ] Batch 02
+    Evidence: historical-backfill/run-report.txt (Batches 01–02)
+01. [x] [016] EMA Clinical Trials Information System — Recheck recorded gap
+    Check the current EMA CTIS scope before retrying. Preserve the provider launch floor and verify that
+    any proposed predecessor EU trial register is a separate archive and source.
+    Note: Scoped check complete. CTIS launched January 31, 2022, so six prelaunch windows stay
+      excluded. EudraCT stays separate under source 214.
+02. [ ] [020] UK MHRA — Recheck recorded gap
+    Match the retained MHRA workbook to an official dated version or archive. Confirm the recorded
+    historical scope still needs work before redownloading.
+    Note: Matched the official November 2026 workbook. Verify surviving ILAP editions from its
+      January 2021 launch. The 2016 marketing-authorisation archive is separate.
+03. [ ] [069] IMF PortWatch shipping activity — Recheck recorded gap
+    Check failed PortWatch date scopes against the always-on worker’s current checkpoint. Replay only
+    still-open days in the provider archive and reconcile unique port/date IDs. Do not fill prelaunch
+    dates.
+    Note: January 2, 2019 recovered and verified at 2,071 unique port/date rows. The oldest
+      still-open recorded date is January 3, 2019. Do not replay closed or prelaunch dates.
+04. [ ] [075] Copernicus ERA5 / ERA5-Land — Recheck recorded gap
+    Check current CDS job IDs for the recorded ERA5 scopes. Retrieve an existing result before
+    resubmitting, then verify the NetCDF date span and requested variables.
+    Note: Two successful January 2016 CDS jobs have expired result links. A retained February 2022
+      Berlin NetCDF passed validation. Recover or re-request only the exact unresolved scopes.
+05. [ ] [092] CNINFO mainland-China company disclosures — Recheck recorded gap
+    Resume the oldest bounded CNINFO filing window still open. Check exact filing IDs, page counts and
+    originals before moving to the next window.
+    Note: Verified 90 matched PDFs across three distinct 30-row pages. Production used a repeating
+      page. Replay the open month with 30-row paging and duplicate-page checks.
+06. [ ] [156] Hugging Face Hub models and datasets — Recheck recorded gap
+    Compare the latest Hugging Face checkpoint with the earlier conflict receipts. Retry only an
+    unresolved scope. Separate archive-launch limits from capture failures.
+    Note: The datasets scope is complete. The models checkpoint conflict remains open. Reconcile that
+      cursor without resetting or rerunning the datasets scope.
+07. [ ] [041] USPTO assignment histories — Investigate or recover raw originals
+    Seed ODP assignmentBag from a reviewed 2016 patent cohort. Match application, recordation number and
+    public record/file release date, or obtain historical dated USPTO bulk assignment edition.
+    Note: Eight ODP responses yielded seven assignment events with exact reel/frame IDs. Find first
+      public assignment release dates or a contemporaneous bulk edition.
+08. [ ] [033] FDA Dashboard import refusals — Investigate or recover raw originals
+    Request a January 2016 monthly report from FDA Import Refusals, sample known refusal IDs, then
+    validate date filter/codec against a populated provider control before reopening. Official route
+    Note: The January 2016 report and refusal IDs were not retrieved. The date filter worked on
+      populated controls, but the Dashboard begins in October 2016. Keep January open for the legacy
+      route.
+09. [ ] [226] ChileCompra Mercado Público procurement and purchase orders — Retrieve missing originals
+    Verify the four-sector 2017–2026 tender and order archive job. The 2016 scope is already verified.
+    Recheck the December bulk release for the remaining November dates.
+    Note: Verified the four-sector archives and November purchase orders through November 30. Tenders
+      still end November 21. Recheck the next bulk release for November 22–30.
+10. [ ] [254] UK FCA National Storage Mechanism: PDMR and related-person dealings — Retrieve missing originals
+    Use the retained FCA index that includes 2016. Resolve the missing filing documents from the dated
+    index and preserve their original identity and dates.
+    Note: Reconciled January and February 2016 at 465/465 and 523/523 originals. Resolve later
+      periods against the dated index.
+
+[ ] Batch 03
+    Evidence: historical-backfill/run-report.txt (Batch 03)
+01. [x] [252] Hong Kong HKEX Disclosure of Interests: directors, CEOs and substantial shareholders — Retrieve missing originals
+    Do not reopen the accepted 2016 HKEX exception. Export the first accessible 2017 Disclosure of
+    Interests cohort and check later expected filings against the archive.
+    Note: Bounded check complete. Verified 194 January 2017 originals and checked the June 30 listing
+      and eight sampled originals. Keep the 2016 exception.
+02. [ ] [253] Canada SEDI issuer event history — Retrieve missing originals
+    Use the existing 2016–2025 issuer event history. Recover individual SEDI transaction originals for
+    the approved scope instead of rerunning the index.
+    Note: The issuer history was verified, but browser verification blocked individual transaction
+      reports. Recover those originals through a permitted route without rebuilding the index.
+03. [x] [014] Personnel announcement archives — Investigate or recover raw originals
+    Replay January 2016 SEC Item 5.02 and 6-K appointment records with personnel_archive.py. Attach the
+    matching public accession and the official 2016 publication date.
+    Note: Verified scoped replays for the LifeLock Item 5.02 and Prudential 6-K and matched both SEC
+      accessions and publication dates. This was not a January census.
+04. [x] [027] Europe PMC full text — Investigate or recover raw originals
+    Select a 2016 PMCID from 026. Retrieve its permitted fullTextXML and repository version/availability
+    record, compare JATS publication and repository release, and replay that exact child.
+    Note: Verified the exact PMC4724398 child, licensed XML, and version record. Preserved the
+      January 23 release separately from the January 25 live and index dates.
+05. [x] [030] CMS coverage documents — Investigate or recover raw originals
+    Download the final decision memo or national coverage PDF from its dated CMS record. Replay exact CMS
+    coverage document ID and include source revision metadata.
+    Note: Archived the final memo and original transmittal. Verified the NCD 369 version 1 replay and
+      retained revision metadata.
+06. [ ] [063] USPTO Office Actions — Investigate or recover raw originals
+    Select January 2016 application/mail-date cohorts under the existing approved lane, retain PDF by
+    document code and match public-access versus mail dates in the official register.
+    Note: Verified eight original PDFs by application, document code and action date. Individual
+      first-public-access dates remain unverified.
+07. [ ] [067] UNIDO IIP and INDSTAT — Investigate or recover raw originals
+    Resume configured cursor pages from S3 using the existing reporter/industry scope. Obtain a 2016
+    issued INDSTAT or IIP edition and dictionary to establish the vintage.
+    Note: Verified both 2016 API resume positions. The distributor records the INDSTAT4 Rev. 4
+      release on 20 October 2016. The exact machine-readable file remains outstanding.
+
+[ ] Batch 04
+    Evidence: historical-backfill/run-report.txt (Batch 04)
+01. [x] [138] 500 Global portfolio and cohorts — Investigate or recover raw originals
+    Find the native 500 Startups publication for one approved 2016 batch or demo day. Retain article and
+    attachment, date, programme/location and company list.
+    Note: Verified the native Batch 19 article, publisher image, Mountain View programme and
+      44-company roster.
+02. [x] [141] Wefunder and Republic crowdfunding campaigns — Investigate or recover raw originals
+    Select approved 2016 Regulation CF issuer cohort. Use issuer accession to retrieve original SEC Form
+    C filing plus campaign archive URL and its public release when available.
+    Note: Verified both original 2016 Form C submissions and archived native campaign pages. Kept
+      filing, launch and archive capture dates separate.
+03. [x] [149] France theses.fr doctoral theses — Investigate or recover raw originals
+    Search one approved discipline/institution with 2016 defense year. Export NNT and public deposit
+    date, then retrieve the permitted exact native thesis PDF. Official route
+    Note: Exported 79 thesis IDs, matched 72 public release dates and verified the exact PDF for
+      2016SACLS171. No dates were inferred for unmatched records.
+05. [ ] [175] France INSEE SIRENE historical legal-unit and establishment files — Investigate or recover raw originals
+    Select a historical extract for needed region/issuer cohort and preserve table vintages. For a
+    2016-origin snapshot request an authorized contemporaneous INSEE stock file. keep it separate from
+    modern institutional history. Official route
+    Note: Excluded from active recovery: no authorized 2016-issued stock file was verified.
+      INSEE opened SIRENE data in January 2017. The modern legal-unit and establishment
+      histories for SIREN 399395581 remain separate and do not satisfy the original vintage.
+      Evidence: https://www.insee.fr/fr/information/3587074
+06. [ ] [185] Brazil CADE public antitrust and merger proceedings — Investigate or recover raw originals
+    1. Download relevant open datasets where provided. retain process identifiers. 2. Use public SEI
+    search for case numbers, CNPJ or party names and the historical date range. 3. Collect public
+    document indexes and accessible files, flagging restricted/unavailable items without attempting to
+    bypass access controls. Yes: public … See the TSV for the full action.
+    Note: Recovered the exact public docket index (447 rows, 369 document dates in 2016)
+      and verified 7 additional originals. The prior five IDs were not replayed.
+      The national 2016–2017 file has no verified public download and is excluded. The two
+      provider-marked restricted IDs were not fetched. Only the remaining linked public
+      case documents stay in the run report.
+      Evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch04/cade-08700.002792-2016-47/case-recovery-a2414e21e3515fe39b29402b8fcd9e0c63bed3610943946b17739615c04272d7.json
+07. [ ] [196] OSHA inspections, citations and violations — Investigate or recover raw originals
+    Use the Department of Labor public enforcement-data catalogue and select OSHA Inspections and
+    Violations. Ask for the bulk 2016 public edition if the portal only serves current data. Verify
+    activity_nr, violation ID, release vintage and field dictionary. Official route
+    Note: Excluded from active recovery: the official DOL catalogue serves later releases,
+      not a verified 2016-issued inspection/violation bulk edition and dictionary. The 107
+      retained inspections and 219 linked violations are still dated as later releases.
+      Evidence: https://www.osha.gov/foia/ and https://data.dol.gov/
+08. [ ] [223] NASA Black Marble / VIIRS nighttime lights — Investigate or recover raw originals
+    Continue the one-time global VNP46A3 Collection 2 monthly archive. Verify the final November
+    composite and pinned tile inventory. Daily collection remains deferred.
+    Note: Restored the single monthly worker. The December 4 evidence verifies 110/131
+      pinned months. All 540 pinned November tile identities, byte sizes and MD5s match NASA
+      CMR, but each was produced November 13. November remains provisional and the daily
+      lane remains deferred. See the live checkpoint in the run report.
+09. [ ] [227] USPTO Trademark Case Files and TSDR/bulk updates — Investigate or recover raw originals
+    Use the USPTO bulk products page and select Trademark Case Files for 2016. Download the exact 2016
+    case files package directly and verify ZIP/XML and release date. Use TSDR only to match individual
+    serial records. Official route
+    Note: Excluded from active recovery: no standalone native XML package issued in 2016
+      was verified. The retained TRCFECO2 ZIP is the 2016 statistical edition issued
+      April 25, 2017 (17 CSVs). Later cumulative XML and TSDR are different products.
+      Evidence: https://www.uspto.gov/ip-policy/economic-research/research-datasets/trademark-case-files-dataset
+10. [ ] [228] US FCC Equipment Authorization System grants and exhibits — Investigate or recover raw originals
+    1. Attempt the official search in a normal permitted client and test a small grant-date range
+    spanning 2016. 2. Record FCC ID, applicant, equipment class and grant/application IDs. follow
+    returned public exhibits. 3. Audit grant counts, confidentiality and pagination before expanding.
+    stop if access remains blocked and seek an … See the TSV for the full action.
+    Note: Excluded from active recovery: an ordinary request to the official search still
+      returned HTTP 403 before date filters. The FCC grantee registration export does not
+      supply the January 4–5, 2016 grants or exhibits. No bypass or substitute was used.
+      Evidence: https://apps.fcc.gov/oetcf/eas/reports/GenericSearch.cfm
+
+[ ] Batch 05
+    Evidence: historical-backfill/run-report.txt (Batch 05)
+    Status: All five provider requests confirmed sent December 4, 2026 UTC. Awaiting replies.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch05/batch05-evidence-23d77fa85407e1a23f3a4e7ec7b7c2c6033f2004854918f0ae2b0d2e22f5afd8.json
+02. [ ] [261] France HATVP public interests and asset declarations — Investigate or recover raw originals
+    1. Download the current declaration list, XML and schema through the official open-data links. 2.
+    Inventory coverage by declaration date and mandate, explicitly flagging pre-July 2017 PDFs and
+    missing periods. 3. Extract interests/asset holdings and publication status. maintain category-
+    specific rights and depublication rules. … See the TSV for the full action.
+    Note: The refreshed public index has 13,924 rows across all statuses, with no listed
+      2016 or January–June 2017 deposit or publication dates. These are coverage gaps,
+      not evidence of no declarations. Confirmed the June 16, 2017 presidential end-of-
+      mandate publication (HRUX1717625X). Its authenticated PDF returned HTTP 403 and
+      was not retained. Prefecture-only and withdrawn records stay excluded from reuse.
+03. [ ] [263] France AMF BDIF directors’ and related-person transaction declarations — Investigate or recover raw originals
+    1. Read document-type retention guidance and test a narrow 2016 issuer/date query. 2. If coverage is
+    confirmed, download returned declarations and metadata using the permitted public route. 3. Extract
+    issuer/person/security, nature, volume and transaction/publication dates, keeping amendments linked.
+    Unverified: first retrieve … See the TSV for the full action.
+    Note: AMF’s public help specifies five-year online retention for type DD. A recent
+      control returned one result. All 14 issuer-corroborated Le Bélier references and
+      the July 2016 VICAT query returned zero in the live catalogue. The DILA issuer
+      PDF and search receipts were archived, but no native DD or amendment was recovered.
+04. [x] [D01] DOE storage benchmarks — Investigate or recover raw originals
+    Identify a retained 2016 DOE/PNNL report from 052 with native benchmark tables and printed
+    publication date. Run benchmark child replay for the exact report.
+    Note: Verified the exact benchmark child and two PNNL source table references in source storage.
+      Athena indexing remains on hold.
+05. [x] [D02] DOE storage documents — Investigate or recover raw originals
+    Download official 2016 DOE/OSTI PDFs from 052, then rerun document parser with report identifier,
+    publication and provenance retained.
+    Note: Verified three exact DOE report replays with native IDs, dates and provenance in source
+      storage. Athena indexing remains on hold.
+06. [x] [D03] DOE storage funding — Investigate or recover raw originals
+    Retrieve 2016 Office of Electricity funding/award notices by opportunity ID and date from
+    DOE/Grants.gov and replay the matched funding children.
+    Note: Verified two exact funding notice replays in source storage, including SHINES DE-
+      FOA-0001108. Neither is payment evidence. Athena indexing remains on hold.
+07. [x] [D04] Federal Register documents — Investigate or recover raw originals
+    Resolve matching 048 document numbers to official GovInfo PDF granules and verify printed issue date
+    and identifier before replay. Official route
+    Note: Verified six exact GovInfo children against printed issue dates and document numbers in
+      source storage. Athena indexing remains on hold.
+08. [x] [D05] NIST robotics documents — Investigate or recover raw originals
+    Use the exact NIST 2016 methods report ID and original linked PDF or supplement and trigger the child
+    replay.
+    Note: Verified the exact NISTIR 8097 PDF and replay in source storage. Athena indexing remains on
+      hold.
+10. [ ] [123] Global Energy Monitor asset and ownership API — Owner decision or export
+    Choose named trackers with suitable site terms or request authorization for the 2016 facility/asset
+    vintage and keep original export metadata. Official route
+    Note: GEM confirms that the separate Global Energy Ownership Tracker launched in
+      2024. Exclude any purported as-issued 2016 GEOT edition. GEM’s public catalogue
+      did not expose the January 2016 U.S. coal unit file. A separately dated retrospective
+      ownership export was not obtained and cannot be inferred from current ownership.
+
+[ ] Batch 06
+    Evidence: historical-backfill/run-report.txt (Batch 06)
+    Status: All four provider and account-owner requests confirmed sent December 4, 2026 UTC. Awaiting replies.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch06/batch06-evidence-776353a65a6df873cf53ad7081a106aac7a9c3210064d3d505e8ec531caa58d2.json
+01. [x] [128] IEA Global EV Data Explorer and Outlook — Owner decision or export
+    Use original public Global EV Outlook 2016 for the historical publication. Supply existing authorized
+    scope and country/indicator list for separate bulk files. Official route
+    Note: Verified the original May 30, 2016 Outlook and 180 public Explorer rows for US, China and
+      Norway passenger cars, 2016–2025. The separate licensed workbook was not used.
+02. [ ] [133] LinkedIn Ad Library / external API — Owner decision or export
+    For later years request approved API scope and export coverage. For 2016 use differently sourced
+    contemporary records and distinct provenance.
+    Note: Verified the public Ad Library covers ads run after June 1, 2023 and keeps them
+      for one year after the last impression. Account-level Marketing API performance is
+      a separate, access-controlled source and may have longer retention. The 2016 case
+      study is contextual. No campaign or creative export was obtained.
+03. [x] [188] CourtListener case law and RECAP federal filings — Owner decision or export
+    Choose the 2016 federal docket court, case number and document number. Retrieve a permitted native
+    opinion bulk/archive or linked RECAP PDF. preserve date filed, date released and CourtListener IDs
+    independently. Official route
+    Note: Archived the court-stamped Texas v. United States order, N.D. Tex. 7:16-cv-00054-O,
+      document 58. Filed August 21, 2016 and publicly linked by the Texas AG August 22.
+      CourtListener docket 4391804 retained separately. No RECAP file or RECAP document ID verified.
+05. [ ] [211] World Bank Private Participation in Infrastructure (PPI) — Owner decision or export
+    1. Download the complete panel and methodology/codebook from PPI Data. 2. Select eligible countries,
+    sectors and 2016 onward without discarding earlier projects with later events. 3. Normalize project
+    IDs, sponsors and ownership shares. keep commitments and status fields distinct. 4. Use source
+    documents to recover … See the TSV for the full action.
+    Note: Verified three additional exact Bangladesh project joins: 9220 / IFC 36050,
+      9297 / World Bank IDA annex, and 9367 / IFC 38502. Kept financial close, approval,
+      signing and investment separate. Unreported dates remain blank. The 2,894 retained
+      rows still include 33 earlier-close rows with later activity. Both the public panel
+      and live project query stop at 2024. The 2025 annual report is not the missing panel.
+06. [x] [212] IMF Direct Investment Positions by Counterpart Economy (formerly CDIS) — Owner decision or export
+    1. Open DIP, download its metadata and inspect country/year availability. 2. Choose inward/outward
+    position, equity/debt components, reporting country and counterpart. 3. Use the built-in Download
+    export for 2016 onward. 4. If automating, obtain the exact current dataset route from the linked IMF
+    API portal rather than reusing … See the TSV for the full action.
+    Note: Verified 36 annual U.S.-reported positions with Canada as immediate counterpart,
+      2016–2024. Four series cover inward and outward equity and net debt. Native SDMX CSV and
+      definitions retained.
+07. [x] [213] FAO GIEWS Food Price Monitoring and Analysis (FPMA) — Owner decision or export
+    1. Launch the tool from the FAO landing page. 2. Filter country, market, commodity, wholesale/retail
+    type and date range. 3. Use the supplied export control and record source, currency, unit and series
+    notes. 4. Reject or flag series that do not meet the 2016 coverage requirement. retain missing months
+    rather than interpolating … See the TSV for the full action.
+    Note: Verified all 12 months of 2016 in both Dhaka retail rice series, in BDT/kg. Medium runs
+      through December 2025 and coarse Guti/Sharna through August 2017. Native responses retained
+      without interpolation.
+08. [x] [222] OECD Creditor Reporting System (CRS) development finance — Owner decision or export
+    1. Open the CRS dataflow and download its metadata/purpose-code definitions. 2. Prefer annual bulk
+    files for a complete 2016 backfill. use filtered exports for pilot checks. 3. Separate commitments,
+    gross/net disbursements and currency/price measures. 4. Link donor project IDs and project
+    descriptions across years without … See the TSV for the full action.
+    Note: All 232,361 native 2016 rows are queryable in Athena and have distinct,
+      published metadata observations. Source 222 is registered and the original
+      ZIP is retained in S3. The owner confirmed the direct OECD download and
+      accepted v20261006 as the working edition. The exact publication date remains unknown.
+      Five columns are preserved without codebook mappings. See Batch 06 in the run report.
+09. [x] [224] USGS Landsat historical imagery — Owner decision or export
+    1. Define the area, acquisition interval and required spectral/thermal product. 2. Search through
+    EarthExplorer or documented M2M scene-search. 3. Retrieve selected products through the official
+    download/cloud route. 4. Apply cloud and quality masks and compare equivalent seasonal observations
+    before detecting facility or land- … See the TSV for the full action.
+    Note: Archived 10 native assets for two Landsat 8 Collection 2 Level-2 scenes over South San
+      Francisco Bay, August 14 and 30, 2016. Compared 38,268 common clear non-water pixels after QA.
+      No land-use change inferred.
+10. [ ] [225] Copernicus Sentinel-1 and Sentinel-2 imagery — Owner decision or export
+    Use the Data Space Explorer with a named AOI, 2016 acquisition date, product level and acceptable
+    cloud cover. Download original SAFE ZIP with product ID and processing timestamp. Use
+    acquisition/edition separately. Official route
+    Note: Rechecked both exact CDSE product IDs as online. Retained catalogue lengths,
+      checksums and separate acquisition, origin and publication dates. Sentinel-2 is
+      the baseline 05.00 reprocessing generated October 7, 2023. No native ZIP was
+      downloaded. An approved scoped session or intact owner download is still needed.
+
+[ ] Batch 07
+    Evidence: historical-backfill/run-report.txt (Batch 07)
+    Requests sent by the project owner on December 4, 2026 UTC. Follow-up remains open.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch07/batch07-evidence-b3e0f98e4d632fcffb8d56969131bd83c9e25a179a0bb1f1c6a02bbf7d7dd160.json
+01. [x] [230] ITU DataHub ICT indicators — Verified owner-supplied export
+    Process the four 2016 reporting economies using ITU's browser download.
+    Note: The owner confirmed noncommercial use. Both original CSVs were archived
+      with verified checksums. The two files agree on all 16 scoped observations.
+      Verified 16 native and 16 metadata rows in Athena. These are current exports
+      of 2016 observations, not an as-issued 2016 release. No recurring collection
+      or commercial use was enabled.
+      Athena view: optima_collected_data.itu_datahub_2016_noncommercial
+      Evidence: .local/state/optima/batch07/itu-browser/itu-2016-athena-receipt.json
+02. [ ] [233] CDC WONDER / NVSS mortality — Owner decision or export
+    1. Choose underlying- or multiple-cause mortality and the relevant historical release. download its
+    help/variable definitions. 2. For national API queries, construct request_xml from the provider's
+    example using that database's codes. submit POST and parse the XML response and suppression flags. 3.
+    For geography, set 2016 and … See the TSV for the full action.
+    Note: Confirmed national-only D76 API scope, data-use terms and small-cell handling.
+      NCHS reports 2,744,248 resident deaths in 2016 as a separate all-cause control.
+      Owner acceptance is not confirmed. The previously rejected acceptance attempt
+      was not repeated, and no native WONDER XML response was acquired.
+03. [ ] [258] US House financial disclosures and Periodic Transaction Reports — Owner decision or export
+    First confirm the existing project's authorized use through the provider's official conditions.
+    Through the public 2016 year search obtain exact filer and report type, native PDF and dated public
+    index only where covered by those terms. Official route
+    Note: Verified the Clerk guidance and the use restrictions in 5 U.S.C. § 13107.
+      Project eligibility and a named tracked filer/report type are unconfirmed. No
+      2016 search, dated index or PDF was acquired.
+04. [ ] [259] US Senate eFD financial disclosures and Periodic Transaction Reports — Owner decision or export
+    Confirm permitted use before acquiring. In the authorized public view select 2016 and tracked filer,
+    save native PTR and filing index and record retention limits. Official route
+    Note: Verified that eFD requires acknowledgement before searching. The statute
+      provides Member availability until six years after leaving Congress, with a
+      different rule for unsuccessful candidates. Exact retention still depends on
+      the named filer. No acknowledgement, search or download was made.
+05. [ ] [260] US Office of Government Ethics Forms 278e and 278-T executive disclosures — Owner decision or export
+    Use OGE's official 2016 retained presidential/deputy archive or Form 201 for a named eligible
+    official and permitted use. Save exact native filing and release/filing index if still retained.
+    Official route
+    Note: Located the archived May 16, 2016 White House release linking Obama’s annual
+      disclosure for calendar year 2015. The release date is not the filing date.
+      No Form 201 or PDF acquisition was needed to confirm the archive location.
+      The actual filing remains uncollected pending project-specific eligibility.
+06. [x] [004] HKEX prices — Verify accessible coverage
+    The reviewed HKEX 2016 exception remains accepted. Verify missing expected quotation issues only from
+    the accessible 2017 onward archive.
+    Note: Validated 23 of 23 currently listed Main Board issues, November 2–December 2, 2026, and
+      archived three native originals. Eight older date samples returned 404 on the tested routes.
+      The accepted 2016 exception remains untouched.
+07. [x] [235] CDC FluView / ILINet / influenza laboratory surveillance — Verify accessible coverage
+    The saved CDC FluView extract covers 2016 through October 2026. Check the official release calendar
+    and retrieve only any missing expected weeks after that.
+    Note: Verified 2026 MMWR week 46, released November 30, and archived 169 new weekly rows across
+      the existing geography scopes. No overlapping weeks counted. State public-health lab figures
+      remain seasonal.
+08. [x] [248] CDC/FDA Vaccine Adverse Event Reporting System (VAERS) public data — Verify accessible coverage
+    The 2016–2025 annual VAERS originals are already archived. Check what 2026 annual or interim files
+    the publisher has actually released before declaring a gap.
+    Note: Verified the official 2026 interim listing, updated November 6 with reports processed
+      through October 30. The 2016–2025 archives are retained. The interim ZIP still needs
+      interactive verification. Release check complete.
+09. [ ] [255] Spain CNMV directors, managers and closely associated-person transactions — Verify accessible coverage
+    The one-issuer 2016 pilot and later CNMV records are retained. Check the broader tracking universe
+    and 2017 before assuming the pilot covers all issuers.
+    Note: Verified 222 additional exact PDFs in the retained sample. All 227 exact registrations
+      now have originals. Seven rows still lack an exact registration ID. The
+      general tracking universe gives 14 current Spanish-venue candidates, with three
+      CNMV identity matches checked. It does not establish the full historical roster.
+10. [x] [266] FERC Electric Quarterly Reports (EQR) wholesale electricity contracts and transactions — Verify accessible coverage
+    The native Q1 2016 FERC packages and later PUDL history are already retained. Check gaps in native
+    FERC quarters only where native originals are required. Verify the latest available quarter
+    separately.
+    Note: Verified Q3 2026 is the latest live FERC viewer quarter and matched 3,822 entries in the
+      saved index. Q2–Q4 2016 are indexed but their native filing packages were not verified. No
+      PUDL substitutes used.
+
+[ ] Batch 08
+    Evidence: historical-backfill/run-report.txt (Batch 08)
+01. [ ] [001] GLEIF legal entities — Verify expected historical coverage
+    Request the 2016 GLEIF Concatenated File or each selected LOU's original CDF edition. Retain
+    ContentDate, LEI and file issue, and distinguish it from the later Golden Copy product. Official
+    route Compare the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified the public Concatenated File archive starts May 1, 2017. Retained original LOU
+      controls for the early boundary and the November 27, 2026 issue. The 2016 CDF request is
+      drafted, not sent.
+02. [ ] [002] EOD Historical Data company profiles and listings — Verify expected historical coverage
+    Ask EODHD for archived exchange inventory and issuer fundamentals as of 31 January and 31 December
+    2016. Retain exchange, ticker, validity, edition and native JSON. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Checked two native listing samples. Neither proves the January 31 or December 31, 2016
+      inventory or fundamentals edition. The request for the original JSON vintages is drafted, not
+      sent.
+03. [ ] [003] EOD Historical Data market data — Verify expected historical coverage
+    Ask EODHD for as-published close and corporate-action vintage for the four pilot ticker scopes, or
+    obtain the venue's original daily price sheets. Separate adjusted close and session dates. Compare
+    the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified a 244-session 2016 native series. A bounded January committed-record sample
+      returned 250 observations across 13 symbols. This is not the complete four-pilot vintage
+      audit. This does not establish original closing-price or adjustment vintages. The exact-
+      edition request is drafted, not sent.
+04. [ ] [005] US SEC filings (including Form D and crowdfunding forms) — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: SEC EDGAR quarterly master indexes and linked original filings Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched 2,714 of 2,715 published SEC days to committed rows. November 27 was the only
+      gap. Archived its native index and 132 D/D-A/C originals. Full-date production replay remains
+      open.
+05. [x] [006] SEC company financial facts — Verify expected historical coverage
+    Join a fact with filed in 2016 to the quarterly EDGAR index and original accession-level XBRL/filing.
+    Preserve public acceptance and date, including the original XBRL bytes. Official route Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched Apple’s 2016 10-K accession to Companyfacts and native XBRL. SEC filing and
+      acceptance times are retained separately. This is an exact-accession check.
+06. [x] [007] HKEX announcements — Verify expected historical coverage
+    In HKEXnews Title Search select a tracked code, January 2016 and all headline categories. Preserve
+    the result and corresponding primary PDF with headline publication timestamp. Official route Compare
+    the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Reconciled 1,237 Tencent notices across the 11 annual title-search responses through
+      November 27. Archived both January 2016 and both November 2026 scoped PDFs with Hong Kong
+      release timestamps.
+07. [x] [013] People-related RSS feeds — Verify expected historical coverage
+    Select a publisher from the current feed list and its January 2016 newsroom archive. Capture original
+    articles matched by historical GUID or canonical URL and explicit publisher date. Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Archived all 53 canonical January 2016 Robohub articles absent from the checked committed
+      view and one confirmed November 27 omission. Preserved four printed-day/feed-day differences.
+08. [x] [015] ClinicalTrials.gov — Verify expected historical coverage
+    Use StudyFirstPostDateStruct and preserve the version-history original if the requirement includes
+    the original state at first posting. Compare the expected releases through 27 November 2026 and
+    repair only confirmed omissions.
+    Note: Verified version 0 for NCT02661841 and preserved the estimated first-post flag. Recovered
+      10,374 native records across the confirmed November 13–27 last-update gap. No production
+      publication.
+09. [ ] [017] FDA openFDA — Verify expected historical coverage
+    Match each January application and agency action to the original approval letter and a dated
+    Drugs@FDA public approval listing. Keep the original JSON and source letter together. Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Joined 464 of 490 January actions exactly and archived 57 linked approval letters. Both
+      January sources have 26 nonmatching keys. The November comparison adds eight per side.
+      Remaining reconciliation is open.
+10. [x] [018] Drugs@FDA applications — Verify expected historical coverage
+    Match 2016 application number, submission number and document ID in the public approval package.
+    Preserve the review and agency publication listing with date. Compare the expected releases through
+    27 November 2026 and repair only confirmed omissions.
+    Note: Verified NDA208261 ORIG-1 and archived the dated January listing, package index, summary
+      review and linked approval letter. Action and document catalogue dates are separate.
+
+[ ] Batch 09
+01. [x] [019] EMA medicines — Verify expected historical coverage
+    For an actual original EPAR edition, download the matched PDF from the product page with its First
+    published and version dates. Compare the expected releases through 27 November 2026 and repair only
+    confirmed omissions.
+    Note: Archived the original Briviact assessment, first published and last updated January 25,
+      2016. Archived the current native inventory containing 26 missed November 26–27 record
+      revisions.
+02. [ ] [021] Japan PMDA — Verify expected historical coverage
+    Open fiscal 2015 Jan–Mar and fiscal 2016 Apr–Dec PMDA approval releases. Preserve the original
+    Japanese PDF and source issue date, apart from approval and designation dates. Official route Compare
+    the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Archived both Japanese fiscal-year approvals PDFs and the 2026 November list. The PDFs
+      show approval dates, but the original issue dates for the 2015 and 2016 fiscal-year lists
+      remain unverified.
+03. [x] [022] Health Canada notices of compliance — Verify expected historical coverage
+    Match NOC number to the dated public notice or monthly publication, preserve an original with
+    publication evidence and keep issuance separate. Compare the expected releases through 27 November
+    2026 and repair only confirmed omissions.
+    Note: Matched NOC 18215 to the posted qualifying notice and kept the notice, issuance and web
+      posting dates separate. The current native inventory recovers 29 notice IDs missing from the
+      November 26 snapshot through the cutoff.
+04. [ ] [023] Chinese Clinical Trial Registry — Verify expected historical coverage
+    Use the registry’s 2016 registration-year filter or the cross-registry archive to locate trial IDs.
+    Retrieve each original ChiCTR detail and verify its first public posting or archived version. Compare
+    the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Identified 2016 registration ChiCTR-IOR-16009192. The native archive returned HTTP 405
+      and WHO timed out. Still needs native detail and first-post or archived-version evidence.
+05. [ ] [024] NMPA trials — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: NMPA dated trial inventory and original trial detail retrieval Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified the retained January 4, 2016 original for CTR20140468. November 26 is partial
+      and no November 27 inventory checkpoint was found. The official detail and listing did not
+      return usable records.
+06. [x] [025] PubMed abstracts — Verify expected historical coverage
+    Use recorded electronic or print publication dates. If indexing availability matters, preserve the
+    PubMed history status or original NLM daily baseline file as separate evidence. Official route
+    Compare the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Retained PMID 26803814 original XML with electronic publication and NLM history dates.
+      Recovered 5 unique PMIDs across the three configured November 27 scopes and recorded the NLM
+      daily release separately.
+07. [x] [026] Europe PMC publication metadata — Verify expected historical coverage
+    Match the source ID and preserve the original JSON. Use 027 separately for released full-text
+    versions. Compare the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Retained native JSON for MED:26803814 and kept full text in 027. Recovered 25 unique
+      source/ID pairs across the three configured November 27 metadata scopes.
+08. [x] [028] Crossref conference proceedings — Verify expected historical coverage
+    Check original responses linked from the January committed jobs. Match DOI and published-online,
+    published-print or issued date, with native precision and volumes reported separately. Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified all 31 January job receipts and matched 500 rows to one committed native page.
+      Archived and reconciled 11,185 and 2,229 update-date records for November 26 and 27.
+09. [x] [029] CMS coverage policies — Verify expected historical coverage
+    Select the published 2016 national-coverage decision from the CMS archive and match decision/document
+    ID to the API record. Record separate public release, coverage effective and revision dates. Official
+    route Compare the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched the February 8, 2016 final decision to NCD 367 v1 and archived the separately
+      dated transmittal. Recovered NCD 355 v3 from the November 25 index revision.
+10. [ ] [031] CMS payments catalog and financial records — Verify expected historical coverage
+    Request the original 2016 Open Payments release for programme year 2015 and capture the matching
+    general, research and ownership files plus dated original release listing. Official route Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Preserved the June 30, 2016 release listing and data dictionary. The public archive
+      serves a 2023 reissue of program year 2015. Original ZIP is missing. CMS request is drafted
+      in the consolidated report and was not sent.
+
+[ ] Batch 10
+01. [x] [032] FDA Dashboard compliance actions — Verify expected historical coverage
+    Join ActionType and case ID to a dated public FDA release, warning letter or docket document.
+    Preserve the original and the action date as separate fields. Compare the expected releases through
+    27 November 2026 and repair only confirmed omissions.
+    Note: Matched Warning Letter case 492729 to the June 8 original and a June 15, 2016 web
+      capture. Recovered one Dashboard action dated November 25 missing from the saved November
+      window.
+02. [ ] [034] FDA Dashboard inspection citations — Verify expected historical coverage
+    Match FEI and inspection/citation ID to public 483 or warning-letter originals and a documented 2016
+    public release. Request it through the agency if needed. Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Archived the University of Michigan Form 483 and matched eight citations to FEI
+      3003531601 and inspection 991425. The form was issued June 29, 2016. Its first public release
+      date is still unverified.
+03. [ ] [035] FDA Dashboard inspection classifications — Verify expected historical coverage
+    Match FEI and inspection ID to a public agency classification notice or request a dated Dashboard
+    edition directly from FDA. Compare the expected releases through 27 November 2026 and repair only
+    confirmed omissions.
+    Note: Matched OAI for FEI 3003531601 and inspection 991425. The Dashboard confirms the
+      classification, but a dated public classification notice or historical Dashboard edition is
+      still missing.
+04. [x] [036] FDA Enforcement Report recalls — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: FDA Data Dashboard dated API replay Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Reconciled 108 items for the February 10, 2016 issue and 90 for November 25, 2026.
+      Recovered 12 product updates dated November 27. Kept issue and update dates separate.
+05. [x] [037] FDA product codes — Verify expected historical coverage
+    Request a dated 2016 Product Code Classification file or Change Notice from FDA and preserve its
+    native dictionaries and original publication date. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Archived the July 26, 2016 FDA final order changing code EGJ from class III to II.
+      Preserved the current dictionary separately. The complete original 2016 dictionary remains
+      unverified.
+06. [ ] [038] NIH RePORTER grants — Verify expected historical coverage
+    Match project number and funds cohort to a 2016 public RePORTER file or NIH grant-award publication.
+    Keep original award notice and dated release record. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched 1R21CA208609-01, FY2016, and $203,580 to the official ExPORTER file and RePORTER.
+      The 2016 award date is verified. The signed Notice of Award and original public release
+      remain missing.
+07. [x] [040] USPTO Open Data Portal — Verify expected historical coverage
+    Query ODP within 1–7 January 2016 using the configured key and named patent scopes. Match publication
+    number and official front-page date, retain native page and dated document. Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched all six FANUC/KUKA January results to official front pages dated January 7, 2016.
+      Retained the November 27 control with 16 named-scope ingestion records.
+08. [x] [042] Tenders Electronic Daily procurement notices — Verify expected historical coverage
+    Use 2016 Release Calendar issue IDs and the daily tar.gz archive. Match the configured CPVs and
+    preserve NO_DOC_OJS, DATE_PUB, XML and archive receipt. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified the first 2016 issue and the November 25–27 packages. Matched 18 and 223 scoped
+      CPV notices respectively. Recovered native XML for the two pending CPV lanes and the cutoff
+      package.
+09. [x] [043] USAspending federal awards — Verify expected historical coverage
+    Match award and agency IDs to a public 2016 agency award notice or legacy procurement archive. Retain
+    issuance date and actual released document. Compare the expected releases through 27 November 2026
+    and repair only confirmed omissions.
+    Note: Matched DOE award DE-EE0007177 to the January 19, 2016 announcement and February 1
+      obligation. Recovered 87 results for the pending cohort and verified both November 27 slices.
+10. [x] [045] NIST robotics methods — Verify expected historical coverage
+    Search NIST publications for robotics methods and 2016 issue year. Retain exact DOI/report PDF and
+    catalogue publication date, then replay the child. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Replayed the exact 15-page NISTIR 8097, published January 7, 2016. Its checksum matches
+      the previously retained D05 child. The replay receipt is archived and no duplicate production
+      child was created.
+
+[ ] Batch 11
+01. [x] [046] MLPerf benchmark results — Verify expected historical coverage
+    Keep the benchmark source’s true first release. If a 2016 benchmark is required, use a separately
+    scoped contemporaneous benchmark, such as the TOP500 list. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified MLPerf’s 2018 training and 2019 inference results launches. Recovered the
+      missing v6.1 inference commit tree and a hash-matched original result file. No 2016 MLPerf
+      edition was inferred.
+02. [x] [047] CPSC recalls — Verify expected historical coverage
+    Match recall ID and RecallDate to the issuer’s dated public alert. Keep any LastPublishDate revisions
+    separately. Compare the expected releases through 27 November 2026 and repair only confirmed
+    omissions.
+    Note: Matched recall 16-719 and kept its January 6 revision date separate. Recovered seven
+      November 25 recalls absent from the latest saved receipt. No November 26–27 recalls were
+      returned.
+03. [x] [048] Federal Register — Verify expected historical coverage
+    Use publication_date and document_number to retain dated notice records. Fetch original GovInfo PDF
+    for derived document feed D04. Compare the expected releases through 27 November 2026 and repair only
+    confirmed omissions.
+    Note: Reverified the retained January 2016 D04 original. Recovered both November 27 documents
+      missing from the four configured topic windows, with matching API records and GovInfo PDFs.
+04. [ ] [049] Trade screening lists — Verify expected historical coverage
+    Recover contemporaneous original 2016 notices of changes from the issuing agency and Federal
+    Register. Link list/case identifiers and keep publication, effective and removal dates separately.
+    Compare the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Archived the June 21, 2016 BIS Entity List rule and the November 25, 2026 rule with
+      separate effective dates. Exact dated CSL snapshots remain open after the existing collector
+      hit its response-size limit.
+05. [x] [050] USGS minerals — Verify expected historical coverage
+    Use original USGS January 2016 chapter PDF imprint and publisher edition. Keep the figures’
+    underlying observation years separately. Official route Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Verified the January 2016 imprint on four original USGS chapters. All four 2026 chapter
+      hashes already match retained originals, so no cutoff repair was needed.
+06. [ ] [051] UN Comtrade — Verify expected historical coverage
+    Request the contemporaneous reporter-level customs release for selected tariff and partner,
+    preserving issue date, HS revision and reporting period. Cross-match native Comtrade rows. Compare
+    the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified U.S. 2016 world imports for HS 850760 and UN dataset release metadata. Census
+      FT900 provides release context but not the exact tariff-level original, which is still
+      needed.
+07. [x] [052] Department of Energy storage program — Verify expected historical coverage
+    Search OSTI/DOE for storage-program publications issued in 2016, retain exact record/PDF and date,
+    then replay the document, funding and benchmarks children. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified OSTI 1249270 and locally replayed the exact report and SHINES funding evidence,
+      including two benchmark tables. No duplicate production children were created.
+08. [ ] [053] EIA battery generators — Verify expected historical coverage
+    Request the original as-released 2016 EIA-860M editions or find archived releases with exact
+    resource/date. Preserve native generator workbook and original issue schedule. Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified January and July 2016 workbooks against their dated March 30 and September 26
+      release pages. The other ten original publication vintages remain open. October 2026 is
+      already retained.
+09. [x] [054] EIA generator index — Verify expected historical coverage
+    Keep the annual ZIP for 2016 data. Capture an original annual edition released in 2016 or a separate
+    2016-issued monthly EIA-860M if the requirement is that publication year. Official route Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Retained the 2016-reference ZIP and verified the separate October 6, 2016 annual release
+      for 2015 data. An archived copy and the current historical ZIP match byte for byte.
+10. [x] [055] EIA retail prices — Verify expected historical coverage
+    Acquire a 2016-issued Electric Power Monthly table for the same retail-price series and units. Add
+    the native vintage PDF/table and official release date. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Archived the December 23, 2016 Electric Power Monthly and its native U.S. all-sector
+      Table 5.6.A. Also retained the November 24, 2026 issue’s matching latest table.
+
+[ ] Batch 12
+    Provider requests for [056] and [064] were sent on December 7, 2026 UTC. Awaiting replies.
+    Scope: These checks cover the stated 2016 recovery scopes, not a complete 2016–2026 audit.
+    Later coverage: Sampled committed manifests through November 27. No absence was inferred
+    from a missing shared-store prefix. The full provider release comparison is not certified.
+    Athena verification: .local/state/optima/batch12/athena-receipt.json (387,710 rows)
+    Later receipts: .local/state/optima/batch12/tail-commits-through-2026-11-27.json
+01. [ ] [056] California ISO prices — Verify expected historical coverage
+    Ask OASIS historical reports for Jan 4 2016 day-ahead LMP at one tracked node. Retain the original
+    ZIP with interval and publication or report issue evidence. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Recovered the official January 4 DAM v12 ZIP and verified all 24 hourly
+      TH_NP15_GEN-APND LMPs in Athena. The archive object date is not the first OASIS issue date.
+      The provider request is only for the original issue log, not another ZIP.
+02. [x] [057] BLS wages — Verify expected historical coverage
+    Check as-released archived BLS Employment Situation reports issued in 2016 for CES3000000003. Keep
+    release day, units, seasonal adjustment and reference month, including January figures released in
+    February. Official route Compare the expected releases through 27 November 2026 and repair only
+    confirmed omissions.
+    Note: Retained all 12 releases issued in 2016 plus the January 6, 2017 release for
+      December 2016. Verified 52 Table B-3 figures with their vintages. January 2016 was
+      $25.61 per hour, seasonally adjusted, in the February 5 release.
+03. [x] [058] Research Organization Registry institutions — Verify expected historical coverage
+    Use ROR's first release. For a pre-ROR snapshot request the dated GRID predecessor release, keeping
+    identifier mapping and publisher separate. Official route Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Verified Digital Science's January 25, 2016 GRID ZIP against the publisher checksum
+      and retained the September 19, 2019 ROR dump, the oldest listed in ROR's dump
+      repository. Neither the GRID snapshot nor the 2022 independent release is the 2019 launch.
+04. [x] [062] SAM.gov opportunities — Verify expected historical coverage
+    Use the posted-date 2016 legacy FBO archive or downloadable SAM.gov historical opportunities. Retain
+    original notice, notice ID and date, with provider key used only if required. Official route Compare
+    the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Reconciled the two public fiscal-year re-exports to 387,610 distinct notice IDs
+      posted in calendar 2016 and verified both Athena partitions. Preserved the posted date
+      and later archive refresh separately. All 15 November 13–27, 2026 posted-day windows
+      already had committed manifests. No later-day replay was needed.
+05. [ ] [064] USPTO final Petition Decisions — Verify expected historical coverage
+    Open exact decision PDF and match the application/decision ID to a 2016 public docket or dated
+    release. Preserve both sources and both kinds of date. Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Matched the PDF and docket for 14/678,579, document IJE7U3JKPXXIFW4. The API shows
+      January 6, 2016 for the decision and the cover shows January 7 for mailing. First public
+      availability is still unverified. The provider request is for the release record only.
+06. [x] [065] BIS SDMX API — Verify expected historical coverage
+    Locate the exact BIS Bulletin or official 2016 statistical release, and match series keys, units and
+    reference periods. Keep release time separate from SDMX observation time. Official route Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Retained the BIS September 2016 Statistical Bulletin and verified five D.AU observations
+      around the RBA policy decision. The August 2 announcement and August 3 effective date
+      are separate. The current BIS CSV is not an as-issued BIS policy-rate file.
+07. [x] [066] FRED / ALFRED series and vintages — Verify expected historical coverage
+    Fetch the series vintage-dates resource, pick an actual 2016 release and save observations with that
+    same-day realtime window. Preserve series ID and release date. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified February 5, 2016 in the native CES3000000003 vintage-date response. Replayed
+      with both realtime bounds set to that date. All three values match the BLS original.
+08. [x] [068] ILOSTAT labor statistics — Verify expected historical coverage
+    Download an original 2016 ILO statistical release covering the chosen indicator and location, and
+    match indicator, classification, reference year and dated issuance. Official route Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Retained ILO's 2016 WESO original and the world total unemployment estimate of
+      197.1 million for reference year 2015. Kept it as a dated model estimate, not an
+      as-issued export of the current ILOSTAT sex/age series.
+09. [x] [070] Ember electricity demand and generation — Verify expected historical coverage
+    Capture contemporaneous grid operator or statistics agency releases for chosen 2016 countries,
+    periods and technologies. Link with Ember series identifiers and metadata. Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Retained all 12 CAMMESA monthly originals and the December 2016 EIA issue. Linked
+      CAMMESA's January ARG demand to Ember. The values of 12.334 TWh and 12.8 TWh
+      differ and were retained as separate publisher figures, not a numerical match.
+10. [x] [072] WTO Quantitative Restrictions API — Verify expected historical coverage
+    Retrieve each named original notification in WTO Documents Online by symbol. Preserve the WTO
+    distribution dates and the effective/expiry events separately. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified all 14 named notifications, including both parts of G/MA/QR/N/RUS/3 and the
+      Spanish-language originals where applicable. Mauritius submitted its notification in
+      2016, but WTO distributed it in 2017. Effective and expiry dates were not inferred.
+
+[ ] Batch 13
+    Scope: Checked items are the archived historical cohorts or verified lanes noted below.
+    Later coverage: Fully reconciled the arXiv UTC submission and USGS UTC catalog-origin
+    lanes through November 27. Checked exact recent ePing and POWER receipts and sampled
+    other publisher release editions. Not a certification of every provider release.
+    Athena verification: .local/state/optima/batch13/athena-receipt.json (2,231 archive rows)
+    Later receipts: .local/state/optima/batch13/tail-commits-through-2026-11-27.json
+01. [x] [073] WTO ePing SPS/TBT notifications — Verify expected historical coverage
+    Match notification symbol plus distribution date to WTO Documents Online. Preserve any attached trade
+    notification as a separate artifact. Official route Compare the expected releases through 27 November
+    2026 and repair only confirmed omissions.
+    Note: Matched ePing ID 39930 and G/SPS/N/TUR/69 to the original WTO PDF
+      distributed January 14, 2016. Retained the separate Turkish draft attachment.
+      All 15 scoped daily receipts for November 13–27, 2026 were already present.
+02. [ ] [076] NASA POWER weather and solar resource — Verify expected historical coverage
+    Recover contemporary input-disc product edition by variable, time and grid. Preserve issue time in
+    its own source manifest, apart from current POWER measurements. Compare the expected releases through
+    27 November 2026 and repair only confirmed omissions.
+    Note: Verified the retained 2016 POWER values and all 15 scoped daily receipts for
+      November 13–27, 2026. The 2016-issued CERES and MERRA-2 inputs are still unverified.
+      NASA support request prepared for the exact editions and distribution evidence.
+03. [x] [077] USGS Earthquake Catalog API — Verify expected historical coverage
+    Open Event Timeline for one retained event. Retrieve first corresponding PDL product and prove its
+    issue timestamp, ID and version separately from the catalog event origin. Official route Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Archived the earliest retained US origin product for us10004ant. Its native
+      QuakeML version is 25 and its issue time is 2016-01-01 02:19:33.040 UTC, separate
+      from the earthquake origin. Replayed October 30–November 1, 2026, and verified
+      1,103 records across the three missing UTC origin-day windows.
+04. [x] [078] UCDP organized violence — Verify expected historical coverage
+    Select an archived UCDP 2016-issued edition and original codebook. Save original files and actual
+    issue date, with reference period separate. Official route Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Archived UCDP/PRIO Armed Conflict Dataset 4-2016, its native CSV, exact
+      codebook and dated version history. Publisher issue date May 30, 2016, reference
+      years 1946–2015. Verified 2,225 distinct conflict-year rows in Athena.
+05. [x] [079] arXiv early technical disclosures — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: arXiv Atom API, partitioned preprint archive Compare the expected releases through
+    27 November 2026 and repair only confirmed omissions.
+    Note: Reconciled all 3,984 scoped UTC submission windows through November 27,
+      2026. Replayed only October 30–November 1, 2026, and verified 3,339 records.
+      Announcement and first public posting are separate from submittedDate.
+06. [x] [082] SIA / WSTS public semiconductor sales — Verify expected historical coverage
+    Search official SIA or WSTS news issued in 2016 for semiconductor sales. Save original release and
+    record period, rolling average and publication date. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Archived the October 31, 2016 SIA release and WSTS table. September world
+      sales were $29.43 billion on a three-month moving average. For the cutoff,
+      retained the November 3, 2026 release’s September table with its own provenance.
+07. [ ] [083] SEMI worldwide equipment billings — Verify expected historical coverage
+    Obtain a public 2016 SEMI billings or industry release from the SEMI press archive. Record
+    worldwide/regional scope and methodology apart from any paid statistics. Official route Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched SEMI’s December 5, 2016 Q3 $11.0 billion public announcement
+      to the official index, but the original webpage download returned 403.
+      Retained SEAJ corroboration separately. The 2026 Q3 release was after cutoff.
+08. [x] [084] International Federation of Robotics World Robotics — Verify expected historical coverage
+    Download the free 2016 World Robotics press kit or report launch, with dated native PDF. Keep the
+    summarized programme separate from licensed tables. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Archived the dated September 29, 2016 World Robotics public launch PDF
+      and industrial executive summary, covering reference year 2015. No licensed
+      tables included. Retained a separate 2026 release control.
+09. [x] [085] IEA-PVPS solar deployment reports — Verify expected historical coverage
+    Use the IEA-PVPS library's Trends 2016 or Snapshot released in 2016. Match publication imprint and
+    explicit reference period. Official route Compare the expected releases through 27 November 2026 and
+    repair only confirmed omissions.
+    Note: Archived IEA PVPS T1-30:2016 and the press release proving first
+      publication October 27, 2016. Reference years 1992–2015. Kept the later
+      website date and the 2026 edition separate.
+10. [x] [086] Germany G-BA drug benefit assessments — Verify expected historical coverage
+    Filter Nutzenbewertung to 2016 Beschluss and download Beschluss and Tragende Gründe. Record public
+    posting versus effective date. Official route Compare the expected releases through 27 November 2026
+    and repair only confirmed omissions.
+    Note: Archived both native PDFs for G-BA decision 2490 (Pembrolizumab, melanoma).
+      Decision and effective date February 4, 2016. Official Gazette publication March 11
+      (BAnz AT 11.03.2016 B3). The first G-BA web posting is not independently dated.
+
+[ ] Batch 14
+    Requests for [089] and [090] sent December 8, 2026 UTC. Only [089] remains
+    open for this batch. The [090] catalog dates were accepted for Athena.
+    Scope: Completed the dated historical cohorts and compared bounded live receipts
+    and controls to the November 27, 2026 cutoff. This is not a full audit of every
+    provider release. Only exact confirmed omissions were replayed.
+    Athena verification: .local/state/optima/batch14/athena-receipt.json
+01. [x] [087] France HAS medicine assessment opinions — Verify expected historical coverage
+    Search Transparency Commission 2016 date records by dossier. download original opinion PDF and match
+    public listing dates separately from assessment meeting. Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Matched the HUMIRA CT13902 native PDF to the July 6, 2016 HAS listing.
+      Assessment March 16, amended June 22. Rejected an unrelated 2015 opinion
+      linked from another 2016 page. Checked the November 23, 2026 export receipts.
+02. [ ] [089] Canada CDA-AMC / CADTH reimbursement reviews — Verify expected historical coverage
+    Find the final public 2016 drug recommendation by product/indication. Save the native PDF and
+    official first posting record. Compare the expected releases through 27 November 2026 and repair only
+    confirmed omissions.
+    Note: Located the 2016 nivolumab NSCLC final recommendation and contemporary
+      corroboration. The agency download returned HTTP 403, and first public
+      posting remains unverified. Browser download or provider reply needed.
+03. [x] [090] France Assurance Maladie Open Medic — Verify expected historical coverage
+    Recover a data edition public during 2016 plus exact resource release, native file, code book and
+    reference year. Keep any 2016 dispensing package issued later under its actual publication date.
+    Compare the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Validated both complete ZIPs and reconciled 3,627,313 native rows in
+      optima_collected_data.open_medic_historical_dispensing. For the 2015 and
+      2016 reference years, Athena uses June 23, 2016 and March 23, 2017
+      respectively as the accepted publication dates, labelled as catalog
+      resource registrations. Exact ZIP release timestamps and the original
+      2015 dictionary remain unverified, but do not block use. Fixed the crawler
+      scope and retired 192 out-of-scope links without clearing its checkpoint.
+      Evidence: .local/state/optima/batch14/open-medic-provenance/evidence-addendum.json
+      Athena receipt: .local/state/optima/batch14/open-medic-native-athena-receipt.json
+04. [x] [091] Japan MHLW NDB Open Data — Verify expected historical coverage
+    Download MHLW's first NDB Open Data edition and associated native workbooks and public issue
+    announcement. Verify whether the year describes date covered or when made public. Official route
+    Compare the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Archived all 83 native workbooks currently linked to edition 1 and
+      its four documentation PDFs. MHLW gives October 2016 for first publication,
+      with October 12 corroborated independently. Claims cover April 2014–March
+      2015, and screening covers FY2013. Later workbook corrections remain distinct.
+05. [x] [093] China NBS industrial production — Verify expected historical coverage
+    Find NBS 2016 industrial production monthly releases. Record exact post date and provisional/revised
+    versions of original tables, starting with first 2016 in-scope issue. Official route Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified the 11 native NBS monthly table releases for 2016. January and
+      February are a combined issue, published March 12. The December table was
+      issued January 20, 2017. Retained both original tables and revision notes.
+      Matched the October 2026 control to the November 17 release receipt.
+07. [x] [095] China NEA power statistics — Verify expected historical coverage
+    Search the NEA 2016 national electricity statistics archive for the 2016-issued monthly or quarterly
+    figures. Keep NEA/NDRC publisher and period distinct. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Archived original NEA national tables released March 16 and April 15, 2016.
+      Kept cumulative periods and NEA attribution distinct from NDRC. Checked
+      existing November 23 and 25, 2026 release receipts.
+08. [x] [096] China NHSA reimbursement and procurement — Verify expected historical coverage
+    Use contemporary original health ministry or provincial procurement issuances, with predecessor
+    authority identified and a separate source scope. Compare the expected releases through 27 November
+    2026 and repair only confirmed omissions.
+    Note: Archived the NHFPC/MOF gazette notice signed September 30, 2016 and
+      Shanxi’s June 29 procurement notice as predecessor evidence. The signature
+      and gazette issue are not a verified first web-posting date. Modern NHSA
+      remains a separate source.
+09. [x] [097] China MOFCOM export controls — Verify expected historical coverage
+    Filter dated 2016 MOFCOM notices by announcement ID and commodity terms. Preserve dated original and
+    attachments with publication separate from effect. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Archived MOFCOM Notice 70 and all three native attachments for the
+      2017 licorice quota tender. Signed November 17, posted November 18, 2016.
+      Quota year and tender dates are not a general effective date.
+10. [x] [100] Taiwan TWSE/MOPS issuer and revenue archives — Verify expected historical coverage
+    Select MOPS historical monthly revenue or financial statement using ROC 105, issuer and month.
+    Preserve dated release/filing index and original document. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched the January ROC 105 TWSE row for issuer 2330 (TWD 70,855,235
+      thousand) to TSMC’s February 15 announcement in the retained 6-K and
+      February 16 SEC filing index. No exact first MOPS posting timestamp inferred.
+      Checked the October ROC 115 MOPS table at the cutoff.
+
+[ ] Batch 15
+    Compared the bounded publisher release checks with live November 27
+    checkpoint receipts and native S3 objects. Published 18 evidence rows
+    across 10 Athena partitions from 53 verified files. This is not an
+    exhaustive census of every provider release. Only [101], [106] and [110]
+    remain open for the historical evidence listed in the run report.
+    Athena receipt: .local/state/optima/batch15/athena-receipt.json
+    Cutoff comparison: .local/state/optima/batch15/cutoff-readback.json
+01. [ ] [101] Taiwan customs trade statistics — Verify expected historical coverage
+    Export January 2016 trade under exact HS and flows, then match a contemporary monthly customs release
+    by period and issue date. Official route Compare the expected releases through 27 November 2026 and
+    repair only confirmed omissions.
+    Note: Saved the February 26 ministry monthly report and located the
+      February 17 Customs notice for January 2016. Neither supplies the exact
+      HS 850760 import or export rows. The official product query requires
+      browser verification. The retained aggregate CSV 6053 reaches September
+      2026. The October release belongs to a separate trade statistics series.
+02. [x] [102] India IBM mineral production — Verify expected historical coverage
+    Choose an IBM 2016-issued monthly mineral bulletin or archived Yearbook. Retain native PDF and issue
+    date separate from production year. Official route Compare the expected releases through 27 November
+    2026 and repair only confirmed omissions.
+    Note: Verified the July 2016 final native Felspar chapter of the Indian
+      Minerals Yearbook 2014. The production data are for 2013–14. Kept the
+      monthly bulletin reporting periods separate from their release dates.
+      The January–June 2026 issues had native receipts before the cutoff.
+      July is now retained from December 9. Its exact posting day is unverified.
+03. [x] [103] Indonesia ESDM and Geological Agency mineral statistics — Verify expected historical coverage
+    Search 2016 ESDM/Geological Agency Energy and Economics Statistics Handbook or Mineral Balance. Save
+    original complete report with imprint and publisher record. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified all 70 pages of the 2016 Final Edition and its December
+      imprint. ESDM lists December 31, 2016. The modern reserves book has a
+      separate December 31, 2025 observation cutoff and was already retained.
+04. [x] [104] Brazil ANM mineral yearbook — Verify expected historical coverage
+    Find original DNPM Anuário Mineral or Sumário Mineral edition issued in 2016 from the ANM archive.
+    Preserve report imprint, catalogue and original file. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified DNPM’s Sumário Mineral 2015, base year 2014, listed as
+      published April 5, 2016. The separate AMB 2016 PDF is version 2 from
+      May 2017 and is not the first 2016 release. Verified the AMB 2025
+      boundary file against its pre-cutoff receipt.
+05. [x] [105] Brazil ANM CFEM mining royalties — Verify expected historical coverage
+    Download a contemporaneous 2016-issued royalties bulletin or native DNPM export by mine/municipality.
+    Match payment period, commodity and published date. Compare the expected releases through 27 November
+    2026 and repair only confirmed omissions.
+    Note: Verified DNPM’s first-half 2016 Informe Mineral and December 27,
+      2016 launch. Kept national commodity and municipal collection shares
+      distinct from each other and from the later rolling CSVs. Verified
+      committed receipts for all three configured bulk chunks.
+06. [ ] [106] Brazil MDIC Comex Stat API — Verify expected historical coverage
+    Obtain a 2016 official MDIC monthly trade release and cross-match product, NCM, month and geography
+    with the existing original API. Official route Compare the expected releases through 27 November 2026
+    and repair only confirmed omissions.
+    Note: Reconciled the 2016 import and export CSVs to the API across
+      54 NCM/month keys, plus four January China keys. FOB USD and net
+      kilograms matched. The live matrix contains all 22 expected flow windows
+      through October 2026. Their 699 native observations were verified from
+      the original responses. The as-issued February 2016 packet remains open.
+07. [x] [107] Chile COCHILCO production and mining economics — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Official archive crawl and file downloads Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: The 1996–2015 and 2000–2025 annual workbook checksums match prior
+      retained originals. Verified the November 27 weekly copper report
+      separately. It is not an omission in the annual lane.
+08. [x] [108] Chile SERNAGEOMIN mining yearbooks — Verify expected historical coverage
+    Retrieve the official 2016-issued mining bulletin or yearbook edition and verify its title page and
+    publisher issue separately from reporting year. Compare the expected releases through 27 November
+    2026 and repair only confirmed omissions.
+    Note: Recovered the 2015 reporting-year book through verified TLS.
+      The management report confirms 2016 publication. February 29, 2016 is
+      circulation authorization, not the first public posting date. The 2025
+      yearbook was already retained on November 26, 2026.
+09. [x] [109] Chile SMA SNIFA environmental compliance — Verify expected historical coverage
+    Select a tracked facility's first 2016 proceeding and fetch its exact SMA resolution plus public
+    docket date and link. Preserve effective date separately. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched the sole 2016 entry for La Coipa (facility 2604) to
+      D-011-2016 and its original Res. Ex. 1. The signed date and public
+      docket entry are March 16, 2016. Effective date and first online
+      posting were not inferred. The November 26 rolling docket export was
+      already retained and was not rerun.
+10. [ ] [110] Peru MINEM mining bulletins and yearbooks — Verify expected historical coverage
+    Download a 2016-issued Boletín Estadístico Minero monthly original and confirm listed publication
+    date, matched report month and native tables. Official route Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Recovered the January PDF and matched the 157,328 TMF copper
+      figure to statistics reported as released March 2, 2016. The January 1
+      catalog date predates the bulletin’s February 29 data cutoff. Exact PDF
+      posting still needs evidence. For September 2026, reconciled all 11
+      listed attachments. Recovered the five missing files and verified them
+      in Athena by ID, provider listing date and original S3 path. Patched the
+      three excluded appendix filename patterns on the assigned worker.
+
+[ ] Batch 16
+01. [x] [111] Argentina SIACAM mining indicators — Verify expected historical coverage
+    Capture contemporaneous national or provincial Argentine mining release for selected year/commodity.
+    Keep its original issue and agency distinct from SIACAM. Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Archived the official December 2016 uranium market report as a
+      separate national ministry publication. Read back three configured
+      SIACAM CSVs through September 2026. The live route timed out but no
+      newer in-scope CSV release was confirmed by November 27.
+02. [ ] [112] Brazil ANM SIGMINE and Cadastro Mineiro — Verify expected historical coverage
+    Request DNPM/ANM 2016 original shapefile/geodatabase or dated mining register and retain CRS, docket
+    IDs, issue and scope. Compare the expected releases through 27 November 2026 and repair only
+    confirmed omissions.
+    Note: Verified the two original series and their November 26 updates.
+      The retained Acre shapefile has 445 records in SIRGAS 2000 and contains
+      docket 886.071/2016. It is a modern export, not a 2016 edition.
+03. [ ] [113] Peru INGEMMET GEOCATMIN — Verify expected historical coverage
+    Request exact 2016 GIS issue/ordinance by selected concession and match identifier and geometry.
+    Preserve official edition metadata. Official route Compare the expected releases through 27 November
+    2026 and repair only confirmed omissions.
+    Note: Recovered the official 2016 and 2017 Padrón ZIPs. The 2017
+      edition describes December 31, 2016 and matches GRUPO MORAN I and
+      EMILIO MIGUEL V by concession code. Verified eight modern polygons.
+      Exact 2016 geometry and its issue evidence remain open.
+04. [ ] [118] US Census International Trade API — Verify expected historical coverage
+    Download as-released 2016 monthly FT900 country/HS series under exact archive dates and cross-match
+    provider IDs and codes to the retained API. Official route Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Recovered all 12 as-issued 2016 FT900 PDFs and workbook ZIPs.
+      Joined January Germany all-goods totals to Census code 4280 without
+      treating the revised amounts as original. All 1,290 expected monthly
+      direction/series slots through September 2026 were committed by the
+      November 27 cutoff. October FT900 was published December 8 and is
+      now complete. The old ten-window alert is no longer live. Only the
+      original country-by-HS detail remains open.
+05. [ ] [119] Eurostat Comext goods trade — Verify expected historical coverage
+    Retain full original monthly CSV 201601–201612 for observations. Request vintage release files from
+    Eurostat, matching month, classification and original release. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Recovered all 12 full native month archives and eight original
+      scoped CSV responses, including 53 observations. Header-only results
+      were retained without imputing zeros. Verified September 2026 as the
+      expected cutoff month. First-release 2016 editions remain open.
+06. [x] [120] Climate TRACE industrial assets and activity — Verify expected historical coverage
+    For original 2016 releases select an official contemporaneous facility inventory and match
+    asset/sector IDs. Keep later modeled estimates under their actual release. Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched EPA facility 1000418 (Gary Works) from its October 4,
+      2016 release to Climate TRACE steel asset 1567144. Preserved EPA's
+      2015 reference year separately from later modeled TRACE values.
+      Verified the five existing configured TRACE asset originals.
+07. [ ] [122] OpenStreetMap / Overpass industrial facilities — Verify expected historical coverage
+    Use OSM full-history PBF or approved historic API query as of 31 Dec 2016. Preserve feature version,
+    timestamp and industrial selectors in a distinct dataset. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: No verified 2016 snapshot. Overpass returned upstream errors.
+      Its alternate returned an error page and ohsome v2 required an API
+      key. The archived OSM node version starts in 2017 and is exclusion
+      evidence, not an empty 2016 result.
+08. [ ] [124] European Environment Agency industrial facilities — Verify expected historical coverage
+    Obtain an E-PRTR archived edition originally published in 2016, then match facility/country IDs to
+    the EEA data and retain native files and catalogue. Compare the expected releases through 27 November
+    2026 and repair only confirmed omissions.
+    Note: Read back four retained current EEA facility pages, totaling
+      32 distinct site IDs. The four rolling reads returned HTTP 503.
+      The 2016 Austrian report is corroboration only. The exact 2016 E-PRTR
+      original and release date remain open.
+10. [ ] [126] Brazil ABVE electric vehicle registrations — Verify expected historical coverage
+    Search ABVE 2016 news for monthly EV registrations. Retain original issued report or association
+    letter and keep contemporary EV taxonomy. Compare the expected releases through 27 November 2026 and
+    repair only confirmed omissions.
+    Note: Recovered the missing October 2026 ABVE release published
+      November 6 (54,486 registrations). The November release was published
+      December 4, past cutoff. The native July 2020 release verifies twelve
+      2016 monthly counts, totaling 1,091. Its first-edition 2016 counterpart
+      and original taxonomy remain open.
+
+    Athena verified all 108 Batch 16 evidence rows. Archive and query proof
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batch16/athena-verification/6267fa140da44eb88eef45cc5a7638f581c736d4263a3f51bf8136dccf3c77f0.json
+
+[ ] Batch 17
+01. [ ] [127] Brazil SENATRAN vehicle fleet — Verify expected historical coverage
+    Choose the 2016 RENAVAM monthly original with original DETRAN/DENATRAN publication metadata,
+    geography and vehicle/fuel scope. Official route Compare the expected releases through 27 November
+    2026 and repair only confirmed omissions.
+    Note: Archived the October and December 2016 fuel workbooks by UF and
+      municipality, plus the original DENATRAN listing. October 2016’s workbook
+      date is not the public posting date. Repaired the confirmed missing October
+      2026 fuel workbook, published November 23, ahead of the cutoff.
+02. [ ] [129] FAOSTAT food balances — Verify expected historical coverage
+    Request an original 2016-issued legacy balance-sheet release, matching country, item, unit and
+    methodology. Preserve 2016 observations issued later separately. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified the November 23, 2026 FBS ZIP and its 5,399,213 rows.
+      Verified the 11,479,903-row 2023 legacy republication separately. Brazil
+      2013 rice has a different legacy item definition from the modern series.
+      The original legacy edition issued in 2016 still needs its release record.
+03. [x] [136] Y Combinator company directory and cohorts — Verify expected historical coverage
+    Collect original W16 and S16 dated YC demo day/cohort releases. Retain exact original content and
+    compare matches to the current directory fields. Official route Compare the expected releases through
+    27 November 2026 and repair only confirmed omissions.
+    Note: Retained dated first-party W16 and S16 releases and linked Goodybag,
+      People.ai and MessageBird/Bird to their current directory entries. Kept
+      independent W16 demo-day reports separate. These are bounded cohort joins.
+04. [x] [137] Techstars portfolio and cohorts — Verify expected historical coverage
+    Choose approved 2016 programme/location and a contemporary native Techstars announcement, then join
+    to company names and preserve issue date. Official route Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Recovered Techstars’ original February 18, 2016 Boulder cohort
+      announcement and all 11 named companies. Preserved the declared May 18
+      demo-day date separately from the issue date.
+05. [x] [139] Antler early-stage portfolio — Verify expected historical coverage
+    Use the earliest actual Antler release. For 2016 select a distinct contemporary accelerator with an
+    original 2016 cohort list. Compare the expected releases through 27 November 2026 and repair only
+    confirmed omissions.
+    Note: Verified Antler’s first cohort announcement dated July 11, 2018.
+      Archived the May 19, 2016 MassChallenge Boston announcement and all 128
+      names as a distinct accelerator, not 2016 Antler coverage.
+06. [x] [144] OpenAIRE Graph projects and research products — Verify expected historical coverage
+    Match selected project/output ID to 2016 original repository publication or request original 2016
+    graph snapshot/deposit, preserving dataset version and rights. Compare the expected releases through
+    27 November 2026 and repair only confirmed omissions.
+    Note: Matched grant 643410 and its Graph output to 10.5281/zenodo.1257214.
+      Verified the native PDF hash, the December 21, 2016 document date, and
+      repository v1 and CC BY 4.0. The 2018 deposit is not a 2016 Graph snapshot.
+07. [x] [146] Open Science Framework projects and preregistrations — Verify expected historical coverage
+    Select 2016 public registrations and preserve their public registration/embargo release timestamps,
+    native registration JSON and linked versioned files. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified three January 2016 public registrations and two exact v1
+      public files. OSF recorded 4x9hp becoming public at 05:00:12.421 UTC on
+      February 1, separately from the scheduled midnight embargo end.
+08. [ ] [148] Semantic Scholar citation context — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Semantic Scholar dated paper/citation queries where available Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Recovered exact 2016 robotics paper metadata and one cutoff-date-
+      eligible context on its first live citation page. The November 24 snapshot
+      is the latest listed by cutoff, but the archive and wider configured
+      robotics capture still need project-owned access.
+09. [x] [150] Brazil CAPES theses and dissertations — Verify expected historical coverage
+    Ask CAPES for the actual 2016 release vintage or a dated item-level publication. Keep downloaded 2016
+    reference-year CSV under its verified current edition. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified all 80,278 rows of the retained CAPES 2016 reference CSV.
+      Matched CAPES 4675473 to the native USP dissertation first published
+      December 6, 2016. That item date does not date the national CSV. The
+      USP original remains in the private research archive, with no onward distribution.
+      The alternate catalogue lists the four already retained 2021–2024 editions.
+10. [x] [151] NSF research awards API — Verify expected historical coverage
+    Find a 2016-dated publicly issued award announcement or contemporary archive edition matching exact
+    award ID, then preserve native provider release separately. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched award 1649328 to the native September 12, 2016 NSF notice.
+      Replayed October 30–November 1, 2026 on the existing award lane. One day
+      returned an award and two returned zero, reconciling all 3,984 award-date
+      windows through November 27.
+    Athena verified 167 evidence rows across ten source partitions.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batch17/athena-verification/e24515d0233e36e9fc22b6d4146e4ecd8e47d644fc77b6f6cb9c3e3c1800adbc.json
+
+[ ] Batch 18
+01. [x] [152] European Commission CORDIS — Verify expected historical coverage
+    Match a project ID to a contemporary EC 2016 notice or CORDIS published archive. Keep original
+    notification and release date separate from grant milestones. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched MONITUR grant 304753 to reporting record 1275855 and its
+      CORDIS February 24, 2016 content date. Kept grant dates, later archive
+      changes and original grant notification separate.
+02. [x] [153] Japan KAKEN funded research — Verify expected historical coverage
+    Inspect the FY2016 XML and match an approved project number to a contemporary NII public award or
+    dated release. Keep grant versus catalogue availability distinct. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified all 31,059 FY2016 records and matched archived NII
+      project 16H06283 to the July 22, 2016 JSPS announcement and native
+      award PDFs. NII confirmed recovery December 9, and FY2025 and FY2026
+      live controls returned valid records. No cursor was reset.
+03. [x] [154] Brazil FAPESP PIPE and grants — Verify expected historical coverage
+    In Biblioteca Virtual select 2016 start and PIPE program. Match processo ID with a dated public award
+    listing and retain it plus exact linked native document. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched first-cycle process 2016/00997-3 to the July 27, 2016
+      agency report, the official award list and the native grant and linked
+      fellowship records. Its start was October 1, 2016. Excluded the
+      second-cycle pilot that did not start until 2017.
+04. [ ] [155] UKRI Gateway to Research — Verify expected historical coverage
+    Match original 2016 award announcement from the appropriate council to the GtR project ID, retaining
+    publisher timestamp and project grant dates. Official route Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Verified NERC grant NE/P002951/1 against its exact GtR project
+      UUID and retained native water-query page. October 12, 2016 is the
+      grant start, not the announcement date. The legacy archive route is
+      discontinued and the exact 2016 award announcement remains open.
+05. [ ] [158] University technology-transfer catalogs and reports — Verify expected historical coverage
+    Select a named TTO's published 2016 annual report or catalogue. Retain the native document, official
+    issue date and match tech ID and institution. Compare the expected releases through 27 November 2026
+    and repair only confirmed omissions.
+    Note: Replaced the old Stanford catalogue URL in source config and
+      replayed the corrected URL. Preserved the native MIT and Stanford
+      reports and matched Ceribell to Stanford docket S11-220. The MIT
+      catalogue says June 30, 2016 but these PDF bytes were made in 2017.
+      An exact first Stanford public issue date remains open.
+06. [ ] [159] GDELT 2.0 Events, Mentions and Global Knowledge Graph — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Held for throughput budget. Historical pilot originals retained Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified two original pilots each for Events, Mentions and GKG.
+      All three late November 27 provider URLs responded. The throughput
+      hold stays in place and sampled availability is not full coverage.
+07. [x] [161] Internet Archive Wayback Machine — Verify expected historical coverage
+    Save the CDX native row and timestamp, then the corresponding id_ replay for that exact URL. Use a
+    first-published field in the page or the issuer's release archive for an exact first-date claim.
+    Official route Compare the expected releases through 27 November 2026 and repair only confirmed
+    omissions.
+    Note: Matched the native CDX row and exact Intel France id_ replay at
+      2016-06-01 23:43:29 UTC. The replay SHA-256 matches the existing
+      committed original. This is a capture date, not a first posting date.
+08. [x] [162] Wikimedia per-article pageviews — Verify expected historical coverage
+    For each approved article and wiki query Pageviews from 20160101 to 20161231, retaining page/title
+    redirects. Use the dated 2016 publisher hourly pageviews dumps for evidence of a contemporaneous
+    release. Official route Compare the expected releases through 27 November 2026 and repair only
+    confirmed omissions.
+    Note: All 524 configured historical monthly article requests have
+      exact receipts. Verified 1,464 native 2016 daily observations, title
+      mappings and one dated original hourly dump. By November 27 all four
+      series reached November 24 under the three-day lag. November 27
+      observations were committed November 30.
+09. [ ] [163] Statcounter Global Stats — Verify expected historical coverage
+    Export Jan–Dec 2016 with country/device/browser scope, then obtain the sender's original dated
+    monthly report or release vintage to establish when it was public. Official route Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Recovered all 12 native 2016 country exports with US all-device
+      rows and retained a dated, separate desktop-worldwide release.
+      November 2026 was not due by November 27 and was committed on
+      December 5. Cleared the stale November failure without advancing the
+      live cursor. Exact first-release 2016 country exports remain open.
+10. [ ] [164] GH Archive hourly GitHub event history — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Held for throughput budget. Historical pilot originals retained Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified two original hourly pilots. The November 27 23:00 file
+      exists and has a November 28 00:05 UTC provider Last-Modified header.
+      No bulk replay was started. The throughput hold stays in place.
+
+    Athena verified 2,936 rows for the recovered evidence and bounded exports.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batch18/athena-verification/23c40cbd6a0f2cf1cc236e7fd03f5669691a35224105887480a087d37fec1a7e.json
+
+[ ] Batch 19
+01. [ ] [166] Google Trends Explore historical search interest — Verify expected historical coverage
+    The 2021 historical export is open. Preserve each original normalization window. A contemporaneous
+    edition is still needed to verify first publication. Google Trends Explore Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Reverified eight original worldwide CSVs and their two independent
+      normalization windows. There are 1,044 weekly in-range observations plus four
+      boundary rows in the untouched originals. The standard browser returned 429.
+      Four 2021 browser CSVs and an actual period-issued edition remain open.
+02. [x] [167] Stack Exchange / Stack Overflow posts and revision history — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Backfill via provider API [posts] Compare the expected releases through 27 November
+    2026 and repair only confirmed omissions.
+    Note: Reconciled all 881 provider-visible Stack Overflow robotics questions
+      through November 27 against 658 retained daily receipts. Recovered 92 missing
+      posts on 87 dates without resubmitting retained pages. Retained the four exact
+      revision records for the two January 1, 2016 pilot questions separately.
+04. [x] [169] Hacker News public stories and comments — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Backfill via provider API Compare the expected releases through 27 November 2026 and
+    repair only confirmed omissions.
+    Note: Matched the retained January 2016 item to its parent story and native
+      follow-up comment. Every November 21–27 scan day has its bounded receipt set,
+      including ten November 27 items. The sampler is not an exhaustive HN archive.
+05. [ ] [170] NIST National Vulnerability Database (CVE/CPE) — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Backfill via provider API [cve] Compare the expected releases through 27 November
+    2026 and repair only confirmed omissions.
+    Note: Reconciled 7,579 CVE IDs across all 13 publication days from
+      November 15–27 and 12 IDs on January 1, 2016. Kept publication and modification
+      timestamps separate. Older partial windows and the remaining historical dates
+      are not complete, and the separate CPE catalogue was not expanded.
+06. [x] [171] IETF Internet-Drafts and RFC archive — Verify expected historical coverage
+    Select the IETF 2016 publication cohort. Start with RFC 7807 and native RFC XML/TXT plus first issue
+    March 2016, and retain draft and final versions separately. Official route Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Retained the native March 2016 RFC 7807 TXT and four draft versions.
+      The XML is a citation or register, not the final text. The 2016 register lists
+      273 IETF-stream RFCs. The November 21 and 28 weekly snapshots contain 14 and
+      15 November RFCs respectively, with publication month precision.
+07. [x] [172] RIPE RIS and RouteViews routing archives — Verify expected historical coverage
+    Keep the original compressed collector-day files. Match a 2016 UTC archive directory listing or
+    immutable publication manifest for distribution timing when needed. Select only pilot peers and
+    collector days for expansion. Official route Compare the expected releases through 27 November 2026
+    and repair only confirmed omissions.
+    Note: Verified the two retained January 1, 2016 compressed originals and
+      exact provider listing entries. November 27 directories show all three RRC00
+      and 12 Oregon scheduled RIBs. The modern check is inventory only. No wider
+      peer or collector history was downloaded.
+08. [x] [173] Wikidata historical entities and revisions — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: One-off archive import via provider HTTPS export Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Reverified the exact retained Q182477 revision 422970051 from
+      December 31, 2016. Archived the latest revision visible by November 27,
+      2574890531 from November 25, separately from today’s version.
+09. [x] [174] UK Companies House filing history and document API — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Companies House public filing index with original linked PDFs. First bounded ARM
+    filing import verified. Compare the expected releases through 27 November 2026 and repair only
+    confirmed omissions.
+    Note: Matched all 37 ARM 2016 filing-index rows to original PDFs.
+      Reused the retained January 6 filing and recovered the other 36. The latest
+      indexed filing by November 27 was October 14, 2026, also retained.
+10. [ ] [176] France BODACC commercial notices — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Backfill via provider API Compare the expected releases through 27 November 2026 and
+    repair only confirmed omissions.
+    Note: Recovered 132,243 notices on the eight issuing days November 18–27
+      and 2,267 notices for January 3, 2016. November 21 and 23 had no issues.
+      All notice IDs reconcile with DILA’s counts. The older first-page receipts
+      still need broader backfill. No production cursor was reset.
+    Athena verified 142,545 evidence rows across nine source partitions.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batch19/athena-verification/7c74ec248bcfc1371acfda106647073675a72d0a1058311f7d01d32d33a209e8.json
+
+[ ] Batch 20
+01. [x] [177] Spain BOE BORME commercial-register notices — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Backfill via provider API Compare the expected releases through 27 November 2026 and
+    repair only confirmed omissions.
+    Note: Reconciled all 2,712 publisher-listed issue dates through November 27.
+      Recovered 22 missing native sumarios and verified the first and last controls.
+      Calendar-confirmed non-issue days were not replayed.
+03. [ ] [179] Chile CMF issuer IFRS financial archives and bank API — Verify expected historical coverage
+    The four 2016 quarters are verified. For 2016 publication use CMF individual statements and explicit
+    date of release by RUT and period. Bank API requires its registered key and a separate series.
+    Official route Compare the expected releases through 27 November 2026 and repair only confirmed
+    omissions.
+    Note: Verified the retained four 2016 quarters and native Enersis Chile
+      Q1 PDF/XBRL for RUT 76.536.353-5. CMF lists May 6 first submission and May 30
+      latest submission. EDGAR confirms May 20 public release. The first CMF
+      posting and separately keyed bank API still need owner or provider input.
+      Verified the November 25 resend in the later September 2026 CMF pilot.
+04. [x] [181] European Commission competition case data — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: One-off archive import via JSON download Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Reconciled the 759-case retained export with the 762-case current
+      native export. The original 2016 cohort has 21 cases. Recovered the two new
+      cases published November 23 and 25. Kept the December 1 case out of the cutoff.
+05. [x] [182] UK CMA cases, market investigations and merger decisions — Verify expected historical coverage
+    Filter CMA cases to 2016 market/merger cases. Save an exact decision PDF together with the GOV.UK
+    case page first-publication metadata and document publication date. Official route Compare the
+    expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Matched Ladbrokes/Coral’s July 26, 2016 final report PDF and
+      official release to the CMA case page first published October 26. Corrected
+      the collector’s case URL rule to exclude the email signup page.
+06. [x] [183] US FTC cases and proceedings — Verify expected historical coverage
+    Select one 2016 agency merger/antitrust matter, download its signed disposition or complaint PDF with
+    FTC same-day public case release and identifier. Official route Compare the expected releases through
+    27 November 2026 and repair only confirmed omissions.
+    Note: Matched FTC 1510065 / docket 9367 to the signed Staples/Office
+      Depot dismissal. Signed May 18, 2016 and published on the May 19 timeline
+      with the May 19 FTC release. The May 10 court injunction and May 11 FTC
+      statement are separate events.
+07. [x] [184] US DOJ Antitrust case filings — Verify expected historical coverage
+    Add the Nexstar complaint PDF at case-document file 910656/dl to the reviewed historical seeds. Match
+    the official September 2, 2016 case listing and original court file. Record public press notice and
+    filing dates separately. Official route Compare the expected releases through 27 November 2026 and
+    repair only confirmed omissions.
+    Note: Added and replayed DOJ file 910656 on the reviewed historical lane.
+      Matched court-stamped document 1 and the archived original DOJ press page
+      for 1:16-cv-01772. Filing and public notice both occurred September 2, 2016,
+      and remain separate evidence. No cursor reset.
+08. [ ] [186] India Competition Commission antitrust and combination orders — Verify expected historical coverage
+    1. Select antitrust or combination orders and filter by period, party and case number. 2. Download
+    result metadata and linked order PDFs. 3. Extract markets, party relationships, decision type and
+    dates. link follow-up and appeal outcomes. Yes: actual 2016 order PDFs verified, including
+    C-2016/02/377. Audit the desired order … See the TSV for the full action.
+    Note: Reverified native 2016 case C-2016/02/373, Clariant/Lanxess in
+      carbon black pigment dispersion. Identified the official C-2016/02/377
+      approval and separate section 43A follow-up. The exact agency PDFs were not
+      recoverable by the permitted routes. Do not substitute the 373 file for 377.
+09. [x] [187] South African Competition Tribunal decided cases — Verify expected historical coverage
+    1. Enumerate decided-case pages and filter the relevant years or parties. 2. Capture case number,
+    hearing/decision dates, merging firms and decision type. 3. Download linked orders and reasons as
+    separate documents and preserve the later publication of reasons. Yes: the table retains 2016 decided
+    cases and older decisions. … See the TSV for the full action.
+    Note: Matched LM211Jan16, AB InBev/SABMiller, to the June 30, 2016
+      order, August 4 reasons and a later variation separately. Verified the
+      November 26, 2026 Nedbank order and recorded the index’s pending reasons.
+10. [ ] [190] India SEBI enforcement orders and proceedings — Verify expected historical coverage
+    1. Select enforcement/order category and historical date range. collect annual summaries as a cross-
+    check. 2. Download individual orders and extract parties, scrip, legal section, order type and dates.
+    3. Link later stays, appeals and revocations without rewriting the original event record. Yes: annual
+    summaries from 2014 and … See the TSV for the full action.
+    Note: Linked the signed August 25, 2016 First Financial Services order
+      to SAT appeal 403/2016, SEBI relief, partial revocation and final order.
+      Verified the cutoff-period Le Lavoir order and annual report. The targeted
+      July 2026 PDF was recovered, but the calendar-year 2016 and 2017 Section 11B
+      workbooks fail ZIP member validation, including archived 2016 copies.
+    Athena verified 78 evidence rows across nine source partitions.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batch20/athena-verification/2c036817d737da9ecca5bd630bf7e0009194bd382fdb0635412ff5e5302d4386.json
+
+[ ] Batch 21
+01. [ ] [192] Eurostat PRODCOM industrial production by product — Verify expected historical coverage
+    Use the verified DS-059358 SDMX-CSV request in the archive importer. For wider data change
+    reporter/product only with the live codelist, one year at a time. For 2016 publication request the
+    original release edition and catalogue. Official route Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Matched 18 Germany 2016 observations to the retained file. Recovered the 2025 CPA 2.2
+      control, updated 27 Nov 2026. Original 2016-issued edition still needs Eurostat.
+04. [ ] [195] BLS Quarterly Census of Employment and Wages (QCEW): employment and establishments — Verify expected historical coverage
+    For 2016 issuance use the dated BLS 2016 quarterly QCEW release calendar and exact issued 2016
+    quarterly file with industry/geography. Keep annual averages under their release. Official route
+    Compare the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Recovered the official September and December 2016 bulletins. All 41 due California
+      quarterly files had receipts through 2026 Q1. The September 2016 machine-readable edition is
+      still open.
+05. [ ] [197] EPA Toxics Release Inventory (TRI) — Verify expected historical coverage
+    Download EPA TRI Basic Plus as initially issued in 2016 (normally earlier reporting year). Preserve
+    publication date and exact facility/chemical coverage. Keep current 2016-reference tables separate.
+    Official route Compare the expected releases through 27 November 2026 and repair only confirmed
+    omissions.
+    Note: Verified CA, NY and TX Basic Plus files and 2016 format notes. The 2015-reporting
+      archives have January 2017 ZIP members. They do not replace the initial 2016 issue.
+06. [x] [198] EPA Greenhouse Gas Reporting Program (GHGRP) — Verify expected historical coverage
+    1. Select facility-level emissions, facility information and parent-company data from the official
+    dataset page. 2. Read the relevant subpart and units, separating direct emitters from suppliers. 3.
+    Join facility-year observations with parent-ownership records for the same reporting year. 4. Retain
+    reported values and flags … See the TSV for the full action.
+    Note: Reconciled 6,572 direct emitters and 1,001 suppliers for 2016. Matched all but three to
+      same-year EPA parent rows. The 2023 summary remains the latest public edition, and all 2023
+      scoped rows matched.
+07. [x] [199] EU ETS Union Registry verified emissions and allowances — Verify expected historical coverage
+    1. Open the Datahub item and save metadata/license with the selected release. 2. Download
+    installation-level data when available, as well as explanatory code lists. 3. Select 2016 onward and
+    separate verified emissions, allocation and surrender fields. 4. Map installation/operator histories
+    to facilities and legal entities with … See the TSV for the full action.
+    Note: Verified original 2016 and 2025 Union Registry workbooks and indexed AT, DE and FR by
+      registry and installation ID. The October 2026 compliance export and its surrendered
+      allowances remain separate.
+08. [ ] [200] ENTSO-E Transparency Platform — Verify expected historical coverage
+    Use the native time interval, megawatt quantity, and response document revision in further backfills.
+    The response creation timestamp is dated 2026 and leaves original 2016 publication unverified.
+    ENTSO-E actual total load Compare the expected releases through 27 November 2026 and repair only
+    confirmed omissions.
+    Note: Verified 729 native variable blocks covering all 743 requested hours. Response creation
+      was in 2026, not the original posting. The live cutoff and first-published edition still
+      need ENTSO-E access or evidence.
+09. [x] [201] JODI Oil and Gas world databases — Verify expected historical coverage
+    1. Download annual primary/secondary oil files and gas files needed for the selected measures. 2.
+    Load product, flow, country, unit and reliability/status codes before combining observations. 3. For
+    API use, retain a fixed page size and follow the response next/hasNext metadata. 4. Persist original
+    release snapshots so later … See the TSV for the full action.
+    Note: Retained original downloads for both oil lanes and the global gas archive, including
+      units and assessment flags. JODI confirmed the November 19 oil update with September data.
+      These files are retrospective, not first-issue 2016 snapshots.
+10. [x] [202] IRENA renewable capacity and generation statistics — Verify expected historical coverage
+    1. Open IRENASTAT from the official tools page and select capacity or generation. 2. Choose all
+    needed countries, technologies, units and years, then export the selected table. 3. Capture table
+    title, unit, notes and edition with the file. 4. Keep capacity at year-end separate from generation
+    during the year. Choose a … See the TSV for the full action.
+    Note: Recovered both native Renewable Energy Statistics editions. July 2016 covers capacity
+      through 2015 and generation through 2014. July 2026 is retained separately from March
+      capacity-only statistics.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batches21-22/athena-verification/32f913e88f615c59867d96f66e02df62644dda32b17e45badc5f20a2cd1bca0b.json
+
+[ ] Batch 22
+01. [ ] [203] BTS TranStats T-100 airline traffic and capacity — Verify expected historical coverage
+    In TranStats T-100 Domestic Segment select calendar 2016 by carrier and airport pair. Save native CSV
+    and its issue date. For original releases obtain 2016 monthly BTS air traffic press tables. Official
+    route Compare the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Recovered contemporaneous January and December 2016 traffic releases. TranStats lists
+      August 2026 as added November 12. BTS reports an outage, and the carrier/airport-pair
+      Domestic Segment CSV is still open.
+03. [x] [205] FDIC BankFind financials and Summary of Deposits — Verify expected historical coverage
+    1. Read the financial and SOD YAML definitions linked from API Documentation. 2. Select fields and
+    the appropriate reporting-period filter. do not use update date as a substitute for reporting date.
+    3. Download complete paginated results or the corresponding bulk file, requesting JSON or CSV through
+    the documented Accept header. … See the TSV for the full action.
+    Note: Reconciled 45,331 CERT 3510 branch-year rows for 2016–2026 and verified financial
+      reports through 2026 Q3. Published all 11 repaired annual deposit responses to the normal
+      metadata intake. The collector now checks the provider total.
+04. [x] [206] OICA vehicle production statistics — Verify expected historical coverage
+    1. Select year 2016 and download the available country/vehicle-category tables. 2. Record vehicle
+    category, reporting coverage and units exactly as published. 3. Repeat for later years and reconcile
+    country/category totals against the release. 4. Use country of assembly as the geographic role rather
+    than manufacturer … See the TSV for the full action.
+    Note: Recovered native 2016 totals, passenger cars, light commercial, heavy commercial, and
+      bus/coach tables. Kept the 2025 annual release separate. Archive capture dates do not imply
+      first issue.
+06. [x] [208] OECD Inter-Country Input-Output (ICIO) and Trade in Value Added (TiVA) — Verify expected historical coverage
+    1. Decide whether the need is an ICIO matrix or derived TiVA indicators. 2. Download the full matrix
+    package or configure dimensions in Data Explorer and copy its generated API query. 3. Retain country,
+    industry, transaction/indicator and price/unit definitions with code lists. 4. Keep editions separate
+    and calculate exposures … See the TSV for the full action.
+    Note: Selected derived TiVA rather than raw ICIO. Verified Japan, total activity, world
+      counterpart and the native percentage unit in both editions, including the 2026 edition’s
+      2024 observation.
+07. [x] [209] Brazil IBGE SIDRA PIM-PF industrial production — Verify expected historical coverage
+    1. Choose national or regional production and the applicable industrial classification table. 2.
+    Export metadata/code lists and all months from 2016 onward using the table builder. 3. Copy the
+    generated API query only after confirming its geography, variable, classification and period
+    selectors. 4. Keep unadjusted/seasonally … See the TSV for the full action.
+    Note: Verified 84 retained months through 2022 and republished 45 months from the successor
+      through September 2026. The collector switches tables at January 2023 without resetting the
+      cursor.
+08. [x] [210] US Census Building Permits Survey — Verify expected historical coverage
+    1. Choose national/state/county/place geography and monthly versus annual frequency. 2. Download 2016
+    from the historical section and the matching layout/coverage notes. 3. Retain permit-issuing place
+    codes, units authorized and valuation separately. 4. Use final annual files for retrospective totals
+    and save monthly preliminary … See the TSV for the full action.
+    Note: Verified the 2016–2025 state annual receipts and recovered the original February 2016
+      and November 2026 construction releases. Use state FIPS and keep annual units and valuation
+      apart from monthly preliminary figures.
+09. [ ] [214] EU Clinical Trials Register / EudraCT legacy trials — Verify expected historical coverage
+    Ask the archived EU Clinical Trials Register or publications authority for a first public
+    posting/version history for trial 2016-001694-32, then save the provider's exact record matched by
+    trial ID and country. Official route Compare the expected releases through 27 November 2026 and
+    repair only confirmed omissions.
+    Note: Matched the GB record and public archive capture on August 22, 2019. November 24, 2016
+      is the authority decision, not first public posting. Exact release/version history still
+      needs EMA.
+10. [x] [215] World Bank WITS / UNCTAD TRAINS tariffs — Verify expected historical coverage
+    1. Read the WITS API guide and retrieve reporter, partner and product/nomenclature metadata. 2.
+    Request one reporter/partner/year tariff schedule or other allowed bounded dimension combination. 3.
+    Store reported versus AVE-estimated tariff type, HS revision and missing-value conventions. log
+    download date. Yes where the … See the TSV for the full action.
+    Note: Verified reported U.S.–World HS 020110 MFN simple averages for 2016 and 2023 and eight
+      annual receipts. WITS lists 2023 as the API ceiling and returns no exact 2024–2026 series.
+      No AVE substitution.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batches21-22/athena-verification/32f913e88f615c59867d96f66e02df62644dda32b17e45badc5f20a2cd1bca0b.json
+
+[ ] Batch 23
+01. [ ] [216] EUR-Lex / CELLAR EU law and legislative history — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: One-off archive import via provider HTTPS export Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Recovered the native GDPR work graph and the official legislative procedure, and
+      verified the 2016 issue index. EUR-Lex identifies cutoff-day acts, but complete native L/C
+      issues through Nov 27 are unverified.
+02. [ ] [217] Regulations.gov dockets, supporting documents and public comments — Verify expected historical coverage
+    Paginate the January EPA documents query in bounded posted-date windows. Retrieve docket details,
+    comments and attachments by native ID for the chosen scope. Regulations.gov API Compare the expected
+    releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Reconciled all 1,464 January 2016 documents in five windows and 114 cutoff-day EPA
+      documents. Docket, comment and attachment follow-up requests hit the public key’s provider
+      quota.
+03. [x] [218] WTO dispute settlement cases and documents — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: One-off archive import via HTML download Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+    Note: Recovered the native case register and DS456 panel and Appellate Body PDFs. Checked
+      disputes through Nov 27, with DS646 the newest consultation request in that window. The 2026
+      release dates are separate from requests.
+04. [ ] [219] US Lobbying Disclosure Act registrations and reports — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: One-off archive import via provider HTTPS export Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Recovered four original Senate XML carriers and 51,646 distinct 2016 LD-1/LD-2 UUIDs.
+      The carriers are not a complete modern API inventory. Historical LD-203 and intervening
+      filing years still need authorized pagination or export. Reconciled 10 filings and one
+      contribution posted on the cutoff day.
+05. [x] [220] World Bank Projects & Operations and linked contract awards — Verify expected historical coverage
+    1. Fetch project metadata for 2016 and later, retaining project IDs and lifecycle dates. also include
+    older active projects relevant to later awards. 2. Use documented API paging and compare retrieved
+    count with the returned total. 3. Follow project document/contract links or the legacy award dataset
+    for 2016 procurement. 4. … See the TSV for the full action.
+    Note: Replayed Projects API v3 for 2016–2026. Reconciled both fiscal award archives and 8,320
+      calendar-2016 award rows, of which 8,320 matched project IDs. Signing dates remain separate
+      from publication.
+06. [x] [221] AidData China's Global Loans and Grants — Verify expected historical coverage
+    1. Download the dataset and its codebook/README from the official release page. 2. Read inclusion,
+    financial-flow, status and uncertainty classifications. 3. Select 2016 onward by the intended event
+    date, while keeping original source references. 4. Normalize lenders, recipients and project
+    companies with confidence fields. … See the TSV for the full action.
+    Note: Verified AidData’s November 18, 2025 v1.0 package and codebook. Kept syndicated,
+      aggregate, amount-estimate and date-estimate fields and distinguish 2016–2023 commitments
+      from later implementation.
+07. [x] [229] npm package download counts and release metadata — Verify expected historical coverage
+    1. Select stable package names and save their repository/publisher links from registry metadata. 2.
+    GET one calendar-year daily-count range per package. validate the returned date boundaries before
+    appending. 3. Deduplicate by package and day. Keep release time/version separately from the daily
+    package-level counts. Request each … See the TSV for the full action.
+    Note: Verified every Express download day from Jan 1, 2016 to Nov 27, 2026 and replayed the
+      November cutoff window. Kept package-version releases and full registry metadata separate.
+08. [x] [234] CDC NNDSS / MMWR notifiable-disease tables — Verify expected historical coverage
+    1. Use the CDC index to select disease(s), year(s) and jurisdiction tables. record each dataset's ID
+    and schema. 2. Download each full public CSV or use its API Documentation link. For SODA3, send a
+    full SoQL query and follow the documented pageNumber/pageSize pagination. 3. Normalize MMWR
+    year/week, disease, jurisdiction and … See the TSV for the full action.
+    Note: Verified the retained 2016 Table I export and an original 2016 MMWR issue. Reconciled
+      the current national varicella series through cutoff week 46, preserving zero, missing and
+      provisional flags. Other conditions were not expanded.
+09. [x] [236] CDC NREVSS RSV laboratory surveillance — Verify expected historical coverage
+    1. Download the archived CSV and its metadata. verify the week field, test method and geographic
+    scope. 2. Select 2016 observations locally or with documented API filters. use a token and full SoQL
+    query if using SODA3. 3. Find the current dashboard's actual download/API link. Compare overlap,
+    units and laboratory definitions … See the TSV for the full action.
+    Note: Verified 2016 NREVSS regional archive coverage and the official Nov 27, 2026 RSV
+      release. In the overlap, the dashboard’s smoothed PCR percentages are not interchangeable
+      with old raw PCR or antigen counts.
+10. [x] [237] CDC FluSurv-NET influenza hospitalizations — Verify expected historical coverage
+    1. Open the official catalog entry and follow its current distribution links. 2. Select season, age
+    and surveillance catchment. export rates and clinical data with their denominators. 3. Record each
+    release and keep preliminary/final status. retain catchment and age definitions across seasons.
+    Children's surveillance begins … See the TSV for the full action.
+    Note: Recovered native FluSurv-NET rate and clinical data for 2015–16 and 2016–17. The Nov 20
+      bulletin (week 45) was the last due by cutoff. CDC posted week 46 on Nov 30 after
+      Thanksgiving.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batch23/athena-verification/5251992067724fd45353935aa7230034463449b066e41c1ad8b88839def6dffc.json
+
+[ ] Batch 24
+01. [x] [238] CDC NHANES public-use survey/examination/laboratory data — Verify expected historical coverage
+    1. Download demographic, examination, laboratory, questionnaire and prescription components needed
+    for the indications being studied. 2. Save each component's codebook and survey design guidance.
+    preserve its release date and cycle. 3. Join within the cycle using SEQN and use the appropriate
+    survey weights/strata/PSUs for each … See the TSV for the full action.
+    Note: Verified the 2015–16 and 2021–23 diabetes-related NHANES modules with codebooks. Joined
+      by SEQN inside each cycle only, checked exam weights and design, and kept prescription
+      records out of the person denominator.
+02. [x] [239] CDC NHIS and BRFSS population-health surveys — Verify expected historical coverage
+    1. Choose NHIS for national health/access measures and BRFSS for state/territory estimates. download
+    each survey's applicable files. 2. Read layouts and variable-change notes. import fixed-width/CSV/XPT
+    using supplied documentation. 3. Apply survey-specific weights and designs, map comparable condition
+    variables, and join only … See the TSV for the full action.
+    Note: Verified 2016 and 2025 NHIS and BRFSS originals. Applied each survey’s own weights,
+      strata and PSUs, comparing national NHIS and state BRFSS estimates only in aggregate.
+03. [x] [240] CDC/NCI U.S. Cancer Statistics and NCI SEER — Verify expected historical coverage
+    1. Download the desired USCS release ZIP and file descriptions. use the archived 1999–2016 release if
+    that vintage is required. 2. Import the delimited tables with suppression flags and population
+    denominators. record site, year, geography and age definitions. 3. Use SEER's free Research request
+    and SEER*Stat only when … See the TSV for the full action.
+    Note: Repaired seven rejected CDC release ZIPs and verified eight committed releases. The
+      1999–2016 and 1999–2023 archives have native national tables, dictionaries and denominators.
+      Restricted SEER records were not needed.
+04. [x] [241] CDC ACIP recommendations and MMWR policy archive — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Backfill via official site crawl and linked documents Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Recovered all seven MMWR recommendation pages rejected by the HTML checker. Cross-
+      checked the official ACIP archive with later MMWR indexes and kept final published dates
+      separate from committee votes.
+05. [x] [242] WHO Global Health Observatory and disease-program downloads — Verify expected historical coverage
+    1. Use the indicator catalog and metadata to select disease, measure, unit, population and
+    uncertainty fields. 2. Fetch country-year rows using the documented OData query and any server-
+    provided continuation links. or download TB CSV and its dictionary. 3. Store observation period,
+    estimate type, bounds, source, release/update … See the TSV for the full action.
+    Note: Replayed WHO’s missing 2017 life-expectancy response. Verified the 2016, 2017 and latest
+      2023 observations, preserving intervals and update dates independently.
+06. [x] [243] WHO FluNet and FluID — Verify expected historical coverage
+    1. Download the two official CSVs and data dictionary from the linked WHO pages. 2. Inspect
+    country/week coverage, surveillance type and missing-value codes, then select the 2016 records for
+    relevant indicators. 3. Retain successive retrieval vintages and join countries/weeks with a
+    documented calendar convention. distinguish … See the TSV for the full action.
+    Note: Verified the existing USA annual FluNet and FluID receipts and the 2016 and cutoff-week
+      2026 aggregate exports. Kept lab detections, consultations, and denominators in separate
+      lanes.
+07. [x] [244] WHO Disease Outbreak News — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Backfill via official site crawl and linked documents Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+    Note: Used WHO’s original displayed date and reconciled each annual index total through Nov
+      27. Recovered the 75 entries that a platform-date query misplaced out of 2020; retained
+      original and platform dates separately.
+08. [x] [245] WHO/UNICEF immunization coverage (WUENIC/JRF) — Verify expected historical coverage
+    1. Select coverage measure, country, year range and antigen/dose in the portal. export estimates and
+    relevant reported/administrative series separately. 2. Download the methodology,
+    uncertainty/confidence notes and country profiles. record the revision year. 3. Keep each historical
+    revision when available, distinguish … See the TSV for the full action.
+    Note: Verified the July 2026 WUENIC 2025 revision for selected routine immunization measures.
+      Kept previous estimates, administrative coverage, government estimates and confidence flags
+      distinct. Preserved the 2016 IPVC eligibility limit.
+09. [ ] [246] ECDC Surveillance Atlas and Annual Epidemiological Reports — Verify expected historical coverage
+    1. Choose disease, indicator, geography and year range in the Atlas and export the data and metadata.
+    2. Download the corresponding 2016 Annual Epidemiological Report and any linked tables for the
+    documented publication vintage. 3. Normalize country, case definition, numerator/denominator and
+    age/sex. retain reporting … See the TSV for the full action.
+    Note: Verified the original ECDC EU/EEA pertussis reports for 2016 and 2024 and separated
+      their issue dates. The Atlas export returned HTTP 503 for the exact all-ages Germany pilot.
+10. [ ] [247] ECDC EARS-Net resistance and ESAC-Net antimicrobial consumption — Verify expected historical coverage
+    1. Export EARS-Net resistance by country, pathogen and antimicrobial group, with isolate and
+    susceptibility-method metadata. 2. Export ESAC-Net consumption by country, ATC group, year and
+    community/hospital sector. retain units and ATC/DDD version. 3. Use the archived 2016 report for
+    contemporary definitions and the current … See the TSV for the full action.
+    Note: Verified the original 2016 ESAC-Net consumption tables and the November 2026 report for
+      2025. Kept community and hospital sectors separate. EARS-Net is indexed at publication level
+      only.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batch24/athena-verification/1783c27755bd48e6fd4f03c636f7fa3a863cea93da075ecdd748d5304fd83b2c.json
+
+[ ] Batch 25
+01. [ ] [249] US SEC Forms 3, 4 and 5 insider holdings and transactions — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Backfill via official archive files [insider bulk] Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+02. [ ] [250] US SEC Schedules 13D and 13G beneficial-ownership disclosures — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: One-off archive import via text download Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+03. [ ] [251] US SEC Form 13F institutional holdings — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Backfill via official archive files [holdings bulk] Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+04. [ ] [257] UK House of Commons Register of Members’ Financial Interests — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: One-off archive import via Decodo rendered HTML Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+07. [ ] [267] Japan METI Current Production Statistics: semiconductor equipment, industrial robots and machinery — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: One-off archive import via provider HTTPS export Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+08. [ ] [268] Japan Robot Association (JARA) public quarterly and annual industrial-robot statistics — Verify expected historical coverage
+    1. Save the known 2016 PDFs and current archive indexes. 2. Extract units and yen values with table
+    headers, application classes and domestic/export splits. 3. Tag quarterly member coverage separately
+    from annual broader coverage. 4. Add only verified release links and check totals before combining
+    years. Download verified 2016 … See the TSV for the full action.
+09. [ ] [269] Japan Machine Tool Builders’ Association (JMTBA) public monthly machine-tool orders — Verify expected historical coverage
+    Check date coverage against the provider’s release cadence and committed receipts. Historical route
+    in the overview: Backfill via official archive files Compare the expected releases through 27
+    November 2026 and repair only confirmed omissions.
+10. [ ] [270] A3 / former RIA public North American robot-order and shipment releases — Verify expected historical coverage
+    The repaired route uses contemporaneous A3 press releases and checks calendar metadata adjacent to
+    the article title. keep reference periods separate. Official route Compare the expected releases
+    through 27 November 2026 and repair only confirmed omissions.
+
+[ ] Batch 26
+01. [ ] [271] Japan MHLW Pharmaceutical Industry Production Statistics — Verify expected historical coverage
+    1. Select statistics code 00450151 and confirm reporting year 2016, not merely upload year. 2.
+    Download product-category tables and explanatory notes/layouts. 3. Record production, shipments and
+    stocks as separate measures with their valuation units. 4. Split pre-2019 and redesigned series until
+    a documented … See the TSV for the full action.
+02. [ ] [272] Lawrence Berkeley National Laboratory Queued Up interconnection project dataset — Verify expected historical coverage
+    Request a contemporaneous utility/ISO 2016 queue snapshot for selected markets, preserving native
+    project IDs and dates. Keep the current Queued Up workbook under its actual release. Official route
+    Compare the expected releases through 27 November 2026 and repair only confirmed omissions.
+    Note: Archived the current workbook and schema. A contemporaneous 2016 ISO or utility queue
+      snapshot remains outstanding.
+    Hold the remaining 8 slots for unresolved earlier items.
+
+
+3 DECEMBER 2026 | HISTORICAL CAPTURE AUDIT AND OPEN FOLLOW-UPS
+
+Evidence: data-collection-processing/repair-notes/2026-12-03-historical-audit/source-audit.tsv
+This appendix updates the existing slots. It does not add extra sources to a day or reopen a
+closed task. A retained raw sample or a finished configured route does not prove continuous
+coverage through 27 November. Use these findings to choose the next exact scope to check.
+
+Operational follow-ups
+
+[ ] [153] Japan KAKEN — The provider returned a count-only zero for December 3 and the known
+    nonempty FY2025 scope during NII's confirmed search outage. The collector now defers and
+    leaves the cursor untouched. FY2016 and FY2025 have count-reconciled historical receipts.
+    Recheck the provider after recovery, then resume the held active-year snapshot from its cursor.
+    Provider notice: https://support.nii.ac.jp/ja/news/kaken/20261203
+[ ] [156] Hugging Face Hub — The current long historical scope failed with
+    collection_checkpoint_conflict. Compare the current task head and terminal manifest with
+    the recorded batch hashes before choosing a bounded replay. Do not reset the checkpoint or
+    replay the 79 older blocked invocation records as though they were separate source gaps.
+[ ] [118] US Census international trade — Ten windows ended in
+    census_unavailable_period_requires_review. Verify the precise month and trade series against
+    the publisher's releases. Distinguish a genuinely unpublished edition from a moved endpoint.
+[ ] [074] EPO OPS, [071] WTO Timeseries, [075] Copernicus, [145] bioRxiv/medRxiv — Respect the
+    current provider cooldowns. After expiry, check for one new verified checkpoint before
+    replaying older failures. EPO still has repeated 404 windows, and bioRxiv/medRxiv requires
+    separate source/version reconciliation. Preserve approved prelaunch exclusions.
+[ ] [023] ChiCTR — The latest execution persisted a checkpoint, not closure of the year-wide
+    changing inventory. Continue the bounded retry, or validate an official date-scoped route
+    or registry export. In particular, do not infer a gap from an empty page of the annual list.
+[ ] [008] EDINET, [098] OpenDART, [069] PortWatch — These lanes are advancing. Repair their
+    exact failed filing IDs or dates, not their entire queues. Leave unavailable originals and
+    unfinished windows open. PortWatch has resumed on the existing route. Validate any HDX
+    archive fallback by port and date before considering it for only the unrecovered windows.
+[x] [080] NHSBSA — Automated capture paused at the owner's direction on 3 December. Both
+    historical routes reject new dispatches, the catalogue-only daily route remains disabled,
+    and one queued invocation was parked. Originals and checkpoints are unchanged. Do not
+    retry or resume this source without the owner's direction.
+[ ] [128] IEA EV Explorer, [149] theses.fr — A route is queued but the overview has no exact
+    retained raw-object link for the audited entry. Verify a native original and add the precise
+    receipt before accepting coverage. [137] Techstars, [138] 500 Global, [141] Wefunder/Republic
+    have drained route receipts but no linked native sample in the overview. Confirm original
+    evidence for the relevant cohort or campaign record before closing historical coverage.
+
+Sources without both an automated trace and a linked raw sample
+
+Use the existing slot and specific provider action shown in the TSV. A blank sample is a
+verification gap, not proof of missing data. If an earlier scoped task is checked, keep its
+result and verify only the still-unproven provider scope. Do not reopen shelved or paid routes.
+
+  [131] Meta Ad Library, [132] TikTok Commercial Content,
+  [133] LinkedIn Ad Library, [134] X Ads Repository, [160] Common Crawl,
+  [175] France INSEE SIRENE, [185] Brazil CADE, [188] CourtListener/RECAP,
+  [196] OSHA enforcement, [211] World Bank PPI, [212] IMF CDIS, [213] FAO GIEWS FPMA,
+  [222] OECD CRS, [223] NASA Earthdata, [224] USGS EarthExplorer, [225] Copernicus Data Space,
+  [227] USPTO trademarks, [228] EU state aid, [230] ITU DataHub, [231] PyPI download logs,
+  [233] CDC WONDER/NVSS, [252] HKEX Disclosure of Interests, [258]–[261] and [263] disclosure registers.
+
+Progress notes, not new work items
+
+  [039] Google Patents catch-up advanced to April 2020 as the next month after 51 captured months.
+  [011] Finlight's confirmed next discovery dates were December 20, 2016 and April 4, 2024 on the
+        always-on worker. Original article bodies remain a separate check.
+  [142] OpenAlex retained all 1,898 snapshot parts. The November 4 bridge remains partial at
+        20,000 of 38,052 records when the 2,100-page UTC bridge allowance was exhausted.
+        Keep the single snapshot writer and let the bridge resume under its existing cap.
+  C7 is intentionally stopped between 12-hour sessions. Keep the existing wake threshold and
+  do not requeue the current pending work or restart paused metadata to clear the audit.
+

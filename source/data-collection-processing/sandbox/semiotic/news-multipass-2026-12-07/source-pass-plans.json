@@ -1,0 +1,3786 @@
+{
+  "001": {
+    "source_key": "gleif_legal_entities",
+    "metadata_profile": "ME-25",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "002": {
+    "source_key": "eodhd",
+    "metadata_profile": "ME-25",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "003": {
+    "source_key": "eodhd_market",
+    "metadata_profile": "ME-20",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "004": {
+    "source_key": "hkex_prices",
+    "metadata_profile": "ME-20",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "005": {
+    "source_key": "sec_edgar",
+    "metadata_profile": "ME-05",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "006": {
+    "source_key": "sec_companyfacts",
+    "metadata_profile": "ME-06",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "007": {
+    "source_key": "hkex_news",
+    "metadata_profile": "ME-02",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "008": {
+    "source_key": "edinet_filings",
+    "metadata_profile": "ME-06",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "011": {
+    "source_key": "finlight",
+    "metadata_profile": "ME-01",
+    "isic_fallback": "J",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "publisher_news",
+    "passes": [
+      "admit_original",
+      "publisher_body",
+      "language",
+      "industry_object",
+      "entity_type_and_salience",
+      "geographic_roles",
+      "thesis_and_tone",
+      "field_audit"
+    ],
+    "minimum_body_words": 65,
+    "minimum_paragraphs": 2,
+    "semantic_paragraphs": 20,
+    "discovery_route": "Finlight API",
+    "expected_original": "publisher_html",
+    "english_translation_passages": 2
+  },
+  "013": {
+    "source_key": "people_rss",
+    "metadata_profile": "ME-01",
+    "isic_fallback": "J",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "publisher_news",
+    "passes": [
+      "admit_original",
+      "publisher_body",
+      "language",
+      "industry_object",
+      "entity_type_and_salience",
+      "geographic_roles",
+      "thesis_and_tone",
+      "field_audit"
+    ],
+    "minimum_body_words": 65,
+    "minimum_paragraphs": 2,
+    "semantic_paragraphs": 20,
+    "discovery_route": "People RSS",
+    "expected_original": "publisher_html",
+    "english_translation_passages": 2
+  },
+  "014": {
+    "source_key": "personnel_archive",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "J",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "015": {
+    "source_key": "clinicaltrials_gov",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "016": {
+    "source_key": "ema_ctis",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "017": {
+    "source_key": "fda_openfda",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "018": {
+    "source_key": "drugsfda_applications",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "019": {
+    "source_key": "ema_medicines",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "020": {
+    "source_key": "uk_mhra",
+    "metadata_profile": "ME-16",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "021": {
+    "source_key": "japan_pmda",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "022": {
+    "source_key": "canada_noc",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "023": {
+    "source_key": "chictr",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "024": {
+    "source_key": "nmpa_trials",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "025": {
+    "source_key": "pubmed_abstracts",
+    "metadata_profile": "ME-04",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "026": {
+    "source_key": "europe_pmc",
+    "metadata_profile": "ME-04",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "027": {
+    "source_key": "europe_pmc_fulltext",
+    "metadata_profile": "ME-03",
+    "isic_fallback": "J",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "028": {
+    "source_key": "crossref_proceedings",
+    "metadata_profile": "ME-04",
+    "isic_fallback": "J",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "029": {
+    "source_key": "cms_coverage",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "030": {
+    "source_key": "cms_coverage_documents",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "031": {
+    "source_key": "cms_payments_catalog",
+    "metadata_profile": "ME-19",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "032": {
+    "source_key": "fda_dd_compliance_actions",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "033": {
+    "source_key": "fda_dd_import_refusals",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "034": {
+    "source_key": "fda_dd_inspections_citations",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "035": {
+    "source_key": "fda_dd_inspections_classifications",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "036": {
+    "source_key": "fda_ires_recalls",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "037": {
+    "source_key": "fda_product_codes",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "038": {
+    "source_key": "nih_reporter",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "039": {
+    "source_key": "google_patents_bigquery",
+    "metadata_profile": "ME-21",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "040": {
+    "source_key": "uspto_odp",
+    "metadata_profile": "ME-21",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "041": {
+    "source_key": "uspto_assignment_histories",
+    "metadata_profile": "ME-21",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "042": {
+    "source_key": "ted_notices",
+    "metadata_profile": "ME-11",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "043": {
+    "source_key": "usa_spending",
+    "metadata_profile": "ME-11",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "044": {
+    "source_key": "github_sdk",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "045": {
+    "source_key": "nist_robotics_methods",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "046": {
+    "source_key": "mlperf_results",
+    "metadata_profile": "ME-19",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "047": {
+    "source_key": "cpsc_recalls",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "048": {
+    "source_key": "federal_register",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "049": {
+    "source_key": "trade_screening",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "050": {
+    "source_key": "usgs_minerals",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "B",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "051": {
+    "source_key": "un_comtrade",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "G",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "052": {
+    "source_key": "doe_storage_program",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "053": {
+    "source_key": "eia_battery_generators",
+    "metadata_profile": "ME-16",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "054": {
+    "source_key": "eia_generator_index",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "055": {
+    "source_key": "eia_retail_prices",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "056": {
+    "source_key": "caiso_prices",
+    "metadata_profile": "ME-20",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "057": {
+    "source_key": "bls_wages",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "058": {
+    "source_key": "ror_institutions",
+    "metadata_profile": "ME-25",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "059": {
+    "source_key": "reddit",
+    "metadata_profile": "ME-22",
+    "isic_fallback": "J",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "061": {
+    "source_key": "bluesky_search",
+    "metadata_profile": "ME-22",
+    "isic_fallback": "J",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "062": {
+    "source_key": "sam_gov_opportunities",
+    "metadata_profile": "ME-11",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "063": {
+    "source_key": "uspto_odp",
+    "metadata_profile": "ME-21",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "064": {
+    "source_key": "uspto_odp",
+    "metadata_profile": "ME-21",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "065": {
+    "source_key": "bis_sdmx_api",
+    "metadata_profile": "ME-13",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "066": {
+    "source_key": "fred_alfred_series_and_vintages",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "067": {
+    "source_key": "unido_iip_and_indstat",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "068": {
+    "source_key": "ilostat_labor_statistics",
+    "metadata_profile": "ME-24",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "069": {
+    "source_key": "imf_portwatch_shipping_activity",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "H",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "070": {
+    "source_key": "ember_electricity_demand_and_generation",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "071": {
+    "source_key": "wto_timeseries_api",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "G",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "072": {
+    "source_key": "wto_quantitative_restrictions_api",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "073": {
+    "source_key": "wto_eping_sps_tbt_notifications",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "074": {
+    "source_key": "epo_ops_patent_legal_events",
+    "metadata_profile": "ME-21",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "075": {
+    "source_key": "copernicus_era5_era5_land",
+    "metadata_profile": "ME-18",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "076": {
+    "source_key": "nasa_power_weather_and_solar_resource",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "077": {
+    "source_key": "usgs_earthquakes",
+    "metadata_profile": "ME-18",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "078": {
+    "source_key": "ucdp_organized_violence",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "079": {
+    "source_key": "arxiv",
+    "metadata_profile": "ME-04",
+    "isic_fallback": "J",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "080": {
+    "source_key": "england_nhsbsa_prescribing_data",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "082": {
+    "source_key": "sia_wsts_public_semiconductor_sales",
+    "metadata_profile": "ME-16",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "083": {
+    "source_key": "semi_worldwide_equipment_billings",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "084": {
+    "source_key": "international_federation_of_robotics_world_robotics",
+    "metadata_profile": "ME-02",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "085": {
+    "source_key": "iea_pvps_solar_deployment_reports",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "086": {
+    "source_key": "germany_g_ba_drug_benefit_assessments",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "087": {
+    "source_key": "france_has_medicine_assessment_opinions",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "088": {
+    "source_key": "nice_technology_appraisals",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "089": {
+    "source_key": "canada_cda_amc_cadth_reimbursement_reviews",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "090": {
+    "source_key": "france_assurance_maladie_open_medic",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "091": {
+    "source_key": "japan_mhlw_ndb_open_data",
+    "metadata_profile": "ME-16",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "092": {
+    "source_key": "cninfo_mainland_china_company_disclosures",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "093": {
+    "source_key": "china_nbs_industrial_production",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "094": {
+    "source_key": "china_miit_electronics_and_battery_statistics",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "095": {
+    "source_key": "china_nea_power_statistics",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "096": {
+    "source_key": "china_nhsa_reimbursement_and_procurement",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "097": {
+    "source_key": "china_mofcom_export_controls",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "098": {
+    "source_key": "south_korea_fss_opendart",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "100": {
+    "source_key": "taiwan_twse_mops_issuer_and_revenue_archives",
+    "metadata_profile": "ME-25",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "101": {
+    "source_key": "taiwan_customs_trade_statistics",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "G",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "102": {
+    "source_key": "india_ibm_mineral_production",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "B",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "103": {
+    "source_key": "indonesia_esdm_and_geological_agency_mineral_statistics",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "B",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "104": {
+    "source_key": "brazil_anm_mineral_yearbook",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "B",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "105": {
+    "source_key": "brazil_anm_cfem_mining_royalties",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "B",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "106": {
+    "source_key": "brazil_mdic_comex_stat_api",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "G",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "107": {
+    "source_key": "chile_cochilco_production_and_mining_economics",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "B",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "108": {
+    "source_key": "chile_sernageomin_mining_yearbooks",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "B",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "109": {
+    "source_key": "chile_sma_snifa_environmental_compliance",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "E",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "110": {
+    "source_key": "peru_minem_mining_bulletins_and_yearbooks",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "B",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "111": {
+    "source_key": "argentina_siacam_mining_indicators",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "B",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "112": {
+    "source_key": "brazil_anm_sigmine_and_cadastro_mineiro",
+    "metadata_profile": "ME-18",
+    "isic_fallback": "B",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "113": {
+    "source_key": "peru_ingemmet_geocatmin",
+    "metadata_profile": "ME-18",
+    "isic_fallback": "B",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "114": {
+    "source_key": "importyeti_shipment_and_supplier_relationships",
+    "metadata_profile": "ME-20",
+    "isic_fallback": "H",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "115": {
+    "source_key": "importgenius_international_shipments",
+    "metadata_profile": "ME-20",
+    "isic_fallback": "H",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "116": {
+    "source_key": "marinetraffic_historical_vessel_tracks_and_port_calls",
+    "metadata_profile": "ME-20",
+    "isic_fallback": "H",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "117": {
+    "source_key": "kpler_commodity_cargo_flows",
+    "metadata_profile": "ME-20",
+    "isic_fallback": "H",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "118": {
+    "source_key": "us_census_international_trade_api",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "G",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "119": {
+    "source_key": "eurostat_comext_goods_trade",
+    "metadata_profile": "ME-13",
+    "isic_fallback": "G",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "120": {
+    "source_key": "climate_trace_industrial_assets_and_activity",
+    "metadata_profile": "ME-18",
+    "isic_fallback": "E",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "121": {
+    "source_key": "open_supply_hub_production_locations",
+    "metadata_profile": "ME-25",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "122": {
+    "source_key": "openstreetmap_overpass_industrial_facilities",
+    "metadata_profile": "ME-18",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "123": {
+    "source_key": "global_energy_monitor_asset_and_ownership_api",
+    "metadata_profile": "ME-18",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "124": {
+    "source_key": "european_environment_agency_industrial_facilities",
+    "metadata_profile": "ME-18",
+    "isic_fallback": "E",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "125": {
+    "source_key": "usda_fas_production_supply_and_distribution",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "A",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "126": {
+    "source_key": "brazil_abve_electric_vehicle_registrations",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "127": {
+    "source_key": "brazil_senatran_vehicle_fleet",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "H",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "128": {
+    "source_key": "iea_global_ev_data_explorer_and_outlook",
+    "metadata_profile": "ME-27",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "129": {
+    "source_key": "faostat_food_balances",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "A",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "130": {
+    "source_key": "euromonitor_passport_statistics_api_paid_candidate",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "131": {
+    "source_key": "meta_ad_library_api",
+    "metadata_profile": "ME-23",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "132": {
+    "source_key": "tiktok_commercial_content_api",
+    "metadata_profile": "ME-23",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "133": {
+    "source_key": "linkedin_ad_library_external_api",
+    "metadata_profile": "ME-23",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "134": {
+    "source_key": "x_ads_repository_dsa_api",
+    "metadata_profile": "ME-23",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "135": {
+    "source_key": "sensor_tower_pathmatics_advertising_intelligence_paid_candidate",
+    "metadata_profile": "ME-23",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "136": {
+    "source_key": "y_combinator_company_directory_and_cohorts",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "137": {
+    "source_key": "techstars_portfolio_and_cohorts",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "138": {
+    "source_key": "500_global_portfolio_and_cohorts",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "139": {
+    "source_key": "antler_early_stage_portfolio",
+    "metadata_profile": "ME-02",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "140": {
+    "source_key": "dealroom_startup_and_funding_api_commercial",
+    "metadata_profile": "ME-25",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "141": {
+    "source_key": "wefunder_and_republic_crowdfunding_campaigns",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "142": {
+    "source_key": "openalex_scholarly_graph",
+    "metadata_profile": "ME-04",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "143": {
+    "source_key": "datacite_dissertations_datasets_software_and_usage",
+    "metadata_profile": "ME-19",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "144": {
+    "source_key": "openaire_graph_projects_and_research_products",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "145": {
+    "source_key": "biorxiv_medrxiv_preprints",
+    "metadata_profile": "ME-04",
+    "isic_fallback": "J",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "146": {
+    "source_key": "open_science_framework_projects_and_preregistrations",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "147": {
+    "source_key": "zenodo_research_artifacts_and_usage",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "148": {
+    "source_key": "semantic_scholar_citation_context",
+    "metadata_profile": "ME-19",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "149": {
+    "source_key": "france_theses_fr_doctoral_theses",
+    "metadata_profile": "ME-04",
+    "isic_fallback": "Q",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "150": {
+    "source_key": "brazil_capes_theses_and_dissertations",
+    "metadata_profile": "ME-04",
+    "isic_fallback": "Q",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "151": {
+    "source_key": "nsf_awards",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "152": {
+    "source_key": "european_commission_cordis",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "153": {
+    "source_key": "japan_kaken_funded_research",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "154": {
+    "source_key": "brazil_fapesp_pipe_and_grants",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "155": {
+    "source_key": "ukri_gateway_to_research",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "156": {
+    "source_key": "hugging_face_hub_models_and_datasets",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "157": {
+    "source_key": "altmetric_scholarly_attention_commercial",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "158": {
+    "source_key": "university_technology_transfer_catalogs_and_reports",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "159": {
+    "source_key": "market_source_159",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "J",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "160": {
+    "source_key": "market_source_160",
+    "metadata_profile": "ME-26",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "161": {
+    "source_key": "market_source_161",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "162": {
+    "source_key": "market_source_162",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "163": {
+    "source_key": "market_source_163",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "164": {
+    "source_key": "market_source_164",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "165": {
+    "source_key": "market_source_165",
+    "metadata_profile": "ME-26",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "166": {
+    "source_key": "market_source_166",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "167": {
+    "source_key": "market_source_167",
+    "metadata_profile": "ME-22",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "168": {
+    "source_key": "market_source_168",
+    "metadata_profile": "ME-24",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "169": {
+    "source_key": "market_source_169",
+    "metadata_profile": "ME-22",
+    "isic_fallback": "J",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "170": {
+    "source_key": "market_source_170",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "171": {
+    "source_key": "market_source_171",
+    "metadata_profile": "ME-19",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "172": {
+    "source_key": "market_source_172",
+    "metadata_profile": "ME-26",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "173": {
+    "source_key": "market_source_173",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "174": {
+    "source_key": "market_source_174",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "175": {
+    "source_key": "market_source_175",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "176": {
+    "source_key": "market_source_176",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "177": {
+    "source_key": "market_source_177",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "178": {
+    "source_key": "market_source_178",
+    "metadata_profile": "ME-06",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "179": {
+    "source_key": "market_source_179",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "181": {
+    "source_key": "market_source_181",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "182": {
+    "source_key": "market_source_182",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "183": {
+    "source_key": "market_source_183",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "184": {
+    "source_key": "market_source_184",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "185": {
+    "source_key": "market_source_185",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "186": {
+    "source_key": "market_source_186",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "187": {
+    "source_key": "market_source_187",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "188": {
+    "source_key": "market_source_188",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "189": {
+    "source_key": "market_source_189",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "190": {
+    "source_key": "market_source_190",
+    "metadata_profile": "ME-16",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "192": {
+    "source_key": "market_source_192",
+    "metadata_profile": "ME-13",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "193": {
+    "source_key": "market_source_193",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "194": {
+    "source_key": "market_source_194",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "195": {
+    "source_key": "market_source_195",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "196": {
+    "source_key": "market_source_196",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "197": {
+    "source_key": "market_source_197",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "E",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "198": {
+    "source_key": "market_source_198",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "E",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "199": {
+    "source_key": "market_source_199",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "E",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "200": {
+    "source_key": "market_source_200",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "201": {
+    "source_key": "market_source_201",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "B",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "202": {
+    "source_key": "market_source_202",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "203": {
+    "source_key": "market_source_203",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "H",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "204": {
+    "source_key": "market_source_204",
+    "metadata_profile": "ME-20",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "205": {
+    "source_key": "market_source_205",
+    "metadata_profile": "ME-20",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "206": {
+    "source_key": "market_source_206",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "207": {
+    "source_key": "market_source_207",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "H",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "208": {
+    "source_key": "market_source_208",
+    "metadata_profile": "ME-13",
+    "isic_fallback": "G",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "209": {
+    "source_key": "market_source_209",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "210": {
+    "source_key": "market_source_210",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "F",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "211": {
+    "source_key": "market_source_211",
+    "metadata_profile": "ME-27",
+    "isic_fallback": "F",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "212": {
+    "source_key": "market_source_212",
+    "metadata_profile": "ME-13",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "213": {
+    "source_key": "market_source_213",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "G",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "214": {
+    "source_key": "market_source_214",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "N",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "215": {
+    "source_key": "market_source_215",
+    "metadata_profile": "ME-13",
+    "isic_fallback": "G",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "216": {
+    "source_key": "market_source_216",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "217": {
+    "source_key": "market_source_217",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "218": {
+    "source_key": "market_source_218",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "219": {
+    "source_key": "market_source_219",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "220": {
+    "source_key": "market_source_220",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "221": {
+    "source_key": "market_source_221",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "222": {
+    "source_key": "market_source_222",
+    "metadata_profile": "ME-13",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "223": {
+    "source_key": "market_source_223",
+    "metadata_profile": "ME-18",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "224": {
+    "source_key": "market_source_224",
+    "metadata_profile": "ME-18",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "225": {
+    "source_key": "market_source_225",
+    "metadata_profile": "ME-18",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "226": {
+    "source_key": "market_source_226",
+    "metadata_profile": "ME-11",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "227": {
+    "source_key": "market_source_227",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "228": {
+    "source_key": "market_source_228",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "229": {
+    "source_key": "market_source_229",
+    "metadata_profile": "ME-14",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "230": {
+    "source_key": "market_source_230",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "231": {
+    "source_key": "market_source_231",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "K",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "232": {
+    "source_key": "market_source_232",
+    "metadata_profile": "ME-27",
+    "isic_fallback": "G",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "233": {
+    "source_key": "market_source_233",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "234": {
+    "source_key": "market_source_234",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "235": {
+    "source_key": "market_source_235",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "236": {
+    "source_key": "market_source_236",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "237": {
+    "source_key": "market_source_237",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "238": {
+    "source_key": "market_source_238",
+    "metadata_profile": "ME-24",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "239": {
+    "source_key": "market_source_239",
+    "metadata_profile": "ME-24",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "240": {
+    "source_key": "market_source_240",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "241": {
+    "source_key": "market_source_241",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "242": {
+    "source_key": "market_source_242",
+    "metadata_profile": "ME-12",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "243": {
+    "source_key": "market_source_243",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "244": {
+    "source_key": "market_source_244",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "245": {
+    "source_key": "market_source_245",
+    "metadata_profile": "ME-16",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "246": {
+    "source_key": "market_source_246",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "247": {
+    "source_key": "market_source_247",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "248": {
+    "source_key": "market_source_248",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "R",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "249": {
+    "source_key": "market_source_249",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "250": {
+    "source_key": "market_source_250",
+    "metadata_profile": "ME-05",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "251": {
+    "source_key": "market_source_251",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "252": {
+    "source_key": "market_source_252",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "253": {
+    "source_key": "market_source_253",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "254": {
+    "source_key": "market_source_254",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "255": {
+    "source_key": "market_source_255",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "256": {
+    "source_key": "market_source_256",
+    "metadata_profile": "ME-20",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "257": {
+    "source_key": "market_source_257",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "258": {
+    "source_key": "market_source_258",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "259": {
+    "source_key": "market_source_259",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "260": {
+    "source_key": "market_source_260",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "261": {
+    "source_key": "market_source_261",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "262": {
+    "source_key": "market_source_262",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "263": {
+    "source_key": "market_source_263",
+    "metadata_profile": "ME-07",
+    "isic_fallback": "L",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "264": {
+    "source_key": "market_source_264",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "265": {
+    "source_key": "market_source_265",
+    "metadata_profile": "ME-15",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "266": {
+    "source_key": "market_source_266",
+    "metadata_profile": "ME-17",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "267": {
+    "source_key": "market_source_267",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "268": {
+    "source_key": "market_source_268",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "269": {
+    "source_key": "market_source_269",
+    "metadata_profile": "ME-02",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "270": {
+    "source_key": "market_source_270",
+    "metadata_profile": "ME-02",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "271": {
+    "source_key": "market_source_271",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "272": {
+    "source_key": "market_source_272",
+    "metadata_profile": "ME-16",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "D01": {
+    "source_key": "doe_storage_benchmarks",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "D02": {
+    "source_key": "doe_storage_documents",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "D03": {
+    "source_key": "doe_storage_funding",
+    "metadata_profile": "ME-08",
+    "isic_fallback": "D",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "D04": {
+    "source_key": "federal_register_documents",
+    "metadata_profile": "ME-10",
+    "isic_fallback": "P",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  },
+  "D05": {
+    "source_key": "nist_robotics_documents",
+    "metadata_profile": "ME-09",
+    "isic_fallback": "C",
+    "version": "metadata-multipass@1.0.0",
+    "mode": "native_only",
+    "passes": [
+      "admit_original",
+      "native_parse",
+      "native_metadata",
+      "identity_and_fallback",
+      "field_audit"
+    ]
+  }
+}

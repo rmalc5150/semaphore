@@ -1,0 +1,47 @@
+{
+  "isic-1-frequency": {
+    "articles": 20,
+    "primary_match": 10,
+    "grounded_primary_match": 8,
+    "expected_abstain": 1,
+    "valid_abstain": 0,
+    "content_when_abstain_expected": 1,
+    "primary_votes": 173,
+    "tie_on_raw_frequency": 3,
+    "secondary_expected": 6,
+    "secondary_emitted": 39,
+    "grounded_secondary_matches": 2,
+    "numbered_paragraphs": 439,
+    "paragraphs_counted": 439
+  },
+  "isic-2-separated": {
+    "articles": 20,
+    "primary_match": 7,
+    "grounded_primary_match": 2,
+    "expected_abstain": 1,
+    "valid_abstain": 0,
+    "content_when_abstain_expected": 1,
+    "primary_votes": 95,
+    "tie_on_raw_frequency": 3,
+    "secondary_expected": 6,
+    "secondary_emitted": 20,
+    "grounded_secondary_matches": 0,
+    "numbered_paragraphs": 439,
+    "paragraphs_counted": 187
+  },
+  "isic-3-centered": {
+    "articles": 20,
+    "primary_match": 9,
+    "grounded_primary_match": 7,
+    "expected_abstain": 1,
+    "valid_abstain": 0,
+    "content_when_abstain_expected": 1,
+    "primary_votes": 127,
+    "tie_on_raw_frequency": 2,
+    "secondary_expected": 6,
+    "secondary_emitted": 27,
+    "grounded_secondary_matches": 1,
+    "numbered_paragraphs": 439,
+    "paragraphs_counted": 261
+  }
+}

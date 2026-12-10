@@ -1,0 +1,63 @@
+{
+  "availability_basis": "unknown",
+  "availability_evidence": [],
+  "available_at": null,
+  "company_ids": [],
+  "dataset": "filings",
+  "document_type": "collected_record",
+  "entity_match_status": "unresolved",
+  "event_at": {
+    "precision": "day",
+    "source_timezone": "Asia/Hong_Kong",
+    "value": "2024-06-02"
+  },
+  "ingested_at": "2026-09-18T15:34:26.772325Z",
+  "listing_ids": [],
+  "observation_id": "obs_e8ac300d3c503060e6a9c2934bb66230fca3a96baffca1f6ddaabee38e7d1f86",
+  "payload": {
+    "candidate_company_ids": [],
+    "candidate_sector_ids": [],
+    "company_names": [
+      "SEACON"
+    ],
+    "coverage_note": "English HKEX SEHK search metadata within the configured date, stock and universe scope; current observations, not reconstructed historical versions.",
+    "data": {
+      "DATE_TIME": "02/06/2024 19:47",
+      "DOD_WEB_PATH": "",
+      "FILE_INFO": "136KB",
+      "FILE_LINK": "/listedco/listconews/sehk/2024/0602/2024060200057.pdf",
+      "FILE_TYPE": "PDF",
+      "LONG_TEXT": "Announcements and Notices - [Discloseable Transaction]",
+      "NEWS_ID": "11230421",
+      "SHORT_TEXT": "Announcements and Notices - [Discloseable Transaction]<br/>",
+      "STOCK_CODE": "02409",
+      "STOCK_NAME": "SEACON",
+      "TITLE": "DISCLOSEABLE TRANSACTION\nFINANCE LEASE ARRANGEMENT",
+      "TOTAL_COUNT": "28"
+    },
+    "date_basis": "hkex_release_date",
+    "record_type": "disclosure",
+    "release_time": "2024-06-02T19:47:00+08:00",
+    "source_evidence": [
+      {
+        "key": "source_documents/hkex_news/e2036ce4d9dc1b6e4ac82e4c8b8243dd18785da4e640d0e905b1c19474b4fc07",
+        "retrieved_at": "2026-09-18T15:34:26.770823Z",
+        "sha256": "e2036ce4d9dc1b6e4ac82e4c8b8243dd18785da4e640d0e905b1c19474b4fc07",
+        "source_url": "https://www1.hkexnews.hk/search/titleSearchServlet.do?sortDir=0&sortByOptions=DateTime&category=0&market=SEHK&stockId=&documentType=&fromDate=20240602&toDate=20240602&title=&searchType=0&t1code=-2&t2Gcode=-2&t2code=-2&rowRange=10&lang=EN"
+      }
+    ],
+    "title": "DISCLOSEABLE TRANSACTION\nFINANCE LEASE ARRANGEMENT"
+  },
+  "payload_hash": "sha256:1921bc20a90a3d9c0f3cc8f988c7e9d827810074e6f9d375092c530ab183568a",
+  "person_ids": [],
+  "product_ids": [],
+  "record_id": "rec_59f3b1156750d2c46d0cc8b20e6f117b942ee7c9ac38d32f3e8f769f5cfc16d1",
+  "run_id": "run_27622746-71d5-4d0c-8f4c-b65e0b4645db",
+  "schema_version": "1.0",
+  "source": "hkex_news",
+  "source_record_id": "11230421",
+  "source_record_id_basis": "provider",
+  "source_updated_at": null,
+  "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0602/2024060200057.pdf",
+  "universe_version": "0.1.0"
+}

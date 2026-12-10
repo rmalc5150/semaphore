@@ -1,0 +1,32 @@
+{
+  "sem-quotes-official.html": {
+    "url": "https://www.stockexchangeofmauritius.com/products-market-data/equities-board/trading-quotes/official?market=official",
+    "bytes": 94054,
+    "sha256": "250f35ed34f55a8447d677807cbeec63c144e5a8d0a9478aed1e49770ac75969",
+    "esma_catalog_checksum": null
+  },
+  "sem-quotes-dem.html": {
+    "url": "https://www.stockexchangeofmauritius.com/products-market-data/equities-board/trading-quotes/dem",
+    "bytes": 77658,
+    "sha256": "ab09dc9cda5741e7c922c73ed43ee419e9c670ae10d696c00d7e732b5f91e410",
+    "esma_catalog_checksum": null
+  },
+  "frankfurt-instruments.gz": {
+    "url": "https://www.cashmarket.deutsche-boerse.com/resource/blob/2289108/1e1ddc70398fa1d6e9f115f4048770dd/data/t7-xfra-BF-allTradableInstruments.csv",
+    "bytes": 44138942,
+    "sha256": "401624296fb698c1982d787e04fb39a2c98a58eb8877087a20511d74be35fa54",
+    "esma_catalog_checksum": null
+  },
+  "FULINS_E_20261205_01of02.zip": {
+    "url": "https://firds.esma.europa.eu/firds/FULINS_E_20261205_01of02.zip",
+    "bytes": 8470111,
+    "sha256": "5b42de8c361b30659ff1adb0ecfd6431c9665e3015a28f071ecda9b074af1964",
+    "esma_catalog_checksum": "7d94b172112f49453b15e11ec54baa1c"
+  },
+  "FULINS_E_20261205_02of02.zip": {
+    "url": "https://firds.esma.europa.eu/firds/FULINS_E_20261205_02of02.zip",
+    "bytes": 3575004,
+    "sha256": "8c248bcc9fe4d21aea6fcc26897833cbba62034e44540566b7e7a05600df621c",
+    "esma_catalog_checksum": "517661d3190531685f4c11b2f4a5c5fc"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "finlight": {
+    "catalog_id": "011",
+    "source_key": "finlight",
+    "primary_profile": 1,
+    "secondary_profiles": [],
+    "code": "J",
+    "basis": "source_function",
+    "version": "source-isic-fallbacks@1.0.0",
+    "inventory_sha256": "389def5b681784dec6727d3b4b599c738b5ed0f22bc645ba1725cdb07e10ae51",
+    "reference": "data-source-overview.txt#catalog_id=011&source_key=finlight&version=source-isic-fallbacks@1.0.0"
+  },
+  "people_rss": {
+    "catalog_id": "013",
+    "source_key": "people_rss",
+    "primary_profile": 1,
+    "secondary_profiles": [],
+    "code": "J",
+    "basis": "dedicated_feed_subject",
+    "version": "source-isic-fallbacks@1.0.0",
+    "inventory_sha256": "389def5b681784dec6727d3b4b599c738b5ed0f22bc645ba1725cdb07e10ae51",
+    "reference": "data-source-overview.txt#catalog_id=013&source_key=people_rss&version=source-isic-fallbacks@1.0.0"
+  }
+}

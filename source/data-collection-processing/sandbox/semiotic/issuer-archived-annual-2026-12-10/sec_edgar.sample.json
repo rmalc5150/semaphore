@@ -1,0 +1,54 @@
+{
+  "availability_basis": "unknown",
+  "availability_evidence": [],
+  "available_at": null,
+  "company_ids": [],
+  "dataset": "filings",
+  "document_type": "collected_record",
+  "entity_match_status": "unresolved",
+  "event_at": {
+    "precision": "day",
+    "source_timezone": "America/New_York",
+    "value": "2024-06-03"
+  },
+  "ingested_at": "2026-09-17T13:07:00.133511Z",
+  "listing_ids": [],
+  "observation_id": "obs_866e949f1f5d34e553e5b3564fc5652e7cf9fb736144e4e9e737f4bd63452c57",
+  "payload": {
+    "accession_number": "0000950170-24-067660",
+    "candidate_company_ids": [
+      "cmp_f21ec7e1-b45b-45d3-87ed-70f852ab84ae"
+    ],
+    "candidate_match_basis": "unverified_cik_or_name",
+    "company_match_basis": "unresolved",
+    "document_urls": [
+      "https://www.sec.gov/Archives/edgar/data/1674416/0000950170-24-067660.txt"
+    ],
+    "filing_date": "2024-06-03",
+    "form": "8-K",
+    "issuer_rows": [
+      {
+        "cik": "0001674416",
+        "company_name": "CRISPR Therapeutics AG",
+        "filename": "edgar/data/1674416/0000950170-24-067660.txt",
+        "filing_date": "2024-06-03",
+        "form": "8-K"
+      }
+    ],
+    "unresolved_ciks": [
+      "0001674416"
+    ]
+  },
+  "payload_hash": "sha256:49a2e24a32c97d3e396d3e3fdf1c7ef5be7079492e23b4977d4487ea6defa83b",
+  "person_ids": [],
+  "product_ids": [],
+  "record_id": "rec_a09884ee48dbc487d39ccc418eae4371224969274de45382ea9f575cfbbd6007",
+  "run_id": "run_017c2a87-e157-4cef-be58-8342cb6d2418",
+  "schema_version": "1.0",
+  "source": "sec_edgar",
+  "source_record_id": "0000950170-24-067660",
+  "source_record_id_basis": "provider",
+  "source_updated_at": null,
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1674416/0000950170-24-067660.txt",
+  "universe_version": "0.1.0"
+}

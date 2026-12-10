@@ -1,0 +1,35 @@
+{
+  "example_type": "synthetic article and scripted answer, not a model prediction",
+  "isic_model_primary": {
+    "section": "L",
+    "scope": "object",
+    "role": "primary_activity",
+    "activity": "Underwriting property fire insurance",
+    "support_passage": "P1-S1",
+    "company": "Harbor Risk Insurance",
+    "company_passage": "P1-S1",
+    "company_ref": "M1"
+  },
+  "isic_model_secondary": [
+    {
+      "section": "D",
+      "scope": "object",
+      "role": "secondary_activity",
+      "activity": "Generating electricity with a solar plant",
+      "support_passage": "P3-S1",
+      "company": "Summit Power",
+      "company_passage": "P3-S1",
+      "company_ref": "M3"
+    },
+    {
+      "section": "C",
+      "scope": "actor",
+      "role": "actor_activity",
+      "activity": "Manufacturing battery cells",
+      "support_passage": "P2-S1",
+      "company": "Bay Cell Works",
+      "company_passage": "P2-S1",
+      "company_ref": "M2"
+    }
+  ]
+}

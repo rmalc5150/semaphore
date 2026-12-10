@@ -1,0 +1,8 @@
+{
+  "Status": "Success",
+  "ResponseCode": 0,
+  "StandardOutputContent": "host i-08311762628a9830f\nWed Dec  2 12:59:46 UTC 2026\n 12:59:46 up 7 days, 15:07,  0 users,  load average: 0.18, 0.08, 0.04\n               total        used        free      shared  buff/cache   available\nMem:            1840         331         602           0         906        1314\nSwap:              0           0           0\nFilesystem     Type   Size  Used Avail Use% Mounted on\n/dev/nvme0n1p1 xfs    8.0G  2.7G  5.3G  34% /\n/dev/nvme0n1p1 xfs    8.0G  2.7G  5.3G  34% /\ntmpfs          tmpfs  921M     0  921M   0% /dev/shm\n",
+  "StandardErrorContent": "/var/lib/amazon/ssm/i-08311762628a9830f/document/orchestration/4b2273b1-22bc-4bf4-8471-66da4dca878a/awsrunShellScript/0.awsrunShellScript/_script.sh: line 7: rg: command not found\n/var/lib/amazon/ssm/i-08311762628a9830f/document/orchestration/4b2273b1-22bc-4bf4-8471-66da4dca878a/awsrunShellScript/0.awsrunShellScript/_script.sh: line 8: rg: command not found\n",
+  "ExecutionStartDateTime": "2026-12-02T12:59:46.168Z",
+  "ExecutionEndDateTime": "2026-12-02T12:59:46.168Z"
+}

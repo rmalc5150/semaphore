@@ -1,0 +1,21 @@
+{
+  "anchored_candidate": 25,
+  "rejected_or_failed": 8,
+  "not_run_original_not_admitted": 2,
+  "articles_or_skips": 35,
+  "originals_admitted": 33,
+  "anchored_candidates_when_baseline_was_source_fallback": 23,
+  "median_worker_inference_seconds": 39.027,
+  "reviewed_cases": 12,
+  "reviewed_content_labels": 8,
+  "reviewed_content_section_matches": 5,
+  "reviewed_expected_abstentions": 4,
+  "reviewed_correct_abstentions": 0,
+  "reviewed_section_matches_or_abstentions": 5,
+  "reviewed_baseline_section_matches_or_fallbacks": 6,
+  "reviewed_baseline_content_section_matches": 2,
+  "reviewed_model_section_and_scope_matches": 4,
+  "clear_reviewed_cases": 9,
+  "clear_reviewed_section_matches_or_abstentions": 5,
+  "reviewed_false_positive_on_expected_abstention": 4
+}

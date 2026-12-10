@@ -1,0 +1,14 @@
+{
+  "rows_verified": 4825,
+  "catalogue_entries_verified": 269,
+  "zero_sources": 93,
+  "evidence_pointer_failures": 0,
+  "status_counts": {
+    "skipped_original_review": 400,
+    "processed_partial": 3722,
+    "blocked": 301,
+    "failed": 42,
+    "intake_only": 296,
+    "not_run": 64
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "isic-2-separated",
+  "isic_min_similarity": 0.79,
+  "isic_min_margin": 0.005,
+  "isic_deduplicate": true,
+  "isic_quote_guard": false,
+  "isic_min_primary_votes": 1,
+  "isic_min_secondary_votes": 2
+}

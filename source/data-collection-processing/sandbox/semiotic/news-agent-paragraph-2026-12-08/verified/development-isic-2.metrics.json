@@ -1,0 +1,17 @@
+{
+  "isic-2-separated": {
+    "articles": 50,
+    "primary_match": 10,
+    "grounded_primary_match": 9,
+    "expected_abstain": 7,
+    "valid_abstain": 0,
+    "content_when_abstain_expected": 7,
+    "primary_votes": 151,
+    "tie_on_raw_frequency": 12,
+    "secondary_expected": 10,
+    "secondary_emitted": 26,
+    "grounded_secondary_matches": 0,
+    "numbered_paragraphs": 682,
+    "paragraphs_counted": 288
+  }
+}

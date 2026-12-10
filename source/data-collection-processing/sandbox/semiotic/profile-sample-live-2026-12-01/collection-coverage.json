@@ -1,0 +1,630 @@
+[
+  {
+    "catalog_id": "011",
+    "source_key": "finlight",
+    "profile": "1",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "job_ledger_OperationalError": 1
+    }
+  },
+  {
+    "catalog_id": "013",
+    "source_key": "people_rss",
+    "profile": "1",
+    "job_candidates": 120,
+    "jobs_loaded": 5,
+    "distinct_candidates": 38,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "084",
+    "source_key": "international_federation_of_robotics_world_robotics",
+    "profile": "2",
+    "job_candidates": 77,
+    "jobs_loaded": 36,
+    "distinct_candidates": 33,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "007",
+    "source_key": "hkex_news",
+    "profile": "2",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 64,
+    "selected": 20,
+    "selected_with_verified_original": 19,
+    "reasons": {
+      "original_exceeds_runner_byte_budget": 1
+    }
+  },
+  {
+    "catalog_id": "027",
+    "source_key": "europe_pmc_fulltext",
+    "profile": "3",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "job_ledger_OperationalError": 1
+    }
+  },
+  {
+    "catalog_id": "142",
+    "source_key": "openalex_scholarly_graph",
+    "profile": "4",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "job_ledger_OperationalError": 1
+    }
+  },
+  {
+    "catalog_id": "028",
+    "source_key": "crossref_proceedings",
+    "profile": "4",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 64,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "005",
+    "source_key": "sec_edgar",
+    "profile": "5",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "job_ledger_OperationalError": 1
+    }
+  },
+  {
+    "catalog_id": "250",
+    "source_key": "market_source_250",
+    "profile": "5",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "no_published_job_receipts": 1
+    }
+  },
+  {
+    "catalog_id": "006",
+    "source_key": "sec_companyfacts",
+    "profile": "6",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 64,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "008",
+    "source_key": "edinet_filings",
+    "profile": "6",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "job_ledger_OperationalError": 1
+    }
+  },
+  {
+    "catalog_id": "098",
+    "source_key": "south_korea_fss_opendart",
+    "profile": "7",
+    "job_candidates": 120,
+    "jobs_loaded": 34,
+    "distinct_candidates": 34,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "092",
+    "source_key": "cninfo_mainland_china_company_disclosures",
+    "profile": "7",
+    "job_candidates": 120,
+    "jobs_loaded": 34,
+    "distinct_candidates": 34,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "085",
+    "source_key": "iea_pvps_solar_deployment_reports",
+    "profile": "8",
+    "job_candidates": 81,
+    "jobs_loaded": 36,
+    "distinct_candidates": 30,
+    "selected": 20,
+    "selected_with_verified_original": 17,
+    "reasons": {
+      "original_exceeds_runner_byte_budget": 2,
+      "original_RuntimeError": 1
+    }
+  },
+  {
+    "catalog_id": "021",
+    "source_key": "japan_pmda",
+    "profile": "8",
+    "job_candidates": 112,
+    "jobs_loaded": 36,
+    "distinct_candidates": 25,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "045",
+    "source_key": "nist_robotics_methods",
+    "profile": "9",
+    "job_candidates": 120,
+    "jobs_loaded": 36,
+    "distinct_candidates": 26,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "D05",
+    "source_key": "nist_robotics_documents",
+    "profile": "9",
+    "job_candidates": 120,
+    "jobs_loaded": 36,
+    "distinct_candidates": 34,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "072",
+    "source_key": "wto_quantitative_restrictions_api",
+    "profile": "10",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 62,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "073",
+    "source_key": "wto_eping_sps_tbt_notifications",
+    "profile": "10",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 36,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "042",
+    "source_key": "ted_notices",
+    "profile": "11",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 43,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "043",
+    "source_key": "usa_spending",
+    "profile": "11",
+    "job_candidates": 120,
+    "jobs_loaded": 4,
+    "distinct_candidates": 43,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "066",
+    "source_key": "fred_alfred_series_and_vintages",
+    "profile": "12",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 37,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "069",
+    "source_key": "imf_portwatch_shipping_activity",
+    "profile": "12",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 40,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "119",
+    "source_key": "eurostat_comext_goods_trade",
+    "profile": "13",
+    "job_candidates": 4,
+    "jobs_loaded": 4,
+    "distinct_candidates": 12,
+    "selected": 12,
+    "selected_with_verified_original": 12,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "065",
+    "source_key": "bis_sdmx_api",
+    "profile": "13",
+    "job_candidates": 15,
+    "jobs_loaded": 15,
+    "distinct_candidates": 5,
+    "selected": 5,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "original_exceeds_runner_byte_budget": 5
+    }
+  },
+  {
+    "catalog_id": "038",
+    "source_key": "nih_reporter",
+    "profile": "14",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 36,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "147",
+    "source_key": "zenodo_research_artifacts_and_usage",
+    "profile": "14",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 50,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "049",
+    "source_key": "trade_screening",
+    "profile": "15",
+    "job_candidates": 120,
+    "jobs_loaded": 5,
+    "distinct_candidates": 40,
+    "selected": 20,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "original_exceeds_runner_byte_budget": 20
+    }
+  },
+  {
+    "catalog_id": "101",
+    "source_key": "taiwan_customs_trade_statistics",
+    "profile": "15",
+    "job_candidates": 15,
+    "jobs_loaded": 2,
+    "distinct_candidates": 57,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "053",
+    "source_key": "eia_battery_generators",
+    "profile": "16",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 64,
+    "selected": 20,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "original_exceeds_runner_byte_budget": 20
+    }
+  },
+  {
+    "catalog_id": "020",
+    "source_key": "uk_mhra",
+    "profile": "16",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "job_ledger_OperationalError": 1
+    }
+  },
+  {
+    "catalog_id": "127",
+    "source_key": "brazil_senatran_vehicle_fleet",
+    "profile": "17",
+    "job_candidates": 109,
+    "jobs_loaded": 36,
+    "distinct_candidates": 8,
+    "selected": 8,
+    "selected_with_verified_original": 8,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "152",
+    "source_key": "european_commission_cordis",
+    "profile": "17",
+    "job_candidates": 30,
+    "jobs_loaded": 30,
+    "distinct_candidates": 4,
+    "selected": 4,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "original_exceeds_runner_byte_budget": 4
+    }
+  },
+  {
+    "catalog_id": "077",
+    "source_key": "usgs_earthquakes",
+    "profile": "18",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 64,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "075",
+    "source_key": "copernicus_era5_era5_land",
+    "profile": "18",
+    "job_candidates": 120,
+    "jobs_loaded": 34,
+    "distinct_candidates": 34,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "046",
+    "source_key": "mlperf_results",
+    "profile": "19",
+    "job_candidates": 120,
+    "jobs_loaded": 3,
+    "distinct_candidates": 34,
+    "selected": 20,
+    "selected_with_verified_original": 2,
+    "reasons": {
+      "original_exceeds_runner_byte_budget": 18
+    }
+  },
+  {
+    "catalog_id": "031",
+    "source_key": "cms_payments_catalog",
+    "profile": "19",
+    "job_candidates": 58,
+    "jobs_loaded": 2,
+    "distinct_candidates": 40,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "056",
+    "source_key": "caiso_prices",
+    "profile": "20",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "job_ledger_OperationalError": 1
+    }
+  },
+  {
+    "catalog_id": "003",
+    "source_key": "eodhd_market",
+    "profile": "20",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "job_ledger_OperationalError": 1
+    }
+  },
+  {
+    "catalog_id": "039",
+    "source_key": "google_patents_bigquery",
+    "profile": "21",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 64,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "074",
+    "source_key": "epo_ops_patent_legal_events",
+    "profile": "21",
+    "job_candidates": 120,
+    "jobs_loaded": 4,
+    "distinct_candidates": 55,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "169",
+    "source_key": "market_source_169",
+    "profile": "22",
+    "job_candidates": 2,
+    "jobs_loaded": 2,
+    "distinct_candidates": 2,
+    "selected": 2,
+    "selected_with_verified_original": 2,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "167",
+    "source_key": "market_source_167",
+    "profile": "22",
+    "job_candidates": 1,
+    "jobs_loaded": 1,
+    "distinct_candidates": 1,
+    "selected": 1,
+    "selected_with_verified_original": 1,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "131",
+    "source_key": "meta_ad_library_api",
+    "profile": "23",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "no_published_job_receipts": 1
+    }
+  },
+  {
+    "catalog_id": "132",
+    "source_key": "tiktok_commercial_content_api",
+    "profile": "23",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "no_published_job_receipts": 1
+    }
+  },
+  {
+    "catalog_id": "068",
+    "source_key": "ilostat_labor_statistics",
+    "profile": "24",
+    "job_candidates": 19,
+    "jobs_loaded": 19,
+    "distinct_candidates": 1,
+    "selected": 1,
+    "selected_with_verified_original": 1,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "238",
+    "source_key": "market_source_238",
+    "profile": "24",
+    "job_candidates": 8,
+    "jobs_loaded": 8,
+    "distinct_candidates": 8,
+    "selected": 8,
+    "selected_with_verified_original": 8,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "100",
+    "source_key": "taiwan_twse_mops_issuer_and_revenue_archives",
+    "profile": "25",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 64,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "002",
+    "source_key": "eodhd",
+    "profile": "25",
+    "job_candidates": 120,
+    "jobs_loaded": 2,
+    "distinct_candidates": 64,
+    "selected": 20,
+    "selected_with_verified_original": 20,
+    "reasons": {}
+  },
+  {
+    "catalog_id": "172",
+    "source_key": "market_source_172",
+    "profile": "26",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "no_published_job_receipts": 1
+    }
+  },
+  {
+    "catalog_id": "160",
+    "source_key": "market_source_160",
+    "profile": "26",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "no_published_job_receipts": 1
+    }
+  },
+  {
+    "catalog_id": "128",
+    "source_key": "iea_global_ev_data_explorer_and_outlook",
+    "profile": "27",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "no_published_job_receipts": 1
+    }
+  },
+  {
+    "catalog_id": "211",
+    "source_key": "market_source_211",
+    "profile": "27",
+    "job_candidates": 0,
+    "jobs_loaded": 0,
+    "distinct_candidates": 0,
+    "selected": 0,
+    "selected_with_verified_original": 0,
+    "reasons": {
+      "no_published_job_receipts": 1
+    }
+  }
+]

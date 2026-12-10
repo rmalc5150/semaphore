@@ -1,0 +1,34 @@
+{
+  "articles": 8,
+  "expected_fallbacks": 3,
+  "paired": {
+    "joint_only_matches": 0,
+    "separate_only_matches": 0,
+    "joint_faster": 5
+  },
+  "separate": {
+    "completion_calls": 16,
+    "isic_section_or_abstention_matches": 4,
+    "isic_section_and_scope_or_abstention_matches": 4,
+    "isic_candidates_on_expected_fallbacks": 3,
+    "isic_valid_candidates": 8,
+    "anchored_thesis": 7,
+    "anchored_tone": 4,
+    "anchored_framing": 8,
+    "median_seconds": 60.292,
+    "total_seconds": 468.984
+  },
+  "joint": {
+    "completion_calls": 8,
+    "isic_section_or_abstention_matches": 4,
+    "isic_section_and_scope_or_abstention_matches": 3,
+    "isic_candidates_on_expected_fallbacks": 3,
+    "isic_valid_candidates": 8,
+    "anchored_thesis": 5,
+    "anchored_tone": 6,
+    "anchored_framing": 8,
+    "median_seconds": 53.451,
+    "total_seconds": 422.691
+  },
+  "median_paired_seconds_saved": 7.284
+}

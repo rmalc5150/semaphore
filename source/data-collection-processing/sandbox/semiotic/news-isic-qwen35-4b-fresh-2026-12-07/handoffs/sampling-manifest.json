@@ -1,0 +1,77 @@
+{
+  "seed": "news-isic-fresh-archives-2026-12-07-v1",
+  "records": [
+    {
+      "id": "obs_1909b3d8497c376a2cfaa32ab9400fb2b6e7b6e7d4319cffa05a9273838beeca",
+      "catalog_id": "011",
+      "host": "finance.yahoo.com",
+      "url": "https://finance.yahoo.com/technology/ai/articles/amds-2-trillion-ai-opportunity-122441283.html"
+    },
+    {
+      "id": "obs_57c2325eca626362b5cfb55f5a697175c249fd706256d270b47cae15443102c5",
+      "catalog_id": "011",
+      "host": "finance.eastmoney.com",
+      "url": "https://finance.eastmoney.com/a/202610273909579171.html"
+    },
+    {
+      "id": "obs_f5943b61b3e115ca62fead87e7322be58f7b00060b3456bef245db338f434472",
+      "catalog_id": "011",
+      "host": "yicai.com",
+      "url": "https://www.yicai.com/news/103410682.html"
+    },
+    {
+      "id": "obs_b10db1fb56a76de745b45f7028034fb15a0ae194e5ce683f45c93fedd4cc6e45",
+      "catalog_id": "011",
+      "host": "finance.yahoo.com",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/3-japanese-growth-stocks-earnings-100851466.html"
+    },
+    {
+      "id": "obs_1f03de36f7b6661bcedd0e152e57fe2b043089a46d43c22c6efbb3819b467b98",
+      "catalog_id": "011",
+      "host": "finance.eastmoney.com",
+      "url": "https://finance.eastmoney.com/a/202610273909520762.html"
+    },
+    {
+      "id": "obs_3857d0d286cf6ea85e833f091f206bb2ce9f87f3c901c3baa4689bf53b039ef7",
+      "catalog_id": "011",
+      "host": "finance.yahoo.com",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-estee-lauder-rivian-125059826.html"
+    },
+    {
+      "id": "obs_8008a553f095aa10eb6b193fa1abd09e6fc920af9a72f92ec0c861d4a2a624d1",
+      "catalog_id": "013",
+      "host": "therobotreport.com",
+      "url": "https://www.therobotreport.com/28-zero-day-findings-in-less-than-two-days-what-ai-speed-discovery-means-for-robotics/"
+    },
+    {
+      "id": "obs_ba55b62b608b327a165a8cc02be78876eaf43586d4272e338f7983019783b630",
+      "catalog_id": "013",
+      "host": "biospace.com",
+      "url": "https://www.biospace.com/drug-development/t-time-british-biotech-pours-133m-into-the-pot-for-bispecifics"
+    },
+    {
+      "id": "obs_7c0eac8cc07a32cdee647703ba319c4709475fb07b0f4aa06a3f1a66e20c77fe",
+      "catalog_id": "013",
+      "host": "therobotreport.com",
+      "url": "https://www.therobotreport.com/boston-dynamics-built-stretch-gen-2-for-reliable-consistent-performance/"
+    },
+    {
+      "id": "obs_a02bfd540c9c0e3a04a5f664550f8941050ef8284a3ac911c4c96ed7ef98ec96",
+      "catalog_id": "013",
+      "host": "biospace.com",
+      "url": "https://www.biospace.com/job-trends/agios-axes-100-plus-r-d-roles-while-awaiting-fda-decision"
+    },
+    {
+      "id": "obs_64bc30c9eabb598239fa250496fdeda17f7085420271c29a80b41101833be3e6",
+      "catalog_id": "013",
+      "host": "therobotreport.com",
+      "url": "https://www.therobotreport.com/what-agtech-founders-get-wrong-about-roi/"
+    },
+    {
+      "id": "obs_ec377123b67f00ed278d85eca342ff8fce384e9ab32c1e37e77adcc2211da919",
+      "catalog_id": "013",
+      "host": "biospace.com",
+      "url": "https://www.biospace.com/business/how-a-ms-frizzle-esque-librarian-helped-flagships-louisa-helms-find-biotech"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "baseline": {
+    "industry_statuses": {
+      "anchored_candidate": 14,
+      "held_for_focal_basis": 6
+    },
+    "label_rejections": {
+      "duplicate_section_or_activity": 1,
+      "company_activity_requires_original_name_and_passage": 2,
+      "activity_only_rationale_names_inventory_organization": 4
+    },
+    "semantic_audit": {
+      "thesis_correct_and_supported": 4,
+      "framing_correct_and_supported": 6,
+      "thesis_main_point_correct": 14,
+      "framing_voice_correct": 13
+    },
+    "by_language": {
+      "en": {
+        "articles": 12,
+        "primary_match": 5,
+        "scope_match": 5,
+        "anchored_primary_match": 5,
+        "expected_abstain": 0,
+        "correct_abstain": 0,
+        "false_content_on_abstain": 0,
+        "secondary_expected": 4,
+        "secondary_actual": 0,
+        "secondary_section_hits": 0,
+        "secondary_grounded_hits": 0,
+        "entity_targets": 53,
+        "entity_targets_found": 30,
+        "entity_unique_emitted": 70,
+        "entity_type_errors": 3,
+        "entity_rejected": 15,
+        "entity_extra_unique": 40,
+        "tone_match": 0,
+        "anchored_tone_match": 0,
+        "completion_calls": 24,
+        "evidence_integrity_failures": 0,
+        "thesis_anchored": 12,
+        "framing_anchored": 12,
+        "worker_errors": 0,
+        "worker_median_seconds": 303.28
+      },
+      "zh": {
+        "articles": 8,
+        "primary_match": 3,
+        "scope_match": 2,
+        "anchored_primary_match": 2,
+        "expected_abstain": 1,
+        "correct_abstain": 0,
+        "false_content_on_abstain": 1,
+        "secondary_expected": 2,
+        "secondary_actual": 0,
+        "secondary_section_hits": 0,
+        "secondary_grounded_hits": 0,
+        "entity_targets": 25,
+        "entity_targets_found": 10,
+        "entity_unique_emitted": 32,
+        "entity_type_errors": 1,
+        "entity_rejected": 22,
+        "entity_extra_unique": 22,
+        "tone_match": 0,
+        "anchored_tone_match": 0,
+        "completion_calls": 16,
+        "evidence_integrity_failures": 0,
+        "thesis_anchored": 3,
+        "framing_anchored": 8,
+        "worker_errors": 0,
+        "worker_median_seconds": 302.0
+      }
+    }
+  },
+  "round-3": {
+    "industry_statuses": {
+      "anchored_candidate": 11,
+      "rejected_or_failed": 7,
+      "held_for_focal_basis": 2
+    },
+    "label_rejections": {
+      "invalid_scope_or_section": 9,
+      "duplicate_section_or_activity": 3,
+      "company_focal_type_conflicts_at_existing_source_span": 3
+    },
+    "semantic_audit": {
+      "thesis_correct_and_supported": 6,
+      "framing_correct_and_supported": 4,
+      "thesis_main_point_correct": 12,
+      "framing_voice_correct": 11
+    },
+    "by_language": {
+      "en": {
+        "articles": 12,
+        "primary_match": 3,
+        "scope_match": 3,
+        "anchored_primary_match": 3,
+        "expected_abstain": 0,
+        "correct_abstain": 0,
+        "false_content_on_abstain": 0,
+        "secondary_expected": 4,
+        "secondary_actual": 0,
+        "secondary_section_hits": 0,
+        "secondary_grounded_hits": 0,
+        "entity_targets": 53,
+        "entity_targets_found": 34,
+        "entity_unique_emitted": 71,
+        "entity_type_errors": 2,
+        "entity_rejected": 19,
+        "entity_extra_unique": 35,
+        "tone_match": 8,
+        "anchored_tone_match": 7,
+        "completion_calls": 24,
+        "evidence_integrity_failures": 0,
+        "thesis_anchored": 12,
+        "framing_anchored": 11,
+        "worker_errors": 0,
+        "worker_median_seconds": 288.11
+      },
+      "zh": {
+        "articles": 8,
+        "primary_match": 2,
+        "scope_match": 2,
+        "anchored_primary_match": 2,
+        "expected_abstain": 1,
+        "correct_abstain": 0,
+        "false_content_on_abstain": 1,
+        "secondary_expected": 2,
+        "secondary_actual": 0,
+        "secondary_section_hits": 0,
+        "secondary_grounded_hits": 0,
+        "entity_targets": 25,
+        "entity_targets_found": 13,
+        "entity_unique_emitted": 51,
+        "entity_type_errors": 6,
+        "entity_rejected": 9,
+        "entity_extra_unique": 37,
+        "tone_match": 6,
+        "anchored_tone_match": 5,
+        "completion_calls": 16,
+        "evidence_integrity_failures": 0,
+        "thesis_anchored": 4,
+        "framing_anchored": 6,
+        "worker_errors": 0,
+        "worker_median_seconds": 326.71
+      }
+    }
+  }
+}

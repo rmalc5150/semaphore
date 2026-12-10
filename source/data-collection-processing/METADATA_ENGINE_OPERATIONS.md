@@ -8,7 +8,7 @@ Raw-content acceptance remains specific to the source contract and input.
 
 | Component | Host | Schedule | Limits |
 |---|---|---|---|
-| `optima-metadata-controller.timer` | t3 `i-070bab0b09f794629` | 120 seconds after the previous run ends | 256 MiB, 15% CPU, 240-second invocation |
+| `optima-metadata-controller.timer` | t3 `i-070bab0b09f794629` | First run about one minute after boot, then 15 minutes after the previous run ends | 256 MiB, 15% CPU, 15-minute systemd start timeout |
 | `optima-metadata-worker.timer` | m7i `i-06241bd1c4e91c2fc` | 60 seconds after the previous run ends | 512 MiB, 25% CPU, shared existing worker slice, 300-second invocation |
 
 Worker code is installed at `/opt/constellation/metadata-engine-runtime` and
@@ -140,6 +140,14 @@ idempotent. Direct identifiers yield provisional entities and explicit source
 roles; no fuzzy-name merge or parent-stock attribution is performed. Source
 record events are labelled `source_record_observed`; this is not an inferred
 real-world-event classifier.
+
+The additive [industry assertions migration](schemas/rds-entity-industry-assertions.sql)
+was applied to `metadata_engine.entity_industry_assertions` on December 8, 2026.
+The scoped worker can read it. An actor fallback requires a verified primary,
+self-reported ISIC Rev. 5 assertion tied to the actor's verified entity UUID,
+with an evidence URI and dates showing that the assertion was known and valid
+when the observation became available. A source fallback remains separate when
+no eligible assertion exists. The migration did not seed any classifications.
 
 Validated labelled Parquet is written below:
 

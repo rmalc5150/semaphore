@@ -10,7 +10,7 @@ from pathlib import Path
 from collection_operations import load_stored
 from collection_storage import Conflict,StorageSettings,now,write_json
 from eodhd_universe import EODHDClient
-from market_collection import collect_eodhd,enqueue
+from market_collection import OHLC_DATES_MISSING, OHLC_INCONSISTENT, collect_eodhd,enqueue
 from market_coverage_exclusions import Exclusions, SUCCESS, excluded_window, reconcile_state, unresolved, report as coverage_report
 from regulatory_collection import SourceIssue,require
 from research_contract import ROOT,digest,load_json
@@ -47,6 +47,21 @@ class Budget:
 
 
 def next_month(day):return date(day.year+(day.month==12),day.month%12+1,1)
+
+
+def defer_ohlc_window(item, start, end, result, today, *, retry_gap):
+    """Report an exact provider-quality gap, keeping the forward scan independent."""
+    gaps = item.setdefault('gaps', {})
+    prior = gaps.get(str(start), {})
+    gaps[str(start)] = {**prior, 'reason': OHLC_INCONSISTENT, 'manifest': result['manifest'],
+                       'end_exclusive': str(end), 'last_attempt': now(),
+                       'retry_after': str(today + timedelta(days=7)),
+                       'required_price_dates': sorted(set(prior.get('required_price_dates', ())) |
+                                                      set(result.get('required_price_dates', ())))}
+    if not retry_gap:
+        item['scan_next_date'] = max(str(end), item.get('scan_next_date', str(end)))
+    item['next_date'] = min(gaps)
+    item.pop('retry_after', None)
 
 
 class MarketOperations:
@@ -119,8 +134,11 @@ class MarketOperations:
                 limit=today if lane=='daily' else date.fromisoformat(self.config['daily_origin'])
                 retry_gap = None
                 if cursor >= limit and item.get('gaps'):
-                    retry_gap = min(item['gaps'], key=lambda value:
-                        (item['gaps'][value].get('last_attempt', ''), value))
+                    eligible = [value for value, gap in item['gaps'].items()
+                                if gap.get('retry_after', '') <= str(today)]
+                    if not eligible:
+                        continue
+                    retry_gap = min(eligible, key=lambda value: (item['gaps'][value].get('last_attempt', ''), value))
                     cursor = date.fromisoformat(retry_gap)
                 if cursor>=limit:continue
                 start=cursor.replace(day=1) if lane=='daily' else cursor
@@ -133,9 +151,13 @@ class MarketOperations:
                     result = excluded_window(registry, decision, str(start), str(end))
                     item.setdefault('excluded_windows', {})[str(start)] = result
                 else:
+                    options = {'symbol_mapping': mappings[symbol]} if symbol in mappings else {}
+                    prior_gap = item.get('gaps', {}).get(retry_gap, {})
+                    if prior_gap.get('required_price_dates'):
+                        options['required_price_dates'] = prior_gap['required_price_dates']
                     result=collect_eodhd(self.store,self.settings,self.universe,self.taxonomy,symbol,start,end,
                         'daily' if lane=='daily' else 'historical',client,self.symbols[symbol],
-                        **({'symbol_mapping':mappings[symbol]} if symbol in mappings else {}))
+                        **options)
                 if retry_gap:
                     item['gaps'][retry_gap]['last_attempt'] = now()
                 if result['status'] in SUCCESS:
@@ -155,7 +177,11 @@ class MarketOperations:
                     item.pop('retry_after',None)
                 else:
                     item['retry_after']=str(today+timedelta(days=1))
-                    if result.get('reason') == 'market_empty_price_window_unverified':
+                    closed = lane == 'historical' or end == next_month(start)
+                    if (closed and result.get('reason') in {OHLC_INCONSISTENT, OHLC_DATES_MISSING}
+                            and result.get('manifest')):
+                        defer_ohlc_window(item, start, end, result, today, retry_gap=retry_gap)
+                    elif result.get('reason') == 'market_empty_price_window_unverified':
                         item['empty_window_diagnosed'] = True
                         # Keep unverified closed months in the gap ledger while
                         # allowing current prices to proceed. An open month is

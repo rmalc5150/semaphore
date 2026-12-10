@@ -1,0 +1,12 @@
+{
+  "target_count": 2795,
+  "route_counts": {
+    "cninfo_mainland_china_company_disclosures": 69,
+    "south_korea_fss_opendart": 35,
+    "hkex_news": 95,
+    "sec_edgar": 27,
+    "market_source_178": 28,
+    "market_source_174": 1
+  },
+  "no_route": 2540
+}

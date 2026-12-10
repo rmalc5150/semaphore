@@ -1,0 +1,68 @@
+{
+  "availability_basis": "unknown",
+  "availability_evidence": [],
+  "available_at": null,
+  "company_ids": [],
+  "dataset": "filing_documents",
+  "document_type": "collected_record",
+  "entity_match_status": "unresolved",
+  "event_at": {
+    "precision": "day",
+    "source_timezone": "UTC",
+    "value": "2016-01-06"
+  },
+  "ingested_at": "2026-11-22T10:00:48.433879+00:00",
+  "listing_ids": [],
+  "observation_id": "obs_08f7262e5052304054274a1e40ebd2c43aa5d86afef1590e051c4ae517925b28",
+  "payload": {
+    "data": {
+      "company_number": "02548782",
+      "document_page_count": 1,
+      "filing_date": "2016-01-06",
+      "filing_description": "Termination of appointment of Kathleen Anne O'donovan as a director on 31 December 2015",
+      "form": "TM01"
+    },
+    "native_member": "filing_index",
+    "native_row": 1,
+    "point_in_time_eligible": false,
+    "reference_year": 2016,
+    "scope": "Official Companies House PDF for a 2016 ARM filing. The original scanned PDF and the matching public register row are retained together.",
+    "source_evidence": [
+      {
+        "bytes": 14727,
+        "method": "provider_https",
+        "publication_evidence": {
+          "basis": "Companies House public filing index",
+          "evidence_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_174/filing_documents/2016/b04fd494a35f732230cb1601ccded278dbe2b1564428e4878e7e5c3a43677e50",
+          "precision": "day",
+          "scope": "document",
+          "value": "2016-01-06"
+        },
+        "retrieved_at": "2026-11-22T10:00:48.433879+00:00",
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_174/filing_documents/2016/d6e475a6712b8e02ee1601b6d28571d5682860a123230c850c56ba8e752bbb0f",
+        "sha256": "d6e475a6712b8e02ee1601b6d28571d5682860a123230c850c56ba8e752bbb0f",
+        "source_url": "https://find-and-update.company-information.service.gov.uk/company/02548782/filing-history/MzEzODk5MzkzNmFkaXF6a2N4/document?format=pdf&download=0"
+      },
+      {
+        "bytes": 71558,
+        "method": "provider_https",
+        "retrieved_at": "2026-11-22T10:00:48.368593+00:00",
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_174/filing_documents/2016/b04fd494a35f732230cb1601ccded278dbe2b1564428e4878e7e5c3a43677e50",
+        "sha256": "b04fd494a35f732230cb1601ccded278dbe2b1564428e4878e7e5c3a43677e50",
+        "source_url": "https://find-and-update.company-information.service.gov.uk/company/02548782/filing-history?page=6"
+      }
+    ]
+  },
+  "payload_hash": "sha256:e0cb5c3b167e24d57553cda8db9f8d6afedc998398581ee141beb1b12cb58425",
+  "person_ids": [],
+  "product_ids": [],
+  "record_id": "rec_e92d797ffdcd26b82de900558656b4768bc4879f8e0e9c4f9d7d4e663dcfdd9d",
+  "run_id": "run_d6ca4d22-d243-413e-9997-deab25fdf627",
+  "schema_version": "1.0",
+  "source": "market_source_174",
+  "source_record_id": "ae04bfe5ffd7aa765944ca49b3281837b63f18cb29cd2c0abc1d5a7e1b0ada0e",
+  "source_record_id_basis": "documented_composite",
+  "source_updated_at": null,
+  "source_url": "https://find-and-update.company-information.service.gov.uk/company/02548782/filing-history/MzEzODk5MzkzNmFkaXF6a2N4/document?format=pdf&download=0",
+  "universe_version": "0.5.0"
+}

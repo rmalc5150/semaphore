@@ -1,0 +1,30 @@
+{
+  "run_version": "archive-annual-evidence-v1.4",
+  "worker_instance": "i-0bc32e0dd5683f801",
+  "issuer_count": 2795,
+  "statuses": {
+    "annual_filing_not_found": 177,
+    "issuer_id_unresolved": 2553,
+    "archive_route_not_checked": 23,
+    "original_missing": 16,
+    "activity_still_unclear": 22,
+    "isic_candidate_staged": 3,
+    "issuer_identity_needs_review": 1
+  },
+  "filing_outcomes": {
+    "original_missing": 57,
+    "usable_business_passage": 23,
+    "activity_still_unclear": 1,
+    "original_unreadable": 1
+  },
+  "verified_business_passage_issuers": 22,
+  "issuers_with_segment_rows": 9,
+  "issuers_with_corroborated_archive_identity": 40,
+  "staged_candidates": 3,
+  "candidates_with_segment_rows": 2,
+  "original_requests": 3,
+  "cvm_issuer_identity_matches": 2,
+  "dart_exact_issuer_discovery_checks": 12,
+  "rds_rows_written": 0,
+  "new_publisher_original_downloads": 0
+}

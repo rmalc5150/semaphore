@@ -1,0 +1,16 @@
+Subject: Supported RSS access for Fierce Biotech
+
+Hello,
+
+The biotech RSS feed listed on your RSS directory returns HTTP 403 from our
+research collector. We retried on December 10, 2026 at 20:38 UTC after waiting
+24 hours. The public site and RSS directory are available, but both the biotech
+and all-stories RSS links have denied access from this collector.
+
+Could you let us know whether you offer an RSS endpoint, API or licensed feed
+that permits automated collection of headline, link, and publication timestamp
+for internal research? We would also appreciate the applicable access terms,
+request limits, and whether allowlisting or authentication is available. If
+this should go to a different team, please point us to the right contact.
+
+Thank you.

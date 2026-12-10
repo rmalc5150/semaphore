@@ -70,7 +70,12 @@ def collect_feed(store, settings, universe, taxonomy, name, url, day, client=Non
     content_lock = None
     try:
         if not run.exhausted:
-            raw = client.get(url)
+            try:
+                raw = client.get(url)
+            except SourceIssue as exc:
+                if exc.code == 'source_http_403':
+                    return {**finish_error(run, exc, client.evidence), 'feed_access_denied': True}
+                raise
             require(ET.fromstring(raw).tag.rsplit('}', 1)[-1] in {'rss', 'feed', 'RDF'}, 'rss_invalid_document')
             entries = parse_feed(raw, name)
             records, seen = [], set()
@@ -189,6 +194,35 @@ def collect_social(store, settings, universe, taxonomy, sector, query, day, clie
         return finish_error(run, exc, client.evidence)
 
 
+def capture_publisher(store, settings, universe, taxonomy, name, url, today, clock=None):
+    """Treat a denied feed as a publisher outage, not a failed multi-source job."""
+    clock = clock or (lambda: datetime.now(timezone.utc))
+    key = 'operations/people-social/feed-access/' + digest({'name': name, 'url': url}) + '.json'
+    previous, token = load_stored(store, key)
+    if (previous and previous.get('status') == 'partial' and previous.get('reason') == 'source_http_403'
+            and clock() < datetime.fromisoformat(previous['retry_after'])):
+        return {**previous, 'waiting_for_retry': True, 'deferred_snapshot_date': str(today)}
+
+    result = {'source': name, **collect_feed(store, settings, universe, taxonomy, name, url, today)}
+    if (result['status'] == 'failed' and result.get('reason') == 'source_http_403' and
+            result.get('feed_access_denied') and result.get('manifest')):
+        # Keep the original failed manifest, plus the date of the missing
+        # RSS snapshot. A later live snapshot cannot reconstruct it.
+        observed = clock()
+        result = {**result, 'status': 'partial', 'feed_url': url, 'snapshot_date': str(today),
+                  'observed_at': observed.isoformat(), 'retry_after': (observed + timedelta(hours=24)).isoformat()}
+        write_json(store, key, result, token)
+    elif previous and previous.get('status') == 'partial' and result['status'] == 'complete':
+        write_json(store, key, {**result, 'recovered_at': clock().isoformat()}, token)
+    return result
+
+
+def outcomes_exit_code(outcomes):
+    if any(r['status'] not in {'complete', 'partial'} for r in outcomes):
+        return 1
+    return 2 if any(r['status'] == 'partial' for r in outcomes) else 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--feeds-only', action='store_true', help='Skip social sources pending verified access')
@@ -209,7 +243,7 @@ def main():
         universe = load_json(ROOT / 'config/company-universe.v0.3.json'); taxonomy = load_json(ROOT / 'config/sectors.v1.json')
         today = datetime.now(timezone.utc).date(); outcomes = []
         for name, url in ({} if args.social_only else PEOPLE_FEEDS).items():
-            result = {'source': name, **collect_feed(store, settings, universe, taxonomy, name, url, today)}
+            result = capture_publisher(store, settings, universe, taxonomy, name, url, today)
             outcomes.append(result); print(json.dumps(result), flush=True)
         for sector, query in ({} if args.feeds_only else SOCIAL_QUERIES).items():
             identity = digest({'version': VERSION, 'sector': sector, 'query': query, 'universe': digest(universe),
@@ -227,7 +261,7 @@ def main():
         summary = {'checked_at': now(), 'outcomes': outcomes,
                    'history_status': 'RSS has no verified archive; Bluesky 2021 history unavailable. Licensed archives required for missing periods.'}
         write_json(store, 'operations/people-social/attempts/' + digest(summary) + '.json', summary)
-        return int(any(r['status'] != 'complete' for r in outcomes))
+        return outcomes_exit_code(outcomes)
 
 
 if __name__ == '__main__':

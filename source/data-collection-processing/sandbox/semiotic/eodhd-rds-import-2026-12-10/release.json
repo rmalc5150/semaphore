@@ -1,0 +1,477 @@
+{
+  "bucket": "data-collection-059416028963-us-east-1-an",
+  "catalog_owner": "eodhd",
+  "config": {
+    "curated_prefix": "curated/eodhd/releases",
+    "database": "optima_eodhd_research",
+    "inventory_manifest": "manifests/collection_runs/source=eodhd/dataset=listing_inventory/run_4accc263-2cce-4a36-a647-e63d955517c5/final.json",
+    "profile_manifests": [
+      "manifests/collection_runs/source=eodhd/dataset=company_profiles/run_6f88e9e5-6907-413a-a07e-5206a60016f2/final.json",
+      "manifests/collection_runs/source=eodhd/dataset=company_profiles/run_ff5b171a-795d-47c7-aaa2-e9e9025e8ea5/final.json",
+      "manifests/collection_runs/source=eodhd/dataset=company_profiles/run_5648be23-d4af-41f3-8542-d44d50758ed8/final.json",
+      "manifests/collection_runs/source=eodhd/dataset=company_profiles/run_c3429923-60bd-41e4-a6d3-aa5059e9683c/final.json"
+    ],
+    "query_results_prefix": "athena-results/eodhd",
+    "region": "us-east-1",
+    "workgroup": "optima-eodhd-research"
+  },
+  "curator_version": "eodhd-curation-1.0",
+  "expected_results": {
+    "coverage": [
+      [
+        "141783",
+        "9437",
+        "132346"
+      ]
+    ],
+    "profile_outcomes": [
+      [
+        "available",
+        "9438"
+      ]
+    ],
+    "sector_counts": [
+      [
+        "biotech",
+        "pending",
+        "322"
+      ],
+      [
+        "energy_storage",
+        "pending",
+        "230"
+      ],
+      [
+        "robotics",
+        "pending",
+        "101"
+      ],
+      [
+        "semiconductors",
+        "pending",
+        "223"
+      ]
+    ],
+    "table_counts": [
+      [
+        "collection_runs",
+        "5"
+      ],
+      [
+        "company_identity_review",
+        "9438"
+      ],
+      [
+        "company_profiles",
+        "9438"
+      ],
+      [
+        "exchange_coverage",
+        "132"
+      ],
+      [
+        "listing_inventory",
+        "141783"
+      ],
+      [
+        "sector_candidates",
+        "876"
+      ]
+    ]
+  },
+  "files": {
+    "collection_runs": {
+      "bytes": 4186,
+      "columns": [
+        [
+          "manifest",
+          "string"
+        ],
+        [
+          "source",
+          "string"
+        ],
+        [
+          "dataset",
+          "string"
+        ],
+        [
+          "run_status",
+          "string"
+        ],
+        [
+          "reason",
+          "string"
+        ],
+        [
+          "task_id",
+          "string"
+        ],
+        [
+          "window_start",
+          "string"
+        ],
+        [
+          "window_end",
+          "string"
+        ],
+        [
+          "records",
+          "bigint"
+        ]
+      ],
+      "location": "s3://data-collection-059416028963-us-east-1-an/research-data/curated/eodhd/releases/f0e8983c840f2e0ed6e6787174ea9cba4e95c4508bcf22b3e6a0e448ddb0939b/tables/collection_runs/",
+      "path": "tables/collection_runs/part-00000.parquet",
+      "rows": 5,
+      "sha256": "d0409ea1b555f37e4bcdd926609627ed2f49062b412a60603b8f7ee67da16793"
+    },
+    "company_identity_review": {
+      "bytes": 1206588,
+      "columns": [
+        [
+          "provider_symbol",
+          "string"
+        ],
+        [
+          "name",
+          "string"
+        ],
+        [
+          "primary_ticker",
+          "string"
+        ],
+        [
+          "isin",
+          "string"
+        ],
+        [
+          "lei",
+          "string"
+        ],
+        [
+          "cik",
+          "string"
+        ],
+        [
+          "identity_status",
+          "string"
+        ],
+        [
+          "inventory_name",
+          "string"
+        ],
+        [
+          "inventory_isin",
+          "string"
+        ],
+        [
+          "review_flags_json",
+          "string"
+        ],
+        [
+          "candidate_company_ids_json",
+          "string"
+        ],
+        [
+          "profile_observation_id",
+          "string"
+        ]
+      ],
+      "location": "s3://data-collection-059416028963-us-east-1-an/research-data/curated/eodhd/releases/f0e8983c840f2e0ed6e6787174ea9cba4e95c4508bcf22b3e6a0e448ddb0939b/tables/company_identity_review/",
+      "path": "tables/company_identity_review/part-00000.parquet",
+      "rows": 9438,
+      "sha256": "f2a8c586cbbd190f0e2a650ffd08ef0783a9d960ab1c582f36f1a8e78b8e0c4b"
+    },
+    "company_profiles": {
+      "bytes": 10775473,
+      "columns": [
+        [
+          "provider_symbol",
+          "string"
+        ],
+        [
+          "profile_status",
+          "string"
+        ],
+        [
+          "name",
+          "string"
+        ],
+        [
+          "provider_exchange",
+          "string"
+        ],
+        [
+          "primary_ticker",
+          "string"
+        ],
+        [
+          "isin",
+          "string"
+        ],
+        [
+          "lei",
+          "string"
+        ],
+        [
+          "cik",
+          "string"
+        ],
+        [
+          "country",
+          "string"
+        ],
+        [
+          "sector",
+          "string"
+        ],
+        [
+          "industry",
+          "string"
+        ],
+        [
+          "gics_industry",
+          "string"
+        ],
+        [
+          "gics_subindustry",
+          "string"
+        ],
+        [
+          "description",
+          "string"
+        ],
+        [
+          "source_url",
+          "string"
+        ],
+        [
+          "ingested_at",
+          "string"
+        ],
+        [
+          "record_id",
+          "string"
+        ],
+        [
+          "observation_id",
+          "string"
+        ],
+        [
+          "raw_manifest",
+          "string"
+        ],
+        [
+          "source_evidence_json",
+          "string"
+        ],
+        [
+          "general_json",
+          "string"
+        ]
+      ],
+      "location": "s3://data-collection-059416028963-us-east-1-an/research-data/curated/eodhd/releases/f0e8983c840f2e0ed6e6787174ea9cba4e95c4508bcf22b3e6a0e448ddb0939b/tables/company_profiles/",
+      "path": "tables/company_profiles/part-00000.parquet",
+      "rows": 9438,
+      "sha256": "34d9a20770a31fc6abca54b7fabefd0fd36f8a90d2f262f0ccfde348e8692359"
+    },
+    "exchange_coverage": {
+      "bytes": 5040,
+      "columns": [
+        [
+          "exchange_code",
+          "string"
+        ],
+        [
+          "listing_status",
+          "string"
+        ],
+        [
+          "inventory_records",
+          "bigint"
+        ],
+        [
+          "profiles_attempted",
+          "bigint"
+        ],
+        [
+          "profiles_available",
+          "bigint"
+        ],
+        [
+          "profiles_unavailable",
+          "bigint"
+        ],
+        [
+          "profiles_not_collected",
+          "bigint"
+        ],
+        [
+          "sector_candidate_listings",
+          "bigint"
+        ]
+      ],
+      "location": "s3://data-collection-059416028963-us-east-1-an/research-data/curated/eodhd/releases/f0e8983c840f2e0ed6e6787174ea9cba4e95c4508bcf22b3e6a0e448ddb0939b/tables/exchange_coverage/",
+      "path": "tables/exchange_coverage/part-00000.parquet",
+      "rows": 132,
+      "sha256": "dedf523e34c7471d86921608bdf00e80d4c5f4579a85092cded935475a540e1a"
+    },
+    "listing_inventory": {
+      "bytes": 13618460,
+      "columns": [
+        [
+          "provider_symbol",
+          "string"
+        ],
+        [
+          "exchange_code",
+          "string"
+        ],
+        [
+          "exchange_mic",
+          "string"
+        ],
+        [
+          "listing_status",
+          "string"
+        ],
+        [
+          "name",
+          "string"
+        ],
+        [
+          "country",
+          "string"
+        ],
+        [
+          "currency",
+          "string"
+        ],
+        [
+          "isin",
+          "string"
+        ],
+        [
+          "profile_status",
+          "string"
+        ],
+        [
+          "profile_observed_at",
+          "string"
+        ],
+        [
+          "inventory_observed_at",
+          "string"
+        ],
+        [
+          "record_id",
+          "string"
+        ],
+        [
+          "raw_manifest",
+          "string"
+        ],
+        [
+          "source_evidence_json",
+          "string"
+        ]
+      ],
+      "location": "s3://data-collection-059416028963-us-east-1-an/research-data/curated/eodhd/releases/f0e8983c840f2e0ed6e6787174ea9cba4e95c4508bcf22b3e6a0e448ddb0939b/tables/listing_inventory/",
+      "path": "tables/listing_inventory/part-00000.parquet",
+      "rows": 141783,
+      "sha256": "529c1bd4704b5cfaa5f257fea9f6dd5b1cdd9d96d1c2e72cb2d00500a5290314"
+    },
+    "sector_candidates": {
+      "bytes": 159094,
+      "columns": [
+        [
+          "provider_symbol",
+          "string"
+        ],
+        [
+          "name",
+          "string"
+        ],
+        [
+          "sector_id",
+          "string"
+        ],
+        [
+          "review_status",
+          "string"
+        ],
+        [
+          "review_reason",
+          "string"
+        ],
+        [
+          "matches_json",
+          "string"
+        ],
+        [
+          "profile_observation_id",
+          "string"
+        ],
+        [
+          "observed_at",
+          "string"
+        ],
+        [
+          "raw_manifest",
+          "string"
+        ]
+      ],
+      "location": "s3://data-collection-059416028963-us-east-1-an/research-data/curated/eodhd/releases/f0e8983c840f2e0ed6e6787174ea9cba4e95c4508bcf22b3e6a0e448ddb0939b/tables/sector_candidates/",
+      "path": "tables/sector_candidates/part-00000.parquet",
+      "rows": 876,
+      "sha256": "1e846abc1b39126e2cb97ca633aec56bef9a49792fad024011a12ce19d6016df"
+    }
+  },
+  "inputs": [
+    {
+      "key": "manifests/collection_runs/source=eodhd/dataset=company_profiles/run_5648be23-d4af-41f3-8542-d44d50758ed8/final.json",
+      "records": 1024,
+      "sha256": "b10ebb08a7d2604c6a1b2f7fcd9623220dd1105e4b33846393051e065b935f22",
+      "status": "complete"
+    },
+    {
+      "key": "manifests/collection_runs/source=eodhd/dataset=company_profiles/run_6f88e9e5-6907-413a-a07e-5206a60016f2/final.json",
+      "records": 4,
+      "sha256": "94fed6458f90ed6ddbaa0875e3d3c74f0baecfdad3f7bbbff1c1869485e4c4e1",
+      "status": "complete"
+    },
+    {
+      "key": "manifests/collection_runs/source=eodhd/dataset=company_profiles/run_c3429923-60bd-41e4-a6d3-aa5059e9683c/final.json",
+      "records": 7900,
+      "sha256": "07db4d31c070d87bf51af918b21ad52a6393e96039c5bf78741a16fcd6bf000a",
+      "status": "complete"
+    },
+    {
+      "key": "manifests/collection_runs/source=eodhd/dataset=company_profiles/run_ff5b171a-795d-47c7-aaa2-e9e9025e8ea5/final.json",
+      "records": 510,
+      "sha256": "5d22e5ef53bec3320bb38b128287df52edade8135ba056810dabe9ade0b7cef0",
+      "status": "partial"
+    },
+    {
+      "key": "manifests/collection_runs/source=eodhd/dataset=listing_inventory/run_4accc263-2cce-4a36-a647-e63d955517c5/final.json",
+      "records": 141783,
+      "sha256": "86d2b043ff4ec634e83fb7092fdc3659f2fa23c10ea68a351f5566b1c33a3ee6",
+      "status": "complete"
+    }
+  ],
+  "queries": {
+    "coverage": "SELECT sum(inventory_records), sum(profiles_attempted), sum(profiles_not_collected) FROM optima_eodhd_research.exchange_coverage",
+    "preview": "SELECT provider_symbol, name, sector_id, review_status FROM optima_eodhd_research.sector_candidates ORDER BY provider_symbol, sector_id LIMIT 20",
+    "profile_outcomes": "SELECT profile_status, count(*) FROM optima_eodhd_research.company_profiles GROUP BY profile_status ORDER BY profile_status",
+    "sector_counts": "SELECT sector_id, review_status, count(*) FROM optima_eodhd_research.sector_candidates GROUP BY sector_id, review_status ORDER BY sector_id, review_status",
+    "table_counts": "SELECT 'listing_inventory' AS table_name, count(*) AS records FROM optima_eodhd_research.listing_inventory UNION ALL SELECT 'company_profiles' AS table_name, count(*) AS records FROM optima_eodhd_research.company_profiles UNION ALL SELECT 'sector_candidates' AS table_name, count(*) AS records FROM optima_eodhd_research.sector_candidates UNION ALL SELECT 'company_identity_review' AS table_name, count(*) AS records FROM optima_eodhd_research.company_identity_review UNION ALL SELECT 'exchange_coverage' AS table_name, count(*) AS records FROM optima_eodhd_research.exchange_coverage UNION ALL SELECT 'collection_runs' AS table_name, count(*) AS records FROM optima_eodhd_research.collection_runs ORDER BY table_name"
+  },
+  "release_id": "f0e8983c840f2e0ed6e6787174ea9cba4e95c4508bcf22b3e6a0e448ddb0939b",
+  "release_prefix": "curated/eodhd/releases/f0e8983c840f2e0ed6e6787174ea9cba4e95c4508bcf22b3e6a0e448ddb0939b",
+  "s3_prefix": "research-data",
+  "schema_version": "1.0",
+  "semantics": "Current observed profiles; partial collection is explicit. Sector support is distinct from legal identity verification. No shared-universe promotion.",
+  "status": "locally_validated",
+  "universe_hash": "06b4c777fbbf8766bcbe1e3b8417e1188ab3f7e576d1199a06a37488544ee43e",
+  "workgroup_description": "Optima EODHD research and review"
+}

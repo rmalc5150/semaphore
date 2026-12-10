@@ -1,5 +1,7 @@
 from datetime import date
+from contextlib import nullcontext
 import copy
+import hashlib
 import io
 import json
 import tempfile
@@ -172,6 +174,112 @@ class Tests(unittest.TestCase):
         self.assertEqual(result['status'], 'failed')
         self.assertEqual(self.records(result), [])
         self.assertEqual(self.collect([metadata()])['status'], 'complete')
+
+    def test_json_status_only_recognizes_the_document_error_envelope(self):
+        self.assertEqual(e.document_error_status(b'{"metadata":{"status":"404"}}', 'application/json'), '404')
+        self.assertEqual(e.document_error_status(b'{"metadata":{"status":401}}', 'application/json'), '401')
+        self.assertIsNone(e.document_error_status(b'{"status":404}', 'application/json'))
+        self.assertIsNone(e.document_error_status(b'{"metadata":{"status":"404"}}', 'application/zip'))
+        self.assertEqual(e.document_error_status(b' {"metadata":{"status":"404"}}', 'application/octet-stream'), '404')
+
+    def test_historical_verified_404_closes_inventory_only(self):
+        first = metadata(1)
+        first['csvFlag'] = '1'
+        url = e.API + '/documents/' + first['docID'] + '?type=1'
+
+        def downloader(client, doc, kind):
+            if (doc, kind) == (first['docID'], '1'):
+                client.save(b'{"metadata":{"status":"404"}}', url)
+                raise SourceIssue(e.DOCUMENT_NOT_FOUND, diagnostics={
+                    'doc_id': doc, 'format': kind, 'provider_status': '404', 'evidence': client.evidence.pop()})
+            return self.downloader(client, doc, kind)
+
+        start = self.collect([first, metadata(2)], pages=1, downloader=downloader)
+        self.assertEqual(start['status'], 'partial', start)
+        fetched = self.collect([], downloader=downloader, requester=Mock(side_effect=AssertionError))
+        self.assertEqual((fetched['status'], fetched['reason'], fetched['missing_originals']),
+                         ('accepted_unavailable', e.INVENTORY_WITH_GAPS, 1))
+        incomplete, good = (row['payload'] for row in self.records(fetched))
+        self.assertEqual(incomplete['document_capture_status'], 'originals_missing')
+        self.assertEqual([d['type'] for d in incomplete['documents']], ['5'])
+        self.assertNotIn(incomplete['missing_originals'][0]['evidence'], incomplete['source_evidence'])
+        receipt = json.loads(self.store.get(incomplete['missing_originals'][0]['repair_receipt']).body)
+        self.assertEqual((receipt['doc_id'], receipt['format'], receipt['status']),
+                         (first['docID'], '1', 'provider_unavailable'))
+        summary = json.loads(self.store.get(fetched['gap_receipt']).body)
+        self.assertTrue(summary['inventory_complete'])
+        self.assertEqual(summary['original_coverage'], 'partial')
+        self.assertEqual(summary['inventory_rows'], 2)
+        self.assertEqual(json.loads(self.store.get(fetched['manifest']).body)['status'], 'partial')
+        self.assertEqual(good['document_capture_status'], 'captured')
+        resume = self.collect([], downloader=Mock(side_effect=AssertionError), requester=Mock(side_effect=AssertionError))
+        self.assertEqual(resume['reason'], e.INVENTORY_WITH_GAPS)
+
+    def test_edinet_gap_with_wrong_provider_body_is_not_skipped(self):
+        row = metadata()
+        def downloader(client, doc, kind):
+            client.save(b'{"metadata":{"status":"500"}}', e.API + '/documents/' + doc + '?type=' + kind)
+            raise SourceIssue(e.DOCUMENT_NOT_FOUND, diagnostics={
+                'doc_id': doc, 'format': kind, 'provider_status': '404', 'evidence': client.evidence.pop()})
+        outcome = self.collect([row], downloader=downloader)
+        self.assertEqual((outcome['status'], outcome['reason']), ('failed', 'edinet_gap_response_not_confirmed'))
+
+    def test_daily_missing_original_keeps_the_window_uncommitted(self):
+        self.job['mode'] = 'daily'
+        result = self.collect([metadata()], downloader=Mock(side_effect=SourceIssue(
+            e.DOCUMENT_NOT_FOUND, diagnostics={'doc_id': metadata()['docID']})))
+        self.assertEqual(result['reason'], e.DOCUMENT_NOT_FOUND)
+        self.assertEqual(self.records(result), [])
+
+    def test_historical_invalid_format_leaves_a_gap_and_resumes_other_filings(self):
+        first = metadata(1)
+        first['csvFlag'] = '1'
+        raw = b'not a zip file'
+
+        def download(client, doc, kind):
+            if (doc, kind) == (first['docID'], '1'):
+                response = Mock(headers={'Content-Type': 'application/zip', 'Content-Length': str(len(raw))})
+                response.read.return_value = raw
+                with patch.object(e, 'build_opener', return_value=Mock(open=Mock(return_value=nullcontext(response)))), \
+                     patch('specialist_authenticated.credentials', return_value=('test-key',)), \
+                     patch('constellation.shared_limits.admit'), patch.object(e.time, 'sleep'):
+                    return e.download(client, doc, kind)
+            return self.downloader(client, doc, kind)
+
+        downloader = Mock(side_effect=download)
+        partial = self.collect([first, metadata(2)], pages=1, downloader=downloader)
+        self.assertEqual(partial['status'], 'partial')
+        outcome = self.collect([], downloader=downloader, requester=Mock(side_effect=AssertionError))
+        self.assertEqual((outcome['status'], outcome['missing_originals']), ('accepted_unavailable', 1))
+        self.assertEqual([call.args[2] for call in downloader.call_args_list], ['1', '5', '1'])
+        incomplete, good = (r['payload'] for r in self.records(outcome))
+        self.assertEqual([d['type'] for d in incomplete['documents']], ['5'])
+        self.assertEqual(good['document_capture_status'], 'captured')
+        gap, = incomplete['missing_originals']
+        self.assertEqual((gap['doc_id'], gap['format'], gap['reason'], gap['body_sha256']),
+                         (first['docID'], '1', e.DOCUMENT_FORMAT_INVALID, hashlib.sha256(raw).hexdigest()))
+        self.assertFalse(any(x['source_url'] == gap['source_url'] for x in incomplete['source_evidence']))
+        receipt = json.loads(self.store.get(gap['repair_receipt']).body)
+        self.assertEqual(receipt['status'], 'invalid_format')
+        summary = json.loads(self.store.get(outcome['gap_receipt']).body)
+        self.assertEqual((summary['inventory_complete'], summary['original_coverage']), (True, 'partial'))
+        self.assertEqual(json.loads(self.store.get(outcome['manifest']).body)['status'], 'partial')
+
+    def test_gateway_response_and_daily_invalid_format_remain_failures(self):
+        for mode, raw, media, reason in [
+                ('historical', b'<!doctype html><html>Service unavailable</html>', 'application/zip',
+                 'edinet_document_unexpected_response'),
+                ('daily', b'invalid archive', 'application/zip', e.DOCUMENT_FORMAT_INVALID)]:
+            with self.subTest(mode=mode):
+                self.job['mode'] = mode
+                response = Mock(headers={'Content-Type': media})
+                response.read.return_value = raw
+                with patch.object(e, 'build_opener', return_value=Mock(open=Mock(return_value=nullcontext(response)))), \
+                     patch('specialist_authenticated.credentials', return_value=('test-key',)), \
+                     patch('constellation.shared_limits.admit'), patch.object(e.time, 'sleep'):
+                    outcome = self.collect([metadata()], downloader=e.download)
+                self.assertEqual((outcome['status'], outcome['reason']), ('failed', reason))
+                self.assertEqual(self.records(outcome), [])
 
     def test_all_advertised_formats_requested(self):
         row = metadata()

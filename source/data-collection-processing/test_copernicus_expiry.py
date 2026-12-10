@@ -30,4 +30,33 @@ class Expiry(unittest.TestCase):
   with patch('constellation.control.Control',return_value=control),patch('copernicus_capture.call',side_effect=[{'jobs':[]},{'jobID':'fresh-123'},{'status':'running'}]),patch('collection_storage.write_json')as write:
    rows,state=fetch(client,job,None,item)
   self.assertFalse(rows);self.assertEqual(write.call_args.args[-1],'expired-etag');self.assertEqual(json.loads(state)['job_id'],'fresh-123')
+ def test_scope_registered_before_lock_is_retrieved_without_new_post(self):
+  from unittest.mock import MagicMock
+  client,job=self.setup();client.store.get.side_effect=[None,Mock(body=b'{"job_id":"won-the-lock"}',token='etag')]
+  control=MagicMock();control.db.return_value.__enter__.return_value.fetchone.return_value={'acquired':1}
+  with patch('constellation.control.Control',return_value=control),patch('copernicus_capture.call',return_value={'status':'running'}) as remote:
+   rows,cursor=fetch(client,job,None,item)
+  self.assertFalse(rows);self.assertEqual(json.loads(cursor)['job_id'],'won-the-lock')
+  self.assertEqual(remote.call_count,1);self.assertTrue(remote.call_args.args[2].endswith('/jobs/won-the-lock'))
+ def test_validated_asset_is_reused_without_network_after_capture_interruption(self):
+  import hashlib
+  from pathlib import Path
+  from tempfile import TemporaryDirectory
+  from collection_storage import LocalStore,write_json,write_checked
+  from copernicus_capture import request_spec
+  from research_contract import digest
+  client,job=self.setup();job['mode']='historical';p,start,end,request=request_spec(job)
+  data=b'CDF-test';ref={'key':'source_documents/example','sha256':hashlib.sha256(data).hexdigest()}
+  payload={'request_id':'saved','dataset':p['dataset'],'reference_location':p['location'],'request':request,
+           'data_start':start,'data_end_exclusive':end,'artifact_sha256':ref['sha256'],
+           'artifact_bytes':len(data),'verified_netcdf_scope':{'variables':request['variable']}}
+  key='constellation-backfill/copernicus/submissions/'+digest({'dataset':p['dataset'],'request':request})+'.json'
+  with TemporaryDirectory() as temp:
+   client.store=LocalStore(Path(temp));client.evidence=[]
+   write_checked(client.store,ref['key'],data)
+   write_json(client.store,key,{'job_id':'saved','verified_result':{'payload':payload,'artifact':ref,'source_evidence':[ref]}})
+   with patch('copernicus_capture.call') as remote:
+    rows,cursor=fetch(client,job,None,item)
+   remote.assert_not_called();self.assertIsNone(cursor);self.assertEqual(rows[0]['data'],payload)
+   self.assertEqual(client.evidence,[ref])
 if __name__=='__main__':unittest.main()

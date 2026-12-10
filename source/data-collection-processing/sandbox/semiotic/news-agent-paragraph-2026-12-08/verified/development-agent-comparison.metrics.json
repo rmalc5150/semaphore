@@ -1,0 +1,41 @@
+{
+  "agent-1-extractive": {
+    "articles": 50,
+    "target_present": 49,
+    "target_retrieved": 26,
+    "target_grounded": 24,
+    "target_grounded_by_ud": 24,
+    "tone_eligible": 49,
+    "tone_match": 24,
+    "target_thesis_candidate": 11,
+    "submitted": 0,
+    "original_passages": 722,
+    "llm_accepted_responses": 0
+  },
+  "agent-2-exact-llm": {
+    "articles": 50,
+    "target_present": 49,
+    "target_retrieved": 32,
+    "target_grounded": 29,
+    "target_grounded_by_ud": 21,
+    "tone_eligible": 49,
+    "tone_match": 28,
+    "target_thesis_candidate": 18,
+    "submitted": 655,
+    "original_passages": 722,
+    "llm_accepted_responses": 50
+  },
+  "agent-3-grammar-evidence": {
+    "articles": 50,
+    "target_present": 49,
+    "target_retrieved": 35,
+    "target_grounded": 30,
+    "target_grounded_by_ud": 25,
+    "tone_eligible": 49,
+    "tone_match": 29,
+    "target_thesis_candidate": 19,
+    "submitted": 655,
+    "original_passages": 722,
+    "llm_accepted_responses": 50
+  }
+}

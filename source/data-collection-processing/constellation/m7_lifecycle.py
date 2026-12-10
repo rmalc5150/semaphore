@@ -85,6 +85,14 @@ def autostop():
 
 def dispatch(unit):
  from constellation.m7_capture_plan import UNITS,PUBLIC_FILE_JOBS
+ if unit=='optima-m7-aux-news-publication.service':
+  from constellation.finlight_owner import transferred
+  from source_pauses import is_paused
+  if transferred() and is_paused('marketaux'):
+   from constellation.m7_batch import acknowledged
+   acknowledged(unit)
+   print(json.dumps({'status':'delegated_to_trial','unit':unit,'instance_id':'i-08311762628a9830f'}),flush=True)
+   return
  allowed={'optima-m7-aux-'+n+'.service' for n in ('specialist-publication','cms-coverage-publication','crossref-publication-resumed','market-publication','news-publication')}
  allowed.add('optima-m7-research-publication.service')
  allowed.add('optima-m7-summary-worker.service')

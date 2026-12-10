@@ -1,0 +1,21 @@
+{
+  "china_miit_electronics_and_battery_statistics": {
+    "catalog_id": "094",
+    "profile_id": "ME-09@1.1.0",
+    "original_attested": true,
+    "allow_body_text": true,
+    "artifact_sha256": "2562c45c918c98fcad8aa4192637b68b3cf963c2155a7e2c7734b9d4e5806aaf",
+    "nlp_max_passages": 1,
+    "reviewed_graph": {
+      "artifact_sha256": "2562c45c918c98fcad8aa4192637b68b3cf963c2155a7e2c7734b9d4e5806aaf",
+      "annotations": [
+        {
+          "quote": "规模以上电子信息制造业增加值同比增长15.7%，增速较去年同期高4.9个百分点。",
+          "predicate": "reports_year_over_year_value_added_growth",
+          "literal_value": "同比增长15.7%"
+        }
+      ]
+    },
+    "nlp_review_span": "1－8月份，规模以上电子信息制造业增加值同比增长15.7%，增速较去年同期高4.9个百分点。"
+  }
+}

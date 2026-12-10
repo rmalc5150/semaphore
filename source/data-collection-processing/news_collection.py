@@ -45,6 +45,17 @@ def parameters(provider, query, language, start, end, page, size):
             **({"language": language} if language else {})}
 
 
+def finlight_slice_bounds(start, end, state):
+    lower = datetime.combine(start, datetime.min.time(), timezone.utc)
+    upper = datetime.combine(end, datetime.min.time(), timezone.utc)
+    if 'slice_start' in state:
+        lower = parse_instant(state['slice_start'])
+        require(datetime.combine(start, datetime.min.time(), timezone.utc) <= lower < upper,
+                'finlight_slice_cursor_outside_window')
+        upper = min(upper, lower + timedelta(hours=6))
+    return lower, upper
+
+
 class NewsClient(EvidenceClient):
     def __init__(self, store, source, key, cap, max_requests=12, opener=urlopen, sleeper=time.sleep, capture_full_text=True):
         super().__init__(store, source, opener, sleeper)
@@ -183,7 +194,8 @@ def record(row, run, matcher, evidence, target):
 
 
 def collect(store, settings, universe, taxonomy, config, provider, target, language,
-            start, end, mode, client, max_pages=5, refresh=False, probe_history=False):
+            start, end, mode, client, max_pages=5, refresh=False, probe_history=False,
+            *, slice_refresh=False):
     require(provider in URLS and start < end and mode in {"historical", "daily"}, "invalid_news_scope")
     require(type(max_pages) is int and max_pages > 0, "invalid_page_budget")
     pc = config["providers"][provider]
@@ -217,7 +229,26 @@ def collect(store, settings, universe, taxonomy, config, provider, target, langu
                 raise SourceIssue(reason, True)
             if not history_known and not probe_history:
                 raise SourceIssue("history_entitlement_unverified", True)
-        state = json.loads(run.cursor) if run.cursor else {"page": 1, "limit": None, "total": None, "previous_hash": None}
+        first_page = {"page": 1, "limit": None, "total": None, "previous_hash": None}
+        state = json.loads(run.cursor) if run.cursor else dict(first_page)
+        if not run.cursor and refresh and slice_refresh and provider == 'finlight' and mode == 'daily':
+            state['slice_start'] = instant(start)
+        sliced = 'slice_start' in state
+        task_end = datetime.combine(end, datetime.min.time(), timezone.utc)
+
+        def request(page):
+            params = parameters(provider, scope["query"], language, start, end, page, pc["page_size"])
+            if sliced:
+                lower, upper = finlight_slice_bounds(start, end, state)
+                params.update({'from': (lower - timedelta(seconds=1)).isoformat(), 'to': upper.isoformat()})
+            return params
+
+        def page_hash(rows):
+            # Metadata edits do not change which rows the offset consumed.
+            # Membership, ordering and publication timestamps still must agree.
+            return digest([(article_identity(provider, row), article_time(provider, row).isoformat())
+                           for row in rows]) if sliced else digest(rows)
+
         matcher = CompanyMatcher(universe)
         seen = set()
         for page in run.state["pages"]:
@@ -228,9 +259,9 @@ def collect(store, settings, universe, taxonomy, config, provider, target, langu
         terminal_probe_used = False
         # Revalidate the last committed page before resuming an offset-based API.
         if state["page"] > 1 and not run.exhausted:
-            previous = client.page(parameters(provider, scope["query"], language, start, end, state["page"] - 1, pc["page_size"]))
+            previous = client.page(request(state["page"] - 1))
             previous_rows, limit, total, _ = page_info(provider, previous, state["page"] - 1, pc["page_size"])
-            require(digest(previous_rows) == state["previous_hash"] and limit == state["limit"] and total == state["total"], "news_source_changed_refresh_required")
+            require(page_hash(previous_rows) == state["previous_hash"] and limit == state["limit"] and total == state["total"], "news_source_changed_refresh_required")
         while not run.exhausted:
             if pages >= max_pages:
                 # Finlight requires an explicit empty page. If the final allowed
@@ -243,17 +274,21 @@ def collect(store, settings, universe, taxonomy, config, provider, target, langu
                     raise SourceIssue("page_limit", True)
             if provider == "marketaux" and state["limit"] and (state["page"] - 1) * state["limit"] >= 20000:
                 raise SourceIssue("news_result_cap_split_window_required", True)
-            data = client.page(parameters(provider, scope["query"], language, start, end, state["page"], pc["page_size"]))
-            rows, limit, total, exhausted = page_info(provider, data, state["page"], pc["page_size"])
+            params = request(state["page"])
+            data = client.page(params)
+            rows, limit, total, page_exhausted = page_info(provider, data, state["page"], pc["page_size"])
             require(state["limit"] in (None, limit) and state["total"] in (None, total), "news_source_changed_refresh_required")
-            identities = [article_identity(provider, row) for row in rows]
-            require(len(identities) == len(set(identities)) and not seen.intersection(identities), "news_duplicate_page_refresh_required")
-            if state["page"] > 1 and rows:
-                require(digest(rows) != state["previous_hash"], "news_repeated_page")
-            # Keep out-of-range evidence but reject silently ignored date filters.
             stamps = [article_time(provider, row) for row in rows]
-            lower = datetime.combine(start, datetime.min.time(), timezone.utc)
-            upper = datetime.combine(end, datetime.min.time(), timezone.utc)
+            lower, upper = finlight_slice_bounds(start, end, state)
+            # Adjacent requests overlap around their endpoints. Only records
+            # belonging to the current half-open slice participate in dedupe.
+            identities = [article_identity(provider, row) for row, at in zip(rows, stamps)
+                          if not sliced or lower <= at < upper]
+            require(len(identities) == len(set(identities)) and not seen.intersection(identities), "news_duplicate_page_refresh_required")
+            digest_page = page_hash(rows)
+            if state["page"] > 1 and rows:
+                require(digest_page != state["previous_hash"], "news_repeated_page")
+            # Keep out-of-range evidence but reject silently ignored date filters.
             require(all(lower - timedelta(seconds=1) <= stamp <= upper for stamp in stamps), "news_date_filter_ignored")
             records = []
             listing_evidence = list(client.evidence)
@@ -278,9 +313,14 @@ def collect(store, settings, universe, taxonomy, config, provider, target, langu
                     records.append(result)
             # Persist even empty response evidence with the run for coverage audits.
             write_json(store, run.state["manifest_prefix"] + f"/responses/{len(run.state['pages']):08d}.json",
-                {"parameters": parameters(provider, scope["query"], language, start, end, state["page"], pc["page_size"]),
-                 "evidence": client.evidence, "returned": len(rows), "total": total, "exhausted": exhausted})
-            state = {"page": state["page"] + 1, "limit": limit, "total": total, "previous_hash": digest(rows)}
+                {"parameters": params, "evidence": client.evidence, "returned": len(rows),
+                 "total": total, "exhausted": page_exhausted})
+            exhausted = page_exhausted and (not sliced or upper == task_end)
+            following = {"page": state["page"] + 1, "limit": limit, "total": total, "previous_hash": digest_page}
+            if sliced:
+                following = ({**first_page, 'slice_start': upper.isoformat()} if page_exhausted else
+                             {**following, 'slice_start': state['slice_start']})
+            state = following
             run.commit_page(records, next_cursor=None if exhausted else json.dumps(state, sort_keys=True), exhausted=exhausted)
             seen.update(identities)
             pages += 1

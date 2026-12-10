@@ -1,0 +1,30 @@
+{
+  "764f9db9337880855c33b65b913912e16a18941fe09cd869841f2247c3ad852d": {
+    "page": 82,
+    "code": "G",
+    "scope": "consolidated_group",
+    "basis": "FY2026 distribution and other sales are 3,803,755 of 6,452,586 thousand rupees in external revenue. Stage only the broad trade section. The segment does not distinguish wholesale and retail, and external revenue is a proxy, not an official ISIC determination.",
+    "lines": [[5, "Distribution and others; food and non-food and grocery products"], [28, "Consolidated Rs’000"], [30, "External Revenue 2,648,831 - 3,803,755 - 6,452,586"]]
+  },
+  "3bd29651c4dd117370d500603bb521fde7a963815ba95a3ccd136627a7966a26": {
+    "page": 200,
+    "code": "64",
+    "scope": "consolidated_group",
+    "basis": "The issuer describes banking as the only reportable operating segment and describes its lending and deposit products. Scope is the consolidated group, not the holding company as an individual legal entity.",
+    "lines": [[61, "The Group has only one reportable operating segment based on its business activities, which is the Banking segment. Its revenues mainly arise"], [62, "advances to customers and banks"], [63, "products, provision of card and other electronic channel services"]]
+  },
+  "6a20a65703288be756bcb7e43dfc0979c66888d863ff61f097f319fe97e8f66a": {
+    "page": 99,
+    "hold": "near_even_external_sales_across_property_and_security",
+    "scope": "consolidated_group",
+    "basis": "Property and security have external sales of 330,999 and 320,691 thousand Mauritius rupees respectively. A principal activity is not established by this near-even split.",
+    "lines": [[3, "2024 property security inter- total"], [8, "MRs000"], [10, "External sales 330,999 320,691 - 651,690"]]
+  },
+  "d905fff7facd1a5ba3df50b95ffce5bf602f54c51fd0cfc94f164045978337bf": {
+    "page": 161,
+    "hold": "multiple_group_activities_energy_segment_needs_activity_breakdown",
+    "scope": "consolidated_group",
+    "basis": "Energy and agro-industry are both material. The row identifies an energy segment, not the precise activities in that segment.",
+    "lines": [[6, "Agro-Industry Energy Properties Retail & Brands Financial"], [9, "Rs’000"], [13, "Revenue from external customers 2,561,228 3,068,773"]]
+  }
+}

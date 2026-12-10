@@ -1,0 +1,122 @@
+[
+  {
+    "corp_code": "00164742",
+    "status": "000",
+    "index_sha256": "1f7d0ef4423dec1bc47840df61b273c2be638e87ffb5590ee9538f888310aa2e",
+    "index_url": "https://opendart.fss.or.kr/api/list.json?corp_code=00164742&bgn_de=20160101&end_de=20261210&pblntf_detail_ty=A001&sort=date&sort_mth=desc&page_count=100",
+    "lookup_time": "2026-12-10T20:59:56.069808+00:00",
+    "issuer_uuid": "64813434-58f2-51ca-9aae-7ec502729044",
+    "identity_registry_sha256": "1551579746ce758368d85a115240e44ec06d7056d11710eb25fceab49de17c51",
+    "full_index_enumerated": true
+  },
+  {
+    "corp_code": "00222806",
+    "status": "000",
+    "index_sha256": "7ab0509b1080d06041974da0d69bce7e53821d9a7fb0f44ce37051e1f1dbbe24",
+    "index_url": "https://opendart.fss.or.kr/api/list.json?corp_code=00222806&bgn_de=20160101&end_de=20261210&pblntf_detail_ty=A001&sort=date&sort_mth=desc&page_count=100",
+    "lookup_time": "2026-12-10T20:59:56.069808+00:00",
+    "issuer_uuid": "6a1fa909-59f8-543d-b1a0-092146a52bf8",
+    "identity_registry_sha256": "1551579746ce758368d85a115240e44ec06d7056d11710eb25fceab49de17c51",
+    "full_index_enumerated": true
+  },
+  {
+    "corp_code": "00141307",
+    "status": "000",
+    "index_sha256": "01abd523d106a87e522c17cae2d3f5659a1d893db402c338a454426818fe2664",
+    "index_url": "https://opendart.fss.or.kr/api/list.json?corp_code=00141307&bgn_de=20160101&end_de=20261210&pblntf_detail_ty=A001&sort=date&sort_mth=desc&page_count=100",
+    "lookup_time": "2026-12-10T20:59:56.069808+00:00",
+    "issuer_uuid": "78271c38-6975-59e0-979c-56978849c265",
+    "identity_registry_sha256": "1551579746ce758368d85a115240e44ec06d7056d11710eb25fceab49de17c51",
+    "full_index_enumerated": true
+  },
+  {
+    "corp_code": "00160588",
+    "status": "000",
+    "index_sha256": "c5f3099d12babc08a8f09bbb1b91e54385fe3e239880cc95b48bedf8cafd8370",
+    "index_url": "https://opendart.fss.or.kr/api/list.json?corp_code=00160588&bgn_de=20160101&end_de=20261210&pblntf_detail_ty=A001&sort=date&sort_mth=desc&page_count=100",
+    "lookup_time": "2026-12-10T20:59:56.069808+00:00",
+    "issuer_uuid": "a0c26923-c88c-5a33-be52-f843f2bbaefd",
+    "identity_registry_sha256": "1551579746ce758368d85a115240e44ec06d7056d11710eb25fceab49de17c51",
+    "full_index_enumerated": true
+  },
+  {
+    "corp_code": "00148540",
+    "status": "000",
+    "index_sha256": "fb1b1d9c6897604380426b81aa7913f759fed103b7412d676f38448bc840640f",
+    "index_url": "https://opendart.fss.or.kr/api/list.json?corp_code=00148540&bgn_de=20160101&end_de=20261210&pblntf_detail_ty=A001&sort=date&sort_mth=desc&page_count=100",
+    "lookup_time": "2026-12-10T20:59:56.069808+00:00",
+    "issuer_uuid": "6fa9d902-e0f4-5ba4-8efa-96788ffa7a3a",
+    "identity_registry_sha256": "1551579746ce758368d85a115240e44ec06d7056d11710eb25fceab49de17c51",
+    "full_index_enumerated": true
+  },
+  {
+    "corp_code": "00138297",
+    "status": "000",
+    "index_sha256": "333d389d459cf363cc1ce7fd523fcd8a437bfa293f2f890d2ebcd8f1c754f85a",
+    "index_url": "https://opendart.fss.or.kr/api/list.json?corp_code=00138297&bgn_de=20160101&end_de=20261210&pblntf_detail_ty=A001&sort=date&sort_mth=desc&page_count=100",
+    "lookup_time": "2026-12-10T20:59:56.069808+00:00",
+    "issuer_uuid": "96629741-d752-5779-be86-19892f46148d",
+    "identity_registry_sha256": "1551579746ce758368d85a115240e44ec06d7056d11710eb25fceab49de17c51",
+    "full_index_enumerated": true
+  },
+  {
+    "corp_code": "00130949",
+    "status": "000",
+    "index_sha256": "8a022d654ea5482d7c75a8ea48879c0ca20ee582e4c43df2cffce2b83c4dd8f3",
+    "index_url": "https://opendart.fss.or.kr/api/list.json?corp_code=00130949&bgn_de=20160101&end_de=20261210&pblntf_detail_ty=A001&sort=date&sort_mth=desc&page_count=100",
+    "lookup_time": "2026-12-10T20:59:56.069808+00:00",
+    "issuer_uuid": "5d3aa768-c261-5e76-b34f-978a11b8cfde",
+    "identity_registry_sha256": "1551579746ce758368d85a115240e44ec06d7056d11710eb25fceab49de17c51",
+    "full_index_enumerated": true
+  },
+  {
+    "corp_code": "00198378",
+    "status": "000",
+    "index_sha256": "8d331976f3a49ac6b140117eee94354014c516ec5ef64d3df2e3ab5bd2189d23",
+    "index_url": "https://opendart.fss.or.kr/api/list.json?corp_code=00198378&bgn_de=20160101&end_de=20261210&pblntf_detail_ty=A001&sort=date&sort_mth=desc&page_count=100",
+    "lookup_time": "2026-12-10T20:59:56.069808+00:00",
+    "issuer_uuid": "17fd076f-58b5-541b-9311-bf27b7b40a3e",
+    "identity_registry_sha256": "1551579746ce758368d85a115240e44ec06d7056d11710eb25fceab49de17c51",
+    "full_index_enumerated": true
+  },
+  {
+    "corp_code": "00173731",
+    "status": "000",
+    "index_sha256": "64db28ffecaed4491c153270a3ab5383c3d7bbe7609b4455f6771b145119e957",
+    "index_url": "https://opendart.fss.or.kr/api/list.json?corp_code=00173731&bgn_de=20160101&end_de=20261210&pblntf_detail_ty=A001&sort=date&sort_mth=desc&page_count=100",
+    "lookup_time": "2026-12-10T20:59:56.069808+00:00",
+    "issuer_uuid": "3df77744-47c6-5172-83c9-fa93a28d9cb2",
+    "identity_registry_sha256": "1551579746ce758368d85a115240e44ec06d7056d11710eb25fceab49de17c51",
+    "full_index_enumerated": true
+  },
+  {
+    "corp_code": "00244419",
+    "status": "000",
+    "index_sha256": "7248282c32a1faca1140c60fff718d4cd25b278f51785ccb80bbf59f76d7c706",
+    "index_url": "https://opendart.fss.or.kr/api/list.json?corp_code=00244419&bgn_de=20160101&end_de=20261210&pblntf_detail_ty=A001&sort=date&sort_mth=desc&page_count=100",
+    "lookup_time": "2026-12-10T20:59:56.069808+00:00",
+    "issuer_uuid": "41b5d5a6-853d-565a-b9cb-c21df2925202",
+    "identity_registry_sha256": "1551579746ce758368d85a115240e44ec06d7056d11710eb25fceab49de17c51",
+    "full_index_enumerated": true
+  },
+  {
+    "corp_code": "00348177",
+    "status": "000",
+    "index_sha256": "c0e1de9ff6d1cc93296a33eeb173199782f92822702a831e98f267ed655d3040",
+    "index_url": "https://opendart.fss.or.kr/api/list.json?corp_code=00348177&bgn_de=20160101&end_de=20261210&pblntf_detail_ty=A001&sort=date&sort_mth=desc&page_count=100",
+    "lookup_time": "2026-12-10T20:59:56.069808+00:00",
+    "issuer_uuid": "66bd4aaf-5725-5aee-96e0-84158a81ca6c",
+    "identity_registry_sha256": "1551579746ce758368d85a115240e44ec06d7056d11710eb25fceab49de17c51",
+    "full_index_enumerated": true
+  },
+  {
+    "corp_code": "00355548",
+    "status": "000",
+    "index_sha256": "ba38e3952e3f5b9aa448f994cea3e42e8d7e21789f80a4d32248886cd3ab1864",
+    "index_url": "https://opendart.fss.or.kr/api/list.json?corp_code=00355548&bgn_de=20160101&end_de=20261210&pblntf_detail_ty=A001&sort=date&sort_mth=desc&page_count=100",
+    "lookup_time": "2026-12-10T20:59:56.069808+00:00",
+    "issuer_uuid": "de9823b9-be85-5309-8b31-6e30c7d6cf4b",
+    "identity_registry_sha256": "1551579746ce758368d85a115240e44ec06d7056d11710eb25fceab49de17c51",
+    "full_index_enumerated": true
+  }
+]

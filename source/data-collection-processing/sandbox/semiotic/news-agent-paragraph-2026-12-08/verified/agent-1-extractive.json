@@ -1,0 +1,8 @@
+{
+  "id": "agent-1-extractive",
+  "agent_mode": "dependency",
+  "min_english": 0,
+  "require_dependency_if_available": true,
+  "allow_llm_only_subject": false,
+  "min_nonneutral_weight": 0
+}

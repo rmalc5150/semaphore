@@ -1,0 +1,4353 @@
+[
+  {
+    "id": "001",
+    "source": "gleif_legal_entities",
+    "name": "GLEIF legal entities",
+    "first": "2022-02-07",
+    "latest": "2026-07-07",
+    "historical_method": "GLEIF public archive crawler",
+    "distinct_verified_dates": 4,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2022-02-07",
+        "precision": "day",
+        "basis": "dated official GLEIF report filename matched to the retained PDF",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/gleif_legal_entities/904d4fbc7630fdb133d73864699a7d6d91b2f339640453cbf52f32e60d2d236f",
+        "scope": "original report"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-07-07",
+        "precision": "day",
+        "basis": "dated official GLEIF report filename matched to the retained PDF",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/gleif_legal_entities/63edad1aaa282f4ab4c50ec324deb21d543e15a784777b213a7a17072953a085",
+        "scope": "original report"
+      }
+    ]
+  },
+  {
+    "id": "002",
+    "source": "eodhd",
+    "name": "EOD Historical Data company profiles and listings",
+    "first": null,
+    "latest": null,
+    "historical_method": "Retained profile and listing snapshots. Market history is source 003",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "003",
+    "source": "eodhd_market",
+    "name": "EOD Historical Data market data",
+    "first": null,
+    "latest": null,
+    "historical_method": "EODHD API symbol/date backfill with shared quota",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "004",
+    "source": "hkex_prices",
+    "name": "HKEX prices",
+    "first": null,
+    "latest": null,
+    "historical_method": "HKEX retained quotation reports. 2016 gap accepted. Earliest year reported available under current access is 2017.",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "005",
+    "source": "sec_edgar",
+    "name": "US SEC filings (including Form D and crowdfunding forms)",
+    "first": "2016-01-04",
+    "latest": "2019-03-22",
+    "historical_method": "SEC EDGAR quarterly master indexes and linked original filings",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": [
+      {
+        "value": "2019-03-22",
+        "precision": "day",
+        "basis": "original SEC submission FILED AS OF DATE",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/metadata-engine/source_documents/sec_edgar/8e1a10e81588ae60974f0b8014360314e6380c821ef250849204a8a71cfeebee.txt",
+        "scope": "original filing"
+      },
+      {
+        "value": "2019-03-22",
+        "precision": "day",
+        "basis": "original SEC submission FILED AS OF DATE",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/metadata-engine/source_documents/sec_edgar/44aa82846cdf775019fa90c78cf56aa20d9394d08d5d18cc4fb9ea80db0cd04e.txt",
+        "scope": "original filing"
+      },
+      {
+        "value": "2019-03-22",
+        "precision": "day",
+        "basis": "original SEC submission FILED AS OF DATE",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/metadata-engine/source_documents/sec_edgar/a8af65994148cb1a07482bc1d1987709218f6fd2c7dd8d6b8c6a9c7061d3a7b7.txt",
+        "scope": "original filing"
+      }
+    ]
+  },
+  {
+    "id": "006",
+    "source": "sec_companyfacts",
+    "name": "SEC company financial facts",
+    "first": "2009-07-23",
+    "latest": "2009-07-23",
+    "historical_method": "SEC companyfacts XBRL JSON with historical fiscal facts",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "007",
+    "source": "hkex_news",
+    "name": "HKEX announcements",
+    "first": "2026-09-28",
+    "latest": "2026-09-28",
+    "historical_method": "HKEX issuer/date search and original filing archive",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "008",
+    "source": "edinet_filings",
+    "name": "Japan EDINET corporate filings",
+    "first": null,
+    "latest": null,
+    "historical_method": "EDINET API filing windows and original archives where available",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "011",
+    "source": "finlight",
+    "name": "Finlight news",
+    "first": "2016-01-01",
+    "latest": "2016-01-01",
+    "historical_method": "Finlight four-sector English and Chinese searches since 2016. Separate 2016\u20132020 checkpoint and existing article-content retry path",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "013",
+    "source": "people_rss",
+    "name": "People-related RSS feeds",
+    "first": "2026-09-23",
+    "latest": "2026-11-18",
+    "historical_method": "Rolling RSS inventory. Retained snapshots and articles",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": [
+      {
+        "value": "2026-11-18",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/people_rss_article_content/019d2b11319b65a72d487fd62d783753e43780c472f2edbf2a0f0f33231f5bd5",
+        "scope": "document"
+      },
+      {
+        "value": "2026-11-18",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/people_rss_article_content/e5fc004d0c5d22462c066df238995807cdd9a2bbcaf46b30f65c86771e3fd253",
+        "scope": "document"
+      }
+    ]
+  },
+  {
+    "id": "014",
+    "source": "personnel_archive",
+    "name": "Personnel announcement archives",
+    "first": "2021-02-23",
+    "latest": "2021-02-23",
+    "historical_method": "Retained source-document replay. Published history begins in 2021",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2021-02-23",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/disclosure_documents/6845cfcd9b2a9b3829735a6c1a9288685be19daf29449d81cb710b2becf53054",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2021-02-23",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/disclosure_documents/6845cfcd9b2a9b3829735a6c1a9288685be19daf29449d81cb710b2becf53054",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "015",
+    "source": "clinicaltrials_gov",
+    "name": "ClinicalTrials.gov",
+    "first": "1999-10-28",
+    "latest": "2026-11-12",
+    "historical_method": "ClinicalTrials.gov API v2 dated study backfill",
+    "distinct_verified_dates": 4,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": [
+      {
+        "value": "2026-11-12",
+        "precision": "day",
+        "basis": "studies.*.protocolSection.statusModule.studyFirstPostDateStruct.date",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/clinicaltrials_gov/6f02cd7af6b18f8e845d7311560268a2d25cb6cd6ea698af8cfe93d5fd7062c1",
+        "scope": "record_in_file"
+      },
+      {
+        "value": "2026-11-12",
+        "precision": "day",
+        "basis": "studies.*.protocolSection.statusModule.studyFirstPostDateStruct.date",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/clinicaltrials_gov/5111280d85602425fd67c46d192ccdeff646deae96418ed4ed3eb0e6a2f61c27",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "016",
+    "source": "ema_ctis",
+    "name": "EMA Clinical Trials Information System",
+    "first": "2026-10-01",
+    "latest": "2026-11-25",
+    "historical_method": "CTIS public trial archives. Publication begins in January 2022",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": [
+      {
+        "value": "2026-11-25",
+        "precision": "day",
+        "basis": "publishDate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/ema_ctis/23ef4de4e390449042be4077ae3c879d6fe2e2199ac883077fbf996dc82ec45e",
+        "scope": "record_in_file"
+      },
+      {
+        "value": "2026-11-25",
+        "precision": "day",
+        "basis": "publishDate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/ema_ctis/da24aa5ee5bdf79e966f5becf7e648c3176603c168e90b8465acccfa1d4ecb66",
+        "scope": "record_in_file"
+      },
+      {
+        "value": "2026-11-25",
+        "precision": "day",
+        "basis": "publishDate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/ema_ctis/53019bbe961b4559e2d6b862a5bc8b0ee293138fbc7de9b538887ddccdddceb6",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "017",
+    "source": "fda_openfda",
+    "name": "FDA openFDA",
+    "first": null,
+    "latest": null,
+    "historical_method": "openFDA date-window queries and supported bulk editions",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "018",
+    "source": "drugsfda_applications",
+    "name": "Drugs@FDA applications",
+    "first": null,
+    "latest": null,
+    "historical_method": "Drugs@FDA bulk releases and prior application records",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "019",
+    "source": "ema_medicines",
+    "name": "EMA medicines",
+    "first": "2016-01-07",
+    "latest": "2016-01-07",
+    "historical_method": "EMA medicines archive and original reports",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "020",
+    "source": "uk_mhra",
+    "name": "UK MHRA",
+    "first": null,
+    "latest": null,
+    "historical_method": "MHRA archived decisions/files. Undated records remain undated",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "021",
+    "source": "japan_pmda",
+    "name": "Japan PMDA",
+    "first": null,
+    "latest": null,
+    "historical_method": "PMDA historical designation reports and archived originals",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "022",
+    "source": "canada_noc",
+    "name": "Health Canada notices of compliance",
+    "first": null,
+    "latest": null,
+    "historical_method": "Health Canada NOC historical query and related product records",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "023",
+    "source": "chictr",
+    "name": "Chinese Clinical Trial Registry",
+    "first": null,
+    "latest": null,
+    "historical_method": "ChiCTR legacy list and original trial detail replay",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "024",
+    "source": "nmpa_trials",
+    "name": "NMPA trials",
+    "first": "2016-01-04",
+    "latest": "2016-01-04",
+    "historical_method": "NMPA dated trial inventory and original trial detail retrieval",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "025",
+    "source": "pubmed_abstracts",
+    "name": "PubMed abstracts",
+    "first": "2016",
+    "latest": "2016",
+    "historical_method": "PubMed E-utilities date-window citation and abstract replay",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "026",
+    "source": "europe_pmc",
+    "name": "Europe PMC publication metadata",
+    "first": "2016-01-01",
+    "latest": "2016-01-01",
+    "historical_method": "Europe PMC API publication-date archive",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "027",
+    "source": "europe_pmc_fulltext",
+    "name": "Europe PMC full text",
+    "first": "2021-10-27",
+    "latest": "2021-10-27",
+    "historical_method": "Europe PMC full-text replay by archived PMCID",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "028",
+    "source": "crossref_proceedings",
+    "name": "Crossref conference proceedings",
+    "first": "2022",
+    "latest": "2022",
+    "historical_method": "Crossref REST API dated proceedings archive",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "029",
+    "source": "cms_coverage",
+    "name": "CMS coverage policies",
+    "first": null,
+    "latest": null,
+    "historical_method": "CMS coverage API archived versions and decision replay",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "030",
+    "source": "cms_coverage_documents",
+    "name": "CMS coverage documents",
+    "first": null,
+    "latest": null,
+    "historical_method": "CMS original document edition archive",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "031",
+    "source": "cms_payments_catalog",
+    "name": "CMS payments catalog and financial records",
+    "first": "2026-06-30",
+    "latest": "2026-06-30",
+    "historical_method": "CMS versioned payment/spending bulk files",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "032",
+    "source": "fda_dd_compliance_actions",
+    "name": "FDA Dashboard compliance actions",
+    "first": null,
+    "latest": null,
+    "historical_method": "FDA Data Dashboard dated API replay",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "033",
+    "source": "fda_dd_import_refusals",
+    "name": "FDA Dashboard import refusals",
+    "first": null,
+    "latest": null,
+    "historical_method": "FDA Data Dashboard dated API replay",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "034",
+    "source": "fda_dd_inspections_citations",
+    "name": "FDA Dashboard inspection citations",
+    "first": null,
+    "latest": null,
+    "historical_method": "FDA Data Dashboard dated API replay",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "035",
+    "source": "fda_dd_inspections_classifications",
+    "name": "FDA Dashboard inspection classifications",
+    "first": null,
+    "latest": null,
+    "historical_method": "FDA Data Dashboard dated API replay",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "036",
+    "source": "fda_ires_recalls",
+    "name": "FDA Enforcement Report recalls",
+    "first": "2016-02-10",
+    "latest": "2026-11-25",
+    "historical_method": "FDA Data Dashboard dated API replay",
+    "distinct_verified_dates": 4,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-02-10",
+        "precision": "day",
+        "basis": "RESULT.*.ENFORCEMENTREPORTDT",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/fda_ires_recalls/32603c396e74d8ff5e6044b36c2966fc665d314222f7ecff3e62a965b5793a4f",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-11-25",
+        "precision": "day",
+        "basis": "RESULT.*.ENFORCEMENTREPORTDT",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/fda_ires_recalls/bd4b53a87fd736e9e4f850ed0cfd048c2c577962c87fd9e01557fe464d8036dc",
+        "scope": "record_in_file"
+      },
+      {
+        "value": "2026-11-25",
+        "precision": "day",
+        "basis": "RESULT.*.ENFORCEMENTREPORTDT",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/fda_ires_recalls/66f21a81f26e24ca8acba404164510d2101710572f3f38b7982b4ab5fb4edaa9",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "037",
+    "source": "fda_product_codes",
+    "name": "FDA product codes",
+    "first": null,
+    "latest": null,
+    "historical_method": "Archived snapshots of the FDA product code catalogue",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "038",
+    "source": "nih_reporter",
+    "name": "NIH RePORTER grants",
+    "first": "2020-10-26",
+    "latest": "2020-10-26",
+    "historical_method": "NIH RePORTER fiscal-year and topic query windows",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "039",
+    "source": "google_patents_bigquery",
+    "name": "Google Patents BigQuery",
+    "first": "2016-01-01",
+    "latest": "2017-02-28",
+    "historical_method": "C7 BigQuery publication-month backfill and retained query-result pages. January 2016 is verified in Athena.",
+    "distinct_verified_dates": 3,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-01-01",
+        "precision": "day",
+        "basis": "Provider publication field tied to archived evidence",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/google_patents_bigquery/b6bd48c448ed5b6e94636c706a84170abf3f30ac0b78611da71ca515106df55e",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2017-02-28",
+        "precision": "day",
+        "basis": "schema.publication_date",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/google_patents_bigquery/4695c8a38c81163ebbc3572ccd42188ac797d763ba6b995968764eb70b12da59",
+        "scope": "record_in_file"
+      },
+      {
+        "value": "2017-02-28",
+        "precision": "day",
+        "basis": "schema.publication_date",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/google_patents_bigquery/1fc4ab462fb8f06f85bc3e1d19b3839eb0cf5f787ff2fb30df2ad160710f6144",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "040",
+    "source": "uspto_odp",
+    "name": "USPTO Open Data Portal",
+    "first": null,
+    "latest": null,
+    "historical_method": "USPTO patent API/archive backfill and reviewed stored snapshots",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "041",
+    "source": "uspto_assignment_histories",
+    "name": "USPTO assignment histories",
+    "first": null,
+    "latest": null,
+    "historical_method": "USPTO assignment archives by date/document",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "042",
+    "source": "ted_notices",
+    "name": "Tenders Electronic Daily procurement notices",
+    "first": "2016-01-02",
+    "latest": "2025-08-06",
+    "historical_method": "TED notice search and verified legacy OJ S daily XML package replay",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": [
+      {
+        "value": "2025-08-06",
+        "precision": "day",
+        "basis": "notices.*.publication-date",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/ted_notices/2c92760b8ed2d4022fff44c70b0f094d7106df426f1fd48d926a0d4db0b249e9",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "043",
+    "source": "usa_spending",
+    "name": "USAspending federal awards",
+    "first": null,
+    "latest": null,
+    "historical_method": "USAspending fiscal/date award and transaction API windows",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "044",
+    "source": "github_sdk",
+    "name": "GitHub repositories and SDKs (paused)",
+    "first": "2022-05-06",
+    "latest": "2022-05-06",
+    "historical_method": "Paused by owner. Retained repository evidence",
+    "distinct_verified_dates": 1,
+    "paused": true,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "045",
+    "source": "nist_robotics_methods",
+    "name": "NIST robotics methods",
+    "first": "2018-05-23",
+    "latest": "2024-12-19",
+    "historical_method": "NIST public report and methods archive",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2018-05-23",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/nist_robotics_methods/98b5b028a2098ed98dd849ce659550b4be55edb40db1fd1ee1d309b8b1e03a3e",
+        "scope": "document"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2024-12-19",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/nist_robotics_methods/b1b667d8f57fcc89c95d628cea02d235ec14105f388d542c646f8ba89649df88",
+        "scope": "document"
+      },
+      {
+        "value": "2024-12-19",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/nist_robotics_methods/15512df74bfd7a8fea7ae32fcf6661139d2ffcc8220d8fcfab4f696ceb424b81",
+        "scope": "document"
+      }
+    ]
+  },
+  {
+    "id": "046",
+    "source": "mlperf_results",
+    "name": "MLPerf benchmark results",
+    "first": "2021-04-21",
+    "latest": "2021-04-21",
+    "historical_method": "MLPerf release and commit-pinned result archives",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2021-04-21",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2021-04-21",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "047",
+    "source": "cpsc_recalls",
+    "name": "CPSC recalls",
+    "first": "2016-01-05",
+    "latest": "2026-11-19",
+    "historical_method": "CPSC original dated recall release/API archive",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": [
+      {
+        "value": "2026-11-19",
+        "precision": "day",
+        "basis": "*.RecallDate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/cpsc_recalls/2bf0407ba660d211ab7ef0fd7324f482a046555fbca28f039d2d2c1bc9c7eb40",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "048",
+    "source": "federal_register",
+    "name": "Federal Register",
+    "first": "2016-01-05",
+    "latest": "2026-11-25",
+    "historical_method": "Federal Register historical notice index and original documents",
+    "distinct_verified_dates": 5,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": [
+      {
+        "value": "2026-11-25",
+        "precision": "day",
+        "basis": "results.*.publication_date",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/federal_register/c8c8f35e55249f2c90076b83b6200bd8c028884db1e62e177df55d4707bc5392",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "049",
+    "source": "trade_screening",
+    "name": "Trade screening lists",
+    "first": null,
+    "latest": null,
+    "historical_method": "Retained official export vintages",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "050",
+    "source": "usgs_minerals",
+    "name": "USGS minerals",
+    "first": "2016-01",
+    "latest": "2016-01",
+    "historical_method": "USGS minerals yearbook/fact sheet originals",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "051",
+    "source": "un_comtrade",
+    "name": "UN Comtrade",
+    "first": null,
+    "latest": null,
+    "historical_method": "UN Comtrade year/month windows by tariff and partner scope",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "052",
+    "source": "doe_storage_program",
+    "name": "Department of Energy storage program",
+    "first": "2022-12-22",
+    "latest": "2022-12-22",
+    "historical_method": "DOE program archive and linked original reports",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2022-12-22",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/doe_storage_program/d597dca4559caae0dd2a89e992610c83bb84815e176a537d5d45d3eaf276949f",
+        "scope": "document"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2022-12-22",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/doe_storage_program/d597dca4559caae0dd2a89e992610c83bb84815e176a537d5d45d3eaf276949f",
+        "scope": "document"
+      }
+    ]
+  },
+  {
+    "id": "053",
+    "source": "eia_battery_generators",
+    "name": "EIA battery generators",
+    "first": null,
+    "latest": null,
+    "historical_method": "EIA historical battery generation and storage tables",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "054",
+    "source": "eia_generator_index",
+    "name": "EIA generator index",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official annual Form EIA-860 generator ZIP downloads starting with 2016",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "055",
+    "source": "eia_retail_prices",
+    "name": "EIA retail prices",
+    "first": null,
+    "latest": null,
+    "historical_method": "EIA dated series/edition windows",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "056",
+    "source": "caiso_prices",
+    "name": "California ISO prices",
+    "first": null,
+    "latest": null,
+    "historical_method": "CAISO OASIS historical interval/date queries",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "057",
+    "source": "bls_wages",
+    "name": "BLS wages",
+    "first": null,
+    "latest": null,
+    "historical_method": "BLS published series and retained release vintages",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "058",
+    "source": "ror_institutions",
+    "name": "Research Organization Registry institutions",
+    "first": null,
+    "latest": null,
+    "historical_method": "ROR archived dataset releases where retained",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "059",
+    "source": "reddit",
+    "name": "Reddit posts and comments (paused)",
+    "first": null,
+    "latest": null,
+    "historical_method": "Paused by owner. Retained Reddit corpus",
+    "distinct_verified_dates": 0,
+    "paused": true,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "061",
+    "source": "bluesky_search",
+    "name": "Bluesky posts (paused)",
+    "first": "2026-09-23",
+    "latest": "2026-09-23",
+    "historical_method": "Paused by owner. Retained posts and account evidence",
+    "distinct_verified_dates": 1,
+    "paused": true,
+    "earliest_evidence": [
+      {
+        "value": "2026-09-23",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/bluesky_search/471591e5625c074d39d34884c9d728300e3de98687dc21273a096d9484cacb02",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-09-23",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/bluesky_search/471591e5625c074d39d34884c9d728300e3de98687dc21273a096d9484cacb02",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "062",
+    "source": "sam_gov_opportunities",
+    "name": "SAM.gov opportunities",
+    "first": "2026-11-04",
+    "latest": "2026-11-12",
+    "historical_method": "SAM.gov date-window notices and permitted archive retrieval",
+    "distinct_verified_dates": 5,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2026-11-04",
+        "precision": "day",
+        "basis": "opportunitiesData.*.postedDate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/sam_gov_opportunities/9a45de3beeb31ef876994c591ff381db504beba7c670ef64f62604c4f2bbe31d",
+        "scope": "record_in_file"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-11-12",
+        "precision": "day",
+        "basis": "opportunitiesData.*.postedDate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/sam_gov_opportunities/ed7ef4f943eaa7934e6199fef85c35fd0f5be3ce3e215aed59e56c7f81b106cb",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "063",
+    "source": "uspto_odp",
+    "name": "USPTO Office Actions",
+    "first": null,
+    "latest": null,
+    "historical_method": "USPTO office-action backfill. Split-lane gate applies to legacy replay",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "064",
+    "source": "uspto_odp",
+    "name": "USPTO final Petition Decisions",
+    "first": null,
+    "latest": null,
+    "historical_method": "USPTO historical petition decision documents",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "065",
+    "source": "bis_sdmx_api",
+    "name": "BIS SDMX API",
+    "first": null,
+    "latest": null,
+    "historical_method": "BIS SDMX dated series downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "066",
+    "source": "fred_alfred_series_and_vintages",
+    "name": "FRED / ALFRED series and vintages",
+    "first": null,
+    "latest": null,
+    "historical_method": "ALFRED real-time vintage and observation-period queries",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "067",
+    "source": "unido_iip_and_indstat",
+    "name": "UNIDO IIP and INDSTAT",
+    "first": null,
+    "latest": null,
+    "historical_method": "UNIDO API records by country, indicator and period",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "068",
+    "source": "ilostat_labor_statistics",
+    "name": "ILOSTAT labor statistics",
+    "first": null,
+    "latest": null,
+    "historical_method": "ILOSTAT bulk historical series downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "069",
+    "source": "imf_portwatch_shipping_activity",
+    "name": "IMF PortWatch shipping activity",
+    "first": null,
+    "latest": null,
+    "historical_method": "PortWatch ArcGIS date queries. Published history starts in 2019",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "070",
+    "source": "ember_electricity_demand_and_generation",
+    "name": "Ember electricity demand and generation",
+    "first": null,
+    "latest": null,
+    "historical_method": "Ember demand/generation historical API partitions",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "071",
+    "source": "wto_timeseries_api",
+    "name": "WTO Timeseries API",
+    "first": null,
+    "latest": null,
+    "historical_method": "WTO dated indicator data queries",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "072",
+    "source": "wto_quantitative_restrictions_api",
+    "name": "WTO Quantitative Restrictions API",
+    "first": null,
+    "latest": null,
+    "historical_method": "WTO restriction archive and revision queries",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "073",
+    "source": "wto_eping_sps_tbt_notifications",
+    "name": "WTO ePing SPS/TBT notifications",
+    "first": "2016-01-14",
+    "latest": "2016-01-14",
+    "historical_method": "WTO ePing notice archive queries",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "074",
+    "source": "epo_ops_patent_legal_events",
+    "name": "EPO OPS patent legal events",
+    "first": "2016-06-30",
+    "latest": "2016-06-30",
+    "historical_method": "EPO OPS dated legal-event and publication backfill",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "075",
+    "source": "copernicus_era5_era5_land",
+    "name": "Copernicus ERA5 / ERA5-Land",
+    "first": null,
+    "latest": null,
+    "historical_method": "Copernicus CDS historical ERA5/ERA5-Land partitions",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "076",
+    "source": "nasa_power_weather_and_solar_resource",
+    "name": "NASA POWER weather and solar resource",
+    "first": null,
+    "latest": null,
+    "historical_method": "NASA POWER dated meteorology and solar resource queries",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "077",
+    "source": "usgs_earthquakes",
+    "name": "USGS Earthquake Catalog API",
+    "first": null,
+    "latest": null,
+    "historical_method": "USGS earthquake API, date-window archive queue",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "078",
+    "source": "ucdp_organized_violence",
+    "name": "UCDP organized violence",
+    "first": "2026-06",
+    "latest": "2026-06",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2026-06",
+        "precision": "month",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/ucdp_organized_violence/8c941d84954e555ee2e54f40fa04d9203bf1e2f962203d0a9930966c4947c667",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-06",
+        "precision": "month",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/ucdp_organized_violence/8c941d84954e555ee2e54f40fa04d9203bf1e2f962203d0a9930966c4947c667",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "079",
+    "source": "arxiv",
+    "name": "arXiv early technical disclosures",
+    "first": "2016-01-01",
+    "latest": "2016-01-01",
+    "historical_method": "arXiv Atom API, partitioned preprint archive",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "080",
+    "source": "england_nhsbsa_prescribing_data",
+    "name": "England NHSBSA prescribing data",
+    "first": null,
+    "latest": null,
+    "historical_method": "Paused. Retained EPD release snapshots",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "082",
+    "source": "sia_wsts_public_semiconductor_sales",
+    "name": "SIA / WSTS public semiconductor sales",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "083",
+    "source": "semi_worldwide_equipment_billings",
+    "name": "SEMI worldwide equipment billings",
+    "first": "2026-04-08",
+    "latest": "2026-04-08",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2026-04-08",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/semi_worldwide_equipment_billings/a4a6b2725c1f7bc09ea9c1d82bb9420c87a692d248716d9f7404c85adfed9292",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-04-08",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/semi_worldwide_equipment_billings/a4a6b2725c1f7bc09ea9c1d82bb9420c87a692d248716d9f7404c85adfed9292",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "084",
+    "source": "international_federation_of_robotics_world_robotics",
+    "name": "International Federation of Robotics World Robotics",
+    "first": "2026-09-24",
+    "latest": "2026-09-24",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "085",
+    "source": "iea_pvps_solar_deployment_reports",
+    "name": "IEA-PVPS solar deployment reports",
+    "first": "2017-04-18",
+    "latest": "2017-04-18",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2017-04-18",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/iea_pvps_solar_deployment_reports/c464fb7d762c8779aca455b10de0659668e74805dd77a68acc2b991242448b21",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2017-04-18",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/iea_pvps_solar_deployment_reports/c464fb7d762c8779aca455b10de0659668e74805dd77a68acc2b991242448b21",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "086",
+    "source": "germany_g_ba_drug_benefit_assessments",
+    "name": "Germany G-BA drug benefit assessments",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "087",
+    "source": "france_has_medicine_assessment_opinions",
+    "name": "France HAS medicine assessment opinions",
+    "first": "2026-09-23",
+    "latest": "2026-09-23",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2026-09-23",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/france_has_medicine_assessment_opinions/dbba82005326b52c5c8016ca70a222f948fb004b67b4ecd694cc15d02182526d",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-09-23",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/france_has_medicine_assessment_opinions/dbba82005326b52c5c8016ca70a222f948fb004b67b4ecd694cc15d02182526d",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "088",
+    "source": "nice_technology_appraisals",
+    "name": "NICE technology appraisals",
+    "first": null,
+    "latest": null,
+    "historical_method": "Paused by owner. Retained NICE documents",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "089",
+    "source": "canada_cda_amc_cadth_reimbursement_reviews",
+    "name": "Canada CDA-AMC / CADTH reimbursement reviews",
+    "first": "2024-04-02",
+    "latest": "2024-04-02",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2024-04-02",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/canada_cda_amc_cadth_reimbursement_reviews/4930ce1157ad6f8feccafa9c5399c030b22d61c4a5263c08df9ff07457013a7c",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2024-04-02",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/canada_cda_amc_cadth_reimbursement_reviews/4930ce1157ad6f8feccafa9c5399c030b22d61c4a5263c08df9ff07457013a7c",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "090",
+    "source": "france_assurance_maladie_open_medic",
+    "name": "France Assurance Maladie Open Medic",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "091",
+    "source": "japan_mhlw_ndb_open_data",
+    "name": "Japan MHLW NDB Open Data",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "092",
+    "source": "cninfo_mainland_china_company_disclosures",
+    "name": "CNINFO mainland-China company disclosures",
+    "first": "2026-11-17",
+    "latest": "2026-11-17",
+    "historical_method": "Disabled. Retained CNINFO archives",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "093",
+    "source": "china_nbs_industrial_production",
+    "name": "China NBS industrial production",
+    "first": "2026-10-20",
+    "latest": "2026-10-20",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2026-10-20",
+        "precision": "day",
+        "basis": "pubdate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_nbs_industrial_production/0f19acc58a46930cf179647c043cc038b58b52d38b7a3cf2e1d9ee152b7d7e69",
+        "scope": "document"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-10-20",
+        "precision": "day",
+        "basis": "pubdate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_nbs_industrial_production/0f19acc58a46930cf179647c043cc038b58b52d38b7a3cf2e1d9ee152b7d7e69",
+        "scope": "document"
+      }
+    ]
+  },
+  {
+    "id": "094",
+    "source": "china_miit_electronics_and_battery_statistics",
+    "name": "China MIIT electronics and battery statistics",
+    "first": "2026-10-30",
+    "latest": "2026-10-30",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2026-10-30",
+        "precision": "day",
+        "basis": "pubdate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_miit_electronics_and_battery_statistics/2562c45c918c98fcad8aa4192637b68b3cf963c2155a7e2c7734b9d4e5806aaf",
+        "scope": "document"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-10-30",
+        "precision": "day",
+        "basis": "pubdate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_miit_electronics_and_battery_statistics/2562c45c918c98fcad8aa4192637b68b3cf963c2155a7e2c7734b9d4e5806aaf",
+        "scope": "document"
+      }
+    ]
+  },
+  {
+    "id": "095",
+    "source": "china_nea_power_statistics",
+    "name": "China NEA power statistics",
+    "first": "2026-08-25",
+    "latest": "2026-11-23",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2026-08-25",
+        "precision": "day",
+        "basis": "pubdate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_nea_power_statistics/3d45ee768c1e429a439cef99cd812ca3a9b0572d1bc0795e9c7ddab948103b21",
+        "scope": "document"
+      },
+      {
+        "value": "2026-08-25",
+        "precision": "day",
+        "basis": "publishdate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_nea_power_statistics/3d45ee768c1e429a439cef99cd812ca3a9b0572d1bc0795e9c7ddab948103b21",
+        "scope": "document"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-11-23",
+        "precision": "day",
+        "basis": "pubdate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_nea_power_statistics/5e6ca50708c6074bce3fc7a0d1ec447ed00c9114f91eff266c5493f854909d21",
+        "scope": "document"
+      },
+      {
+        "value": "2026-11-23",
+        "precision": "day",
+        "basis": "publishdate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_nea_power_statistics/5e6ca50708c6074bce3fc7a0d1ec447ed00c9114f91eff266c5493f854909d21",
+        "scope": "document"
+      }
+    ]
+  },
+  {
+    "id": "096",
+    "source": "china_nhsa_reimbursement_and_procurement",
+    "name": "China NHSA reimbursement and procurement",
+    "first": "2026-05-09",
+    "latest": "2026-05-09",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2026-05-09",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_nhsa_reimbursement_and_procurement/25e4e20f397614ef9bd436a341d40653daeee9d6b1d9be3b6f3ac6fad694fcf3",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-05-09",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_nhsa_reimbursement_and_procurement/25e4e20f397614ef9bd436a341d40653daeee9d6b1d9be3b6f3ac6fad694fcf3",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "097",
+    "source": "china_mofcom_export_controls",
+    "name": "China MOFCOM export controls",
+    "first": "2026-10-20",
+    "latest": "2026-10-20",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2026-10-20",
+        "precision": "day",
+        "basis": "pubdate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_mofcom_export_controls/70ab2e80822b0c3a6ea469e6c18c04244090ad5aea0da1c3152d148337ebcc44",
+        "scope": "document"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-10-20",
+        "precision": "day",
+        "basis": "pubdate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_mofcom_export_controls/70ab2e80822b0c3a6ea469e6c18c04244090ad5aea0da1c3152d148337ebcc44",
+        "scope": "document"
+      }
+    ]
+  },
+  {
+    "id": "098",
+    "source": "south_korea_fss_opendart",
+    "name": "South Korea FSS OpenDART",
+    "first": "2016-01-04",
+    "latest": "2026-11-26",
+    "historical_method": "OpenDART date-window historical API retrieval",
+    "distinct_verified_dates": 4,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": [
+      {
+        "value": "2026-11-26",
+        "precision": "day",
+        "basis": "committed OpenDART bridge reconciled provider receipt dates",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/research-feeds/v1/opendart-index/v1/windows/2026-11-26_2026-11-27/receipts/913eae9aedec12486d0a89a9692339b6e9056a3d15e0827408a0f4b317ebd3e1.json",
+        "scope": "public filing index only"
+      }
+    ]
+  },
+  {
+    "id": "100",
+    "source": "taiwan_twse_mops_issuer_and_revenue_archives",
+    "name": "Taiwan TWSE/MOPS issuer and revenue archives",
+    "first": null,
+    "latest": null,
+    "historical_method": "TWSE/MOPS issuer and monthly revenue archives",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "101",
+    "source": "taiwan_customs_trade_statistics",
+    "name": "Taiwan customs trade statistics",
+    "first": null,
+    "latest": null,
+    "historical_method": "Taiwan Customs monthly trade archives",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "102",
+    "source": "india_ibm_mineral_production",
+    "name": "India IBM mineral production",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "103",
+    "source": "indonesia_esdm_and_geological_agency_mineral_statistics",
+    "name": "Indonesia ESDM and Geological Agency mineral statistics",
+    "first": "2022-05-10",
+    "latest": "2022-05-10",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2022-05-10",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/indonesia_esdm_and_geological_agency_mineral_statistics/ba81227ce64002870711c6209097cf8e4451b52fa41a470a83ec85195369e48b",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2022-05-10",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/indonesia_esdm_and_geological_agency_mineral_statistics/ba81227ce64002870711c6209097cf8e4451b52fa41a470a83ec85195369e48b",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "104",
+    "source": "brazil_anm_mineral_yearbook",
+    "name": "Brazil ANM mineral yearbook",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "105",
+    "source": "brazil_anm_cfem_mining_royalties",
+    "name": "Brazil ANM CFEM mining royalties",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "106",
+    "source": "brazil_mdic_comex_stat_api",
+    "name": "Brazil MDIC Comex Stat API",
+    "first": null,
+    "latest": null,
+    "historical_method": "Comex Stat year/month trade queries",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "107",
+    "source": "chile_cochilco_production_and_mining_economics",
+    "name": "Chile COCHILCO production and mining economics",
+    "first": "2016",
+    "latest": "2016",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016",
+        "precision": "year",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/chile_cochilco_production_and_mining_economics/2a3fea7125fc4579fc82219732fc8dce4c46e2cd0d60b9a288d77df4e3a4791b",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016",
+        "precision": "year",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/chile_cochilco_production_and_mining_economics/2a3fea7125fc4579fc82219732fc8dce4c46e2cd0d60b9a288d77df4e3a4791b",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "108",
+    "source": "chile_sernageomin_mining_yearbooks",
+    "name": "Chile SERNAGEOMIN mining yearbooks",
+    "first": "2017",
+    "latest": "2017",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2017",
+        "precision": "year",
+        "basis": "SERNAGEOMIN 2017 management report states the yearbook was published in 2017",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/chile_sernageomin_mining_yearbooks/664cfd01ff8467930fdd5992f89c2e16b8d5ee9583958d3a846fbdca6cea80da",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2017",
+        "precision": "year",
+        "basis": "SERNAGEOMIN 2017 management report states the yearbook was published in 2017",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/chile_sernageomin_mining_yearbooks/664cfd01ff8467930fdd5992f89c2e16b8d5ee9583958d3a846fbdca6cea80da",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "109",
+    "source": "chile_sma_snifa_environmental_compliance",
+    "name": "Chile SMA SNIFA environmental compliance",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "110",
+    "source": "peru_minem_mining_bulletins_and_yearbooks",
+    "name": "Peru MINEM mining bulletins and yearbooks",
+    "first": "2017-09-18",
+    "latest": "2017-09-18",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2017-09-18",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/peru_minem_mining_bulletins_and_yearbooks/2c39d6ad34e2013830117139215ecda5aaa98d7e2d3dac9370030e4040ef1d81",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2017-09-18",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/peru_minem_mining_bulletins_and_yearbooks/2c39d6ad34e2013830117139215ecda5aaa98d7e2d3dac9370030e4040ef1d81",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "111",
+    "source": "argentina_siacam_mining_indicators",
+    "name": "Argentina SIACAM mining indicators",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "112",
+    "source": "brazil_anm_sigmine_and_cadastro_mineiro",
+    "name": "Brazil ANM SIGMINE and Cadastro Mineiro",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "113",
+    "source": "peru_ingemmet_geocatmin",
+    "name": "Peru INGEMMET GEOCATMIN",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "114",
+    "source": "importyeti_shipment_and_supplier_relationships",
+    "name": "ImportYeti shipment and supplier relationships",
+    "first": null,
+    "latest": null,
+    "historical_method": "Paused by owner. Retained evidence only",
+    "distinct_verified_dates": 0,
+    "paused": true,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "115",
+    "source": "importgenius_international_shipments",
+    "name": "ImportGenius international shipments",
+    "first": null,
+    "latest": null,
+    "historical_method": "Paused by owner. Retained evidence only",
+    "distinct_verified_dates": 0,
+    "paused": true,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "116",
+    "source": "marinetraffic_historical_vessel_tracks_and_port_calls",
+    "name": "MarineTraffic historical vessel tracks and port calls",
+    "first": null,
+    "latest": null,
+    "historical_method": "No validated historical route",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "117",
+    "source": "kpler_commodity_cargo_flows",
+    "name": "Kpler commodity cargo flows",
+    "first": null,
+    "latest": null,
+    "historical_method": "Paused by owner. Retained evidence only",
+    "distinct_verified_dates": 0,
+    "paused": true,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "118",
+    "source": "us_census_international_trade_api",
+    "name": "US Census International Trade API",
+    "first": null,
+    "latest": null,
+    "historical_method": "US Census monthly HS/partner trade API windows",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "119",
+    "source": "eurostat_comext_goods_trade",
+    "name": "Eurostat Comext goods trade",
+    "first": null,
+    "latest": null,
+    "historical_method": "Eurostat Comext historical trade files",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "120",
+    "source": "climate_trace_industrial_assets_and_activity",
+    "name": "Climate TRACE industrial assets and activity",
+    "first": null,
+    "latest": null,
+    "historical_method": "Climate TRACE versioned CSV and asset histories",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "121",
+    "source": "open_supply_hub_production_locations",
+    "name": "Open Supply Hub production locations",
+    "first": null,
+    "latest": null,
+    "historical_method": "No validated historical route",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "122",
+    "source": "openstreetmap_overpass_industrial_facilities",
+    "name": "OpenStreetMap / Overpass industrial facilities",
+    "first": "2017-01-17",
+    "latest": "2017-01-17",
+    "historical_method": "Historical OSM snapshots require an independent time-stamped route",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2017-01-17",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/openstreetmap_overpass_industrial_facilities/ccc5676b90919a56223bb7fee73ca3cffafc7bc94830d772da89fe59710f4059",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2017-01-17",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/openstreetmap_overpass_industrial_facilities/ccc5676b90919a56223bb7fee73ca3cffafc7bc94830d772da89fe59710f4059",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "123",
+    "source": "global_energy_monitor_asset_and_ownership_api",
+    "name": "Global Energy Monitor asset and ownership API",
+    "first": null,
+    "latest": null,
+    "historical_method": "Current assets and entities captured 2026-11-25. The 2016 ownership evidence remains open.",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "124",
+    "source": "european_environment_agency_industrial_facilities",
+    "name": "European Environment Agency industrial facilities",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "125",
+    "source": "usda_fas_production_supply_and_distribution",
+    "name": "USDA FAS Production, Supply and Distribution",
+    "first": null,
+    "latest": null,
+    "historical_method": "USDA PSD commodity/country/marketing-year API queries",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "126",
+    "source": "brazil_abve_electric_vehicle_registrations",
+    "name": "Brazil ABVE electric vehicle registrations",
+    "first": "2021-10-05",
+    "latest": "2021-10-05",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2021-10-05",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/brazil_abve_electric_vehicle_registrations/24cdef872336d5203e127f78f5f2a660bd87b20be4c96f5cc5725ae281ec5208",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2021-10-05",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/brazil_abve_electric_vehicle_registrations/24cdef872336d5203e127f78f5f2a660bd87b20be4c96f5cc5725ae281ec5208",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "127",
+    "source": "brazil_senatran_vehicle_fleet",
+    "name": "Brazil SENATRAN vehicle fleet",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "128",
+    "source": "iea_global_ev_data_explorer_and_outlook",
+    "name": "IEA Global EV Data Explorer and Outlook",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "129",
+    "source": "faostat_food_balances",
+    "name": "FAOSTAT food balances",
+    "first": null,
+    "latest": null,
+    "historical_method": "FAOSTAT official bulk historical CSV archive",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "130",
+    "source": "euromonitor_passport_statistics_api_paid_candidate",
+    "name": "Euromonitor Passport Statistics API (paid candidate)",
+    "first": null,
+    "latest": null,
+    "historical_method": "No validated historical route",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "131",
+    "source": "meta_ad_library_api",
+    "name": "Meta Ad Library API",
+    "first": null,
+    "latest": null,
+    "historical_method": "No validated historical route",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "132",
+    "source": "tiktok_commercial_content_api",
+    "name": "TikTok Commercial Content API",
+    "first": null,
+    "latest": null,
+    "historical_method": "No validated historical route",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "133",
+    "source": "linkedin_ad_library_external_api",
+    "name": "LinkedIn Ad Library / external API",
+    "first": null,
+    "latest": null,
+    "historical_method": "No validated historical route",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "134",
+    "source": "x_ads_repository_dsa_api",
+    "name": "X Ads Repository DSA API",
+    "first": null,
+    "latest": null,
+    "historical_method": "No validated historical route",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "135",
+    "source": "sensor_tower_pathmatics_advertising_intelligence_paid_candidate",
+    "name": "Sensor Tower / Pathmatics advertising intelligence (paid candidate)",
+    "first": null,
+    "latest": null,
+    "historical_method": "No validated historical route",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "136",
+    "source": "y_combinator_company_directory_and_cohorts",
+    "name": "Y Combinator company directory and cohorts",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "137",
+    "source": "techstars_portfolio_and_cohorts",
+    "name": "Techstars portfolio and cohorts",
+    "first": "2025-06-30",
+    "latest": "2025-06-30",
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "138",
+    "source": "500_global_portfolio_and_cohorts",
+    "name": "500 Global portfolio and cohorts",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "139",
+    "source": "antler_early_stage_portfolio",
+    "name": "Antler early-stage portfolio",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "140",
+    "source": "dealroom_startup_and_funding_api_commercial",
+    "name": "Dealroom startup and funding API (commercial)",
+    "first": null,
+    "latest": null,
+    "historical_method": "No validated historical route",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "141",
+    "source": "wefunder_and_republic_crowdfunding_campaigns",
+    "name": "Wefunder and Republic crowdfunding campaigns",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "142",
+    "source": "openalex_scholarly_graph",
+    "name": "OpenAlex scholarly graph",
+    "first": "1951-11-01",
+    "latest": "1951-11-01",
+    "historical_method": "OpenAlex works snapshot from 2016 onward on C7, plus bounded publication-date API catch-up",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "143",
+    "source": "datacite_dissertations_datasets_software_and_usage",
+    "name": "DataCite dissertations, datasets, software and usage",
+    "first": "2016",
+    "latest": "2016",
+    "historical_method": "DataCite DOI creation-date API windows",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016",
+        "precision": "year",
+        "basis": "Provider publication field tied to archived evidence",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/datacite_dissertations_datasets_software_and_usage/b15ab9ccf53b8498d4b2f3fb1764fdf8a5dfb3ad69725ae2b52af68f36566e49",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016",
+        "precision": "year",
+        "basis": "Provider publication field tied to archived evidence",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/datacite_dissertations_datasets_software_and_usage/b15ab9ccf53b8498d4b2f3fb1764fdf8a5dfb3ad69725ae2b52af68f36566e49",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "144",
+    "source": "openaire_graph_projects_and_research_products",
+    "name": "OpenAIRE Graph projects and research products",
+    "first": null,
+    "latest": null,
+    "historical_method": "OpenAIRE graph project and output archive queries",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "145",
+    "source": "biorxiv_medrxiv_preprints",
+    "name": "bioRxiv / medRxiv preprints",
+    "first": "2016-01-01",
+    "latest": "2016-01-01",
+    "historical_method": "bioRxiv/medRxiv dated posting archives",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "146",
+    "source": "open_science_framework_projects_and_preregistrations",
+    "name": "Open Science Framework projects and preregistrations",
+    "first": null,
+    "latest": null,
+    "historical_method": "OSF public registration/data archive queries",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "147",
+    "source": "zenodo_research_artifacts_and_usage",
+    "name": "Zenodo research artifacts and usage",
+    "first": "2016-01-04",
+    "latest": "2018-02-12",
+    "historical_method": "Zenodo dated archive, DOI version and usage queries",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": [
+      {
+        "value": "2018-02-12",
+        "precision": "day",
+        "basis": "hits.hits.*.metadata.publication_date",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/zenodo_research_artifacts_and_usage/ae8968090df09f9ef249ca5638cf31ea1b773094e4b09cb2a0fadac594dc34d0",
+        "scope": "record_in_file"
+      },
+      {
+        "value": "2018-02-12",
+        "precision": "day",
+        "basis": "hits.hits.*.metadata.publication_date",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/zenodo_research_artifacts_and_usage/dd62afa1d62c30ba9619589bd5f72a5f13a63a87db5980b86a37258142714594",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "148",
+    "source": "semantic_scholar_citation_context",
+    "name": "Semantic Scholar citation context",
+    "first": "1985-12-01",
+    "latest": "2025-10-02",
+    "historical_method": "Semantic Scholar dated paper/citation queries where available",
+    "distinct_verified_dates": 3,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "1985-12-01",
+        "precision": "day",
+        "basis": "data.*.publicationDate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/semantic_scholar_citation_context/21b2ae8bcd4b197273b5339f61d0bdcd50f2b1bb3591693ae2ae0282ef9d95d0",
+        "scope": "record_in_file"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2025-10-02",
+        "precision": "day",
+        "basis": "data.*.publicationDate",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/semantic_scholar_citation_context/21b2ae8bcd4b197273b5339f61d0bdcd50f2b1bb3591693ae2ae0282ef9d95d0",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "149",
+    "source": "france_theses_fr_doctoral_theses",
+    "name": "France theses.fr doctoral theses",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "150",
+    "source": "brazil_capes_theses_and_dissertations",
+    "name": "Brazil CAPES theses and dissertations",
+    "first": null,
+    "latest": null,
+    "historical_method": "Native annual CAPES thesis and dissertation CSV downloads from 2016",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "151",
+    "source": "nsf_awards",
+    "name": "NSF research awards API",
+    "first": null,
+    "latest": null,
+    "historical_method": "NSF awards API, partitioned award archive",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "152",
+    "source": "european_commission_cordis",
+    "name": "European Commission CORDIS",
+    "first": null,
+    "latest": null,
+    "historical_method": "CORDIS programme bulk project archive files",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "153",
+    "source": "japan_kaken_funded_research",
+    "name": "Japan KAKEN funded research",
+    "first": null,
+    "latest": null,
+    "historical_method": "NII KAKEN native XML, closed research-start fiscal-year cohorts from FY2016 on C7",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "154",
+    "source": "brazil_fapesp_pipe_and_grants",
+    "name": "Brazil FAPESP PIPE and grants",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "155",
+    "source": "ukri_gateway_to_research",
+    "name": "UKRI Gateway to Research",
+    "first": null,
+    "latest": null,
+    "historical_method": "UKRI historical project API queries and original records",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "156",
+    "source": "hugging_face_hub_models_and_datasets",
+    "name": "Hugging Face Hub models and datasets",
+    "first": null,
+    "latest": null,
+    "historical_method": "Hugging Face Hub model and dataset historical queries",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "157",
+    "source": "altmetric_scholarly_attention_commercial",
+    "name": "Altmetric scholarly attention (commercial)",
+    "first": null,
+    "latest": null,
+    "historical_method": "No validated historical route",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "158",
+    "source": "university_technology_transfer_catalogs_and_reports",
+    "name": "University technology-transfer catalogs and reports",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official archive crawl and file downloads",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "159",
+    "source": "market_source_159",
+    "name": "GDELT 2.0 Events, Mentions and Global Knowledge Graph",
+    "first": "2016-01-01",
+    "latest": "2016-01-01",
+    "historical_method": "Held for throughput budget. Historical pilot originals retained",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-01-01",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_159/1de2947c2221d8b33099d85d2e8591ccbac40d37dab178fd54b16bedb69da872",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016-01-01",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_159/1de2947c2221d8b33099d85d2e8591ccbac40d37dab178fd54b16bedb69da872",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "160",
+    "source": "market_source_160",
+    "name": "Common Crawl historical web captures",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Public crawl collection catalog, URL index and WARC/WAT/WET object downloads)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "161",
+    "source": "market_source_161",
+    "name": "Internet Archive Wayback Machine",
+    "first": null,
+    "latest": null,
+    "historical_method": "One-off archive import via Wayback archived page",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "162",
+    "source": "market_source_162",
+    "name": "Wikimedia per-article pageviews",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via provider API",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "163",
+    "source": "market_source_163",
+    "name": "Statcounter Global Stats",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via CSV export",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "164",
+    "source": "market_source_164",
+    "name": "GH Archive hourly GitHub event history",
+    "first": "2016-01-01",
+    "latest": "2016-01-01",
+    "historical_method": "Held for throughput budget. Historical pilot originals retained",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-01-01",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_164/35fda58cea6d157c8bf14d250d0fbada2de8896760a8f9beff0d81f06fc9c5f9",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016-01-01",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_164/35fda58cea6d157c8bf14d250d0fbada2de8896760a8f9beff0d81f06fc9c5f9",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "165",
+    "source": "market_source_165",
+    "name": "HTTP Archive",
+    "first": null,
+    "latest": null,
+    "historical_method": "Paused at owner request. The 2016 BigQuery test is deferred.",
+    "distinct_verified_dates": 0,
+    "paused": true,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "166",
+    "source": "market_source_166",
+    "name": "Google Trends Explore historical search interest",
+    "first": null,
+    "latest": null,
+    "historical_method": "Manual Explore CSV imports cover 2016\u20132020. The 2021 historical export is open.",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "167",
+    "source": "market_source_167",
+    "name": "Stack Exchange / Stack Overflow posts and revision history",
+    "first": "2016-01-01",
+    "latest": "2016-01-01",
+    "historical_method": "Backfill via provider API [posts]",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "168",
+    "source": "market_source_168",
+    "name": "Stack Overflow Developer Survey annual microdata",
+    "first": "2016-07-12",
+    "latest": "2016-07-12",
+    "historical_method": "One-off archive import via CSV download",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-07-12",
+        "precision": "day",
+        "basis": "Publisher release notice matched to the archived edition",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_168/provider_data/2016/8d7d0682039a0d5f5a59794def3271648e8cc36f6a85ed9e65d34a3a3ecc5cff",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016-07-12",
+        "precision": "day",
+        "basis": "Publisher release notice matched to the archived edition",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_168/provider_data/2016/8d7d0682039a0d5f5a59794def3271648e8cc36f6a85ed9e65d34a3a3ecc5cff",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "169",
+    "source": "market_source_169",
+    "name": "Hacker News public stories and comments",
+    "first": "2016-01-17",
+    "latest": "2016-01-17",
+    "historical_method": "Backfill via provider API",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "170",
+    "source": "market_source_170",
+    "name": "NIST National Vulnerability Database (CVE/CPE)",
+    "first": "2016-01-01",
+    "latest": "2026-11-15",
+    "historical_method": "Backfill via provider API [cve]",
+    "distinct_verified_dates": 3,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-01-01",
+        "precision": "day",
+        "basis": "vulnerabilities.*.cve.published",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_170/c9f3ad772fbb03fbbbaf4784a35706d14bd3eebeef91a28a93a5821e2c2ad4ef",
+        "scope": "record_in_file"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-11-15",
+        "precision": "day",
+        "basis": "vulnerabilities.*.cve.published",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_170/48f4552b18275d5296c837c52933d2d35636a231a8d87e2ddee0cb0d29fb5bde",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "171",
+    "source": "market_source_171",
+    "name": "IETF Internet-Drafts and RFC archive",
+    "first": "1968-02",
+    "latest": "1968-02",
+    "historical_method": "Backfill via XML export [rfc]",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "172",
+    "source": "market_source_172",
+    "name": "RIPE RIS and RouteViews routing archives",
+    "first": null,
+    "latest": null,
+    "historical_method": "One-off archive import via BZIP2 download, GZIP download",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "173",
+    "source": "market_source_173",
+    "name": "Wikidata historical entities and revisions",
+    "first": "2016-12-31",
+    "latest": "2016-12-31",
+    "historical_method": "One-off archive import via provider HTTPS export",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-12-31",
+        "precision": "day",
+        "basis": "query.pages.*.revisions.*.timestamp",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_173/provider_data/2016/acf86397b6c2ab2572935f28c7494de4671b0e9485c9553630092e518fb692bc",
+        "scope": "record_in_file"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016-12-31",
+        "precision": "day",
+        "basis": "query.pages.*.revisions.*.timestamp",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_173/provider_data/2016/acf86397b6c2ab2572935f28c7494de4671b0e9485c9553630092e518fb692bc",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "174",
+    "source": "market_source_174",
+    "name": "UK Companies House filing history and document API",
+    "first": "2016-01-06",
+    "latest": "2016-01-06",
+    "historical_method": "Companies House public filing index with original linked PDFs. First bounded ARM filing import verified.",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-01-06",
+        "precision": "day",
+        "basis": "Companies House public filing index",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_174/filing_documents/2016/d6e475a6712b8e02ee1601b6d28571d5682860a123230c850c56ba8e752bbb0f",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016-01-06",
+        "precision": "day",
+        "basis": "Companies House public filing index",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_174/filing_documents/2016/d6e475a6712b8e02ee1601b6d28571d5682860a123230c850c56ba8e752bbb0f",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "175",
+    "source": "market_source_175",
+    "name": "France INSEE SIRENE historical legal-unit and establishment files",
+    "first": null,
+    "latest": null,
+    "historical_method": "Manual archive export pending",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "176",
+    "source": "market_source_176",
+    "name": "France BODACC commercial notices",
+    "first": "2016-01-03",
+    "latest": "2026-11-18",
+    "historical_method": "Backfill via provider API",
+    "distinct_verified_dates": 3,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-01-03",
+        "precision": "day",
+        "basis": "results.*.dateparution",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_176/cd24c1069e202e73dbadd13b355ec00bd07222974ecfbc9812f2e8473fb98272",
+        "scope": "record_in_file"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-11-18",
+        "precision": "day",
+        "basis": "results.*.dateparution",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_176/39c041a8eb2d07e82e2f33d3fa126932b5a7d17ddfdff1bc1e081b1192ab9d76",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "177",
+    "source": "market_source_177",
+    "name": "Spain BOE BORME commercial-register notices",
+    "first": "2016-01-04",
+    "latest": "2026-11-18",
+    "historical_method": "Backfill via provider API",
+    "distinct_verified_dates": 3,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-01-04",
+        "precision": "day",
+        "basis": "data.sumario.metadatos.fecha_publicacion",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_177/30471026606a91ed82733ab278934ed299ca185229c28568f0665f0be70b64a1",
+        "scope": "record_in_file"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-11-18",
+        "precision": "day",
+        "basis": "data.sumario.metadatos.fecha_publicacion",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_177/15f05e04a1c3c6bcea3768a814b2d9092e73d88291e799213869998e8d088ed4",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "178",
+    "source": "market_source_178",
+    "name": "Brazil CVM corporate financial filings: DFP and ITR",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via official archive files [dfp, itr]",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "179",
+    "source": "market_source_179",
+    "name": "Chile CMF issuer IFRS financial archives and bank API",
+    "first": null,
+    "latest": null,
+    "historical_method": "Repeatable official CMF quarterly issuer TXT import. Bank API remains access-gated",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "181",
+    "source": "market_source_181",
+    "name": "European Commission competition case data",
+    "first": "1997-05-14",
+    "latest": "2026-11-13",
+    "historical_method": "One-off archive import via JSON download",
+    "distinct_verified_dates": 3,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "1997-05-14",
+        "precision": "day",
+        "basis": "*.metadata.caseOfficialJournalPublicationsPublishedDates.*",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_181/provider_data/2016/4e65d270287c61e82f96d41c9d62040d7763f8b39879e1866c1e14524a1a0431",
+        "scope": "record_in_file"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-11-13",
+        "precision": "day",
+        "basis": "*.metadata.casePressReleasesPublicationDates.*",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_181/provider_data/2016/4e65d270287c61e82f96d41c9d62040d7763f8b39879e1866c1e14524a1a0431",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "182",
+    "source": "market_source_182",
+    "name": "UK CMA cases, market investigations and merger decisions",
+    "first": "2015-11-17",
+    "latest": "2026-03-06",
+    "historical_method": "Backfill via official site crawl and linked documents",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2015-11-17",
+        "precision": "day",
+        "basis": "govuk:first-published-at",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_182/4ad547425e995b7446801cfbbe5d4646291e589503cd9ec4642ab250547b9479",
+        "scope": "document"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-03-06",
+        "precision": "day",
+        "basis": "govuk:first-published-at",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_182/bfba5220f5d90627b15ee44b1da0728250cd74e24bdb277d598c4ff2aae49f5e",
+        "scope": "document"
+      }
+    ]
+  },
+  {
+    "id": "183",
+    "source": "market_source_183",
+    "name": "US FTC cases and proceedings",
+    "first": "2011-05-09",
+    "latest": "2026-10-26",
+    "historical_method": "Backfill via official site crawl and linked documents",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2011-05-09",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_183/9f2eef3a79404c215a705db3fa60905db6cfedc9df75ce4fecd0aa9f1cdbba9a",
+        "scope": "document"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-10-26",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_183/350c163e8b86433fe954b424a23cb72fe7d38fce1690a249254664e9f8bc0169",
+        "scope": "document"
+      }
+    ]
+  },
+  {
+    "id": "184",
+    "source": "market_source_184",
+    "name": "US DOJ Antitrust case filings",
+    "first": "2017-01-23",
+    "latest": "2017-01-23",
+    "historical_method": "Backfill via official archive files",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2017-01-23",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_184/311fe879cfdecbea4e2496e7500de8a09e9266d36eaca201d31ea5bd28ea959d",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2017-01-23",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_184/311fe879cfdecbea4e2496e7500de8a09e9266d36eaca201d31ea5bd28ea959d",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "185",
+    "source": "market_source_185",
+    "name": "Brazil CADE public antitrust and merger proceedings",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Public SEI case consultation and official open-data catalogue)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "186",
+    "source": "market_source_186",
+    "name": "India Competition Commission antitrust and combination orders",
+    "first": null,
+    "latest": null,
+    "historical_method": "One-off archive import via PDF download",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "187",
+    "source": "market_source_187",
+    "name": "South African Competition Tribunal decided cases",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via official archive files",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "188",
+    "source": "market_source_188",
+    "name": "CourtListener case law and RECAP federal filings",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Documented bulk datasets and REST API; existing RECAP archive)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "189",
+    "source": "market_source_189",
+    "name": "EU Safety Gate / RAPEX dangerous non-food product alerts",
+    "first": "2016-01-08",
+    "latest": "2016-01-08",
+    "historical_method": "Weekly reports through 2026-11-20 and monthly XML through October 2026. Includes a December 2015 alert pilot.",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "190",
+    "source": "market_source_190",
+    "name": "India SEBI enforcement orders and proceedings",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via official archive files",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "192",
+    "source": "market_source_192",
+    "name": "Eurostat PRODCOM industrial production by product",
+    "first": null,
+    "latest": null,
+    "historical_method": "Repeatable official Eurostat DS-059358 SDMX-CSV import, scoped by reporter, product and year",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "193",
+    "source": "market_source_193",
+    "name": "US Census Business Dynamics Statistics (BDS)",
+    "first": "2025-09-25",
+    "latest": "2025-09-25",
+    "historical_method": "One-off archive import via CSV download",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2025-09-25",
+        "precision": "day",
+        "basis": "Publisher release notice matched to the archived edition",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_193/provider_data/2016/1278adb3a89d6d16950f8bdd0097de2dd9545934bd3f969bb86fa6057b430978",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2025-09-25",
+        "precision": "day",
+        "basis": "Publisher release notice matched to the archived edition",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_193/provider_data/2016/1278adb3a89d6d16950f8bdd0097de2dd9545934bd3f969bb86fa6057b430978",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "194",
+    "source": "market_source_194",
+    "name": "US Census Business Formation Statistics (BFS)",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via CSV export",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "195",
+    "source": "market_source_195",
+    "name": "BLS Quarterly Census of Employment and Wages (QCEW): employment and establishments",
+    "first": "2017-09-06",
+    "latest": "2017-09-06",
+    "historical_method": "Backfill via CSV export",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2017-09-06",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_195/86604ae7ac371d8300753c0afa7499e73c396f4613ee8afacbb9cb2304605caf",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2017-09-06",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_195/86604ae7ac371d8300753c0afa7499e73c396f4613ee8afacbb9cb2304605caf",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "196",
+    "source": "market_source_196",
+    "name": "OSHA inspections, citations and violations",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Public establishment/inspection search; DOL enforcement data portal and documented API)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "197",
+    "source": "market_source_197",
+    "name": "EPA Toxics Release Inventory (TRI)",
+    "first": null,
+    "latest": null,
+    "historical_method": "One-off archive import via ZIP download",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "198",
+    "source": "market_source_198",
+    "name": "EPA Greenhouse Gas Reporting Program (GHGRP)",
+    "first": "2024-10-15",
+    "latest": "2024-10-15",
+    "historical_method": "Backfill via official archive files",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2024-10-15",
+        "precision": "day",
+        "basis": "Publisher release notice matched to the archived edition",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_198/895349c8008b7962dba68659c8187cec6b340d68be84ccb3f0e7fb6037bf8345",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2024-10-15",
+        "precision": "day",
+        "basis": "Publisher release notice matched to the archived edition",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_198/895349c8008b7962dba68659c8187cec6b340d68be84ccb3f0e7fb6037bf8345",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "199",
+    "source": "market_source_199",
+    "name": "EU ETS Union Registry verified emissions and allowances",
+    "first": null,
+    "latest": null,
+    "historical_method": "One-off archive import via provider HTTPS export",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "200",
+    "source": "market_source_200",
+    "name": "ENTSO-E Transparency Platform",
+    "first": null,
+    "latest": null,
+    "historical_method": "Authenticated REST/XML capture for France actual total load in January 2016",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "201",
+    "source": "market_source_201",
+    "name": "JODI Oil and Gas world databases",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via CSV export [oil]",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "202",
+    "source": "market_source_202",
+    "name": "IRENA renewable capacity and generation statistics",
+    "first": "2026-03",
+    "latest": "2026-03",
+    "historical_method": "One-off archive import via PDF download",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "203",
+    "source": "market_source_203",
+    "name": "BTS TranStats T-100 airline traffic and capacity",
+    "first": null,
+    "latest": null,
+    "historical_method": "One-off archive import via JSON download",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "204",
+    "source": "market_source_204",
+    "name": "CFTC Commitments of Traders (COT)",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via official archive files [disaggregated futures, disaggregated combined, financial futures, financial combined, legacy futures, legacy combined]",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "205",
+    "source": "market_source_205",
+    "name": "FDIC BankFind financials and Summary of Deposits",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via provider API [financials, deposits]",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "206",
+    "source": "market_source_206",
+    "name": "OICA vehicle production statistics",
+    "first": null,
+    "latest": null,
+    "historical_method": "One-off archive import via PDF download",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "207",
+    "source": "market_source_207",
+    "name": "UK DfT/DVLA vehicle licensing by make and model",
+    "first": "2026-04-29",
+    "latest": "2026-04-29",
+    "historical_method": "Backfill via CSV export",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2026-04-29",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_207/86fe32407fde0a92cb1fd4724e2b586917100d975b4d64dd8c972644418ecc3a",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-04-29",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_207/86fe32407fde0a92cb1fd4724e2b586917100d975b4d64dd8c972644418ecc3a",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "208",
+    "source": "market_source_208",
+    "name": "OECD Inter-Country Input-Output (ICIO) and Trade in Value Added (TiVA)",
+    "first": null,
+    "latest": null,
+    "historical_method": "One-off archive import via provider HTTPS export",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "209",
+    "source": "market_source_209",
+    "name": "Brazil IBGE SIDRA PIM-PF industrial production",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via provider API",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "210",
+    "source": "market_source_210",
+    "name": "US Census Building Permits Survey",
+    "first": "2017-05-01",
+    "latest": "2017-05-01",
+    "historical_method": "Backfill via TEXT export",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "211",
+    "source": "market_source_211",
+    "name": "World Bank Private Participation in Infrastructure (PPI)",
+    "first": null,
+    "latest": null,
+    "historical_method": "Manual archive export pending",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "212",
+    "source": "market_source_212",
+    "name": "IMF Direct Investment Positions by Counterpart Economy (formerly CDIS)",
+    "first": null,
+    "latest": null,
+    "historical_method": "Manual archive export pending",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "213",
+    "source": "market_source_213",
+    "name": "FAO GIEWS Food Price Monitoring and Analysis (FPMA)",
+    "first": null,
+    "latest": null,
+    "historical_method": "Manual archive export pending",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "214",
+    "source": "market_source_214",
+    "name": "EU Clinical Trials Register / EudraCT legacy trials",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official EU Clinical Trials Register legacy protocol-detail HTML, verified against the trial and sponsor fields",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "215",
+    "source": "market_source_215",
+    "name": "World Bank WITS / UNCTAD TRAINS tariffs",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via XML export",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "216",
+    "source": "market_source_216",
+    "name": "EUR-Lex / CELLAR EU law and legislative history",
+    "first": "2016-05-04",
+    "latest": "2016-05-04",
+    "historical_method": "One-off archive import via provider HTTPS export",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "217",
+    "source": "market_source_217",
+    "name": "Regulations.gov dockets, supporting documents and public comments",
+    "first": "2016-01-04",
+    "latest": "2016-01-04",
+    "historical_method": "One-off authenticated Regulations.gov v4 API capture of the first January 2016 EPA documents page",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "218",
+    "source": "market_source_218",
+    "name": "WTO dispute settlement cases and documents",
+    "first": "2016-02-24",
+    "latest": "2016-02-24",
+    "historical_method": "One-off archive import via HTML download",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-02-24",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_218/provider_data/2016/4a52d4134b848e53529fb016fad0b8498b650106106a6442c3f0f1e5b890bfec",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016-02-24",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_218/provider_data/2016/4a52d4134b848e53529fb016fad0b8498b650106106a6442c3f0f1e5b890bfec",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "219",
+    "source": "market_source_219",
+    "name": "US Lobbying Disclosure Act registrations and reports",
+    "first": "2016-01-04",
+    "latest": "2016-03-08",
+    "historical_method": "One-off archive import via provider HTTPS export",
+    "distinct_verified_dates": 3,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-01-04",
+        "precision": "day",
+        "basis": "results.*.dt_posted",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_219/registrations_and_reports/2016/21562e3749a8355bd4b635d264ef4df6b3941d589fc6d6adfa30ea1c0bf5da93",
+        "scope": "record_in_file"
+      },
+      {
+        "value": "2016-01-04",
+        "precision": "day",
+        "basis": "results.*.dt_posted",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_219/contributions/2016/a6158b64f5ee66f9dcd5b0b1ec1eeb35710e94ca53bbe2b7e462d18b8dd3dcd5",
+        "scope": "record_in_file"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016-03-08",
+        "precision": "day",
+        "basis": "results.*.dt_posted",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_219/contributions/2016/a6158b64f5ee66f9dcd5b0b1ec1eeb35710e94ca53bbe2b7e462d18b8dd3dcd5",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "220",
+    "source": "market_source_220",
+    "name": "World Bank Projects & Operations and linked contract awards",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via provider API [projects]",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "221",
+    "source": "market_source_221",
+    "name": "AidData China's Global Loans and Grants",
+    "first": "2025-11-18",
+    "latest": "2025-11-18",
+    "historical_method": "Backfill via official archive files",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2025-11-18",
+        "precision": "day",
+        "basis": "Publisher release notice matched to the archived edition",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_221/f5838f714bde2b537473e8ca6a56aa8c23dccabfe939eebebd6b9ff491a127db",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2025-11-18",
+        "precision": "day",
+        "basis": "Publisher release notice matched to the archived edition",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_221/f5838f714bde2b537473e8ca6a56aa8c23dccabfe939eebebd6b9ff491a127db",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "222",
+    "source": "market_source_222",
+    "name": "OECD Creditor Reporting System (CRS) development finance",
+    "first": null,
+    "latest": null,
+    "historical_method": "Manual archive export pending",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "223",
+    "source": "market_source_223",
+    "name": "NASA Black Marble / VIIRS nighttime lights",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (NASA LAADS/Earthdata archive and download API)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "224",
+    "source": "market_source_224",
+    "name": "USGS Landsat historical imagery",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (USGS EarthExplorer/M2M and linked public cloud products)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "225",
+    "source": "market_source_225",
+    "name": "Copernicus Sentinel-1 and Sentinel-2 imagery",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Copernicus Data Space OData catalogue and authenticated imagery downloads)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "226",
+    "source": "market_source_226",
+    "name": "ChileCompra Mercado P\u00fablico procurement and purchase orders",
+    "first": null,
+    "latest": null,
+    "historical_method": "Manual purchase-order imports cover both 2016 semesters for four sectors. Standalone tender exports are open.",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "227",
+    "source": "market_source_227",
+    "name": "USPTO Trademark Case Files and TSDR/bulk updates",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Official research bulk files; TSDR/status and bulk update products separately)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "228",
+    "source": "market_source_228",
+    "name": "US FCC Equipment Authorization System grants and exhibits",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Conditional public EAS search/download pilot)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "229",
+    "source": "market_source_229",
+    "name": "npm package download counts and release metadata",
+    "first": "2010-12-29",
+    "latest": "2010-12-29",
+    "historical_method": "Backfill via provider API [downloads, release metadata]",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "230",
+    "source": "market_source_230",
+    "name": "ITU DataHub ICT indicators",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Conditional: public ITU DataHub downloads under restricted reuse terms)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "231",
+    "source": "market_source_231",
+    "name": "PyPI package download logs",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Public BigQuery dataset; JSON release metadata)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "232",
+    "source": "market_source_232",
+    "name": "Global Trade Alert",
+    "first": null,
+    "latest": null,
+    "historical_method": "Excluded (paid commercial route)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "233",
+    "source": "market_source_233",
+    "name": "CDC WONDER / NVSS mortality",
+    "first": null,
+    "latest": null,
+    "historical_method": "Manual archive export pending",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "234",
+    "source": "market_source_234",
+    "name": "CDC NNDSS / MMWR notifiable-disease tables",
+    "first": "2017-01-05",
+    "latest": "2017-01-05",
+    "historical_method": "Backfill via CSV export",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2017-01-05",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_234/8bd287217da10f6cb390516320aaa479302fcc90308fe12a1bf58cd7b2c4cbb8",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2017-01-05",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_234/8bd287217da10f6cb390516320aaa479302fcc90308fe12a1bf58cd7b2c4cbb8",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "235",
+    "source": "market_source_235",
+    "name": "CDC FluView / ILINet / influenza laboratory surveillance",
+    "first": null,
+    "latest": null,
+    "historical_method": "Official pilot and 2016\u2013October 2026 CSVs plus a later capture through MMWR 2026-W45 and the 2026\u201327 seasonal snapshot.",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "236",
+    "source": "market_source_236",
+    "name": "CDC NREVSS RSV laboratory surveillance",
+    "first": "2022-10-21",
+    "latest": "2022-10-21",
+    "historical_method": "Backfill via CSV export [rsv archive 2010 2020]",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2022-10-21",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_236/0130161a4a389ed6fd3b8db8712f78701a3164db1b97cf5f2821f3553285f601",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2022-10-21",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_236/0130161a4a389ed6fd3b8db8712f78701a3164db1b97cf5f2821f3553285f601",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "237",
+    "source": "market_source_237",
+    "name": "CDC FluSurv-NET influenza hospitalizations",
+    "first": null,
+    "latest": null,
+    "historical_method": "One-off archive import via JSON download",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "238",
+    "source": "market_source_238",
+    "name": "CDC NHANES public-use survey/examination/laboratory data",
+    "first": "2017-09",
+    "latest": "2017-09",
+    "historical_method": "Backfill via official archive files [demographics, exam, lab, questionnaire]",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "239",
+    "source": "market_source_239",
+    "name": "CDC NHIS and BRFSS population-health surveys",
+    "first": "2017",
+    "latest": "2017",
+    "historical_method": "One-off archive import via ZIP download",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "240",
+    "source": "market_source_240",
+    "name": "CDC/NCI U.S. Cancer Statistics and NCI SEER",
+    "first": "2025-09",
+    "latest": "2025-09",
+    "historical_method": "Backfill via official archive files [uscs]",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2025-09",
+        "precision": "month",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_240/1652032c09f2f4072fb6672a53cc2d960a0d50fe453db6faea5bdb2b9c6e4de1",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2025-09",
+        "precision": "month",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_240/1652032c09f2f4072fb6672a53cc2d960a0d50fe453db6faea5bdb2b9c6e4de1",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "241",
+    "source": "market_source_241",
+    "name": "CDC ACIP recommendations and MMWR policy archive",
+    "first": "2016",
+    "latest": "2016",
+    "historical_method": "Backfill via official site crawl and linked documents",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016",
+        "precision": "year",
+        "basis": "citation_publication_date",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_241/691a16047cf3860ee21fc67030c81e0e76e1f0eeb10a68ada68dd85cbdc28b0e",
+        "scope": "document"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016",
+        "precision": "year",
+        "basis": "citation_publication_date",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_241/691a16047cf3860ee21fc67030c81e0e76e1f0eeb10a68ada68dd85cbdc28b0e",
+        "scope": "document"
+      }
+    ]
+  },
+  {
+    "id": "242",
+    "source": "market_source_242",
+    "name": "WHO Global Health Observatory and disease-program downloads",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via provider API",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "243",
+    "source": "market_source_243",
+    "name": "WHO FluNet and FluID",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via CSV export [flunet, fluid]",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "244",
+    "source": "market_source_244",
+    "name": "WHO Disease Outbreak News",
+    "first": "2016-10-06",
+    "latest": "2016-10-06",
+    "historical_method": "Backfill via official site crawl and linked documents",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "245",
+    "source": "market_source_245",
+    "name": "WHO/UNICEF immunization coverage (WUENIC/JRF)",
+    "first": "2026-07-15",
+    "latest": "2026-07-15",
+    "historical_method": "One-off archive import via XLSX download",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2026-07-15",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_245/wuenic/2026/03d66aa0482b3557dd8a7a4b25e1dea50cee1e94657eb0d395192494399fbc42",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2026-07-15",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_245/wuenic/2026/03d66aa0482b3557dd8a7a4b25e1dea50cee1e94657eb0d395192494399fbc42",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "246",
+    "source": "market_source_246",
+    "name": "ECDC Surveillance Atlas and Annual Epidemiological Reports",
+    "first": "2018-07",
+    "latest": "2018-07",
+    "historical_method": "One-off archive import via PDF download",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "247",
+    "source": "market_source_247",
+    "name": "ECDC EARS-Net resistance and ESAC-Net antimicrobial consumption",
+    "first": "2018-06-13",
+    "latest": "2018-06-13",
+    "historical_method": "One-off archive import via ZIP download",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2018-06-13",
+        "precision": "day",
+        "basis": "Publisher release notice matched to the archived edition",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_247/esac_net/2016/0e31c75408bc9766b7c5fbfdc11734ba427acb9b53637a676da7fff6ca3821a7",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2018-06-13",
+        "precision": "day",
+        "basis": "Publisher release notice matched to the archived edition",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_247/esac_net/2016/0e31c75408bc9766b7c5fbfdc11734ba427acb9b53637a676da7fff6ca3821a7",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "248",
+    "source": "market_source_248",
+    "name": "CDC/FDA Vaccine Adverse Event Reporting System (VAERS) public data",
+    "first": null,
+    "latest": null,
+    "historical_method": "Manual import of all ten supplied annual packages for 2016\u20132025",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "249",
+    "source": "market_source_249",
+    "name": "US SEC Forms 3, 4 and 5 insider holdings and transactions",
+    "first": "2016-01-04",
+    "latest": "2016-01-04",
+    "historical_method": "Backfill via official archive files [insider bulk]",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-01-04",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_249/5b3bd7e2bcc3c8468c3b6d3bcb1f8ca77596ca4ea7ccf696682e84d98a6bdc0b",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016-01-04",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_249/5b3bd7e2bcc3c8468c3b6d3bcb1f8ca77596ca4ea7ccf696682e84d98a6bdc0b",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "250",
+    "source": "market_source_250",
+    "name": "US SEC Schedules 13D and 13G beneficial-ownership disclosures",
+    "first": "2016-02-11",
+    "latest": "2016-02-11",
+    "historical_method": "One-off archive import via text download",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "251",
+    "source": "market_source_251",
+    "name": "US SEC Form 13F institutional holdings",
+    "first": "2016-01-04",
+    "latest": "2016-01-04",
+    "historical_method": "Backfill via official archive files [holdings bulk]",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-01-04",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_251/c9be070b3dd907eed28ac5bcc419bbc61d2aae44d276d69880febb57ae3271b1",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016-01-04",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_251/c9be070b3dd907eed28ac5bcc419bbc61d2aae44d276d69880febb57ae3271b1",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "252",
+    "source": "market_source_252",
+    "name": "Hong Kong HKEX Disclosure of Interests: directors, CEOs and substantial shareholders",
+    "first": null,
+    "latest": null,
+    "historical_method": "2016 gap accepted. Earliest year reported available under current access is 2017. First raw export pending.",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "253",
+    "source": "market_source_253",
+    "name": "Canada SEDI issuer event history",
+    "first": null,
+    "latest": null,
+    "historical_method": "Checksum-verified ZIP with 20 original PDFs covering January 2016 through December 2025",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "254",
+    "source": "market_source_254",
+    "name": "UK FCA National Storage Mechanism: PDMR and related-person dealings",
+    "first": "2016-01-04",
+    "latest": "2016-01-04",
+    "historical_method": "Original FCA notice-index CSV exports from January 2016 through September 2025. Underlying filing documents remain open.",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "255",
+    "source": "market_source_255",
+    "name": "Spain CNMV directors, managers and closely associated-person transactions",
+    "first": null,
+    "latest": null,
+    "historical_method": "Verified 2016 legacy filing sample for one issuer, earlier modern records from 2018\u20132026, and a separate modern snapshot through 2026-11-25.",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "256",
+    "source": "market_source_256",
+    "name": "Norges Bank Investment Management Government Pension Fund Global holdings",
+    "first": null,
+    "latest": null,
+    "historical_method": "Opening API and CSV exports for 2015-12-31 and subsequent year-end and half-year holdings through 2026-06-30.",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "257",
+    "source": "market_source_257",
+    "name": "UK House of Commons Register of Members\u2019 Financial Interests",
+    "first": "2016-05-18",
+    "latest": "2016-05-18",
+    "historical_method": "One-off archive import via Decodo rendered HTML",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "258",
+    "source": "market_source_258",
+    "name": "US House financial disclosures and Periodic Transaction Reports",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Conditional manual/public search and report downloads)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "259",
+    "source": "market_source_259",
+    "name": "US Senate eFD financial disclosures and Periodic Transaction Reports",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Conditional public eFD search and report download)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "260",
+    "source": "market_source_260",
+    "name": "US Office of Government Ethics Forms 278e and 278-T executive disclosures",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Conditional public search/download and Form201 requests)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "261",
+    "source": "market_source_261",
+    "name": "France HATVP public interests and asset declarations",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Conditional current CSV/XML downloads and retained declaration PDFs)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "262",
+    "source": "market_source_262",
+    "name": "Australia ASX Appendix 3X, 3Y and 3Z director-interest notices",
+    "first": null,
+    "latest": null,
+    "historical_method": "Excluded (paid commercial route)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "263",
+    "source": "market_source_263",
+    "name": "France AMF BDIF directors\u2019 and related-person transaction declarations",
+    "first": null,
+    "latest": null,
+    "historical_method": "No verified archive route (Conditional manual/public BDIF search and linked document download)",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "264",
+    "source": "market_source_264",
+    "name": "EIA Form EIA-923 plant generation, fuel receipts, consumption and stocks",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via official archive files [final]",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "265",
+    "source": "market_source_265",
+    "name": "NRC daily power-reactor status reports",
+    "first": "2016-01-01",
+    "latest": "2016-01-01",
+    "historical_method": "Backfill via TEXT export",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-01-01",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_265/fbd6409d7273806047cb0da1bc865aee964d24da23746991f3a288fd300a68f4",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016-01-01",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_265/fbd6409d7273806047cb0da1bc865aee964d24da23746991f3a288fd300a68f4",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "266",
+    "source": "market_source_266",
+    "name": "FERC Electric Quarterly Reports (EQR) wholesale electricity contracts and transactions",
+    "first": null,
+    "latest": null,
+    "historical_method": "PUDL contracts and transactions for 2016 Q1\u20132026 Q3, the FERC submissions index, and the native FERC Q1 2016 filing archive.",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "267",
+    "source": "market_source_267",
+    "name": "Japan METI Current Production Statistics: semiconductor equipment, industrial robots and machinery",
+    "first": "2016-08-18",
+    "latest": "2016-08-18",
+    "historical_method": "One-off archive import via provider HTTPS export",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2016-08-18",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_267/machinery/2016/abc7f343959d8e68b559c02113991e794e2d72c004db90198756f7302c9d0848",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2016-08-18",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_267/machinery/2016/abc7f343959d8e68b559c02113991e794e2d72c004db90198756f7302c9d0848",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "268",
+    "source": "market_source_268",
+    "name": "Japan Robot Association (JARA) public quarterly and annual industrial-robot statistics",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via official archive files [quarterly]",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "269",
+    "source": "market_source_269",
+    "name": "Japan Machine Tool Builders\u2019 Association (JMTBA) public monthly machine-tool orders",
+    "first": "2016-02-18",
+    "latest": "2016-02-18",
+    "historical_method": "Backfill via official archive files",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "270",
+    "source": "market_source_270",
+    "name": "A3 / former RIA public North American robot-order and shipment releases",
+    "first": "2016-02-10",
+    "latest": "2026-10-28",
+    "historical_method": "A3 originals from the official 2016 press release archive and later annual summaries",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": [
+      {
+        "value": "2026-10-28",
+        "precision": "day",
+        "basis": "A3 article calendar",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_270/b80f4ef2d65f404c59a3f509baee71b73dac7029aefe1434e1b126995d41f8a5",
+        "scope": "document"
+      }
+    ]
+  },
+  {
+    "id": "271",
+    "source": "market_source_271",
+    "name": "Japan MHLW Pharmaceutical Industry Production Statistics",
+    "first": "2018-09-20",
+    "latest": "2018-09-20",
+    "historical_method": "One-off archive import via provider HTTPS export",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2018-09-20",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_271/provider_data/2016/6c46e18c7ade4d3b0056d0ea3b1379a8443394ea5fe33089e567adfe5de605a2",
+        "scope": "provider publication"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2018-09-20",
+        "precision": "day",
+        "basis": "prior raw audit",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_271/provider_data/2016/6c46e18c7ade4d3b0056d0ea3b1379a8443394ea5fe33089e567adfe5de605a2",
+        "scope": "provider publication"
+      }
+    ]
+  },
+  {
+    "id": "272",
+    "source": "market_source_272",
+    "name": "Lawrence Berkeley National Laboratory Queued Up interconnection project dataset",
+    "first": null,
+    "latest": null,
+    "historical_method": "Backfill via official archive files",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "D01",
+    "source": "doe_storage_benchmarks",
+    "name": "DOE storage benchmarks",
+    "first": null,
+    "latest": null,
+    "historical_method": "Replay original DOE archives",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "D02",
+    "source": "doe_storage_documents",
+    "name": "DOE storage documents",
+    "first": "2020-12-17",
+    "latest": "2020-12-17",
+    "historical_method": "Replay DOE archive originals",
+    "distinct_verified_dates": 1,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2020-12-17",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/doe_storage_documents/48aa2d9281ec5681481c89327b809e62be24ba3a403be1f0858ce8e26e1461cc",
+        "scope": "document"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2020-12-17",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/doe_storage_documents/48aa2d9281ec5681481c89327b809e62be24ba3a403be1f0858ce8e26e1461cc",
+        "scope": "document"
+      }
+    ]
+  },
+  {
+    "id": "D03",
+    "source": "doe_storage_funding",
+    "name": "DOE storage funding",
+    "first": null,
+    "latest": null,
+    "historical_method": "Replay retained DOE programme documents",
+    "distinct_verified_dates": 0,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": []
+  },
+  {
+    "id": "D04",
+    "source": "federal_register_documents",
+    "name": "Federal Register documents",
+    "first": "2022-03-08",
+    "latest": "2026-11-19",
+    "historical_method": "Replay Federal Register and GovInfo document archives",
+    "distinct_verified_dates": 2,
+    "paused": false,
+    "earliest_evidence": [],
+    "latest_evidence": [
+      {
+        "value": "2026-11-19",
+        "precision": "day",
+        "basis": "publication_date",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/federal_register_documents/4ed2e32758710b74cd4d7183e74376553ea18c1485d09017bcfb818b980c45ed",
+        "scope": "record_in_file"
+      }
+    ]
+  },
+  {
+    "id": "D05",
+    "source": "nist_robotics_documents",
+    "name": "NIST robotics documents",
+    "first": "2017-02-18",
+    "latest": "2024-12-19",
+    "historical_method": "Replay NIST reports and methods documents",
+    "distinct_verified_dates": 4,
+    "paused": false,
+    "earliest_evidence": [
+      {
+        "value": "2017-02-18",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/nist_robotics_documents/4368846626bdeb370450a175df9262b7d3c250e66d3a1d8be344865e58f414cb",
+        "scope": "document"
+      }
+    ],
+    "latest_evidence": [
+      {
+        "value": "2024-12-19",
+        "precision": "day",
+        "basis": "article:published_time",
+        "evidence": "s3://data-collection-059416028963-us-east-1-an/research-data/source_documents/nist_robotics_documents/dc910ecf27f4e3a821810c10597d021e446dd11f8ef15ad68176350401a2640b",
+        "scope": "document"
+      }
+    ]
+  }
+]

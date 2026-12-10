@@ -36,9 +36,17 @@ def prepare(store,settings,config,keys,output_root):
                 'split_numerator':d.get('numerator'),'split_denominator':d.get('denominator'),'share_multiplier':d.get('share_multiplier')})
     for key in sorted(set(keys)):
         m=json.loads(release.get_bytes(store,key));t=m['task']
+        coverage_note = ('Complete specified source request only; current listing identity and adjusted history are not point-in-time verified. '
+                         'HKEX quotations do not supply corporate actions or opening/adjusted prices. EODHD corporate-action scope is splits and dividends.')
+        if t['scope'].get('coverage_selection') == 'ohlc_valid_price_subset':
+            coverage_note = ('Partial price coverage. Only validated EODHD prices from the original archived response are included. '
+                             'Quarantined dates are in scope_json. No corporate actions were included in this replay.')
+        elif t['scope'].get('reviewed_price_exclusions'):
+            coverage_note = ('Reviewed price exclusions. Price dates listed in scope_json were intentionally not collected. '
+                             'Splits and dividends were checked independently. This is not complete unqualified price coverage.')
         tables['market_coverage'].append({'source_manifest':key,'source':t['source'],'window_start':t['window']['start'],
           'window_end_exclusive':t['window']['end'],'mode':t['mode'],'scope_json':release.json_text(t['scope']),'records':m['record_count'],
-          'coverage_note':'Complete specified source request only; current listing identity and adjusted history are not point-in-time verified. HKEX quotations do not supply corporate actions or opening/adjusted prices. EODHD corporate-action scope is splits and dividends.'})
+          'coverage_note':coverage_note})
     identity=digest({'version':'market-athena-1.0','inputs':inputs,'config':config,'schemas':SCHEMAS,'arrow':pa.__version__})
     root=Path(output_root)/identity;prefix=config['curated_prefix']+'/'+identity;files={};ddl=[]
     for name,rows in tables.items():

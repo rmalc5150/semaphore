@@ -1,0 +1,8 @@
+{
+  "Status": "Success",
+  "ResponseCode": 0,
+  "StandardOutputContent": "/tmp/finlight-202612.H1ArDh5V.tar.gz: OK\n{\"caps\": {\"archive\": 1350, \"cap\": 1500, \"content\": 1350, \"live\": 1500, \"live_reserve\": 150, \"prior\": 0, \"remaining_at_start_of_day\": 45000}, \"content\": {\"counts\": {\"captured\": 84, \"check_existing\": 6464, \"pending\": 12659}, \"indexed_before\": {\"daily\": \"2026-10-31\", \"early\": \"2016-01-21\", \"recent\": \"2021-01-21\"}, \"publisher_requests_this_run\": 0, \"status\": \"running\", \"this_run\": {\"captured\": 42}, \"updated_at\": \"2026-12-02T13:12:50.021411Z\"}, \"live\": \"2026-12-02\", \"provider_cooldown\": null, \"ranges\": {\"early\": {\"collection\": \"2016-08-28\", \"end_exclusive\": \"2021-01-01\", \"publication\": \"2016-02-02\"}, \"recent\": {\"collection\": \"2024-01-19\", \"end_exclusive\": \"2026-10-11\", \"publication\": \"2023-08-26\"}}, \"recorded_at\": \"2026-12-02T13:13:03.708264Z\", \"requests_today\": 374}\n/opt/constellation/finlight/releases/b538b56d9f8997a3661824a9bcc049551b656f60ea7413222ceecdf99b25eb37\n",
+  "StandardErrorContent": "",
+  "ExecutionStartDateTime": "2026-12-02T13:13:00.994Z",
+  "ExecutionEndDateTime": "2026-12-02T13:13:03.994Z"
+}

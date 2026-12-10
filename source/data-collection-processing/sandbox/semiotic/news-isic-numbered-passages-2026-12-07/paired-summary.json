@@ -1,0 +1,110 @@
+{
+  "all_reviewed": {
+    "reviewed_cases": 18,
+    "quote": {
+      "anchored_candidates": 12,
+      "abstentions": 0,
+      "rejected_or_not_run": 6,
+      "section_or_abstention_matches": 6,
+      "section_and_scope_or_abstention_matches": 5,
+      "matches_among_anchored_candidates": 6,
+      "candidates_on_expected_abstentions": 4,
+      "median_seconds": 37.48
+    },
+    "numbered": {
+      "anchored_candidates": 18,
+      "abstentions": 0,
+      "rejected_or_not_run": 0,
+      "section_or_abstention_matches": 10,
+      "section_and_scope_or_abstention_matches": 10,
+      "matches_among_anchored_candidates": 10,
+      "candidates_on_expected_abstentions": 5,
+      "median_seconds": 36.115
+    },
+    "paired_improved": 4,
+    "paired_worsened": 0,
+    "previous_rejections_with_numbered_candidates": 6,
+    "previous_rejections_with_numbered_matches": 4
+  },
+  "original": {
+    "reviewed_cases": 12,
+    "quote": {
+      "anchored_candidates": 10,
+      "abstentions": 0,
+      "rejected_or_not_run": 2,
+      "section_or_abstention_matches": 5,
+      "section_and_scope_or_abstention_matches": 4,
+      "matches_among_anchored_candidates": 5,
+      "candidates_on_expected_abstentions": 4,
+      "median_seconds": 41.964
+    },
+    "numbered": {
+      "anchored_candidates": 12,
+      "abstentions": 0,
+      "rejected_or_not_run": 0,
+      "section_or_abstention_matches": 7,
+      "section_and_scope_or_abstention_matches": 7,
+      "matches_among_anchored_candidates": 7,
+      "candidates_on_expected_abstentions": 4,
+      "median_seconds": 38.584
+    },
+    "paired_improved": 2,
+    "paired_worsened": 0,
+    "previous_rejections_with_numbered_candidates": 2,
+    "previous_rejections_with_numbered_matches": 2
+  },
+  "unseen": {
+    "reviewed_cases": 6,
+    "quote": {
+      "anchored_candidates": 2,
+      "abstentions": 0,
+      "rejected_or_not_run": 4,
+      "section_or_abstention_matches": 1,
+      "section_and_scope_or_abstention_matches": 1,
+      "matches_among_anchored_candidates": 1,
+      "candidates_on_expected_abstentions": 0,
+      "median_seconds": 28.151
+    },
+    "numbered": {
+      "anchored_candidates": 6,
+      "abstentions": 0,
+      "rejected_or_not_run": 0,
+      "section_or_abstention_matches": 3,
+      "section_and_scope_or_abstention_matches": 3,
+      "matches_among_anchored_candidates": 3,
+      "candidates_on_expected_abstentions": 1,
+      "median_seconds": 25.685
+    },
+    "paired_improved": 2,
+    "paired_worsened": 0,
+    "previous_rejections_with_numbered_candidates": 4,
+    "previous_rejections_with_numbered_matches": 2
+  },
+  "clear_only": {
+    "reviewed_cases": 12,
+    "quote": {
+      "anchored_candidates": 8,
+      "abstentions": 0,
+      "rejected_or_not_run": 4,
+      "section_or_abstention_matches": 6,
+      "section_and_scope_or_abstention_matches": 5,
+      "matches_among_anchored_candidates": 6,
+      "candidates_on_expected_abstentions": 2,
+      "median_seconds": 39.979
+    },
+    "numbered": {
+      "anchored_candidates": 12,
+      "abstentions": 0,
+      "rejected_or_not_run": 0,
+      "section_or_abstention_matches": 9,
+      "section_and_scope_or_abstention_matches": 9,
+      "matches_among_anchored_candidates": 9,
+      "candidates_on_expected_abstentions": 3,
+      "median_seconds": 38.584
+    },
+    "paired_improved": 3,
+    "paired_worsened": 0,
+    "previous_rejections_with_numbered_candidates": 4,
+    "previous_rejections_with_numbered_matches": 3
+  }
+}

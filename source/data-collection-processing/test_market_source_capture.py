@@ -2,9 +2,11 @@
 from datetime import date
 import io
 import json
+import re
 from pathlib import Path
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 import market_source_capture as capture
 from market_source_register import MANIFEST
@@ -26,6 +28,108 @@ class ObjectStore:
 
 
 class MarketSourcesTests(unittest.TestCase):
+    def test_uscs_checks_native_archive_members_independently_of_zip_order(self):
+        r = next(p for p in capture.configuration()['routes'] if p['catalog_entry'] == 240)
+        with tempfile.TemporaryDirectory() as d:
+            z = Path(d) / 'uscs.zip'
+            members = ['BYAREA.TXT', 'BYSITE.TXT', 'Data Dictionary USCS ASCII 1999-2016.xlsx',
+                       'USCS_ascii_input_program_2019.sas']
+            with ZipFile(z, 'w') as out:
+                for name in members:
+                    out.writestr(name, 'fixture')
+            self.assertEqual(capture.validated(z, r, r['history'][0])['native_members'], members)
+            with ZipFile(z, 'w') as out:
+                for name in members[1:]:
+                    out.writestr(name, 'fixture')
+            with self.assertRaisesRegex(ValueError, 'expected_archive_members_missing'):
+                capture.validated(z, r, r['history'][0])
+
+    def test_html_bom_is_allowed_for_html_but_not_for_data(self):
+        r = next(p for p in capture.configuration()['routes'] if p['catalog_entry'] == 241)
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'mmwr.htm'
+            f.write_bytes(b'\xef\xbb\xbf\r\n<!DOCTYPE html><html><body>' +
+                          b'MMWR recommendation ' + (b'x' * 1200) + b'</body></html>')
+            self.assertEqual(capture.validated(f, r, r['history'][0])['format'], 'html')
+            with self.assertRaisesRegex(ValueError, 'provider_returned_html_instead_of_data'):
+                capture.validated(f, {**r, 'format': 'json'}, r['history'][0])
+
+    def test_world_bank_uses_catalogued_successor_and_provider_totals(self):
+        route = next(r for r in capture.configuration()['routes'] if r['catalog_entry'] == 220)
+        url = dict(capture.plan(route, 'historical', date(2026, 11, 28), date(2026, 12, 10)))['2026-01-01T0000'][0]
+        self.assertIn('/api/v3/projects?', url)
+        self.assertIn('rows=1000', url)
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / 'projects.json'
+            raw.write_text(json.dumps({'total': '624', 'projects': {'P123456':
+                {'id': 'P123456', 'project_name': 'Control', 'countryshortname': 'Peru'}}}))
+            self.assertTrue(capture.validated(raw, route, url)['pagination_incomplete'])
+
+    def test_npm_daily_requires_exact_package_window_and_unique_days(self):
+        route = next(r for r in capture.configuration()['routes']
+                     if r['catalog_entry'] == 229 and r['dataset'] == 'downloads')
+        url = 'https://api.npmjs.org/downloads/range/2016-02-28:2016-02-29/express'
+        body = {'package': 'express', 'start': '2016-02-28', 'end': '2016-02-29',
+                'downloads': [{'day': f'2016-02-{d}', 'downloads': 0} for d in (28, 29)]}
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / 'npm.json'
+            raw.write_text(json.dumps(body))
+            self.assertEqual(capture.validated(raw, route, url)['records_in_response'], 2)
+            body['downloads'][1]['day'] = '2016-02-28'
+            raw.write_text(json.dumps(body))
+            with self.assertRaisesRegex(ValueError, 'incomplete_or_duplicate'):
+                capture.validated(raw, route, url)
+            body['end'] = '2016-02-28'
+            raw.write_text(json.dumps(body))
+            with self.assertRaisesRegex(ValueError, 'window_mismatch'):
+                capture.validated(raw, route, url)
+
+    def test_ibge_switches_tables_at_january_2023_without_renumbering_months(self):
+        route = next(r for r in capture.configuration()['routes'] if r['catalog_entry'] == 209)
+        result = dict(capture.plan(route, 'historical', date(2023, 3, 1), date(2024, 1, 1)))
+        self.assertEqual(len(result), 86)
+        self.assertIn('/t/8159/', result['2022-12-01T0000'][0])
+        self.assertIn('/t/8888/', result['2023-01-01T0000'][0])
+        self.assertTrue(all('/t/8888/' in urls[0] for _, urls in capture.plan(
+            route, 'daily', date(2026, 11, 28), date(2026, 12, 10))))
+
+    def test_fdic_nested_total_detects_a_truncated_sod_response(self):
+        route = next(r for r in capture.configuration()['routes'] if r['catalog_entry'] == 205
+                     and r['dataset'] == 'deposits')
+        url = dict(capture.plan(route, 'historical', date(2017, 1, 1), date(2020, 1, 1)))['2016-01-01T0000'][0]
+        self.assertIn('limit=10000', url)
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / 'bank.json'
+            payload = {'data': [{'data': {'CERT': 3510, 'YEAR': 2016, 'UNINUMBR': 12345, 'DEPSUMBR': 17}}],
+                       'meta': {'total': 4753}}
+            raw.write_text(json.dumps(payload))
+            self.assertTrue(capture.validated(raw, route, url)['pagination_incomplete'])
+            payload['meta']['total'] = 1
+            raw.write_text(json.dumps(payload))
+            self.assertFalse(capture.validated(raw, route, url)['pagination_incomplete'])
+
+    def test_exact_success_clears_only_the_superseded_url_failure(self):
+        url = 'https://gs.statcounter.com/download/browser-country/?year=2026&month=11'
+        partition = '2026-11-01T0000'
+        key = partition + ' ' + url
+        next_key = '2026-12-01T0000 ' + url.replace('month=11', 'month=12')
+        state = {'gaps': {key: 'expected_content_fields_missing',
+                          next_key: 'expected_content_fields_missing',
+                          partition: 'additional_provider_pages_required'}}
+        receipt = {'partition': partition, 'resource_url': url,
+                   'sha256': '8' * 64, 'artifact_uri': 's3://test/artifact',
+                   'validation': {'format': 'csv'}}
+        self.assertIsNone(capture.clear_superseded_url_gap(state, partition, url, {}))
+        self.assertIsNone(capture.clear_superseded_url_gap(
+            state, partition, url, {**receipt, 'resource_url': url + '&device=Desktop'}))
+        self.assertIsNone(capture.clear_superseded_url_gap(
+            state, partition, url, {**receipt, 'validation': {'pagination_incomplete': True}}))
+        self.assertIn(key, state['gaps'])
+        self.assertEqual(capture.clear_superseded_url_gap(state, partition, url, receipt),
+                         'expected_content_fields_missing')
+        self.assertEqual(set(state['gaps']), {next_key, partition})
+        self.assertIsNone(capture.clear_superseded_url_gap(state, partition, url, receipt))
+
     def test_register_covers_every_active_workbook_id_once(self):
         entries=json.loads(MANIFEST.read_text())['sources']
         self.assertEqual([row['catalog_entry'] for row in entries],
@@ -41,6 +145,17 @@ class MarketSourcesTests(unittest.TestCase):
         parts=list(capture.plan(profile,'historical',date(2016,3,1),date(2017,1,1)))
         self.assertEqual([p[0] for p in parts],['2016-01-01T0000','2016-02-01T0000'])
         self.assertTrue(all(url.endswith('2016022900') for url in parts[-1][1]))
+
+    def test_reviewed_doj_seed_and_cma_non_case_filter(self):
+        profiles={p['catalog_entry']:p for p in capture.configuration()['routes'] if p['catalog_entry'] in (182,184)}
+        plan=list(capture.plan(profiles[184], 'historical', date(2026, 11, 28), date(2026, 12, 10)))
+        self.assertEqual(plan, [('release_index', [
+            'https://www.justice.gov/d9/333615.pdf',
+            'https://www.justice.gov/atr/case-document/file/910656/dl',
+        ])])
+        pattern=profiles[182]['link']
+        self.assertIsNone(re.fullmatch(pattern, '/cma-cases/email-signup'))
+        self.assertIsNotNone(re.fullmatch(pattern, '/cma-cases/ladbrokes-coral-group-merger-inquiry'))
 
     def test_native_response_requires_matching_rows(self):
         config=capture.configuration()

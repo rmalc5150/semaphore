@@ -1,0 +1,44 @@
+{
+  "agent-1-extractive": {
+    "reviewed_target_count": 20,
+    "always_neutral_with_same_subject_coverage": 10,
+    "en_reviewed_subjects": 14,
+    "en_grounded_subjects": 10,
+    "en_reviewed_central_thesis_candidates": 2,
+    "zh_reviewed_subjects": 6,
+    "zh_grounded_subjects": 0,
+    "zh_reviewed_central_thesis_candidates": 0,
+    "all_subject_tone_labels": {
+      "neutral": 36,
+      "uncertain": 3
+    }
+  },
+  "agent-2-exact-llm": {
+    "reviewed_target_count": 20,
+    "always_neutral_with_same_subject_coverage": 13,
+    "en_reviewed_subjects": 14,
+    "en_grounded_subjects": 10,
+    "en_reviewed_central_thesis_candidates": 8,
+    "zh_reviewed_subjects": 6,
+    "zh_grounded_subjects": 3,
+    "zh_reviewed_central_thesis_candidates": 0,
+    "all_subject_tone_labels": {
+      "neutral": 39,
+      "uncertain": 3
+    }
+  },
+  "agent-3-grammar-evidence": {
+    "reviewed_target_count": 20,
+    "always_neutral_with_same_subject_coverage": 13,
+    "en_reviewed_subjects": 14,
+    "en_grounded_subjects": 10,
+    "en_reviewed_central_thesis_candidates": 8,
+    "zh_reviewed_subjects": 6,
+    "zh_grounded_subjects": 3,
+    "zh_reviewed_central_thesis_candidates": 0,
+    "all_subject_tone_labels": {
+      "neutral": 46,
+      "uncertain": 4
+    }
+  }
+}

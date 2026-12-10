@@ -8,7 +8,7 @@ from unittest import TestCase
 from unittest.mock import Mock
 
 from metadata_publication_report import (
-    OLD_BASIS, accepted_jobs, athena_counts, athena_sql, receipt_snapshot, refresh, render_overview,
+    OLD_BASIS, SCOPED_BASIS, accepted_jobs, athena_counts, athena_sql, receipt_snapshot, refresh, render_overview,
 )
 from monitoring_overview import publication_context
 
@@ -94,6 +94,25 @@ class ReportingTests(TestCase):
         self.assertIn('20 rows in 2 verified releases', text)
         self.assertIn('22 rows in 3 job partitions', text)
         self.assertIn(ROOT, text)
+
+    def test_render_preserves_scoped_counts_and_overview_fields(self):
+        document = '\n'.join((
+            SCOPED_BASIS,
+            '001 Archive [one]',
+            '    Metadata version       ME-07',
+            '    Athena observations   50 verified native rows',
+            '    Labelled    50 published rows for this archive',
+            '    Labelled    10 rows / 1 verified metadata releases (source-wide)',
+            '    Metadata    Enabled for the archive',
+        ))
+        report = {'receipts': {'as_of': WHEN, 'sources': {'one': {'rows': 20, 'releases': 2}}}}
+        output = render_overview(document, report, ROOT)
+        self.assertEqual(output, render_overview(output, report, ROOT))
+        self.assertEqual(output.splitlines()[0], SCOPED_BASIS)
+        self.assertEqual(output.splitlines()[2:],
+                         document.splitlines()[1:-2] +
+                         ['    Labelled    20 rows / 2 verified metadata releases (source-wide)',
+                          '    Metadata    Enabled for the archive'])
 
     def test_publishing_saved_snapshots_never_opens_athena_or_database(self):
         session = Mock()

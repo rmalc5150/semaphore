@@ -1,0 +1,30 @@
+{
+  "check_command_id": "67b9ff81-ca47-42ae-b714-354375261e08",
+  "worker_state": {
+    "archive_content_status": "running",
+    "archive_counts": {
+      "check_existing": 2104,
+      "gap_final": 3,
+      "pending": 91329
+    },
+    "counts": {
+      "captured": 1065,
+      "check_existing": 11927,
+      "gap_final": 8,
+      "pending": 125511
+    },
+    "indexed_before": {
+      "daily": "2026-12-09",
+      "early": "2018-01-02",
+      "recent": "2024-12-12"
+    },
+    "publisher_requests_this_run": 29,
+    "status": "running",
+    "this_run": {
+      "captured": 33,
+      "gap_final": 4
+    },
+    "updated_at": "2026-12-09T11:48:57.363740Z"
+  },
+  "service_status": "Result=success\nExecMainExitTimestamp=Wed 2026-12-09 11:48:57 UTC\nExecMainStatus=0\nId=optima-finlight-worker-content.service\nActiveState=inactive\n\nResult=success\nExecMainExitTimestamp=Wed 2026-12-09 11:45:05 UTC\nExecMainStatus=0\nId=optima-finlight-worker-archive.service\nActiveState=inactive\n\nResult=success\nExecMainExitTimestamp=Wed 2026-12-09 11:48:06 UTC\nExecMainStatus=0\nId=optima-finlight-worker-publication.service\nActiveState=inactive\n"
+}

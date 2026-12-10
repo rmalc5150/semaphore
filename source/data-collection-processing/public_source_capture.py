@@ -112,8 +112,11 @@ def discover(body, url, source, depth):
             found=[]
             for resource in resources:
                 target=resource.get('url') if isinstance(resource,dict) else None
-                if isinstance(target,str) and allowed(target,source)and in_scope(target,source,discovery=True):
-                    found.append({'url':target,'depth':depth+1})
+                if isinstance(target,str):
+                    if source['source']=='france_assurance_maladie_open_medic':
+                        target=canonical_link(target,url,source)
+                    if allowed(target,source)and in_scope(target,source,discovery=True):
+                        found.append({'url':target,'depth':depth+1})
             return sorted(found,key=lambda r:r['url'])
         except (ValueError,UnicodeError,AttributeError):
             raise ValueError('public_catalog_index_invalid_json') from None
@@ -372,6 +375,7 @@ def run(source, mode, limit=6, s3=None, *, batch_receipts=False):
     outcomes = []
     pending_receipts = []
     pending_attempts = 0
+    checkpoint_dirty = bool(obsolete)
     if mode == 'daily': limit = min(limit, max(0, 12 - state['attempts_today']))
     for _ in range(limit):
         ready = next((i for i, r in enumerate(state['frontier']) if r.get('retry_after', '') <= stamp()), None)
@@ -401,9 +405,10 @@ def run(source, mode, limit=6, s3=None, *, batch_receipts=False):
             flush_receipts(s3, pending_receipts)
             state['updated_at'] = stamp()
             token = save_checkpoint(s3, key, state, token)
+            checkpoint_dirty = False
             pending_receipts.clear()
             pending_attempts = 0
-    if pending_attempts:
+    if pending_attempts or checkpoint_dirty:
         # Publish the receipts before advancing the cursor. A failed flush is
         # replayable from the preceding checkpoint and cannot skip raw inputs.
         flush_receipts(s3, pending_receipts)

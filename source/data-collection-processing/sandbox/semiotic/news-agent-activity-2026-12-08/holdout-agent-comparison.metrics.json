@@ -1,0 +1,28 @@
+{
+  "agent-3-grammar-evidence": {
+    "articles": 20,
+    "target_present": 20,
+    "target_retrieved": 13,
+    "target_grounded": 13,
+    "target_grounded_by_ud": 10,
+    "tone_eligible": 20,
+    "tone_match": 13,
+    "target_thesis_candidate": 8,
+    "submitted": 366,
+    "original_passages": 462,
+    "llm_accepted_responses": 20
+  },
+  "agent-translation": {
+    "articles": 20,
+    "target_present": 20,
+    "target_retrieved": 13,
+    "target_grounded": 13,
+    "target_grounded_by_ud": 10,
+    "tone_eligible": 20,
+    "tone_match": 13,
+    "target_thesis_candidate": 11,
+    "submitted": 366,
+    "original_passages": 462,
+    "llm_accepted_responses": 20
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "008": {
+    "retained": 18,
+    "to_resume": 33,
+    "original_run": "profile-sample-50-2026-12-05"
+  },
+  "024": {
+    "retained": 10,
+    "to_resume": 43,
+    "original_run": "profile-sample-50-2026-12-05"
+  },
+  "092": {
+    "retained": 18,
+    "to_resume": 36,
+    "original_run": "profile-sample-50-2026-12-05"
+  },
+  "021": {
+    "retained": 0,
+    "to_resume": 25,
+    "original_run": "sample50-recovery-a"
+  }
+}

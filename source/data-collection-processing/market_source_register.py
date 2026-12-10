@@ -48,7 +48,7 @@ RELATED = {159:[11], 164:[44], 174:[1], 177:[1],
            264:[54], 265:[54], 266:[56], 267:[82,83,84],
            268:[84], 269:[83], 270:[84], 271:[91], 272:[54]}
 EXTENSIONS = {249,250,251,252,264,271}
-OWNER_REMOVED = {12, 99, 191}
+OWNER_REMOVED = {12, 94, 99, 121, 191}
 PAID_EXCLUSIONS = {
     232: 'Global Trade Alert licensed commercial data and API route',
     262: 'ASX commercial automated market announcements subscription route',

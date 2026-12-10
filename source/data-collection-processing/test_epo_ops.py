@@ -1,5 +1,5 @@
 import json,unittest
-from datetime import date
+from datetime import date,datetime,timezone
 from unittest.mock import Mock,patch
 import xml.etree.ElementTree as ET
 from epo_ops import legal_rows,fetch,OPS,EX
@@ -12,6 +12,50 @@ def document(events):
 def event(day,eff='19990101'):
  return f'<ops:legal code="X" desc="test"><ops:L007EP>{day}</ops:L007EP><ops:L525EP>{eff}</ops:L525EP></ops:legal>'
 class EPOTests(unittest.TestCase):
+ def test_cloudflare_is_access_hold_and_does_not_process_html(self):
+  from epo_ops import xml
+  client=Mock();body=b'<!doctype html><html><title>Just a moment</title>Cloudflare</html>'
+  headers={'content-type':'text/html','cf-ray':'1234567890abcdef-IAD','set-cookie':'not-for-logs'}
+  with patch('epo_ops.token',return_value='token'),patch('epo_ops.response',return_value=(403,body,headers)) as call:
+   with self.assertRaisesRegex(SourceIssue,'epo_access_challenge') as err:
+    xml(client,'rest-services/legal/publication/docdb/EP.1.A1')
+  call.assert_called_once();client.save.assert_not_called()
+  detail=err.exception.diagnostics
+  self.assertEqual((detail['http_status'],detail['category'],detail['cloudflare_ray']),
+                   (403,'provider_access_challenge','1234567890abcdef-IAD'))
+  self.assertNotIn('not-for-logs',str(detail))
+
+ def test_oauth_cloudflare_header_stops_without_repeating_or_saving_body(self):
+  from epo_ops import token
+  with patch('epo_ops._TOKEN',None),patch('additional_source_apis.credentials',return_value={'EPO-consumer':'k','EPO-consumer-secret':'s'}), \
+       patch('epo_ops.response',return_value=(503,b'<html>challenge</html>',{'CF-Mitigated':'challenge','Retry-After':'172800'})) as call:
+   with self.assertRaisesRegex(SourceIssue,'epo_access_challenge') as err:token()
+  self.assertEqual(err.exception.diagnostics['endpoint'],'auth/accesstoken')
+  self.assertEqual(err.exception.diagnostics['retry_after_seconds'],172800)
+  call.assert_called_once()
+
+ def test_challenged_503_defers_entire_epo_source_and_preserves_later_hold(self):
+  from specialist_inputs import specialist_retry
+  source='epo_ops_patent_legal_events'; now=datetime(2026,12,8,15,23,tzinfo=timezone.utc)
+  for delay,expected in [(4,'2026-12-09T15:23:00.000000Z'),(172800,'2026-12-10T15:23:00.000000Z')]:
+   state={'jobs':{},'source_retries':{}}
+   row={'source':source,'reason':'epo_access_challenge','job_id':'candidate',
+        'retry_diagnostics':{'http_status':503,'retry_after_seconds':delay}}
+   specialist_retry(row,state,now)
+   self.assertEqual((row['retry_scope'],state['source_retries'][source]),('source',expected))
+  state['source_retries'][source]='2026-12-11T15:23:00Z'
+  specialist_retry(row,state,now)
+  self.assertEqual(row['retry_after'],'2026-12-11T15:23:00.000000Z')
+
+ def test_epo_quota_response_is_not_a_browser_challenge(self):
+  from epo_ops import xml
+  body=b'<error><code>403</code><message>Fair Use policy</message></error>'
+  with patch('epo_ops.token',return_value='token'), \
+       patch('epo_ops.response',return_value=(403,body,{'X-Rejection-Reason':'RegisteredQuotaPerWeek'})), \
+       patch('additional_source_apis.credentials',return_value={}):
+   with self.assertRaisesRegex(SourceIssue,'source_http_403') as err:xml(Mock(),'rest-services/published-data/search')
+  self.assertEqual(err.exception.diagnostics['category'],'provider_quota')
+
  def test_empty_later_search_page_requires_refresh(self):
   cursor=json.dumps({'ranges':[['2016-01-01','2017-01-01']],'offset':26,'total':50,'pending':[]})
   job={'parameters':{'applicant':'ASML','snapshot_end':'2026-10-26'}}
@@ -34,6 +78,15 @@ class EPOTests(unittest.TestCase):
     if empty:self.assertIsNone(xml(Mock(),'rest-services/published-data/search'))
     else:
      with self.assertRaises(SourceIssue):xml(Mock(),'rest-services/published-data/search')
+ def test_legal_trial_keeps_the_archived_404_and_provider_classification(self):
+  from epo_ops import xml
+  body=b'<fault><code>CLIENT.WrongReferenceFormatting</code><message>Check data-format</message></fault>'
+  client=Mock();client.evidence=[{'key':'archive','sha256':'abc'}]
+  with patch('epo_ops.token',return_value='token'),patch('epo_ops.response',return_value=(404,body,{})),patch('additional_source_apis.credentials',return_value={}):
+   with self.assertRaisesRegex(SourceIssue,'source_http_404') as err:
+    xml(client,'rest-services/legal/publication/docdb/EP.1.A1',empty_is_none=False)
+  self.assertEqual(err.exception.diagnostics['category'],'reference_format_or_identity')
+  self.assertEqual(err.exception.diagnostics['evidence']['key'],'archive')
  def test_gazette_dates_and_pre2016_patents(self):
   rows=legal_rows(document(event('2015-12-31')+event('2016-01-01')+event('2026-10-27')), 'EP.1.A1',{'snapshot_end':'2026-10-27'},item)
   self.assertEqual([r['date'] for r in rows],['2016-01-01']);self.assertEqual(rows[0]['data']['effective_date_raw'],'19990101')

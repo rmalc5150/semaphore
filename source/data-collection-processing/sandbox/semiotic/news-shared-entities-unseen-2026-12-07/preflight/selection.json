@@ -1,0 +1,51 @@
+{
+  "excluded_prior_pilot_ids": 47,
+  "frames": {
+    "011": "f76fdfb9e771b8e3b9d87c562411e9fb1587249a6857b6a66d6af79b61e5f109",
+    "013": "755d769675f0a5491236c48e3347552524e4195b542afc5a488e357e9fcac6cc"
+  },
+  "candidates": [
+    {
+      "id": "obs_d78907c33b246182c67bc181af9a0da16fa4f539a3ba63b7783cd7e1c141f481",
+      "source": "011",
+      "url": "https://finance.eastmoney.com/a/202610273909759443.html",
+      "artifact_sha256": "b78054aedfc84661fb3f060b54968b0eec50f3634025e67a898a871967f73a65"
+    },
+    {
+      "id": "obs_a53d09cdbd486ed2d16d9867ed3565b380450f2a2f09b2b2b73c1292923221b1",
+      "source": "011",
+      "url": "https://finance.yahoo.com/technology/articles/elon-musk-blinks-tesla-terafab-041311073.html",
+      "artifact_sha256": "df68ccebf4d78ffbab8d5c9f1ee662fd5b6c2a5e94bae5d0e0701cb82606fb49"
+    },
+    {
+      "id": "obs_5940853b7fd6a8dd703bf135f6d20b18d8430717f28a18b899b8e8ceac55924e",
+      "source": "011",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tower-semiconductor-q3-earnings-snapshot-121045954.html",
+      "artifact_sha256": "bcda4b33ed56c1067f9a70d73272a48cd235e28f260dcfabd45d5a453ccadf42"
+    },
+    {
+      "id": "obs_771d3f78b859411bda967bb572d637442013c8800505af3f71d0c90361d8f193",
+      "source": "013",
+      "url": "https://www.therobotreport.com/robotics-startup-radar-2026/",
+      "artifact_sha256": "12cb2d19b6d184bfef45d08a32bb7949f9b2add40431cb6e4dc4ae4aad7a668b"
+    },
+    {
+      "id": "obs_4e3770d8ff67c09e3cd8f99ac918a9b7f7eac64dec651ebb2b78c94ec6d60b71",
+      "source": "013",
+      "url": "https://www.therobotreport.com/how-point-one-turned-gps-accuracy-into-robotics-platform/",
+      "artifact_sha256": "163519412f894736afa6390a220ecf0b88a71447149693a03768f5d4c8190535"
+    },
+    {
+      "id": "obs_507b382dc16f2754724ee0523c042c821bcf7b330688eb717111f2b395aa325d",
+      "source": "013",
+      "url": "https://www.therobotreport.com/ben-waters-on-the-latest-wireless-charging-strategies/",
+      "artifact_sha256": "6e97d505a57ec57ec7eb36a2806e626c71023a55d035fb6a4faa925eda68f0d1"
+    },
+    {
+      "id": "obs_cc7938ed6f50322bf4be0f5cfe7e5a7efeac0fc5620d5b172cb280812d2f3046",
+      "source": "013",
+      "url": "https://www.therobotreport.com/solving-the-interconnect-challenge-in-modern-robotics-how-3m-is-engineering-for-motion-density-and-uptime/",
+      "artifact_sha256": "6d883ee3442372371ec2fac5c1b1a2aed614aefc922754f7fdc71f51fd56253a"
+    }
+  ]
+}

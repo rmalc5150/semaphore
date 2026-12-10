@@ -1,0 +1,20 @@
+# Fifty-per-source sandbox metadata coverage
+
+This run targets **50 distinct committed records per entry** across the 269-entry source inventory. Three entries share the USPTO Open Data Portal key and are kept separate by registered dataset. Selection uses a fixed seed within bounded publication-ledger frames, so it does not represent a uniform sample of all historical source data. A second frame and a wider frame are used where the first draw ran short and more committed records appeared to be available. No uncommitted sample, substituted article, or invented observation is used to fill up a source.
+
+## Read the outputs
+
+- [Data-point tags](data-point-tags.csv) is the main readout. Each row gives the catalogue/source ID, committed observation ID, processing status, assigned tag names, and notes about missing fields. Selected fields such as languages, ISIC, thesis, tone, geography, and the leading English tokens and grammatical terms are visible directly.
+- [Tag values and evidence](tag-values-and-evidence.jsonl.gz) keeps all assigned values, assignment methods and evidence locators, along with field-specific missingness. It distinguishes model candidates from values reported by the original.
+- [Source coverage](source-coverage.csv) shows the 50-record target, actual selection, shortfalls, and outcome counts for every inventory entry, including entries with no verified samples.
+- [Field coverage](field-coverage.csv) separates assigned, missing or failed, and not-applicable values. Its assignment share uses the assessed applicable records as the denominator. [Run totals](report-summary.json) distinguishes analytical outputs from intake-only outputs and unprocessed items.
+
+## How to interpret coverage
+
+The controller verified publication receipts and the registered Parquet files. It relayed scoped originals to EC2 worker `i-0bc32e0dd5683f801`, which checked the archive checksum and selected the native parser. Follow-up runs only used verifiable originals and preserved the observation IDs. Exact publisher document links were used to resolve mismatches where available, including DOI and version for archived preprint PDFs. Where a full original was missing or unverified, the observation was skipped and assigned to the source owner's controller queue. Transfer and parser failures remain distinguishable from a confirmed missing original.
+
+A full original is not the same as an exhaustive NLP pass. Long PDFs and text were processed under explicit page, table, passage, and time budgets. The runner made a shorter native-only pass where a larger pass exceeded its budget, and recorded the faster PDF text backend and page evidence when it was used. Language detection, translation, and evidence-bound grammar were attempted on eligible prose using the installed NLP assets. The local Qwen thesis and tone tests were restricted to a subset of recovery records. They are candidates with original-evidence anchors, not reviewed facts. The geographic pass uses unambiguous study-scope wording in located English passages or a bound native geometry. Publisher geography is additional and verifies the publisher against a small source and host allowlist. A missing publisher country is not replaced by the location the record discusses.
+
+Observations with verified originals can have `processed_partial` status without all requested fields. `intake_only` means the runner could identify a native catalogue item, dataset or archive at its actual grain but did not treat it as a fully analyzed original publication. Missing originals get no processed status or graph entry. Source-level ISIC is a fallback and never produces a division. No data was published to Athena or promoted in the entity registry.
+
+The worker has English and Romanian Stanza dependency models. Other original-language grammar counts are marked missing where the appropriate model is not staged. English token frequencies can still come from the verified English original or an accepted translation. Neither the frequency columns nor a tested extractive quote should be read as exhaustive coverage of a bounded passage or PDF.

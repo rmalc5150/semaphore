@@ -1,0 +1,1531 @@
+{
+  "contract_version": "1.1.0",
+  "fallback_policy_version": "metadata-fallbacks@1.1.0",
+  "environment": "sandbox",
+  "contract_sha256": "6b74655767e44bf1b449a8d15d31f38f8d1205e84e32a957351a876c522746fa",
+  "observations": [
+    {
+      "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+      "observation_version_id": "43898c95-f814-5a00-9a1e-c9639d01a56d",
+      "artifacts": [
+        {
+          "artifact_id": "68b4d7ca-5e80-53b6-a73a-34fa8625902c",
+          "sha256": "2562c45c918c98fcad8aa4192637b68b3cf963c2155a7e2c7734b9d4e5806aaf",
+          "uri": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/objects/china_miit_electronics_and_battery_statistics/2562c45c918c98fcad8aa4192637b68b3cf963c2155a7e2c7734b9d4e5806aaf",
+          "media_type": "html",
+          "byte_size": 10679,
+          "role": "original",
+          "parent_artifact_id": null,
+          "member_path": null,
+          "completeness_status": "original_attested"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "840909d4-08de-59aa-9733-a20dc4dca0c3",
+          "artifact_id": "68b4d7ca-5e80-53b6-a73a-34fa8625902c",
+          "locator_type": "committed_manifest",
+          "locator": {
+            "path": "/"
+          }
+        },
+        {
+          "evidence_id": "0289e113-2c06-5f58-aeee-cdb7824e4482",
+          "artifact_id": "68b4d7ca-5e80-53b6-a73a-34fa8625902c",
+          "locator_type": "artifact",
+          "locator": {
+            "path": "/"
+          }
+        },
+        {
+          "evidence_id": "55e7cc71-372f-55a7-b79b-f31a1a622b2f",
+          "artifact_id": "68b4d7ca-5e80-53b6-a73a-34fa8625902c",
+          "locator_type": "source_routing_policy",
+          "locator": {
+            "version": "metadata-fallbacks@1.1.0"
+          }
+        },
+        {
+          "evidence_id": "ba3802f4-49d2-5d0b-88a5-8b4711e805e5",
+          "artifact_id": "68b4d7ca-5e80-53b6-a73a-34fa8625902c",
+          "locator_type": "html_path",
+          "locator": {
+            "path": "/html/body",
+            "extracted_char_start": 152,
+            "extracted_char_end": 198
+          }
+        },
+        {
+          "evidence_id": "3961c917-2b65-5c75-a2e7-81597d851a2a",
+          "artifact_id": "68b4d7ca-5e80-53b6-a73a-34fa8625902c",
+          "locator_type": "html_path",
+          "locator": {
+            "path": "/html/body",
+            "extracted_char_start": 0,
+            "extracted_char_end": 1048
+          }
+        },
+        {
+          "evidence_id": "6881c211-e303-5a4c-914f-4ba78f113fa5",
+          "artifact_id": "68b4d7ca-5e80-53b6-a73a-34fa8625902c",
+          "locator_type": "html_path",
+          "locator": {
+            "path": "/html/head/title"
+          }
+        },
+        {
+          "evidence_id": "86c9332b-0430-52c1-bf37-a34999b9a40d",
+          "artifact_id": "68b4d7ca-5e80-53b6-a73a-34fa8625902c",
+          "locator_type": "html_path",
+          "locator": {
+            "path": "/html/body",
+            "extracted_char_start": 158,
+            "extracted_char_end": 198
+          }
+        }
+      ],
+      "field_records": [
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "catalog_id",
+          "value": "094",
+          "status": "source_reported",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "840909d4-08de-59aa-9733-a20dc4dca0c3"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "source_key",
+          "value": "china_miit_electronics_and_battery_statistics",
+          "status": "source_reported",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "840909d4-08de-59aa-9733-a20dc4dca0c3"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "dataset_key",
+          "value": "public_documents",
+          "status": "source_reported",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "840909d4-08de-59aa-9733-a20dc4dca0c3"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "provider_record_id",
+          "value": "2562c45c918c98fcad8aa4192637b68b3cf963c2155a7e2c7734b9d4e5806aaf",
+          "status": "source_reported",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "840909d4-08de-59aa-9733-a20dc4dca0c3"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "committed_job_id",
+          "value": "62a678d70af14f07091d40083b76a8afc3425ba699a57acb21ad628e6eed6b92",
+          "status": "source_reported",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "840909d4-08de-59aa-9733-a20dc4dca0c3"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "input_manifest_sha256",
+          "value": "480fe132ff0d5185f6737a92b73bddab61574288e4be0fe9c862a3b1df146fdb",
+          "status": "source_reported",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "840909d4-08de-59aa-9733-a20dc4dca0c3"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "source_type",
+          "value": null,
+          "status": "missing",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "source_url",
+          "value": "https://www.miit.gov.cn/gxsj/tjfx/dzxx/art/2026/art_bcb9e6c06d814f9183b9f5a795d0610e.html",
+          "status": "source_reported",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "840909d4-08de-59aa-9733-a20dc4dca0c3"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "publisher_name",
+          "value": null,
+          "status": "missing",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "input_manifest_uri",
+          "value": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/metadata-engine/runtime-v2/publication/62a678d70af14f07091d40083b76a8afc3425ba699a57acb21ad628e6eed6b92/9cfe933e-8591-412f-80ce-cabca54a1976.json",
+          "status": "source_reported",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "840909d4-08de-59aa-9733-a20dc4dca0c3"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "source_published_at",
+          "value": null,
+          "status": "missing",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "source_updated_at",
+          "value": null,
+          "status": "missing",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "event_at",
+          "value": null,
+          "status": "missing",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "effective_at",
+          "value": null,
+          "status": "missing",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "period_start",
+          "value": null,
+          "status": "missing",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "period_end",
+          "value": null,
+          "status": "missing",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "collected_at",
+          "value": "2026-11-19T00:06:54.453783+00:00",
+          "status": "source_reported",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "840909d4-08de-59aa-9733-a20dc4dca0c3"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "available_at",
+          "value": null,
+          "status": "missing",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "release_vintage_at",
+          "value": null,
+          "status": "missing",
+          "method": "committed_metadata",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "metadata_profile_id",
+          "value": "ME-09@1.1.0",
+          "status": "deterministically_derived",
+          "method": "runner",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "0289e113-2c06-5f58-aeee-cdb7824e4482"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "parser_id",
+          "value": "html",
+          "status": "deterministically_derived",
+          "method": "runner",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "0289e113-2c06-5f58-aeee-cdb7824e4482"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "parser_version",
+          "value": "1.1.0",
+          "status": "deterministically_derived",
+          "method": "runner",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "0289e113-2c06-5f58-aeee-cdb7824e4482"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "evidence_type",
+          "value": "original",
+          "status": "deterministically_derived",
+          "method": "runner",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "0289e113-2c06-5f58-aeee-cdb7824e4482"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "observation_id",
+          "value": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "status": "deterministically_derived",
+          "method": "runner",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "0289e113-2c06-5f58-aeee-cdb7824e4482"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "observation_version_id",
+          "value": "43898c95-f814-5a00-9a1e-c9639d01a56d",
+          "status": "deterministically_derived",
+          "method": "runner",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "0289e113-2c06-5f58-aeee-cdb7824e4482"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "processed_at",
+          "value": "2026-11-30T14:58:48.575949+00:00",
+          "status": "deterministically_derived",
+          "method": "runner",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "0289e113-2c06-5f58-aeee-cdb7824e4482"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "html.canonical_url",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "html.page_id",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "html.revision_marker",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "html.content_selector",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "html.section_anchor_ids",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "html.linked_attachment_ids",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "publisher_geography",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "publisher_location_unverified"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "geographic_coverage",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "population_coverage",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "provider_identifiers",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "entity_mentions",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "entity_links",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "isic_revision",
+          "value": 5,
+          "status": "deterministically_derived",
+          "method": "metadata-fallbacks@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "55e7cc71-372f-55a7-b79b-f31a1a622b2f"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "isic_section",
+          "value": "K",
+          "status": "deterministically_derived",
+          "method": "metadata-fallbacks@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "55e7cc71-372f-55a7-b79b-f31a1a622b2f"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "isic_division",
+          "value": null,
+          "status": "not_applicable",
+          "method": "metadata-fallbacks@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "isic_scope",
+          "value": "source",
+          "status": "deterministically_derived",
+          "method": "metadata-fallbacks@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "55e7cc71-372f-55a7-b79b-f31a1a622b2f"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "isic_assignment_basis",
+          "value": "provisional_source_routing_default",
+          "status": "deterministically_derived",
+          "method": "metadata-fallbacks@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "55e7cc71-372f-55a7-b79b-f31a1a622b2f"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "isic_subject_entity_id",
+          "value": null,
+          "status": "not_applicable",
+          "method": "metadata-fallbacks@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "isic_evidence_ids",
+          "value": [
+            "55e7cc71-372f-55a7-b79b-f31a1a622b2f"
+          ],
+          "status": "deterministically_derived",
+          "method": "metadata-fallbacks@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "55e7cc71-372f-55a7-b79b-f31a1a622b2f"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "isic_mapping_version",
+          "value": "metadata-fallbacks@1.1.0",
+          "status": "deterministically_derived",
+          "method": "metadata-fallbacks@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "55e7cc71-372f-55a7-b79b-f31a1a622b2f"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "isic_confidence",
+          "value": null,
+          "status": "not_applicable",
+          "method": "metadata-fallbacks@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "isic_fallback_reason",
+          "value": "no_supported_object_or_actor_code",
+          "status": "deterministically_derived",
+          "method": "metadata-fallbacks@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "55e7cc71-372f-55a7-b79b-f31a1a622b2f"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "language_segments",
+          "value": [
+            {
+              "segment_id": "50facc8e-055b-53b7-8949-79e916349d78",
+              "original_language": "zh",
+              "detection_method": "fasttext-lid.176",
+              "detection_model_version": "fasttext-lid.176:ftz",
+              "detection_confidence": 0.9937477111816406,
+              "evidence_id": "ba3802f4-49d2-5d0b-88a5-8b4711e805e5"
+            }
+          ],
+          "status": "deterministically_derived",
+          "method": "metadata-nlp@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "ba3802f4-49d2-5d0b-88a5-8b4711e805e5"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "token_counts",
+          "value": [],
+          "status": "missing",
+          "method": "metadata-nlp@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_admitted_tokens"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "role_counts",
+          "value": [],
+          "status": "missing",
+          "method": "metadata-nlp@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_original_grammar_assignments"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "svo",
+          "value": [],
+          "status": "missing",
+          "method": "metadata-nlp@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_evidence_backed_svo"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "english_segments",
+          "value": [],
+          "status": "missing",
+          "method": "metadata-nlp@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_usable_english_segments"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "language_pipeline",
+          "value": {
+            "tokenizer_version": "unicode-orthographic@1.1.0",
+            "dependency_model_version": null,
+            "translation_model_version": null,
+            "normalization_version": "unicode-casefold@1.1.0"
+          },
+          "status": "deterministically_derived",
+          "method": "metadata-nlp@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "3961c917-2b65-5c75-a2e7-81597d851a2a"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "english_thesis",
+          "value": null,
+          "status": "missing",
+          "method": "qwen3.5-2b-q4-k-xl",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_accepted_model_candidate"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "defining_quote",
+          "value": null,
+          "status": "missing",
+          "method": "qwen3.5-2b-q4-k-xl",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_accepted_model_candidate"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "tone",
+          "value": null,
+          "status": "missing",
+          "method": "qwen3.5-2b-q4-k-xl",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_accepted_model_candidate"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "document.title_original",
+          "value": "2026年1－8月份电子信息制造业运行情况",
+          "status": "source_reported",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "6881c211-e303-5a4c-914f-4ba78f113fa5"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "document.subtitle_original",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "document.document_type",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "document.edition",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "document.revision_label",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "document.document_identifiers",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "document.creator_names",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "document.section_count",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "document.page_count",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "document.attachment_ids",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "document.canonical_url",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "sections",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "downstream_adapter_required"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "embeddings",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "downstream_adapter_required"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "measurements",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported_or_not_mapped"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "tables",
+          "value": [],
+          "status": "missing",
+          "method": "metadata-tables@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_supported_numeric_table"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "assertions",
+          "value": [
+            {
+              "assertion_id": "f33c4f7a-b965-56e8-a486-045c4d71044d",
+              "subject_entity_id": null,
+              "predicate": "reports_year_over_year_value_added_growth",
+              "object_entity_id": null,
+              "literal_value": "同比增长15.7%",
+              "assertion_class": "source_claim",
+              "known_at": null,
+              "valid_from": null,
+              "valid_to": null,
+              "evidence_ids": [
+                "86c9332b-0430-52c1-bf37-a34999b9a40d"
+              ],
+              "quote_original": "规模以上电子信息制造业增加值同比增长15.7%，增速较去年同期高4.9个百分点。"
+            }
+          ],
+          "status": "source_reported",
+          "method": "metadata-evidence-graph@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [
+            "86c9332b-0430-52c1-bf37-a34999b9a40d"
+          ],
+          "reason_code": null
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "events",
+          "value": [],
+          "status": "missing",
+          "method": "metadata-evidence-graph@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_reviewed_graph_assignment"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "event_links",
+          "value": [],
+          "status": "missing",
+          "method": "metadata-evidence-graph@1.1.0",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_reviewed_graph_assignment"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "discovery.entry_id",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "discovery.target_url",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "discovery.target_identifier",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "discovery.retrieval_status",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "discovery.checked_at",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "discovery.resolved_artifact_id",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "discovery.block_reason",
+          "value": null,
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "not_reported"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "related_observation_ids",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "target_not_linked"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "activity_stages",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_admissible_native_assignment"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "action_conditions",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_admissible_native_assignment"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "expectations",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_admissible_native_assignment"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "expressed_positions",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_admissible_native_assignment"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "relationship_details",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_admissible_native_assignment"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "measurement_comparisons",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_admissible_native_assignment"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "claim_lineage",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_admissible_native_assignment"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "commitments",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_admissible_native_assignment"
+        },
+        {
+          "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+          "field_path": "setbacks",
+          "value": [],
+          "status": "missing",
+          "method": "native_parser",
+          "method_version": "1.1.0",
+          "confidence": null,
+          "confidence_basis": null,
+          "evidence_ids": [],
+          "reason_code": "no_admissible_native_assignment"
+        }
+      ],
+      "child_observations": [],
+      "coverage_flags": [
+        "provisional_source_isic",
+        "reviewed_nlp_excerpt_only",
+        "original_dependency_model_not_staged_zh",
+        "original_word_tokenizer_not_staged_zh",
+        "translation_unavailable_zh"
+      ],
+      "catalog_id": "094",
+      "source_key": "china_miit_electronics_and_battery_statistics",
+      "dataset_key": "public_documents",
+      "provider_record_id": "2562c45c918c98fcad8aa4192637b68b3cf963c2155a7e2c7734b9d4e5806aaf",
+      "committed_job_id": "62a678d70af14f07091d40083b76a8afc3425ba699a57acb21ad628e6eed6b92",
+      "input_manifest_sha256": "480fe132ff0d5185f6737a92b73bddab61574288e4be0fe9c862a3b1df146fdb",
+      "source_type": null,
+      "source_url": "https://www.miit.gov.cn/gxsj/tjfx/dzxx/art/2026/art_bcb9e6c06d814f9183b9f5a795d0610e.html",
+      "publisher_name": null,
+      "input_manifest_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/metadata-engine/runtime-v2/publication/62a678d70af14f07091d40083b76a8afc3425ba699a57acb21ad628e6eed6b92/9cfe933e-8591-412f-80ce-cabca54a1976.json",
+      "source_published_at": null,
+      "source_updated_at": null,
+      "event_at": null,
+      "effective_at": null,
+      "period_start": null,
+      "period_end": null,
+      "collected_at": "2026-11-19T00:06:54.453783+00:00",
+      "available_at": null,
+      "release_vintage_at": null,
+      "metadata_profile_id": "ME-09@1.1.0",
+      "parser_id": "html",
+      "parser_version": "1.1.0",
+      "evidence_type": "original",
+      "processed_at": "2026-11-30T14:58:48.575949+00:00",
+      "html": {
+        "canonical_url": null,
+        "page_id": null,
+        "revision_marker": null,
+        "content_selector": null,
+        "section_anchor_ids": [],
+        "linked_attachment_ids": []
+      },
+      "publisher_geography": null,
+      "geographic_coverage": [],
+      "population_coverage": [],
+      "provider_identifiers": [],
+      "entity_mentions": [],
+      "entity_links": [],
+      "isic_revision": 5,
+      "isic_section": "K",
+      "isic_division": null,
+      "isic_scope": "source",
+      "isic_assignment_basis": "provisional_source_routing_default",
+      "isic_subject_entity_id": null,
+      "isic_evidence_ids": [
+        "55e7cc71-372f-55a7-b79b-f31a1a622b2f"
+      ],
+      "isic_mapping_version": "metadata-fallbacks@1.1.0",
+      "isic_confidence": null,
+      "isic_fallback_reason": "no_supported_object_or_actor_code",
+      "language_segments": [
+        {
+          "segment_id": "50facc8e-055b-53b7-8949-79e916349d78",
+          "original_language": "zh",
+          "detection_method": "fasttext-lid.176",
+          "detection_model_version": "fasttext-lid.176:ftz",
+          "detection_confidence": 0.9937477111816406,
+          "evidence_id": "ba3802f4-49d2-5d0b-88a5-8b4711e805e5"
+        }
+      ],
+      "token_counts": [],
+      "role_counts": [],
+      "svo": [],
+      "english_segments": [],
+      "language_pipeline": {
+        "tokenizer_version": "unicode-orthographic@1.1.0",
+        "dependency_model_version": null,
+        "translation_model_version": null,
+        "normalization_version": "unicode-casefold@1.1.0"
+      },
+      "english_thesis": null,
+      "defining_quote": null,
+      "tone": null,
+      "document": {
+        "title_original": "2026年1－8月份电子信息制造业运行情况",
+        "subtitle_original": null,
+        "document_type": null,
+        "edition": null,
+        "revision_label": null,
+        "document_identifiers": [],
+        "creator_names": [],
+        "section_count": null,
+        "page_count": null,
+        "attachment_ids": [],
+        "canonical_url": null
+      },
+      "sections": [],
+      "embeddings": [],
+      "measurements": [],
+      "tables": [],
+      "assertions": [
+        {
+          "assertion_id": "f33c4f7a-b965-56e8-a486-045c4d71044d",
+          "subject_entity_id": null,
+          "predicate": "reports_year_over_year_value_added_growth",
+          "object_entity_id": null,
+          "literal_value": "同比增长15.7%",
+          "assertion_class": "source_claim",
+          "known_at": null,
+          "valid_from": null,
+          "valid_to": null,
+          "evidence_ids": [
+            "86c9332b-0430-52c1-bf37-a34999b9a40d"
+          ],
+          "quote_original": "规模以上电子信息制造业增加值同比增长15.7%，增速较去年同期高4.9个百分点。"
+        }
+      ],
+      "events": [],
+      "event_links": [],
+      "discovery": {
+        "entry_id": null,
+        "target_url": null,
+        "target_identifier": null,
+        "retrieval_status": null,
+        "checked_at": null,
+        "resolved_artifact_id": null,
+        "block_reason": null
+      },
+      "related_observation_ids": [],
+      "activity_stages": [],
+      "action_conditions": [],
+      "expectations": [],
+      "expressed_positions": [],
+      "relationship_details": [],
+      "measurement_comparisons": [],
+      "claim_lineage": [],
+      "commitments": [],
+      "setbacks": [],
+      "processing_status": "processed_partial",
+      "publication": {
+        "status": "not_published",
+        "release_id": null,
+        "manifest_uri": null,
+        "committed_at": null,
+        "athena_verification_id": null
+      },
+      "missing_field_paths": [
+        "action_conditions",
+        "activity_stages",
+        "available_at",
+        "claim_lineage",
+        "commitments",
+        "defining_quote",
+        "discovery.block_reason",
+        "discovery.checked_at",
+        "discovery.entry_id",
+        "discovery.resolved_artifact_id",
+        "discovery.retrieval_status",
+        "discovery.target_identifier",
+        "discovery.target_url",
+        "document.attachment_ids",
+        "document.canonical_url",
+        "document.creator_names",
+        "document.document_identifiers",
+        "document.document_type",
+        "document.edition",
+        "document.page_count",
+        "document.revision_label",
+        "document.section_count",
+        "document.subtitle_original",
+        "effective_at",
+        "embeddings",
+        "english_segments",
+        "english_thesis",
+        "entity_links",
+        "entity_mentions",
+        "event_at",
+        "event_links",
+        "events",
+        "expectations",
+        "expressed_positions",
+        "geographic_coverage",
+        "html.canonical_url",
+        "html.content_selector",
+        "html.linked_attachment_ids",
+        "html.page_id",
+        "html.revision_marker",
+        "html.section_anchor_ids",
+        "measurement_comparisons",
+        "measurements",
+        "period_end",
+        "period_start",
+        "population_coverage",
+        "provider_identifiers",
+        "publisher_geography",
+        "publisher_name",
+        "related_observation_ids",
+        "relationship_details",
+        "release_vintage_at",
+        "role_counts",
+        "sections",
+        "setbacks",
+        "source_published_at",
+        "source_type",
+        "source_updated_at",
+        "svo",
+        "tables",
+        "token_counts",
+        "tone"
+      ],
+      "failed_field_paths": []
+    }
+  ],
+  "evidence_graph": {
+    "observation_versions": [
+      {
+        "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+        "observation_version_id": "43898c95-f814-5a00-9a1e-c9639d01a56d",
+        "source_key": "china_miit_electronics_and_battery_statistics",
+        "available_at": null
+      }
+    ],
+    "assertions": [
+      {
+        "assertion_id": "f33c4f7a-b965-56e8-a486-045c4d71044d",
+        "subject_entity_id": null,
+        "predicate": "reports_year_over_year_value_added_growth",
+        "object_entity_id": null,
+        "literal_value": "同比增长15.7%",
+        "assertion_class": "source_claim",
+        "known_at": null,
+        "valid_from": null,
+        "valid_to": null,
+        "evidence_ids": [
+          "86c9332b-0430-52c1-bf37-a34999b9a40d"
+        ],
+        "quote_original": "规模以上电子信息制造业增加值同比增长15.7%，增速较去年同期高4.9个百分点。"
+      }
+    ],
+    "events": [],
+    "evidence_edges": [
+      {
+        "edge_id": "2889a34b-3cdb-540d-8cec-a367e49f33fa",
+        "subject_id": "43898c95-f814-5a00-9a1e-c9639d01a56d",
+        "predicate": "supports_assertion",
+        "object_id": "f33c4f7a-b965-56e8-a486-045c4d71044d",
+        "observation_id": "obs_127b9e924d81cb97469063c41c8bcc5517633ef69c81b9894dc86f3eb546c7df",
+        "evidence_ids": [
+          "86c9332b-0430-52c1-bf37-a34999b9a40d"
+        ],
+        "known_at": null
+      }
+    ]
+  }
+}

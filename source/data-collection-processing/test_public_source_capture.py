@@ -22,6 +22,27 @@ def checksum_put(saved):
 
 
 class PublicCaptureTests(unittest.TestCase):
+    def test_open_medic_retires_complementary_links_and_validates_complete_editions(self):
+        source={**SOURCE,'source':'france_assurance_maladie_open_medic','catalog_index':True,
+                'hosts':['www.data.gouv.fr','open-data-assurance-maladie.ameli.fr']}
+        base='https://open-data-assurance-maladie.ameli.fr/medicaments/'
+        index='https://www.data.gouv.fr/api/1/datasets/open-medic-base-complete-sur-les-depenses-de-medicaments-interregimes/'
+        complete=base+'download_file.php?file=Open_MEDIC_Base_Complete%2FOPEN_MEDIC_2015.zip'
+        complement=base+'download_file.php?file=Open_MEDIC_Bases_Complementaires%2F2015_ATC1%2FNB_2015_atc1.CSV.gz'
+        catalog={'resources':[{'url':base.replace('https:','http:')+'download.php?Dir_Rep=Open_MEDIC_Base_Complete&Annee=2015'},
+                              {'url':complement}]}
+        self.assertEqual(discover(json.dumps(catalog).encode(),index,source,0),[{'url':complete,'depth':1}])
+        self.assertFalse(in_scope(complement,source,discovery=True))
+        self.assertTrue(in_scope(index,source,discovery=True))
+        self.assertFalse(in_scope(index,source))
+        with TemporaryDirectory() as directory:
+            f=Path(directory)/'a.zip'
+            with ZipFile(f,'w') as z:
+                z.writestr('OPEN_MEDIC_2015.CSV',b'ATC5;CIP13;BOITES;REM;BSE\r\n')
+            self.assertEqual(verify_expected_asset(source['source'],complete,f,b'')['reference_year'],2015)
+            with self.assertRaisesRegex(ValueError,'member_or_header_mismatch'):
+                verify_expected_asset(source['source'],complete.replace('2015','2016'),f,b'')
+
     def test_hkex_links_only_substantive_quote_reports_and_checks_editions(self):
         source = {**SOURCE, 'source':'hkex_prices', 'reviewed_document_discovery':True}
         base = 'https://official.example/eng/stat/smstat/dayquot/'

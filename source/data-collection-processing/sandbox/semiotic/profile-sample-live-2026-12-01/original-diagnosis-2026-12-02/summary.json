@@ -1,0 +1,18 @@
+{
+  "total_cases": 136,
+  "unique_objects": 80,
+  "archive_checks": {
+    "accessible": 80
+  },
+  "case_dispositions": {
+    "full_original_not_linked_discovery_only": 20,
+    "original_accessible_parser_or_coverage_gap": 11,
+    "full_original_not_linked_image_only": 7,
+    "original_accessible_over_old_worker_budget": 70,
+    "multiple_candidates_need_original_binding": 1,
+    "native_object_attestation_or_binding_missing": 4,
+    "not_native_dataset_for_this_profile": 1,
+    "full_original_not_linked_retrieval_receipt_only": 20,
+    "not_catalogue_record_for_this_profile": 2
+  }
+}

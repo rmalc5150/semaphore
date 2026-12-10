@@ -1,0 +1,106 @@
+{
+  "availability_basis": "unknown",
+  "availability_evidence": [],
+  "available_at": null,
+  "company_ids": [],
+  "dataset": "specialist_inputs",
+  "document_type": "collected_record",
+  "entity_match_status": "unresolved",
+  "event_at": {
+    "precision": "day",
+    "source_timezone": null,
+    "value": "2026-11-17"
+  },
+  "ingested_at": "2026-11-18T20:11:29.923254Z",
+  "listing_ids": [],
+  "observation_id": "obs_7ac6ee841348df4da459a7d28f98abb55f603e46df89538bf0cf6115a50f0688",
+  "payload": {
+    "coverage_note": "Complete CNINFO announcement-index rows paired with original PDF filings, receipt identity and native China publication day; monthly bounded query scopes from 2016 and recent daily windows. No XBRL facts, complete market coverage or original historical vintages inferred.",
+    "data": {
+      "document_error": null,
+      "filing": {
+        "adjunctSize": 299,
+        "adjunctType": "PDF",
+        "adjunctUrl": "finalpage/2026-11-17/1225676056.PDF",
+        "announcementContent": "",
+        "announcementId": "1225676056",
+        "announcementTime": 1794911888000,
+        "announcementTitle": "国泰海通证券股份有限公司关于成都康华生物制品股份有限公司详式权益变动报告书之持续督导意见暨持续督导总结报告",
+        "announcementType": "010109||010112||010115||012915",
+        "announcementTypeName": null,
+        "associateAnnouncement": null,
+        "batchNum": null,
+        "columnId": "09020202||160203||160218||250301||250308||251302",
+        "id": null,
+        "important": null,
+        "orgId": "9900038393",
+        "orgName": null,
+        "pageColumn": "SZCY",
+        "secCode": "300841",
+        "secName": "康华生物",
+        "secNameList": null,
+        "shortTitle": "国泰海通证券股份有限公司关于成都康华生物制品股份有限公司详式权益变动报告书之持续督导意见暨持续督导总结报告",
+        "storageTime": null,
+        "tileSecName": "康华生物"
+      },
+      "index_evidence": {
+        "key": "source_documents/cninfo_mainland_china_company_disclosures/737b45512110383be82fac2c4ef58b784fcf7f9f008b779b57f9a41d0f1c14b9",
+        "retrieved_at": "2026-11-18T16:06:24.132637Z",
+        "sha256": "737b45512110383be82fac2c4ef58b784fcf7f9f008b779b57f9a41d0f1c14b9",
+        "source_url": "https://www.cninfo.com.cn/new/hisAnnouncement/query?pageNum=1&pageSize=100&column=szse&tabName=fulltext&seDate=2026-11-11~2026-11-17"
+      },
+      "index_request": {
+        "endpoint": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+        "method": "POST",
+        "parameters": {
+          "column": "szse",
+          "pageNum": 1,
+          "pageSize": 100,
+          "seDate": "2026-11-11~2026-11-17",
+          "tabName": "fulltext"
+        }
+      },
+      "primary_document": {
+        "key": "source_documents/cninfo_mainland_china_company_disclosures/ab215bbb57fc9b4aa0aa5c59c0b585f42c8a423879ea9a4fe4fdf7e059176854",
+        "retrieved_at": "2026-11-18T20:11:29.851011Z",
+        "sha256": "ab215bbb57fc9b4aa0aa5c59c0b585f42c8a423879ea9a4fe4fdf7e059176854",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-11-17/1225676056.PDF"
+      }
+    },
+    "entity_link_status": "unreviewed",
+    "point_in_time_eligible": false,
+    "scope": {
+      "data_end": "2026-11-18",
+      "data_start": "2026-11-11",
+      "raw_content_revision": "original-documents-20261118",
+      "url": "https://www.cninfo.com.cn/new/hisAnnouncement/query"
+    },
+    "source_evidence": [
+      {
+        "key": "source_documents/cninfo_mainland_china_company_disclosures/737b45512110383be82fac2c4ef58b784fcf7f9f008b779b57f9a41d0f1c14b9",
+        "retrieved_at": "2026-11-18T16:06:24.132637Z",
+        "sha256": "737b45512110383be82fac2c4ef58b784fcf7f9f008b779b57f9a41d0f1c14b9",
+        "source_url": "https://www.cninfo.com.cn/new/hisAnnouncement/query?pageNum=1&pageSize=100&column=szse&tabName=fulltext&seDate=2026-11-11~2026-11-17"
+      },
+      {
+        "key": "source_documents/cninfo_mainland_china_company_disclosures/ab215bbb57fc9b4aa0aa5c59c0b585f42c8a423879ea9a4fe4fdf7e059176854",
+        "retrieved_at": "2026-11-18T20:11:29.851011Z",
+        "sha256": "ab215bbb57fc9b4aa0aa5c59c0b585f42c8a423879ea9a4fe4fdf7e059176854",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-11-17/1225676056.PDF"
+      }
+    ],
+    "source_id": "C092"
+  },
+  "payload_hash": "sha256:234068757b5b7d765236ce05a629adbb620cb41da3cfc872a348e5095e859fe1",
+  "person_ids": [],
+  "product_ids": [],
+  "record_id": "rec_b8c1c340809ae461dfe7fda84231bdcda83617edd1f5a15227a983b91b5773f0",
+  "run_id": "run_02d14d7b-30e0-430d-92de-9fff0a9a24bf",
+  "schema_version": "1.0",
+  "source": "cninfo_mainland_china_company_disclosures",
+  "source_record_id": "1225676056",
+  "source_record_id_basis": "provider",
+  "source_updated_at": null,
+  "source_url": "https://static.cninfo.com.cn/finalpage/2026-11-17/1225676056.PDF",
+  "universe_version": "0.5.0"
+}

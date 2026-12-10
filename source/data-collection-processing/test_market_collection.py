@@ -23,7 +23,7 @@ class MarketTests(unittest.TestCase):
                   [{'date':'2021-01-05','split':'2/1'}] if path.startswith('splits/') else [{'date':'2021-01-06','value':0.1,'currency':'USD'}])
             return rows,canonical_json(rows),'https://example.org/'+path
         self.client.get.side_effect=get
-    def collect(self):return collect_eodhd(self.store,self.settings,self.u,self.t,'EXAMPLE.US',date(2021,1,1),date(2021,2,1),'historical',self.client)
+    def collect(self,**kwargs):return collect_eodhd(self.store,self.settings,self.u,self.t,'EXAMPLE.US',date(2021,1,1),date(2021,2,1),'historical',self.client,**kwargs)
     def test_raw_contract_exclusive_end_and_curated_actions(self):
         result=self.collect();self.assertEqual(result['status'],'complete',result)
         self.assertEqual(result['records'],3)
@@ -50,6 +50,53 @@ class MarketTests(unittest.TestCase):
         self.assertEqual(raised.exception.code,'market_ohlc_inconsistent')
         self.assertEqual(raised.exception.diagnostics['date'],'2021-01-04')
         self.assertEqual(raised.exception.diagnostics['provider_ohlc']['close'],'34.9879')
+
+    def test_recovery_requires_every_quarantined_date_and_never_commits_bad_prices(self):
+        good = self.client.get.side_effect
+        def get(path, params):
+            rows, raw, url = good(path, params)
+            if not path.startswith('eod/'):
+                return rows, raw, url
+            rows += [{**rows[0], 'date': '2021-01-05', 'close': 15}, {**rows[0], 'date': '2021-01-06', 'close': 8}]
+            return rows, canonical_json(rows), url
+        self.client.get.side_effect = get
+        result = self.collect()
+        self.assertEqual(result['reason'], 'market_ohlc_inconsistent')
+        self.assertEqual(result['required_price_dates'], ['2021-01-05', '2021-01-06'])
+        self.assertEqual(json.loads(self.store.get(result['manifest']).body)['record_count'], 0)
+        self.client.get.side_effect = good
+        missing = self.collect(required_price_dates=result['required_price_dates'])
+        self.assertEqual(missing['reason'], 'market_ohlc_repair_dates_missing')
+        self.assertEqual(missing['required_price_dates'], result['required_price_dates'])
+        def corrected(path, params):
+            rows, raw, url = good(path, params)
+            if path.startswith('eod/'):
+                rows += [{**rows[0], 'date': day} for day in result['required_price_dates']]
+            return rows, canonical_json(rows), url
+        self.client.get.side_effect = corrected
+        self.assertEqual(self.collect(required_price_dates=result['required_price_dates'])['records'], 5)
+
+    def test_reviewed_date_skips_price_not_corporate_action_and_is_listing_scoped(self):
+        policy = {'version': 1, 'source': 'eodhd_market', 'kind': 'prices', 'reviewed_on': '2026-12-07',
+                  'reviewer': 'Owner', 'reason': 'provider_ohlc_inconsistent', 'decisions': [
+                      {'symbol': 'EXAMPLE.US', 'provider_symbol': 'EXAMPLE.US', 'listing_ids': ['example-listing'],
+                       'dates': ['2021-01-05']}]}
+        good = self.client.get.side_effect
+        def get(path, params):
+            rows, raw, url = good(path, params)
+            if path.startswith('eod/'):
+                rows.append({**rows[0], 'date': '2021-01-05', 'close': 250})
+                raw = canonical_json(rows)
+            return rows, raw, url
+        self.client.get.side_effect = get
+        with patch('market_collection.load_json', return_value=policy):
+            wrong_listing = self.collect()
+            chosen = self.collect(candidates=['example-listing'], required_price_dates=['2021-01-05'])
+        self.assertEqual(wrong_listing['reason'], 'market_ohlc_inconsistent')
+        self.assertEqual(chosen['status'], 'complete')
+        manifest = json.loads(self.store.get(chosen['manifest']).body)
+        self.assertEqual(manifest['task']['scope']['reviewed_price_exclusions'][0]['dates'], ['2021-01-05'])
+        self.assertEqual([page['record_count'] for page in manifest['pages']], [1, 1, 1])
 
     def test_empty_prices_never_marked_complete(self):
         self.client.get.side_effect=lambda *a:([],b'[]','https://example.org')

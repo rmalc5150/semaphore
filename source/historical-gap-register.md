@@ -886,7 +886,7 @@ Scope identifier `biorxiv_medrxiv_preprints|C145|specialist_historical|424c40ae6
 | GEM and IEA EV | Current public route evidence is discovery material or rejected downloads. | Validate the approved native API/export scope listed in the owner checklist. |
 | 500 Global, France theses.fr, and Wefunder/Republic | The raw audit found discovery material or insufficient originals for metadata. | Collect and verify native company/cohort records, thesis metadata with the required artifact, or permitted campaign originals before marking the scopes covered. |
 
-The owner checklist includes the other audited credential and scope gates for MarineTraffic, Open Supply Hub, and the conditional advertising and commercial feeds.
+The owner checklist includes the other audited credential and scope gates for MarineTraffic and the conditional advertising and commercial feeds.
 
 ## Collection still in progress
 

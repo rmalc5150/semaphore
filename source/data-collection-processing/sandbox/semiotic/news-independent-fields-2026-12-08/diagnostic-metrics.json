@@ -1,0 +1,98 @@
+{
+  "cjk_replay": {
+    "name": "character_split_cjk",
+    "tp": 7,
+    "fp": 26,
+    "fn": 24,
+    "precision": 0.2121,
+    "recall": 0.2258,
+    "f1": 0.2188
+  },
+  "tone_controls": {
+    "cases": 8,
+    "macro_f1": 0.0,
+    "always_neutral_macro_f1": 0.1,
+    "not_represented": [],
+    "per_class": {
+      "neutral": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "positive": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "negative": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "mixed": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      }
+    },
+    "uncertain": 5
+  },
+  "tone_controls_cases": [
+    {
+      "expected": "neutral",
+      "predicted": "uncertain",
+      "cue": ""
+    },
+    {
+      "expected": "negative",
+      "predicted": "uncertain",
+      "cue": ""
+    },
+    {
+      "expected": "positive",
+      "predicted": "uncertain",
+      "cue": ""
+    },
+    {
+      "expected": "mixed",
+      "predicted": "uncertain",
+      "cue": ""
+    },
+    {
+      "expected": "neutral",
+      "predicted": "mixed",
+      "cue": "rejected"
+    },
+    {
+      "expected": "negative",
+      "predicted": "mixed",
+      "cue": "unacceptable"
+    },
+    {
+      "expected": "positive",
+      "predicted": "mixed",
+      "cue": "exemplary"
+    },
+    {
+      "expected": "mixed",
+      "predicted": "uncertain",
+      "cue": ""
+    }
+  ]
+}

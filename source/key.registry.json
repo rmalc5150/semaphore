@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "controller_instance_id": "i-070bab0b09f794629",
-  "controller_shared_path": "/srv/optima/key.registry.json",
+  "controller_shared_path": "/home/ec2-user/key.registry.json",
   "source_count": 269,
   "provenance": {
     "source_inventory": "data-source-overview.txt",

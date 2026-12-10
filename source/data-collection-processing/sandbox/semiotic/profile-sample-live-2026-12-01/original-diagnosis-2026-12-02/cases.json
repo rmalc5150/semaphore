@@ -1,0 +1,2852 @@
+[
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_e14d946d7c52da5653542eefb068d641d394f79b7017dc259951d18fd401cfda",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_e3934567842e8dc5f303f9ec9b5c14dc8ed0ff5f48b990efa1769c9f4cfab2a3",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_1aa0158de175e3645523e71a5037a2cffd2c7fe6f577b283af6b7c7715fcfc5b",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_c773e1a5a921af9b69a9115f727018253ba4c8c71df916524e84f9eca072edf8",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "sha256": "97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 75165,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_4727ded1d5db503ff13f8318e844794e1f61f844db348f8a1e52e62a1e12ff2a",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "sha256": "97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 75165,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_64d428f49824a942b9b1d8d0ce29b27b742ae8fdde3d6116ae88127497f40349",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "sha256": "97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 75165,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_3b5a3b53c24ec4b47fa8d8ce5e8aca54b7e7da24bdbafb0e528fc5a6fd9bb2c8",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "sha256": "97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 75165,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_a9fdf6e12f036374a9c201b4734a091aadf529107888609008f560e380a3cce4",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_65ace57c30da968107b0a66d7ef0a43d31556dff715788d4ddf7da19d920c740",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_63cba657322a6ba75af0d87c319c4c36e7c6c9350a34a0e0ec9073106723c9d5",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "sha256": "97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 75165,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_2748a9a4039857e38e8b488c6606afb7c3eff029a0952d84ee86433fab4207b9",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "sha256": "97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 75165,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_95c5f32afb8689b1124a2e3e1b8d2ea51260466ece7f808464528bc0cb8d52a3",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_6bef689274c43e3f75d630f6a37d557fbab6e458aed5d346938e7df36cfa0a1c",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "sha256": "97e06691b9600425d7e5b02b46067a478f747f75aa70e4b97e8bf2beb4a214b5",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 75165,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_b405d3e23b8492c5138319f47ea1405ba1c8ea70a08d52d4eca4f4b8230ba346",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_c5bee77bcae77416f4168a782b1d3c241ef635d55c12d4bfdc681b8f5cb9e6aa",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_78f050cee22271ef9b55e65f1b70d691723f81ac8b6321786a51c240f931e0b3",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_146dc02ffc5f1adb55cefbe08ab257ddd47b9ba211d43beb5f75122a29555415",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_183ce5315cf031f8dbc19ef25a0734421b6f0b3658c4cfbd33ed9cdae2ccd981",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_59ef4ec13accdc5c16c6b6fd289f4ff7b40937ac4e55d508bf1a38beecc4c8f8",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "finlight",
+    "catalog_id": "011",
+    "observation_id": "obs_de446c47c3a002ba06fbe36c151c5e8a1e0fd5649b7b6135ab9bd4a7e368354b",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/finlight/d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "sha256": "d15df7ecf4fd2a9698b67483d41182dd38d48c653715608c8ea9ba5736b4b5ae",
+        "kind": "provider_record",
+        "publisher_host": "api.finlight.me",
+        "state": "accessible",
+        "bytes": 74664,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_discovery_only"
+  },
+  {
+    "source_key": "people_rss",
+    "catalog_id": "013",
+    "observation_id": "obs_8be553867b6ce4481c12dbe9c30e8b13be319873ef2382676656e3a90c76c7b6",
+    "status": "blocked",
+    "reason": "no_admissible_full_text",
+    "refs": [
+      {
+        "key": "research-data/source_documents/people_rss_article_content/a976243089cacb50ebe81c004b5d5c8471e8be50bc50a57480d2f87d4912332c",
+        "sha256": "a976243089cacb50ebe81c004b5d5c8471e8be50bc50a57480d2f87d4912332c",
+        "kind": "publisher_document",
+        "publisher_host": "www.energy-storage.news",
+        "state": "accessible",
+        "bytes": 332271,
+        "signature": "html",
+        "content_type": "text/html"
+      },
+      {
+        "key": "research-data/source_documents/people_rss_fulltext/aba74a7d8c5cb6a27d603e7fe8fa5843c0e55ecb51b00202c9c2bf8ceca9cd2b",
+        "sha256": "aba74a7d8c5cb6a27d603e7fe8fa5843c0e55ecb51b00202c9c2bf8ceca9cd2b",
+        "kind": "full_text",
+        "publisher_host": "www.energy-storage.news",
+        "state": "accessible",
+        "bytes": 7075,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_parser_or_coverage_gap"
+  },
+  {
+    "source_key": "international_federation_of_robotics_world_robotics",
+    "catalog_id": "084",
+    "observation_id": "obs_e67fff9eb780c970c2b221ca4fb1083865a4cc2328c3d591fdf4a0434dc7e2f5",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/international_federation_of_robotics_world_robotics/1cc5993b632b801c0c3cabebfff99bf415bf771492e2925c994dad3e7803e996",
+        "sha256": "1cc5993b632b801c0c3cabebfff99bf415bf771492e2925c994dad3e7803e996",
+        "kind": "provider_record",
+        "publisher_host": "ifr.org",
+        "state": "accessible",
+        "bytes": 1739002,
+        "signature": "image",
+        "content_type": "image/jpeg"
+      }
+    ],
+    "disposition": "full_original_not_linked_image_only"
+  },
+  {
+    "source_key": "international_federation_of_robotics_world_robotics",
+    "catalog_id": "084",
+    "observation_id": "obs_e5ec65bcc4983e1f7bdfb250e3b390a735da7d37d1a565f1d9124b67168a275f",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/international_federation_of_robotics_world_robotics/17be634a865d84052488197ea1f168b22c257a55f67f2c83c2c6de2ba1957f17",
+        "sha256": "17be634a865d84052488197ea1f168b22c257a55f67f2c83c2c6de2ba1957f17",
+        "kind": "provider_record",
+        "publisher_host": "ifr.org",
+        "state": "accessible",
+        "bytes": 391306,
+        "signature": "image",
+        "content_type": "image/jpeg"
+      }
+    ],
+    "disposition": "full_original_not_linked_image_only"
+  },
+  {
+    "source_key": "international_federation_of_robotics_world_robotics",
+    "catalog_id": "084",
+    "observation_id": "obs_9489ac6a465bb01f8ee91f48f476cde14a3c7226774a1ac5794d3b6b5459cb47",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/international_federation_of_robotics_world_robotics/f71076c8f89cd1c783978aaadb42f883db67de957c23ca6a576226a2998a5887",
+        "sha256": "f71076c8f89cd1c783978aaadb42f883db67de957c23ca6a576226a2998a5887",
+        "kind": "provider_record",
+        "publisher_host": "ifr.org",
+        "state": "accessible",
+        "bytes": 536332,
+        "signature": "image",
+        "content_type": "image/jpeg"
+      }
+    ],
+    "disposition": "full_original_not_linked_image_only"
+  },
+  {
+    "source_key": "international_federation_of_robotics_world_robotics",
+    "catalog_id": "084",
+    "observation_id": "obs_3d1f6aa5f2ad2d01c00c3c94cb4678f1802a2f4b54e9b2a64754117b663f074f",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/international_federation_of_robotics_world_robotics/6f1e4da0225f93c9f1116f44c055a8fb0bbea875f54499d39f4ec2d01d131c05",
+        "sha256": "6f1e4da0225f93c9f1116f44c055a8fb0bbea875f54499d39f4ec2d01d131c05",
+        "kind": "provider_record",
+        "publisher_host": "ifr.org",
+        "state": "accessible",
+        "bytes": 532747,
+        "signature": "image",
+        "content_type": "image/jpeg"
+      }
+    ],
+    "disposition": "full_original_not_linked_image_only"
+  },
+  {
+    "source_key": "international_federation_of_robotics_world_robotics",
+    "catalog_id": "084",
+    "observation_id": "obs_face234b552497674d22939619b3bf8a1d2a5ff61f6f8a8a1c2ef26287d3f934",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/international_federation_of_robotics_world_robotics/b2dc36b8ad41118f3c26935f807981238dd8fb0b89f9696382151021f5b4ad13",
+        "sha256": "b2dc36b8ad41118f3c26935f807981238dd8fb0b89f9696382151021f5b4ad13",
+        "kind": "provider_record",
+        "publisher_host": "ifr.org",
+        "state": "accessible",
+        "bytes": 532440,
+        "signature": "image",
+        "content_type": "image/jpeg"
+      }
+    ],
+    "disposition": "full_original_not_linked_image_only"
+  },
+  {
+    "source_key": "international_federation_of_robotics_world_robotics",
+    "catalog_id": "084",
+    "observation_id": "obs_494c77715dd0ffac838282f05c03744f7b6e0c784ee35f95eb36adb48e5e2114",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/international_federation_of_robotics_world_robotics/da74fc206ddb96e92e97fae4e8a7be19afb8c8674bfe5dd2cf3760a3f17f4cb9",
+        "sha256": "da74fc206ddb96e92e97fae4e8a7be19afb8c8674bfe5dd2cf3760a3f17f4cb9",
+        "kind": "provider_record",
+        "publisher_host": "ifr.org",
+        "state": "accessible",
+        "bytes": 3150881,
+        "signature": "image",
+        "content_type": "image/jpeg"
+      }
+    ],
+    "disposition": "full_original_not_linked_image_only"
+  },
+  {
+    "source_key": "international_federation_of_robotics_world_robotics",
+    "catalog_id": "084",
+    "observation_id": "obs_2b65a5bd4cf62674a82e6f60ecbfd5805ffb944244cbb128a3342f516b0d89aa",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/international_federation_of_robotics_world_robotics/b28fb95135aca3c69425a4246f49364b3f0f6a9638cc90780d85cf00a7cb8ee1",
+        "sha256": "b28fb95135aca3c69425a4246f49364b3f0f6a9638cc90780d85cf00a7cb8ee1",
+        "kind": "provider_record",
+        "publisher_host": "ifr.org",
+        "state": "accessible",
+        "bytes": 694450,
+        "signature": "image",
+        "content_type": "image/jpeg"
+      }
+    ],
+    "disposition": "full_original_not_linked_image_only"
+  },
+  {
+    "source_key": "hkex_news",
+    "catalog_id": "007",
+    "observation_id": "obs_32565abae794173097bc8983228acb47fadb9838d9e0485e02e28907ee12b24a",
+    "status": "blocked",
+    "reason": "unsupported_format",
+    "refs": [
+      {
+        "key": "research-data/source_documents/hkex_news/4436b71f841e6419d45c4d661476ba3456123caabd3379c5c1eb8ef2c5c428b3",
+        "sha256": "4436b71f841e6419d45c4d661476ba3456123caabd3379c5c1eb8ef2c5c428b3",
+        "kind": "primary_document",
+        "publisher_host": "www1.hkexnews.hk",
+        "state": "accessible",
+        "bytes": 15085,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_parser_or_coverage_gap"
+  },
+  {
+    "source_key": "hkex_news",
+    "catalog_id": "007",
+    "observation_id": "obs_efd5d510a693a5861598b26f06284674853a26c9c99badfa19e36ea94d566b11",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/hkex_news/6bc8f47c35f1b647fb56131fd7d92af91fe4d91be1569802fe58cbafea3e86e2",
+        "sha256": "6bc8f47c35f1b647fb56131fd7d92af91fe4d91be1569802fe58cbafea3e86e2",
+        "kind": "primary_document",
+        "publisher_host": "www1.hkexnews.hk",
+        "state": "accessible",
+        "bytes": 16850518,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "hkex_news",
+    "catalog_id": "007",
+    "observation_id": "obs_0b04512264cdbfd961eeff25d29d99e78395dc72ac076b86666bd864d57f98cc",
+    "status": "blocked",
+    "reason": "unsupported_format",
+    "refs": [
+      {
+        "key": "research-data/source_documents/hkex_news/c731669c35a495ebc41635cb64e2bddd2e7ed94148d38eb10aa1cc0cabbb06d3",
+        "sha256": "c731669c35a495ebc41635cb64e2bddd2e7ed94148d38eb10aa1cc0cabbb06d3",
+        "kind": "primary_document",
+        "publisher_host": "www1.hkexnews.hk",
+        "state": "accessible",
+        "bytes": 7984,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_parser_or_coverage_gap"
+  },
+  {
+    "source_key": "hkex_news",
+    "catalog_id": "007",
+    "observation_id": "obs_b5726fab1acc64e3ab22d6a528652ed0fd25d77c5ea1ed002f2754394b485810",
+    "status": "blocked",
+    "reason": "unsupported_format",
+    "refs": [
+      {
+        "key": "research-data/source_documents/hkex_news/98b32d392c3e0c9c6d788fc4b47b5a4c75b37ec1ec21ff7c07069ece54a3eafb",
+        "sha256": "98b32d392c3e0c9c6d788fc4b47b5a4c75b37ec1ec21ff7c07069ece54a3eafb",
+        "kind": "primary_document",
+        "publisher_host": "www1.hkexnews.hk",
+        "state": "accessible",
+        "bytes": 41779,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_parser_or_coverage_gap"
+  },
+  {
+    "source_key": "hkex_news",
+    "catalog_id": "007",
+    "observation_id": "obs_60ae3edf0f19d6e2a6a87a2a79a0d21b712c3e10e10257ab6df58ae36834c9dc",
+    "status": "blocked",
+    "reason": "unsupported_format",
+    "refs": [
+      {
+        "key": "research-data/source_documents/hkex_news/80372012ea3fb4639c657b8890ce31759bd5050c52b92627be6c92946785c2fb",
+        "sha256": "80372012ea3fb4639c657b8890ce31759bd5050c52b92627be6c92946785c2fb",
+        "kind": "primary_document",
+        "publisher_host": "www1.hkexnews.hk",
+        "state": "accessible",
+        "bytes": 15072,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_parser_or_coverage_gap"
+  },
+  {
+    "source_key": "south_korea_fss_opendart",
+    "catalog_id": "098",
+    "observation_id": "obs_2caaf1861123b0f22941f82943e5b003890ade94edd5f5dab6e2fc7dac41372a",
+    "status": "not_run",
+    "reason": "missing_or_ambiguous_bound_original",
+    "refs": [
+      {
+        "key": "research-data/source_documents/south_korea_fss_opendart/ccff4c00e57f631023c9b8a33ea35ffb2db95e6b3405308a25bce7a6e77488d2",
+        "sha256": "ccff4c00e57f631023c9b8a33ea35ffb2db95e6b3405308a25bce7a6e77488d2",
+        "kind": "provider_record",
+        "publisher_host": "opendart.fss.or.kr",
+        "state": "accessible",
+        "bytes": 24656,
+        "signature": "json",
+        "content_type": "application/json;charset=UTF-8"
+      },
+      {
+        "key": "research-data/constellation-backfill/metadata-engine/runtime-v2/dart-original-repair/originals/41b3ec6bcbe0aa07a64dbb2d525c47a1a7b4a29618fcdc833fe2a3ac88ce6fb0.pdf",
+        "sha256": "41b3ec6bcbe0aa07a64dbb2d525c47a1a7b4a29618fcdc833fe2a3ac88ce6fb0",
+        "kind": "primary_document",
+        "publisher_host": "dart.fss.or.kr",
+        "state": "accessible",
+        "bytes": 615800,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      },
+      {
+        "key": "research-data/constellation-backfill/metadata-engine/runtime-v2/dart-original-repair/originals/0da4a1777818960b00226bc44db16f9018137f20d573acad9193665742990334.pdf",
+        "sha256": "0da4a1777818960b00226bc44db16f9018137f20d573acad9193665742990334",
+        "kind": "primary_document",
+        "publisher_host": "dart.fss.or.kr",
+        "state": "accessible",
+        "bytes": 452648,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      },
+      {
+        "key": "research-data/constellation-backfill/metadata-engine/runtime-v2/dart-original-repair/originals/e5ab5e6b91c28ac4a49522d8bb0c07a0881f5a56f91d03c9bfdce2a1be8f0d1c.pdf",
+        "sha256": "e5ab5e6b91c28ac4a49522d8bb0c07a0881f5a56f91d03c9bfdce2a1be8f0d1c",
+        "kind": "primary_document",
+        "publisher_host": "dart.fss.or.kr",
+        "state": "accessible",
+        "bytes": 1479608,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      },
+      {
+        "key": "research-data/constellation-backfill/metadata-engine/runtime-v2/dart-original-repair/originals/7791172bfcf272cbdf248e260c6a8c8e5b95e0cd9c7359f44ce2d32558d1d63d.pdf",
+        "sha256": "7791172bfcf272cbdf248e260c6a8c8e5b95e0cd9c7359f44ce2d32558d1d63d",
+        "kind": "primary_document",
+        "publisher_host": "dart.fss.or.kr",
+        "state": "accessible",
+        "bytes": 538952,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      },
+      {
+        "key": "research-data/constellation-backfill/metadata-engine/runtime-v2/dart-original-repair/originals/5a13861bb709f824ce5c84382b952cb8251ee352373a8eb262936d1993b022fb.pdf",
+        "sha256": "5a13861bb709f824ce5c84382b952cb8251ee352373a8eb262936d1993b022fb",
+        "kind": "primary_document",
+        "publisher_host": "dart.fss.or.kr",
+        "state": "accessible",
+        "bytes": 558353,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      },
+      {
+        "key": "research-data/constellation-backfill/metadata-engine/runtime-v2/dart-original-repair/originals/1b16a762d0e382f5e43aee8f971d24ba3d421169df718124471b7a71b7cb1deb.pdf",
+        "sha256": "1b16a762d0e382f5e43aee8f971d24ba3d421169df718124471b7a71b7cb1deb",
+        "kind": "primary_document",
+        "publisher_host": "dart.fss.or.kr",
+        "state": "accessible",
+        "bytes": 523797,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      },
+      {
+        "key": "research-data/constellation-backfill/metadata-engine/runtime-v2/dart-original-repair/originals/6c2a74aecf718a785cde534ff1ed3b7a2e98061ee8cc8e1cf765e3182d42d970.pdf",
+        "sha256": "6c2a74aecf718a785cde534ff1ed3b7a2e98061ee8cc8e1cf765e3182d42d970",
+        "kind": "primary_document",
+        "publisher_host": "dart.fss.or.kr",
+        "state": "accessible",
+        "bytes": 541129,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      },
+      {
+        "key": "research-data/constellation-backfill/metadata-engine/runtime-v2/dart-original-repair/originals/c82afb42352223cc58d1bbc00293b80648a0cf0bd828deca0688226e796abe24.pdf",
+        "sha256": "c82afb42352223cc58d1bbc00293b80648a0cf0bd828deca0688226e796abe24",
+        "kind": "primary_document",
+        "publisher_host": "dart.fss.or.kr",
+        "state": "accessible",
+        "bytes": 5362848,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      },
+      {
+        "key": "research-data/constellation-backfill/metadata-engine/runtime-v2/dart-original-repair/originals/3a4b701bcaf56362bf41f09f7f5dd887bfa6864c255582747214804399fa0488.pdf",
+        "sha256": "3a4b701bcaf56362bf41f09f7f5dd887bfa6864c255582747214804399fa0488",
+        "kind": "primary_document",
+        "publisher_host": "dart.fss.or.kr",
+        "state": "accessible",
+        "bytes": 776097,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      },
+      {
+        "key": "research-data/constellation-backfill/metadata-engine/runtime-v2/dart-original-repair/originals/56c4f5b2ec07dbd0098ec97158c5f7a6314a24a17263600e9a3615e0e1f961ad.pdf",
+        "sha256": "56c4f5b2ec07dbd0098ec97158c5f7a6314a24a17263600e9a3615e0e1f961ad",
+        "kind": "primary_document",
+        "publisher_host": "dart.fss.or.kr",
+        "state": "accessible",
+        "bytes": 724900,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      },
+      {
+        "key": "research-data/constellation-backfill/metadata-engine/runtime-v2/dart-original-repair/originals/082065fd33fd4942feb896e995e138805c7fc6b1548304a5a78af1745c6edadc.pdf",
+        "sha256": "082065fd33fd4942feb896e995e138805c7fc6b1548304a5a78af1745c6edadc",
+        "kind": "primary_document",
+        "publisher_host": "dart.fss.or.kr",
+        "state": "accessible",
+        "bytes": 273198,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      }
+    ],
+    "disposition": "multiple_candidates_need_original_binding"
+  },
+  {
+    "source_key": "iea_pvps_solar_deployment_reports",
+    "catalog_id": "085",
+    "observation_id": "obs_56c5e1e54bba862b218b41f227a012e70ba45e62d652d31345518b5f02582a8f",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/iea_pvps_solar_deployment_reports/5f10603c8c9038f24aae38b0c77ee7e8d25e2ee774febaf5a25bb40737dd5966",
+        "sha256": "5f10603c8c9038f24aae38b0c77ee7e8d25e2ee774febaf5a25bb40737dd5966",
+        "kind": "provider_record",
+        "publisher_host": "iea-pvps.org",
+        "state": "accessible",
+        "bytes": 12532020,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "iea_pvps_solar_deployment_reports",
+    "catalog_id": "085",
+    "observation_id": "obs_a420fd73ef3180920374e7a2cce6c6417b5461e508ca7742ee6ba9bc32b2e473",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/iea_pvps_solar_deployment_reports/fd1737dfc4c7cd6cf8cfaeab8cb1b29511958450ed2cf5747108667763ea22ba",
+        "sha256": "fd1737dfc4c7cd6cf8cfaeab8cb1b29511958450ed2cf5747108667763ea22ba",
+        "kind": "provider_record",
+        "publisher_host": "iea-pvps.org",
+        "state": "accessible",
+        "bytes": 11561021,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "iea_pvps_solar_deployment_reports",
+    "catalog_id": "085",
+    "observation_id": "obs_6703180cdedc969fba770a710859afcd4735b58557bb8aa6ddeaeae44fac45dc",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/iea_pvps_solar_deployment_reports/cc8382664eec6dee09ff780cf7110463a025a8c0fb7a414ee1131b60a531e677",
+        "sha256": "cc8382664eec6dee09ff780cf7110463a025a8c0fb7a414ee1131b60a531e677",
+        "kind": "provider_record",
+        "publisher_host": "iea-pvps.org",
+        "state": "accessible",
+        "bytes": 1971661,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      }
+    ],
+    "disposition": "original_accessible_parser_or_coverage_gap"
+  },
+  {
+    "source_key": "nist_robotics_methods",
+    "catalog_id": "045",
+    "observation_id": "obs_6d44b376288aad19f3791b11992afe8b93b903c6baf9c7f0ebab18b59c2db608",
+    "status": "blocked",
+    "reason": "unsupported_format",
+    "refs": [
+      {
+        "key": "research-data/source_documents/nist_robotics_methods/f5fbb06025f99c62e821566c75ad51c22eb0c5d5e5821c3d77dfa7b9b58f9330",
+        "sha256": "f5fbb06025f99c62e821566c75ad51c22eb0c5d5e5821c3d77dfa7b9b58f9330",
+        "kind": "provider_record",
+        "publisher_host": "www.nist.gov",
+        "state": "accessible",
+        "bytes": 1138177,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      }
+    ],
+    "disposition": "original_accessible_parser_or_coverage_gap"
+  },
+  {
+    "source_key": "nist_robotics_documents",
+    "catalog_id": "D05",
+    "observation_id": "obs_d946c0a39be3377a68fcbc3d88bdd18fc02d04d3c204dcbf408d23abfdf776c1",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/source_documents/nist_robotics_documents/28dcaa79254fd67dadb419e3a16573355f09b58026f9ca23533b1cd02d05b258",
+        "sha256": "28dcaa79254fd67dadb419e3a16573355f09b58026f9ca23533b1cd02d05b258",
+        "kind": "provider_record",
+        "publisher_host": "data.nist.gov",
+        "state": "accessible",
+        "bytes": 6071464,
+        "signature": "zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "disposition": "native_object_attestation_or_binding_missing"
+  },
+  {
+    "source_key": "nist_robotics_documents",
+    "catalog_id": "D05",
+    "observation_id": "obs_2482e304a4e4cf51383a9ac039e9ecd216205755adb7d54e047578a4fac49204",
+    "status": "blocked",
+    "reason": "no_admissible_full_text",
+    "refs": [
+      {
+        "key": "research-data/source_documents/nist_robotics_documents/9399607e1655c61e1a4362079a9292d2cf701cd0f832eb4a15deb03926040c8f",
+        "sha256": "9399607e1655c61e1a4362079a9292d2cf701cd0f832eb4a15deb03926040c8f",
+        "kind": "provider_record",
+        "publisher_host": "www.nist.gov",
+        "state": "accessible",
+        "bytes": 77476,
+        "signature": "html",
+        "content_type": "text/html; charset=UTF-8"
+      }
+    ],
+    "disposition": "original_accessible_parser_or_coverage_gap"
+  },
+  {
+    "source_key": "nist_robotics_documents",
+    "catalog_id": "D05",
+    "observation_id": "obs_f8e1695d55da0588acb5f35b366fb43cef5096e5c6c734b1e90dd7c6c02450bd",
+    "status": "blocked",
+    "reason": "unsupported_format",
+    "refs": [
+      {
+        "key": "research-data/source_documents/nist_robotics_documents/dde12ff594f09ee9b97cffa80e1830a83d679b4d977605e2c6b229c1d91e99ff",
+        "sha256": "dde12ff594f09ee9b97cffa80e1830a83d679b4d977605e2c6b229c1d91e99ff",
+        "kind": "provider_record",
+        "publisher_host": "www.nist.gov",
+        "state": "accessible",
+        "bytes": 598990,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      }
+    ],
+    "disposition": "original_accessible_parser_or_coverage_gap"
+  },
+  {
+    "source_key": "eurostat_comext_goods_trade",
+    "catalog_id": "119",
+    "observation_id": "obs_0425945559a3241bd16f884fa529074ae1fce6a3ecf700516d1c4cd546a7c4f6",
+    "status": "blocked",
+    "reason": "unsupported_format",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/eurostat_comext_goods_trade/2ef221b04b2937c76ad4c5ecf0135792fb9283f00ca581d5ed26896bceca54c5",
+        "sha256": "2ef221b04b2937c76ad4c5ecf0135792fb9283f00ca581d5ed26896bceca54c5",
+        "kind": "provider_record",
+        "publisher_host": "ec.europa.eu",
+        "state": "accessible",
+        "bytes": 394120,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      }
+    ],
+    "disposition": "not_native_dataset_for_this_profile"
+  },
+  {
+    "source_key": "bis_sdmx_api",
+    "catalog_id": "065",
+    "observation_id": "obs_c403bdf7f85bd52a41c66765801b7e58869bd31b66ff2729ae0493eb8e3dd7ab",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/bis_sdmx_api/3539d8a391e870dc929fb400a016451c819e77d6d89c3b74940145bdb3d343f6",
+        "sha256": "3539d8a391e870dc929fb400a016451c819e77d6d89c3b74940145bdb3d343f6",
+        "kind": "provider_record",
+        "publisher_host": "stats.bis.org",
+        "state": "accessible",
+        "bytes": 59415557,
+        "signature": "delimited",
+        "content_type": "text/csv;charset=UTF-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "bis_sdmx_api",
+    "catalog_id": "065",
+    "observation_id": "obs_a9dddfc3849ab0f83b49c8673c56149053a8dccd891c2730449d822451fc91ab",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/bis_sdmx_api/8446b0aafda46bbc647d78a1b4aa1541cc5230c83202a0ca983b3ab5b4656265",
+        "sha256": "8446b0aafda46bbc647d78a1b4aa1541cc5230c83202a0ca983b3ab5b4656265",
+        "kind": "provider_record",
+        "publisher_host": "stats.bis.org",
+        "state": "accessible",
+        "bytes": 59224056,
+        "signature": "delimited",
+        "content_type": "text/csv;charset=UTF-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "bis_sdmx_api",
+    "catalog_id": "065",
+    "observation_id": "obs_c92e2b0ca78a87666dfcb73ce10124c2a5d1b9f8c5c35559f4dfd18bf7a35cf7",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/bis_sdmx_api/46caf75c9275df6690e434cb571992480eff33319dcc12fb1ae8713f542d5f1b",
+        "sha256": "46caf75c9275df6690e434cb571992480eff33319dcc12fb1ae8713f542d5f1b",
+        "kind": "provider_record",
+        "publisher_host": "stats.bis.org",
+        "state": "accessible",
+        "bytes": 59144989,
+        "signature": "delimited",
+        "content_type": "text/csv;charset=UTF-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "bis_sdmx_api",
+    "catalog_id": "065",
+    "observation_id": "obs_415ed0b5b3f4f75f931a73758e2067512a48aa7e46bcd5c2752616ff673b9138",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/bis_sdmx_api/f04e5f469440a120af961764731ba9292f262f0fa701cdcceaa2b7cff5e256c9",
+        "sha256": "f04e5f469440a120af961764731ba9292f262f0fa701cdcceaa2b7cff5e256c9",
+        "kind": "provider_record",
+        "publisher_host": "stats.bis.org",
+        "state": "accessible",
+        "bytes": 59502993,
+        "signature": "delimited",
+        "content_type": "text/csv;charset=UTF-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "bis_sdmx_api",
+    "catalog_id": "065",
+    "observation_id": "obs_9fccb93bb59733ae6a3c5861f9d92767827f3f883b4393f36ae819ef0a0c2507",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/bis_sdmx_api/da00f02c13a50ae4fe2eaf968380a660349346573940eac06bd8ba89b8fd08fe",
+        "sha256": "da00f02c13a50ae4fe2eaf968380a660349346573940eac06bd8ba89b8fd08fe",
+        "kind": "provider_record",
+        "publisher_host": "stats.bis.org",
+        "state": "accessible",
+        "bytes": 59321236,
+        "signature": "delimited",
+        "content_type": "text/csv;charset=UTF-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_1a35e123581c583f42305e6cf04604124d0d87d959f3af97735b067dda56ef2b",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/37116d77487c815455b8f43515da1e5585a6a4a11b071b91636e3428e7b7ea72",
+        "sha256": "37116d77487c815455b8f43515da1e5585a6a4a11b071b91636e3428e7b7ea72",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33911558,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_f27b6baa7e8019833c4dcfbaac6c5e8964ef270bb9e74d1cd0075918dcb4d66f",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/a5c5c3a90eebb35a97f2df6922a242b3bfb7b58950b1ed95d8839b47bbddae40",
+        "sha256": "a5c5c3a90eebb35a97f2df6922a242b3bfb7b58950b1ed95d8839b47bbddae40",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33882644,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_a16081e9e8c831e2ca04b4ce02830083af0ce481eac73f051cf4f266eb63c039",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/5dd2df8240c7ae8879659039585d0623b90ebd67f40611be01bd9d7c949c29d1",
+        "sha256": "5dd2df8240c7ae8879659039585d0623b90ebd67f40611be01bd9d7c949c29d1",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33882644,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_c8cf06dc8f77eec968463ff23c3b65c1837604fbb3bcae34eac56300fdf5d9c5",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/2a20992faf1dd81bfb24ee0f16a4a507ca77f4416fadba96dcd38a60e8071cf9",
+        "sha256": "2a20992faf1dd81bfb24ee0f16a4a507ca77f4416fadba96dcd38a60e8071cf9",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33893995,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_79ccbf37bd5839a75be3cc12baec1f9bd966e723198e915ac54fdebfa3e8cd67",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/2a20992faf1dd81bfb24ee0f16a4a507ca77f4416fadba96dcd38a60e8071cf9",
+        "sha256": "2a20992faf1dd81bfb24ee0f16a4a507ca77f4416fadba96dcd38a60e8071cf9",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33893995,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_591cd09faf0de3bc2b3b6d5081a58b473ed7fab4d5c805ae7cc79afc70550244",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/2a20992faf1dd81bfb24ee0f16a4a507ca77f4416fadba96dcd38a60e8071cf9",
+        "sha256": "2a20992faf1dd81bfb24ee0f16a4a507ca77f4416fadba96dcd38a60e8071cf9",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33893995,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_1f0240c73e517437c7548f3177f0ace86793e7de0a34cedea766bcd4b4dac61f",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/2a20992faf1dd81bfb24ee0f16a4a507ca77f4416fadba96dcd38a60e8071cf9",
+        "sha256": "2a20992faf1dd81bfb24ee0f16a4a507ca77f4416fadba96dcd38a60e8071cf9",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33893995,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_53fd12ef63acaabd4ecb655865d2a97d32c63a6e5d487e562d1cbb5587a9c75e",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/37116d77487c815455b8f43515da1e5585a6a4a11b071b91636e3428e7b7ea72",
+        "sha256": "37116d77487c815455b8f43515da1e5585a6a4a11b071b91636e3428e7b7ea72",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33911558,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_451b64ffbb81e25b0fef009a44e1b0091f813355d0a42dfe508d4634d8112d5e",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/5dd2df8240c7ae8879659039585d0623b90ebd67f40611be01bd9d7c949c29d1",
+        "sha256": "5dd2df8240c7ae8879659039585d0623b90ebd67f40611be01bd9d7c949c29d1",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33882644,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_84585d0f52758c450f236f97545df5501bf4fc080b4b0ecd77092d3a8bfcf3d6",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/a5c5c3a90eebb35a97f2df6922a242b3bfb7b58950b1ed95d8839b47bbddae40",
+        "sha256": "a5c5c3a90eebb35a97f2df6922a242b3bfb7b58950b1ed95d8839b47bbddae40",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33882644,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_a6d06157a50ffcc1fb6e94be0854aa8401a67afd806b3bedc768e51bee2071bf",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/5dd2df8240c7ae8879659039585d0623b90ebd67f40611be01bd9d7c949c29d1",
+        "sha256": "5dd2df8240c7ae8879659039585d0623b90ebd67f40611be01bd9d7c949c29d1",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33882644,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_6b3421e434fae8a69c6d8af85d50c62647834ed858e50802949525e9cf0ba7de",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/2a20992faf1dd81bfb24ee0f16a4a507ca77f4416fadba96dcd38a60e8071cf9",
+        "sha256": "2a20992faf1dd81bfb24ee0f16a4a507ca77f4416fadba96dcd38a60e8071cf9",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33893995,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_9358383b533818362127c9a96aeec5642d5a912a78c97be8fe8b750254b5d912",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/a5c5c3a90eebb35a97f2df6922a242b3bfb7b58950b1ed95d8839b47bbddae40",
+        "sha256": "a5c5c3a90eebb35a97f2df6922a242b3bfb7b58950b1ed95d8839b47bbddae40",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33882644,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_0dd54dd5a2a9c4543e2292ad0be119c1735bf6dd699dcac67fad958cedc39be8",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/a5c5c3a90eebb35a97f2df6922a242b3bfb7b58950b1ed95d8839b47bbddae40",
+        "sha256": "a5c5c3a90eebb35a97f2df6922a242b3bfb7b58950b1ed95d8839b47bbddae40",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33882644,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_b00390623bcdaa9313479290c9a4352a15b4849be67e099b3e63150f54670637",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/5dd2df8240c7ae8879659039585d0623b90ebd67f40611be01bd9d7c949c29d1",
+        "sha256": "5dd2df8240c7ae8879659039585d0623b90ebd67f40611be01bd9d7c949c29d1",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33882644,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_24df07e5961cb8510ac8abf257f1cd18c6d3acacc9dee8f8e1872e47d7c0f4f4",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/2a20992faf1dd81bfb24ee0f16a4a507ca77f4416fadba96dcd38a60e8071cf9",
+        "sha256": "2a20992faf1dd81bfb24ee0f16a4a507ca77f4416fadba96dcd38a60e8071cf9",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33893995,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_d6362cb8de19aff18d1b27802402aed7c90aed7521606fc8c3cf0a9ca8f3e1d6",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/5dd2df8240c7ae8879659039585d0623b90ebd67f40611be01bd9d7c949c29d1",
+        "sha256": "5dd2df8240c7ae8879659039585d0623b90ebd67f40611be01bd9d7c949c29d1",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33882644,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_3f8a392437a990b87b4526046aec17f9b0d0399c9ed4ce2e42198dbdc6368c60",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/a5c5c3a90eebb35a97f2df6922a242b3bfb7b58950b1ed95d8839b47bbddae40",
+        "sha256": "a5c5c3a90eebb35a97f2df6922a242b3bfb7b58950b1ed95d8839b47bbddae40",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33882644,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_70489032a2eab4a40794e356bd19ca87b01eaaceefa7b98790b80fe7b362094f",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/a5c5c3a90eebb35a97f2df6922a242b3bfb7b58950b1ed95d8839b47bbddae40",
+        "sha256": "a5c5c3a90eebb35a97f2df6922a242b3bfb7b58950b1ed95d8839b47bbddae40",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33882644,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "trade_screening",
+    "catalog_id": "049",
+    "observation_id": "obs_99d7967dcf8dd3a90fdabc2b5c54f07fab340206b3ef736e8430d8c2d46c1480",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/trade_screening/5dd2df8240c7ae8879659039585d0623b90ebd67f40611be01bd9d7c949c29d1",
+        "sha256": "5dd2df8240c7ae8879659039585d0623b90ebd67f40611be01bd9d7c949c29d1",
+        "kind": "provider_record",
+        "publisher_host": "data.trade.gov",
+        "state": "accessible",
+        "bytes": 33882644,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_547954757f4e257e6937796ca67be01844ab9e857ec88aec34fac71a8c257ef0",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "sha256": "5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 13335660,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_0920f1e73dde345e3f066458a8c43aa4be212b07ec2e6c18f6a5cc2ceb479c32",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "sha256": "b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 8786363,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_a93106aa1c694a2f6692eb77635288e5efbea8056112de62d9af8b7163c30d6d",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "sha256": "b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 8786363,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_721d44f35cdcaf5b25d45c92625b31f5666f53cde66a19867a298d013c9acf15",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "sha256": "b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 8786363,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_002a563d71f86977cc03b73fc577e318819b5b1b6fa9e1790074ec6d1e33e1f5",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "sha256": "b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 8786363,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_e8225c3c1f5e9dca20606a4cfb9dba0c04cd00e6e092da087f65a998ad95bfc2",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "sha256": "b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 8786363,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_7ffab3b265bd0a5d8efd0399e5e3efce0ece3a0c41d983766d341cc795046ef5",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "sha256": "b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 8786363,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_63ec055f0181a793a2152e184076c4a4271bc09e4de7b6f5491bb4159df728ba",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "sha256": "5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 13335660,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_55bdc0043627d913c82b2c9ac4a574ff96886e900dcbdaeb3bdb279af4cc47c3",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "sha256": "5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 13335660,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_b2a8e66bbd3ab330622b97746f804bf7f62777964dc45142569dfa7997b9607f",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "sha256": "b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 8786363,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_8390792c99168630b90b3b0c399884464acd112bedcc0d697b69187d8c507996",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "sha256": "5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 13335660,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_3575197f5c26867d7c82bc3f24ec923a5d3714035a286dbd792395b5b60748c7",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "sha256": "5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 13335660,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_7440713bf4b59cdb83eee0ac25e226fc55b616d63a621b4f264cf2c2b4f5a983",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "sha256": "5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 13335660,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_155013e7782cb313253961b303a651224665c81835b645c864792bebd2ff1e88",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "sha256": "5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 13335660,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_69b58bd9a54e8aa7aa3d0424f9b7968c1802f09e1dde2cb164beaddd79ad684a",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "sha256": "5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 13335660,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_a27e10eec9cb8f0192a3ba4a3c8f7b1c0646bd33a6031fd869cd6c6cdad1d0ca",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "sha256": "5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 13335660,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_69d60866ebc6186887974fbfbb98bbcfef7268306fc024b031b836986d120564",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "sha256": "b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 8786363,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_f259c8f87250f9dd10acafb540b5a651e698af3de5cad50a9a72ded7963b0d68",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "sha256": "b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 8786363,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_b9ea0617d637d33ccbd969cc0d6c8813d65720fce887f610282bb33e04503f80",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "sha256": "5dc458f278b68504830b048b8728539f104057de100f8eae6ed301d3d603ea12",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 13335660,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalog_id": "053",
+    "observation_id": "obs_eaa1e7eb23740a31fc3216d148c8b8cb69fd4ab47f925601da503af4ab010a4b",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/eia_battery_generators/b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "sha256": "b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698",
+        "kind": "provider_record",
+        "publisher_host": "www.eia.gov",
+        "state": "accessible",
+        "bytes": 8786363,
+        "signature": "zip",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "uk_mhra",
+    "catalog_id": "020",
+    "observation_id": "obs_51a483d97c14359e6dd41f53b7b54bf33f551befb19a44fc72e344d8a8d5eed3",
+    "status": "blocked",
+    "reason": "unsupported_format",
+    "refs": [
+      {
+        "key": "research-data/source_documents/uk_mhra/710dac88098e7d3e03fc2382377f207aef57ebe84eaaab4136d7f4194bdd78a5",
+        "sha256": "710dac88098e7d3e03fc2382377f207aef57ebe84eaaab4136d7f4194bdd78a5",
+        "kind": "provider_record",
+        "publisher_host": "mhraproducts4853.search.windows.net",
+        "state": "accessible",
+        "bytes": 7920,
+        "signature": "json",
+        "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8"
+      },
+      {
+        "key": "research-data/source_documents/uk_mhra/5572c1e18322a5a8021358ec597706a859f4171ceb4701ccec46edbee3d88fd6",
+        "sha256": "5572c1e18322a5a8021358ec597706a859f4171ceb4701ccec46edbee3d88fd6",
+        "kind": "primary_document",
+        "publisher_host": "mhraproducts4853.blob.core.windows.net",
+        "state": "accessible",
+        "bytes": 3164774,
+        "signature": "pdf",
+        "content_type": "application/pdf"
+      }
+    ],
+    "disposition": "original_accessible_parser_or_coverage_gap"
+  },
+  {
+    "source_key": "european_commission_cordis",
+    "catalog_id": "152",
+    "observation_id": "obs_91fd364e4db28267613286e46297951b3f8029e1f25405bc60778053916c5c44",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/european_commission_cordis/7c00e367edbb22163d78b20fe466c9d910d2824d9ec882fc0a1a9f966335b914",
+        "sha256": "7c00e367edbb22163d78b20fe466c9d910d2824d9ec882fc0a1a9f966335b914",
+        "kind": "provider_record",
+        "publisher_host": "cordis.europa.eu",
+        "state": "accessible",
+        "bytes": 55246902,
+        "signature": "zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "european_commission_cordis",
+    "catalog_id": "152",
+    "observation_id": "obs_b9cf0c9eb2183649d3b81276b506530a1485f4d10f23e0916ef874936cbb3481",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/european_commission_cordis/b9919057b77e897a884bbbd82005db1e25defd56f7c7be9e97d6ef9495ace6c4",
+        "sha256": "b9919057b77e897a884bbbd82005db1e25defd56f7c7be9e97d6ef9495ace6c4",
+        "kind": "provider_record",
+        "publisher_host": "cordis.europa.eu",
+        "state": "accessible",
+        "bytes": 37509664,
+        "signature": "zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "european_commission_cordis",
+    "catalog_id": "152",
+    "observation_id": "obs_03088bffe3004c7f571bbc668f4c8c24ae5c0382c68458169cd75083b2b442bf",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/european_commission_cordis/8d4baffe558b7d0a74fc538f6ddf857147aab3895cf8032fb76ca4c5ce7df0fe",
+        "sha256": "8d4baffe558b7d0a74fc538f6ddf857147aab3895cf8032fb76ca4c5ce7df0fe",
+        "kind": "provider_record",
+        "publisher_host": "cordis.europa.eu",
+        "state": "accessible",
+        "bytes": 55260681,
+        "signature": "zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "european_commission_cordis",
+    "catalog_id": "152",
+    "observation_id": "obs_3ce76c3530bd3d01e0ed59f727f85085d1e898fe75764f80451bbc782f2503cd",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/european_commission_cordis/69dc223a80864d0e6a695b3d4344a74da226a93727da564a677edcd3ed5d3f33",
+        "sha256": "69dc223a80864d0e6a695b3d4344a74da226a93727da564a677edcd3ed5d3f33",
+        "kind": "provider_record",
+        "publisher_host": "cordis.europa.eu",
+        "state": "accessible",
+        "bytes": 38336525,
+        "signature": "zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_b6f5bac72c963876a21ce6088001f9bb110ba916a1a06b2bbb609543b7d296e8",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/725ef77eb14a0f32c18ca1d047e3bc88f11062cb5c8bfe8e60cebebbf8c29b91",
+        "sha256": "725ef77eb14a0f32c18ca1d047e3bc88f11062cb5c8bfe8e60cebebbf8c29b91",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_4c02d6755d0ad42cdf1f9c80a96dcd54b09b46fe01ca6ecd4f3df8b6936d0359",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/12a86a57049d2df5bebd758b8b5b57a1974762803d7d6c7fd573ae2ac1e0566b",
+        "sha256": "12a86a57049d2df5bebd758b8b5b57a1974762803d7d6c7fd573ae2ac1e0566b",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 339,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_4d96bf04e1db7530e5a67e51c62a0598bae13c4f4bb9976215eaa49ec7ae2f95",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/241f2f5b785f594429a4f55082a83f5a5eaef4651bb4d22d1f4ca4dff85a36d5",
+        "sha256": "241f2f5b785f594429a4f55082a83f5a5eaef4651bb4d22d1f4ca4dff85a36d5",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_4df4234e01b9902af5e4c2be4d2a85b59203d8f02b22eca5b4a968deaafd9a6d",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/31361cbfe5c7897a84d016c74af0af413cfc06f80308b018102aa0f6758658f8",
+        "sha256": "31361cbfe5c7897a84d016c74af0af413cfc06f80308b018102aa0f6758658f8",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 339,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_9781323bc17bfb0d504eba01f13f9deeafa9553be55813583a8f41712fa67413",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/6641b27351e90dc4d3e3ddbef2e15b3172ca1ae22d03f9adc425a9c3386debef",
+        "sha256": "6641b27351e90dc4d3e3ddbef2e15b3172ca1ae22d03f9adc425a9c3386debef",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_47ab761fd23f42a23e8e82aa19c2015a78c0a8eeb83901e4ccba0a3af8f0edd0",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/97333756c1a7c7a46d0a436c77a7236a83b21fb60cf1f7c0796ecfecdf09ea09",
+        "sha256": "97333756c1a7c7a46d0a436c77a7236a83b21fb60cf1f7c0796ecfecdf09ea09",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_dab6be9d5abaf97c310c2e303fc5a012a0f8de4dcbdea270508978a542635d81",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/1f20250b71c470611395d32ac42a4ca80e3458e3eee1ee09514a5c5da070594c",
+        "sha256": "1f20250b71c470611395d32ac42a4ca80e3458e3eee1ee09514a5c5da070594c",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 341,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_0e067ac367dd43f45500cfb1f78de2dabf4126197575c2cc604501ff02d3c289",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/9e8e9f49179a9d0343e7177381654b6604aa48bbfc5a2b89683c2b960f15b511",
+        "sha256": "9e8e9f49179a9d0343e7177381654b6604aa48bbfc5a2b89683c2b960f15b511",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 339,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_8025a57d59b4ee1703ae54c960d75d1878ad8f761a124e2b8a30ca7611ae63a1",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/7895ffb9b64ead744f640e0abf3e0e89209408e080d367b30be2219227574bac",
+        "sha256": "7895ffb9b64ead744f640e0abf3e0e89209408e080d367b30be2219227574bac",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_58ae2542afc48ac26a1f2e400156bc4aa23b41b6b1fc1cbdb625c39ca16e4b9f",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/455dc5003c9a8e62366c936b9bb6c57143da1e34d5f377f88ebbe16b13bd5c5e",
+        "sha256": "455dc5003c9a8e62366c936b9bb6c57143da1e34d5f377f88ebbe16b13bd5c5e",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_ed3a3ce73e7f9ef64ab82fa5f594dff6f7cbe0e5914834ef6482cce2c2366905",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/6e0a8db57f5bf79b6a8fdbb1d7f38a0e2fb0c1e498f770987ce0c76039185678",
+        "sha256": "6e0a8db57f5bf79b6a8fdbb1d7f38a0e2fb0c1e498f770987ce0c76039185678",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_a9945e2c9432785a125bb570db5b49d843e1a685f9347be11f0314a500c07fa8",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/bb177fdc95eb054a288a0b9f360171a02a5a118f79f8df14003a15342535ffe2",
+        "sha256": "bb177fdc95eb054a288a0b9f360171a02a5a118f79f8df14003a15342535ffe2",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_fba7fd0e343e1e9fcda8e36df9db1dfc8fe7836500bdeaa7ba117e20ff587c62",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/a09fca40de6cf85c94ccb1e798680a145876912a9390bf97c143c6abddb73cd2",
+        "sha256": "a09fca40de6cf85c94ccb1e798680a145876912a9390bf97c143c6abddb73cd2",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_e901ba8c64d9b6c76005ca9bd7f9d62141c9335da2d4780a7ed87626032d4634",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/ebf5cd7a74b48eeda0c368f18af5c120230b7bd0da978757cef92a1c6aab634b",
+        "sha256": "ebf5cd7a74b48eeda0c368f18af5c120230b7bd0da978757cef92a1c6aab634b",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_2522ae5a9b1b8d0b43d0ffe7b40349e9461430fa0d3b7b96dbb5a17642fcfbdc",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/58e0b2e378ddaa16574d7f709e44952555c0aef703d3f7d07b060086fe2e0f5f",
+        "sha256": "58e0b2e378ddaa16574d7f709e44952555c0aef703d3f7d07b060086fe2e0f5f",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_3fd79b42fa09885d7330520c2dbbb5cb7241513b43c15dd24cfa481ccd874dc7",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/d5ca34adfa4b5306d179da837e095bf8ac6fd4d2fd725d4cc895e748153f7e81",
+        "sha256": "d5ca34adfa4b5306d179da837e095bf8ac6fd4d2fd725d4cc895e748153f7e81",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_3ef4b134d1d578ffc89ca9030943790aba12295f870a99d4896d60cad3a6283f",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/d54458808cf621341d0f97ce522c03e82696f6cc20d330b5b44b0094adc2916c",
+        "sha256": "d54458808cf621341d0f97ce522c03e82696f6cc20d330b5b44b0094adc2916c",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 341,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_097942336a1539248ebcc83187f89d8e067d3ba913039e20ca16cda671d7ca9c",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/1b59092c1350222caf14cb1a13710226d9e676e492484636532c80764652a8b9",
+        "sha256": "1b59092c1350222caf14cb1a13710226d9e676e492484636532c80764652a8b9",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_e39be361906bfb512e4d9ad349c0b699179d26c8adfc1f7e3f69520448010ef3",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/221a009db2d25e1a61079f37a881418ca990f40a55f2ea6e815059baa6b8ee01",
+        "sha256": "221a009db2d25e1a61079f37a881418ca990f40a55f2ea6e815059baa6b8ee01",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalog_id": "075",
+    "observation_id": "obs_cfa6784abcf5cec36f65329e5c459feb5cd2a2cb5398c9647f68eb322e5cab20",
+    "status": "blocked",
+    "reason": "native_geospatial_feature_required",
+    "refs": [
+      {
+        "key": "research-data/source_documents/copernicus_era5_era5_land/7c501c9adcd7355ee386237de3e7755883e888c3e0d8cae2dd33ddc2c95e2773",
+        "sha256": "7c501c9adcd7355ee386237de3e7755883e888c3e0d8cae2dd33ddc2c95e2773",
+        "kind": "provider_record",
+        "publisher_host": "cds.climate.copernicus.eu",
+        "state": "accessible",
+        "bytes": 340,
+        "signature": "json",
+        "content_type": "application/json"
+      }
+    ],
+    "disposition": "full_original_not_linked_retrieval_receipt_only"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_66ee87e32251a1b7e4b953cc50d5d52d80b2cc60416d1b58e8d553b2c31f556a",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_3398734cf000db3442cee368f0928eb6fd16ad1f028f4e627b139e1d3543e8a6",
+    "status": "blocked",
+    "reason": "unsupported_format",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/1e840275e0179418b7ba1ed4f076de0ef70813a4ff0e330c1385b5558ae6a8e1",
+        "sha256": "1e840275e0179418b7ba1ed4f076de0ef70813a4ff0e330c1385b5558ae6a8e1",
+        "kind": "provider_record",
+        "publisher_host": "raw.githubusercontent.com",
+        "state": "accessible",
+        "bytes": 1624,
+        "signature": "unsupported",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "disposition": "not_catalogue_record_for_this_profile"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_8a01f45a8ef09d365aa1890bd0ae2f03ef15bf71dd9c75f24e204231f9880370",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_f7d717bc700ffa7410ffdcc741a6cd373ffafd2549525502ce71a94f51a7c1c0",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_587391aad443fa15754ad961b566d896a2da680928d81bcc46d3f2b546e158a8",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_d30aac8c0da9072e291d156707fe9c0a27a482706fc203e980438e0480c49486",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_6a603f41907c53c6e0dd5f826b4e7a6ebcf81ef75cedd6a77bf4e38512cdf514",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_fa206b80a23e9dad1aaa1ce331622d0e4c6a8c221b5afbd60331448185bc4b41",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_b2ef87daeb7c1995a07e90de9561845ac1c0557d5252e745eefea0111683712a",
+    "status": "blocked",
+    "reason": "unsupported_format",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/b4d08c3c804a0edac3a937c6d04ccb2dd62ff0e3d3a1d8cd001aacfe5ab3db47",
+        "sha256": "b4d08c3c804a0edac3a937c6d04ccb2dd62ff0e3d3a1d8cd001aacfe5ab3db47",
+        "kind": "provider_record",
+        "publisher_host": "raw.githubusercontent.com",
+        "state": "accessible",
+        "bytes": 74,
+        "signature": "unsupported",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "disposition": "not_catalogue_record_for_this_profile"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_3aab012dc1b0c66946b321b9f95a38726f539ff511b4c1c6a1570669164fcdb8",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_b8c6feafd2f7101b00ad0acd154fd6f73edab32d7004846ae45c5f1c7a1c4c49",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_379fc8ff6593ff304ad872f3f1c3a42443682a0de8c1a84fb0b2be58381b1ae9",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_5f5a3b8afe64b2717b9c4fcad461f5b8b6d7c0ce6087536c830234a51e8eb965",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_07fe3b5e94a0d8456b7f8fe55b42b7491bcb35c6694d59ae3cb8ae4e36c06fce",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_643f4a83e58fab9c4fd3b5ecf5ebff44f94663bad1a518961ee7fbbfcb3a7d24",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_b57f7ba4c19fd642ebf24fe207b1aad9a7f59e92afeb7516c2b8d3f3e724cf2f",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_8cbdbfe61141a5b0326464ea97594ca63ca026fe3b8eb259d8d8a2ae30d21840",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_02c1c37c5792128c272fe338012c6c98b943ae84634cfb57eeceaa125d665726",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_4df894c988eab446e400ab21aab557b90dbd903e6347437f5a0bd3fad55414ba",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalog_id": "046",
+    "observation_id": "obs_1efb6442018f425ce0a4f4f08baf8e6b17c55dc51bf22e2e2a68ac79c6e6812e",
+    "status": "not_run",
+    "reason": "archived_original_not_staged",
+    "refs": [
+      {
+        "key": "research-data/source_documents/mlperf_results/fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "sha256": "fbecc7e654906b99a87f95b1cfe0e28243774f16f995c899b64fecf982daea5b",
+        "kind": "provider_record",
+        "publisher_host": "api.github.com",
+        "state": "accessible",
+        "bytes": 9558590,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "original_accessible_over_old_worker_budget"
+  },
+  {
+    "source_key": "market_source_169",
+    "catalog_id": "169",
+    "observation_id": "obs_7d759b6f115f02a5a6291c4fb09074c75ff81c08ab2a7451b0f1c77cea407769",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_169/a2813e84cc1785d664bee2f3c54b375b1088cd4a91596522ba614c3b4550f69b",
+        "sha256": "a2813e84cc1785d664bee2f3c54b375b1088cd4a91596522ba614c3b4550f69b",
+        "kind": "provider_record",
+        "publisher_host": "hacker-news.firebaseio.com",
+        "state": "accessible",
+        "bytes": 682,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "native_object_attestation_or_binding_missing"
+  },
+  {
+    "source_key": "market_source_169",
+    "catalog_id": "169",
+    "observation_id": "obs_7b9d24f2e8fd249bf363ad54e8b0eae43607a6817beb96483a0fa5e7a681a24c",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_169/22c25c2a813017e9aa88cdbb8f63453a0464dd3d1cf297e20f613a5456457a1b",
+        "sha256": "22c25c2a813017e9aa88cdbb8f63453a0464dd3d1cf297e20f613a5456457a1b",
+        "kind": "provider_record",
+        "publisher_host": "hacker-news.firebaseio.com",
+        "state": "accessible",
+        "bytes": 356,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "native_object_attestation_or_binding_missing"
+  },
+  {
+    "source_key": "market_source_167",
+    "catalog_id": "167",
+    "observation_id": "obs_ffdf0d73446c0211aa4a61498d9cf50442ed88aacb48cbe9ee8599d24f88f6e3",
+    "status": "not_run",
+    "reason": "full_original_identity_not_reviewed",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/market-workbook-v1/objects/market_source_167/873a2375da223629a2b794d28dd821441b4c065e96eefe4f99c8d0267ff773f8",
+        "sha256": "873a2375da223629a2b794d28dd821441b4c065e96eefe4f99c8d0267ff773f8",
+        "kind": "provider_record",
+        "publisher_host": "api.stackexchange.com",
+        "state": "accessible",
+        "bytes": 1631,
+        "signature": "json",
+        "content_type": "application/json; charset=utf-8"
+      }
+    ],
+    "disposition": "native_object_attestation_or_binding_missing"
+  },
+  {
+    "source_key": "ilostat_labor_statistics",
+    "catalog_id": "068",
+    "observation_id": "obs_36ab36ad2a1ecc6776ed679b882acdb94491ff74cf3207a0fa4c94693a709c99",
+    "status": "blocked",
+    "reason": "unsupported_format",
+    "refs": [
+      {
+        "key": "research-data/constellation-backfill/public-capture/objects/ilostat_labor_statistics/789ad16357ae29ab87e690247c09f5c58a78c754ff9e94a8abe049b072c714ce",
+        "sha256": "789ad16357ae29ab87e690247c09f5c58a78c754ff9e94a8abe049b072c714ce",
+        "kind": "provider_record",
+        "publisher_host": "rplumber.ilo.org",
+        "state": "accessible",
+        "bytes": 369401,
+        "signature": "gzip",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "disposition": "original_accessible_parser_or_coverage_gap"
+  }
+]

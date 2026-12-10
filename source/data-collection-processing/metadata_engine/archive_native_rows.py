@@ -26,6 +26,8 @@ FORMAT = 'archive_parquet_rows'
 SCHEMA = pa.schema([(name, pa.string()) for name, _ in COLUMNS])
 KINDS = {
     123: 'energy_asset', 189: 'product_safety_alert', 235: 'surveillance_observation',
+    222: 'development_finance_activity',
+    230: 'ict_indicator_observation',
     254: 'regulatory_notice',
     255: 'director_transaction_notification', 256: 'investment_holding', 266: 'electricity_filing',
 }
@@ -65,11 +67,20 @@ def plan(s3, receipt_keys):
 
 
 def contract(source):
-    return {'source_key': source, 'contract_version': VERSION, 'adapter': FORMAT,
+    policy = {'source_key': source, 'contract_version': VERSION, 'adapter': FORMAT,
             'adapter_version': VERSION, 'record_kind': KINDS[int(source.rsplit('_', 1)[1])],
             'license_policy_id': 'source-rights-review-required',
             'raw_requirements': {'version': VERSION, 'minimum_completeness': 'complete',
                                  'required_artifact_kinds': ['dataset_file'], 'forbidden_shortcuts': ['archive_summary']}}
+    if source == 'market_source_222':
+        policy.update(catalog_entries=[222], datasets=['provider_data'], state='enabled',
+                      completeness_scope='One activity row in the checksum-verified OECD CRS archive. '
+                                         'Reporting year is not a publication or availability date.')
+    if source == 'market_source_230':
+        policy.update(catalog_entries=[230], datasets=['itu_datahub_2016_noncommercial'], state='enabled',
+                      license_policy_id='itu-datahub-cc-by-nc-sa-3.0-igo-noncommercial',
+                      completeness_scope='One unstratified observation in the verified 2016 ITU DataHub browser exports for USA, ESP, CHN and HKG. Observation year and row revision are not publication or availability dates.')
+    return policy
 
 
 def claim(db, job, policy, etag):
@@ -123,9 +134,18 @@ def row_record(job, row, native, raw_artifact):
     locator = {'member': row['source_member'], 'row': row['native_row'],
                'provider_id': row['native_id'], 'parsed_artifact_sha256': job['input']['sha256']}
     source_id = row['native_id'] or fingerprint([row['source_member'], row['native_row']])
+    identity_basis = 'provider' if row['native_id'] else 'archive_member_and_row'
+    if job['source'] == 'market_source_222':
+        # CRS identifiers may be absent or repeated. Keep the native ID available
+        # for joins, but use the immutable source-row locator for this observation.
+        source_id = fingerprint([raw_artifact['sha256'], row['source_member'], row['native_row']])
+        identity_basis = 'archive_sha256_member_and_row'
+    if job['source'] == 'market_source_230':
+        identity_basis = 'provider_series_area_reference_year'
+        locator['provider_id_basis'] = identity_basis
     return {
         'source': job['source'], 'dataset': job['dataset'], 'source_record_id': source_id,
-        'source_record_id_basis': 'provider' if row['native_id'] else 'archive_member_and_row',
+        'source_record_id_basis': identity_basis,
         'raw_s3_uri': raw_artifact['s3_uri'], 'raw_sha256': raw_artifact['sha256'],
         'raw_completeness_status': 'complete', 'raw_artifacts': [raw_artifact],
         'source_url': job['raw']['source_url'], 'evidence_locator': locator,
@@ -164,6 +184,10 @@ def records(reader, job):
 
 
 def process(s3, db, job, scratch):
+    if job['source'] == 'market_source_230' and (
+            job['dataset'] != 'itu_datahub_2016_noncommercial' or job['rows'] != 16
+            or job['raw'].get('reuse_scope') != 'project_noncommercial_only'):
+        raise ValueError('itu_archive_job_outside_verified_noncommercial_scope')
     raw = job['raw']
     inputs = job['input']
     source = check_object(s3, BUCKET, s3_key(raw['s3_uri']), raw['sha256'], raw['bytes'])

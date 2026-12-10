@@ -42,6 +42,8 @@ BATCH_PAGES = 20
 MAX_BATCH = 8 * 1024**2
 AGENT = 'ConstellationResearch/1.0 (support@optima-holdings.com)'
 OPENALEX_LIMITS = {'daily': 7300, 'bridge': 2100}
+BRIDGE_REPAIR_DAILY_PAGES = 400  # within, not in addition to, the bridge cap
+BRIDGE_REPAIR_KEY = f'progress/{OPENALEX}/bridge-repairs.json'
 JAPAN = ZoneInfo('Asia/Tokyo')
 BATCH_PAUSE = Path('/opt/constellation/batch-paused')
 
@@ -168,6 +170,11 @@ def kaken_page(body, year, offset, active=False):
     if root.tag != 'grantAwards' or root.find('totalResults') is None:
         raise FeedError('invalid_kaken_response')
     total = int(root.findtext('totalResults'))
+    # All collection scopes here cover a full fiscal year or its active projects.
+    # A count-only zero is not verified exhaustion: NII can emit this envelope
+    # on an outage, including for fiscal years with already retained projects.
+    if total == 0 and [item.tag for item in root] == ['totalResults']:
+        raise Deferred('kaken_provider_zero_without_pagination')
     start = int(root.findtext('startIndex'))
     per_page = int(root.findtext('itemsPerPage'))
     entries = root.findall('grantAward')
@@ -293,8 +300,9 @@ def validate_window(evidence, batches, count, minimum, maximum):
     return len(ids), count == len(ids) == minimum == maximum
 
 
-def api_window(evidence, source, mode, window, scope, credential, pages, session, reserve):
-    key = f'checkpoints/{source}/{mode}/{window}.json'
+def api_window(evidence, source, mode, window, scope, credential, pages, session, reserve, *,
+               repair_name=None):
+    key = f'checkpoints/{source}/{mode}/{repair_name or window}.json'
     state, token = evidence.state(key)
     state = state or {'cursor': None, 'pages': 0, 'records': 0, 'batches': []}
     if state.get('scope', scope) != scope:
@@ -302,11 +310,12 @@ def api_window(evidence, source, mode, window, scope, credential, pages, session
     # A stopped writer may have committed a checkpoint before publishing its
     # batch. Published manifests are immutable and can be reconciled in place.
     published = state.get('published_batches', 0)
-    for i, batch in enumerate(state['batches'][published:], start=published):
-        evidence.publish(source, mode, f'{window}-{i:06d}', batch['records'])
-    if published < len(state['batches']):
-        state['published_batches'] = len(state['batches'])
-        token = evidence.save(key, state, token)
+    if repair_name is None:
+        for i, batch in enumerate(state['batches'][published:], start=published):
+            evidence.publish(source, mode, f'{window}-{i:06d}', batch['records'])
+        if published < len(state['batches']):
+            state['published_batches'] = len(state['batches'])
+            token = evidence.save(key, state, token)
     if state.get('exhausted'):
         return state
 
@@ -320,7 +329,7 @@ def api_window(evidence, source, mode, window, scope, credential, pages, session
         block = bytearray()
         completed = 0
         error = None
-        namespace = f'{window}-{len(state["batches"]):06d}'
+        namespace = f'{repair_name or window}-{len(state["batches"]):06d}'
         retrieved = datetime.now(timezone.utc).isoformat()
         while completed < spent:
             try:
@@ -359,16 +368,17 @@ def api_window(evidence, source, mode, window, scope, credential, pages, session
                 f'identity/{source}/{hashlib.sha256(data).hexdigest()}.gz', data, 'application/gzip')
             batches = state['batches'] + [{'raw': raw_files, 'records': files, 'id_index': id_index}]
             updated = {'scope': scope, 'cursor': cursor, 'records': count, 'pages': state['pages'] + completed,
-                       'batches': batches, 'published_batches': len(batches) - 1,
+                       'batches': batches, 'published_batches': 0 if repair_name else len(batches) - 1,
                        'total_min': lowest, 'total_max': highest, 'exhausted': cursor is None,
                        'updated_at': retrieved}
             if updated['exhausted']:
                 unique, matched = validate_window(evidence, batches, count, lowest, highest)
                 updated.update(unique_records=unique, coverage_status='complete' if matched else 'partial')
             token = evidence.save(key, updated, token)
-            evidence.publish(source, mode, namespace, files)
-            updated['published_batches'] = len(batches)
-            token = evidence.save(key, updated, token)
+            if repair_name is None:
+                evidence.publish(source, mode, namespace, files)
+                updated['published_batches'] = len(batches)
+                token = evidence.save(key, updated, token)
             state = updated
 
         if error:
@@ -378,18 +388,155 @@ def api_window(evidence, source, mode, window, scope, credential, pages, session
     return state
 
 
-def openalex_budget(evidence, stream, today, lane):
+def openalex_budget(evidence, stream, today, lane, *, repair=False):
     key = f'quotas/{stream}/{today.isoformat()}-{lane}.json'
 
     def reserve(pages):
         state, token = evidence.state(key)
-        used = (state or {}).get('used', 0)
-        if used + pages > OPENALEX_LIMITS[lane]:
+        state = state or {}
+        used = state.get('used', 0)
+        repair_used = state.get('repair_used', 0)
+        if (used + pages > OPENALEX_LIMITS[lane] or
+                (repair and repair_used + pages > BRIDGE_REPAIR_DAILY_PAGES)):
             return False
-        evidence.save(key, {'used': used + pages}, token)
+        value = {**state, 'used': used + pages}
+        if repair:
+            value['repair_used'] = repair_used + pages
+        evidence.save(key, value, token)
         return True
 
     return reserve
+
+
+def bridge_repair_state(evidence):
+    state, token = evidence.state(BRIDGE_REPAIR_KEY)
+    return state or {'scanned_to': SNAPSHOT_DATE.isoformat(), 'windows': {}}, token
+
+
+def queue_bridge_repair(state, window, checkpoint):
+    if checkpoint.get('exhausted') and checkpoint.get('coverage_status') == 'partial':
+        state['windows'].setdefault(window, {
+            'status': 'pending', 'attempt': 1, 'previous_rows': checkpoint['records'],
+            'previous_unique': checkpoint.get('unique_records'),
+            'previous_provider_min': checkpoint.get('total_min'),
+            'previous_provider_max': checkpoint.get('total_max'),
+        })
+
+
+def record_bridge_gap(evidence, window, checkpoint):
+    state, token = bridge_repair_state(evidence)
+    if window not in state['windows']:
+        queue_bridge_repair(state, window, checkpoint)
+        evidence.save(BRIDGE_REPAIR_KEY, state, token)
+
+
+def bridge_ids(evidence, batch):
+    ref = batch['id_index']
+    return read_index(evidence, ref['uri'], ref['sha256'])
+
+
+def reconcile_bridge_replay(evidence, window, name, replay):
+    """Publish only additive matches to a stable replay, never replace old evidence."""
+    old, _ = evidence.state(f'checkpoints/{OPENALEX}/historical/{window}.json')
+    if not old or not old.get('exhausted') or old.get('coverage_status') != 'partial':
+        raise FeedError('openalex_bridge_original_checkpoint_changed')
+    previous = {item for b in old['batches'] for item in bridge_ids(evidence, b)}
+    current = {item for b in replay['batches'] for item in bridge_ids(evidence, b)}
+    if len(current) != replay['unique_records'] or len(previous) != old['unique_records']:
+        raise FeedError('openalex_bridge_id_count_mismatch')
+    additions = current - previous
+    removal_count = len(previous - current)
+    if removal_count:
+        return {'status': 'needs_review', 'reason': 'stable_replay_no_longer_has_archived_ids',
+                'added_ids': len(additions), 'absent_ids': removal_count}
+    recovered = set()
+    publication = []
+    expected_prefix = evidence.uri(f'records/{OPENALEX}/historical/{name}-')
+    for index, batch in enumerate(replay['batches']):
+        target = set(bridge_ids(evidence, batch)) & additions
+        if not target:
+            continue
+        lines = []
+        for uri in batch['records']:
+            if not uri.startswith(expected_prefix):
+                raise FeedError('openalex_bridge_replay_object_scope_mismatch')
+            with evidence.s3.get_object(Bucket=evidence.bucket, Key=uri.split('/', 3)[3])['Body'] as body:
+                data = body.read()
+            if hashlib.sha256(data).hexdigest() + '.jsonl.gz' != uri.rsplit('/', 1)[1]:
+                raise FeedError('openalex_bridge_replay_checksum_mismatch')
+            for line in gzip.decompress(data).splitlines(keepends=True):
+                row = json.loads(line)
+                identity = row['source_record_id']
+                if identity in target:
+                    if row['event_date'] != window or row['window_id'] != window or identity in recovered:
+                        raise FeedError('openalex_bridge_replay_record_mismatch')
+                    recovered.add(identity)
+                    lines.append(line)
+        # Append after the original date's immutable publication batches. The
+        # existing readers require exactly DATE-NNNNNN for both object and manifest.
+        namespace = f'{window}-{len(old["batches"]) + index:06d}'
+        objects = store_records(evidence, OPENALEX, 'historical', namespace, lines)
+        publication.append((namespace, objects))
+    if recovered != additions:
+        raise FeedError('openalex_bridge_replay_recovered_ids_missing')
+    for namespace, objects in publication:
+        evidence.publish(OPENALEX, 'historical', namespace, objects)
+    return {'status': 'reconciled', 'added_ids': len(additions), 'stable_total': len(current)}
+
+
+def repair_openalex_bridge(evidence, today, stop, session, credential, *, allow_replay=True):
+    state, token = bridge_repair_state(evidence)
+    cursor = date.fromisoformat(state['scanned_to'])
+    # Backfill the queue for dates advanced by the previous implementation.
+    for _ in range(8):
+        if cursor >= stop:
+            break
+        window = cursor.isoformat()
+        prior, _ = evidence.state(f'checkpoints/{OPENALEX}/historical/{window}.json')
+        if prior:
+            queue_bridge_repair(state, window, prior)
+        else:
+            state['windows'].setdefault(window, {'status': 'needs_review',
+                                                 'reason': 'checkpoint_missing_behind_bridge_cursor'})
+        cursor += timedelta(days=1)
+    if state['scanned_to'] != cursor.isoformat():
+        state['scanned_to'] = cursor.isoformat()
+        token = evidence.save(BRIDGE_REPAIR_KEY, state, token)
+    if not allow_replay:
+        return None
+    match = next(((day, row) for day, row in sorted(state['windows'].items())
+                  if row['status'] == 'pending' and row.get('not_before', '') <= today.isoformat()), None)
+    if not match:
+        return None
+    window, row = match
+    name = f'{window}-bridge-repair-{row["attempt"]:02d}'
+    cap_reached = False
+    budget = openalex_budget(evidence, OPENALEX, today, 'bridge', repair=True)
+
+    def reserve(n):
+        nonlocal cap_reached
+        allowed = budget(n)
+        cap_reached = not allowed
+        return allowed
+
+    try:
+        result = api_window(evidence, OPENALEX, 'historical', window, {'date': window}, credential,
+                            BATCH_PAGES, session, reserve, repair_name=name)
+    except Deferred as error:
+        return {'window': window, 'status': str(error)}
+    if result.get('exhausted'):
+        if result.get('coverage_status') == 'complete':
+            row.update(reconcile_bridge_replay(evidence, window, name, result))
+        elif row['attempt'] < 2:
+            row.update(attempt=row['attempt'] + 1, not_before=(today + timedelta(days=1)).isoformat(),
+                       reason='replay_totals_or_ids_not_stable')
+        else:
+            row.update(status='needs_review', reason='two_replays_without_stable_totals')
+        row['last_checkpoint'] = f'checkpoints/{OPENALEX}/historical/{name}.json'
+        evidence.save(BRIDGE_REPAIR_KEY, state, token)
+        return {'window': window, **row}
+    return {'window': window, 'status': 'deferred_daily_page_budget' if cap_reached else 'in_progress',
+            'records': result['records']}
 
 
 def run_openalex_api(evidence, today, pages, session, credential):
@@ -401,17 +548,38 @@ def run_openalex_api(evidence, today, pages, session, credential):
         progress, token = evidence.state(key)
         day = date.fromisoformat(progress['next']) if progress else origin
         if day >= stop:
+            if lane == 'bridge':
+                repair = repair_openalex_bridge(evidence, today, stop, session, credential)
+                if repair:
+                    results['bridge_repair'] = repair
             continue
+        reserve_budget = openalex_budget(evidence, OPENALEX, today, lane)
+        cap_reached = False
+
+        def reserve(batch_size):
+            nonlocal cap_reached
+            admitted = reserve_budget(batch_size)
+            cap_reached = not admitted
+            return admitted
+
         try:
             state = api_window(evidence, OPENALEX, 'daily' if lane == 'daily' else 'historical',
-                               day.isoformat(), {'date': day.isoformat()}, credential, budget, session,
-                               openalex_budget(evidence, OPENALEX, today, lane))
+                               day.isoformat(), {'date': day.isoformat()}, credential, budget, session, reserve)
         except Deferred as error:
             results[lane] = {'window': day.isoformat(), 'status': str(error)}
             continue
         results[lane] = api_summary(day.isoformat(), state)
+        if cap_reached and not state.get('exhausted'):
+            results[lane]['status'] = 'deferred_daily_page_budget'
         if state.get('exhausted'):
+            if lane == 'bridge' and state.get('coverage_status') == 'partial':
+                record_bridge_gap(evidence, day.isoformat(), state)
             evidence.save(key, {'next': (day + timedelta(days=1)).isoformat()}, token)
+        if lane == 'bridge':
+            repair = repair_openalex_bridge(evidence, today, day, session, credential,
+                                           allow_replay=not cap_reached)
+            if repair:
+                results['bridge_repair'] = repair
     return results
 
 
