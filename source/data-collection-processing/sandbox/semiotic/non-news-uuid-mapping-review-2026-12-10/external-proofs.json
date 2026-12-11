@@ -1,0 +1,60 @@
+{
+  "CIK|0001633394": {
+    "authority": "SEC EDGAR", "identifier": "0001633394", "name": "Invesco Unit Trusts, Municipal Series 1298",
+    "corroboration_url": "https://www.sec.gov/Archives/edgar/data/1633394/000152862116007930/s6wrap.txt",
+    "corroboration_basis": "The original S-6 identifies the trust and CIK separately from its depositor."
+  },
+  "CIK|0001612042": {
+    "authority": "SEC EDGAR", "identifier": "0001612042", "name": "Ascendis Pharma A/S",
+    "corroboration_url": "https://www.sec.gov/Archives/edgar/data/1397906/000197337926000055/primary_doc.xml",
+    "corroboration_basis": "Form 144 has a separate issuer section naming Ascendis and its exact issuer CIK.",
+    "related_listing": {"namespace": "EODHD_ISSUER", "value": "EODHD:A1SN34.SA",
+      "authority": "Banco B3", "symbol": "A1SN34",
+      "url": "https://finservices.b3.com.br/bdr-nao-patrocinado/programas?delta=20&start=27",
+      "note": "The B3 program pairs Ascendis Pharma A/S with the Brazilian Depositary Receipt symbol. This is listing evidence, not another SEC issuer or a UUID merge instruction."}
+  },
+  "CIK|0000809064": {
+    "authority": "SEC EDGAR", "identifier": "0000809064", "name": "Nomura ETF Trust II",
+    "corroboration_url": "https://www.sec.gov/Archives/edgar/data/809064/000207184426001635/0002071844-26-001635-index.htm",
+    "corroboration_basis": "The SEC identifies Nomura ETF Trust II as the filer and separately lists the individual fund series and class."
+  },
+  "UEI|NCXBGGQ8YTU9": {
+    "authority": "SAM.gov", "identifier": "NCXBGGQ8YTU9", "name": "Sanofi Pasteur Inc.",
+    "corroboration_url": "https://sam.gov/opp/63f6d09280284fa884d5e3cde916b736/view",
+    "corroboration_basis": "The award record explicitly pairs the named contractor in Swiftwater with the identical UEI. It does not identify a registry UUID or prove a parent-company mapping."
+  },
+  "CIK|0001689958": {
+    "authority": "SEC EDGAR", "identifier": "0001689958", "name": "Invesco Unit Trusts, Municipal Series 1319",
+    "corroboration_url": "https://www.sec.gov/Archives/edgar/data/1689958/000152862120002142/focus1319_485.htm",
+    "corroboration_basis": "The original filing separates the CIK and exact name of the trust from Invesco Capital Markets, its depositor."
+  },
+  "CIK|0001450011": {
+    "authority": "SEC EDGAR", "identifier": "0001450011", "name": "PIMCO ETF Trust",
+    "corroboration_url": "https://www.sec.gov/Archives/edgar/data/1450011/000119312526434029/0001193125-26-434029-index.htm",
+    "corroboration_basis": "The independent filing index locates the trust as filer and distinguishes a series, a class and a ticker from the trust CIK."
+  },
+  "CIK|0001114445": {
+    "authority": "SEC EDGAR", "identifier": "0001114445", "name": "Hydro One Inc",
+    "corroboration_url": "https://www.sec.gov/edgar/browse/?CIK=1114445&owner=exclude",
+    "corroboration_basis": "The EDGAR entity page names Hydro One Inc. on the exact CIK. The proof does not substitute a parent or listed affiliate."
+  },
+  "CIK|0000016988": {
+    "authority": "SEC EDGAR", "identifier": "0000016988", "name": "Canon Inc.",
+    "corroboration_url": "https://www.sec.gov/edgar/browse/?CIK=16988",
+    "corroboration_basis": "The EDGAR entity page names Canon Inc. and displays its ten-digit CIK.",
+    "related_listing": {"namespace": "EODHD_ISSUER", "value": "EODHD:CAJN.MX",
+      "authority": "Bolsa Mexicana de Valores", "symbol": "CAJ series N",
+      "url": "https://www.bmv.com.mx/docs-pub/sicderec/sicderec_1199759_1.pdf#page=1",
+      "note": "The BMV notice identifies Canon Inc., ticker CAJ, series N and ADR ISIN US1380063099. Treat it as instrument/listing evidence, not a second Canon organization."}
+  },
+  "CIK|0001633400": {
+    "authority": "SEC EDGAR", "identifier": "0001633400", "name": "Invesco Unit Trusts, Municipal Series 1292",
+    "corroboration_url": "https://www.sec.gov/Archives/edgar/data/1633400/000152862120002183/focus1292_497j.htm",
+    "corroboration_basis": "The independent SEC filing identifies municipal series 1292 and its own CIK, not those for neighboring series."
+  },
+  "CIK|0002075502": {
+    "authority": "SEC EDGAR", "identifier": "0002075502", "name": "T. Rowe Price Private Opportunities Offshore Fund LP",
+    "corroboration_url": "https://www.sec.gov/Archives/edgar/data/2075502/000207550225000001/0002075502-25-000001-index.htm",
+    "corroboration_basis": "The separate SEC D filing identifies the offshore fund as filer, rather than its general partner or investment manager."
+  }
+}

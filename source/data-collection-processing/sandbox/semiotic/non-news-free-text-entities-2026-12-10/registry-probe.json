@@ -1,0 +1,1 @@
+{"credential_storage":"process_memory_only","other_table_access":"denied","status":"direct_tls_read_only_verified","tables":["entities","entity_names","entity_identifiers"],"worker":"i-0bc32e0dd5683f801"}

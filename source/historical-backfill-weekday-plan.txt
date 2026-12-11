@@ -114,11 +114,14 @@ The TSV includes the gap job ID when one already exists and preserves full actio
     Note: The January 2016 report and refusal IDs were not retrieved. The date filter worked on
       populated controls, but the Dashboard begins in October 2016. Keep January open for the legacy
       route.
-09. [ ] [226] ChileCompra Mercado Público procurement and purchase orders — Retrieve missing originals
+09. [x] [226] ChileCompra Mercado Público procurement and purchase orders — Retrieve missing originals
     Verify the four-sector 2017–2026 tender and order archive job. The 2016 scope is already verified.
     Recheck the December bulk release for the remaining November dates.
-    Note: Verified the four-sector archives and November purchase orders through November 30. Tenders
-      still end November 21. Recheck the next bulk release for November 22–30.
+    Note: Closed the November 22–30, 2026 tender tail using the December 10 official ZIP.
+      Verified 595 tender IDs across 7,029 native item rows in the four sectors, including
+      zero rows on November 22 and 29 in that release. Registered the IDs in Athena.
+      The separate purchase-order archive was already verified through November 30.
+      Evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/run-report-review/athena-verification/a6af5975121b068777920955f62853b4d0a774404ec8a41087cb79eb1ded7976.json
 10. [ ] [254] UK FCA National Storage Mechanism: PDMR and related-person dealings — Retrieve missing originals
     Use the retained FCA index that includes 2016. Resolve the missing filing documents from the dated
     index and preserve their original identity and dates.
@@ -193,12 +196,12 @@ The TSV includes the gap job ID when one already exists and preserves full actio
     search for case numbers, CNPJ or party names and the historical date range. 3. Collect public
     document indexes and accessible files, flagging restricted/unavailable items without attempting to
     bypass access controls. Yes: public … See the TSV for the full action.
-    Note: Recovered the exact public docket index (447 rows, 369 document dates in 2016)
-      and verified 7 additional originals. The prior five IDs were not replayed.
-      The national 2016–2017 file has no verified public download and is excluded. The two
-      provider-marked restricted IDs were not fetched. Only the remaining linked public
-      case documents stay in the run report.
-      Evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch04/cade-08700.002792-2016-47/case-recovery-a2414e21e3515fe39b29402b8fcd9e0c63bed3610943946b17739615c04272d7.json
+    Note: The reconciled docket has 447 rows, 369 with 2016 document dates. The
+      bounded follow-up finished with 353 verified originals out of 355 candidates,
+      separate from the earlier recovered originals. One response was restricted.
+      SEI 0236076 returned an encrypted PDF and needs a readable public copy.
+      The national 2016–2017 file remains outside the verified public scope.
+      Evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch04/cade-08700.002792-2016-47/progress/recovery-b8acfcc2a783609e83884444046d62a6c60783833dc34bcc1ad46356bacfea05.json
 07. [ ] [196] OSHA inspections, citations and violations — Investigate or recover raw originals
     Use the Department of Labor public enforcement-data catalogue and select OSHA Inspections and
     Violations. Ask for the bulk 2016 public edition if the portal only serves current data. Verify
@@ -210,10 +213,10 @@ The TSV includes the gap job ID when one already exists and preserves full actio
 08. [ ] [223] NASA Black Marble / VIIRS nighttime lights — Investigate or recover raw originals
     Continue the one-time global VNP46A3 Collection 2 monthly archive. Verify the final November
     composite and pinned tile inventory. Daily collection remains deferred.
-    Note: Restored the single monthly worker. The December 4 evidence verifies 110/131
-      pinned months. All 540 pinned November tile identities, byte sizes and MD5s match NASA
-      CMR, but each was produced November 13. November remains provisional and the daily
-      lane remains deferred. See the live checkpoint in the run report.
+    Note: Verified all 131 pinned months and 70,607 granules. Rechecked the 540
+      November 2026 tiles in NASA CMR on December 10. They still match the
+      November 13 production and remain provisional. Daily remains deferred.
+      Evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_223/vnp46a3-v002/runs/2026-11-27-monthly/receipts/summary-07fd6b716d965084ba98f18da652e6660c56fd72a5bfeb2a5241f4756596c7b7.json
 09. [ ] [227] USPTO Trademark Case Files and TSDR/bulk updates — Investigate or recover raw originals
     Use the USPTO bulk products page and select Trademark Case Files for 2016. Download the exact 2016
     case files package directly and verify ZIP/XML and release date. Use TSDR only to match individual
@@ -346,7 +349,8 @@ The TSV includes the gap job ID when one already exists and preserves full actio
       published metadata observations. Source 222 is registered and the original
       ZIP is retained in S3. The owner confirmed the direct OECD download and
       accepted v20261006 as the working edition. The exact publication date remains unknown.
-      Five columns are preserved without codebook mappings. See Batch 06 in the run report.
+      Five columns are preserved without codebook mappings. No follow-up is needed.
+      Evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_222/oecd-crs/2016/11445b9201ffaad391548b4bfd11c23b00ee1e2fe8c46812fc61afc832f75a17/crs-native-v1/verification/d3fc79f11c21c92b65d23ab5366b3949fa25c611df9d84f758f753c64f2942a3.json
 09. [x] [224] USGS Landsat historical imagery — Owner decision or export
     1. Define the area, acquisition interval and required spectral/thermal product. 2. Search through
     EarthExplorer or documented M2M scene-search. 3. Retrieve selected products through the official
@@ -699,9 +703,11 @@ The TSV includes the gap job ID when one already exists and preserves full actio
     Request the original as-released 2016 EIA-860M editions or find archived releases with exact
     resource/date. Preserve native generator workbook and original issue schedule. Compare the expected
     releases through 27 November 2026 and repair only confirmed omissions.
-    Note: Verified January and July 2016 workbooks against their dated March 30 and September 26
-      release pages. The other ten original publication vintages remain open. October 2026 is
-      already retained.
+    Note: January and July retain their verified March 30 and September 26
+      release dates. The other ten 2016 reporting-month workbooks are now
+      checksum-verified and registered in Athena as official archive copies.
+      Only exact first-release dates and vintage equivalence remain open.
+      October 2026 was already retained. Evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/run-report-review/athena-verification/7c24b8da4daec5fd60dc2a0cb56ecebc1a316255696b770cf0f51ecc3d4f4ab8.json
 09. [x] [054] EIA generator index — Verify expected historical coverage
     Keep the annual ZIP for 2016 data. Capture an original annual edition released in 2016 or a separate
     2016-issued monthly EIA-860M if the requirement is that publication year. Official route Compare the
@@ -1583,9 +1589,10 @@ The TSV includes the gap job ID when one already exists and preserves full actio
     Check date coverage against the provider’s release cadence and committed receipts. Historical route
     in the overview: One-off archive import via provider HTTPS export Compare the expected releases
     through 27 November 2026 and repair only confirmed omissions.
-    Note: Recovered the native GDPR work graph and the official legislative procedure, and
-      verified the 2016 issue index. EUR-Lex identifies cutoff-day acts, but complete native L/C
-      issues through Nov 27 are unverified.
+    Note: Verified and registered the original English GDPR PDF, OJ L 119/1–88,
+      published May 4, 2016. The work graph and legislative procedure were
+      already retained. Complete native L/C acts for November 27, 2026 remain open.
+      Evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/run-report-review/athena-verification/7c24b8da4daec5fd60dc2a0cb56ecebc1a316255696b770cf0f51ecc3d4f4ab8.json
 02. [ ] [217] Regulations.gov dockets, supporting documents and public comments — Verify expected historical coverage
     Paginate the January EPA documents query in bounded posted-date windows. Retrieve docket details,
     comments and attachments by native ID for the chosen scope. Regulations.gov API Compare the expected
@@ -1736,54 +1743,90 @@ The TSV includes the gap job ID when one already exists and preserves full actio
     Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batch24/athena-verification/1783c27755bd48e6fd4f03c636f7fa3a863cea93da075ecdd748d5304fd83b2c.json
 
 [ ] Batch 25
-01. [ ] [249] US SEC Forms 3, 4 and 5 insider holdings and transactions — Verify expected historical coverage
+01. [x] [249] US SEC Forms 3, 4 and 5 insider holdings and transactions — Verify expected historical coverage
     Check date coverage against the provider’s release cadence and committed receipts. Historical route
     in the overview: Backfill via official archive files [insider bulk] Compare the expected releases
     through 27 November 2026 and repair only confirmed omissions.
-02. [ ] [250] US SEC Schedules 13D and 13G beneficial-ownership disclosures — Verify expected historical coverage
+    Note: All 43 SEC insider bulk editions from 2016 Q1 through 2026 Q3 matched committed native
+      ZIP receipts. The October 7, 2026 provider publication is separate from the filing window.
+      The Q4 bulk edition was not due by the cutoff.
+02. [x] [250] US SEC Schedules 13D and 13G beneficial-ownership disclosures — Verify expected historical coverage
     Check date coverage against the provider’s release cadence and committed receipts. Historical route
     in the overview: One-off archive import via text download Compare the expected releases through 27
     November 2026 and repair only confirmed omissions.
-03. [ ] [251] US SEC Form 13F institutional holdings — Verify expected historical coverage
+    Note: Verified all 44 official EDGAR form indexes through the cutoff and matched 26 cutoff-day
+      entries to the daily index. Published 660,766 unique accession/form/filer/date index rows
+      plus 10 exact SEC text originals in the scoped replay. Index entries are not a collection of
+      every underlying filing document.
+03. [x] [251] US SEC Form 13F institutional holdings — Verify expected historical coverage
     Check date coverage against the provider’s release cadence and committed receipts. Historical route
     in the overview: Backfill via official archive files [holdings bulk] Compare the expected releases
     through 27 November 2026 and repair only confirmed omissions.
+    Note: Verified all 43 listed 13F editions through the June–August 2026 window. Replayed and
+      verified 15 native ZIPs rejected by the old size limit and cleared the matching checkpoint
+      entries. The September–November edition was not due by November 27.
 04. [ ] [257] UK House of Commons Register of Members’ Financial Interests — Verify expected historical coverage
     Check date coverage against the provider’s release cadence and committed receipts. Historical route
     in the overview: One-off archive import via Decodo rendered HTML Compare the expected releases
     through 27 November 2026 and repair only confirmed omissions.
-07. [ ] [267] Japan METI Current Production Statistics: semiconductor equipment, industrial robots and machinery — Verify expected historical coverage
+    Note: Recovered all 55 modern dated API editions through November 23, 2026 as PDFs and native
+      category ZIPs. Matched 20 legacy 2016 editions in the official indexes, but original full-
+      register PDFs and the remaining legacy years still need a supported route.
+07. [x] [267] Japan METI Current Production Statistics: semiconductor equipment, industrial robots and machinery — Verify expected historical coverage
     Check date coverage against the provider’s release cadence and committed receipts. Historical route
     in the overview: One-off archive import via provider HTTPS export Compare the expected releases
     through 27 November 2026 and repair only confirmed omissions.
-08. [ ] [268] Japan Robot Association (JARA) public quarterly and annual industrial-robot statistics — Verify expected historical coverage
+    Note: Archived 345 official e-Stat workbooks spanning all 129 final monthly issues from January
+      2016 to September 2026, with the oldest XLS and newer XLSX validated separately. The
+      September final was issued November 16. The October preliminary was scheduled November 30.
+      The August 2016 yearbook covered 2015.
+08. [x] [268] Japan Robot Association (JARA) public quarterly and annual industrial-robot statistics — Verify expected historical coverage
     1. Save the known 2016 PDFs and current archive indexes. 2. Extract units and yen values with table
     headers, application classes and domestic/export splits. 3. Tag quarterly member coverage separately
     from annual broader coverage. 4. Add only verified release links and check totals before combining
     years. Download verified 2016 … See the TSV for the full action.
-09. [ ] [269] Japan Machine Tool Builders’ Association (JMTBA) public monthly machine-tool orders — Verify expected historical coverage
+    Note: Recovered every 2016 quarterly member PDF, the 2016 annual member-and-nonmember tables,
+      and reconciled later editions through 2026 Q3. Verified 175,608 annual shipments from the
+      domestic plus export totals. The 2016 annual releases were dated May 25, 2017.
+09. [x] [269] Japan Machine Tool Builders’ Association (JMTBA) public monthly machine-tool orders — Verify expected historical coverage
     Check date coverage against the provider’s release cadence and committed receipts. Historical route
     in the overview: Backfill via official archive files Compare the expected releases through 27
     November 2026 and repair only confirmed omissions.
+    Note: Reconciled 129 dated English issues and recovered the underscored March 4, 2025 release.
+      Archived the Japanese October 2026 final dated November 25 separately. The English November
+      30 issue was outside the cutoff.
 10. [ ] [270] A3 / former RIA public North American robot-order and shipment releases — Verify expected historical coverage
     The repaired route uses contemporaneous A3 press releases and checks calendar metadata adjacent to
     the article title. keep reference periods separate. Official route Compare the expected releases
     through 27 November 2026 and repair only confirmed omissions.
+    Note: Retained 27 dated original public A3/RIA articles and fixed the collector to reject
+      removed-content pages. The two withdrawn 2021 article bodies remain unverified. Their
+      catalogue dates and removal notices do not substitute for originals. Latest verified release
+      October 28, 2026.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batch25/athena-verification/0f4cdcf31575b022a2f96221721af4ab666d62cc6d36663816ed796498e9cdec.json
 
-[ ] Batch 26
-01. [ ] [271] Japan MHLW Pharmaceutical Industry Production Statistics — Verify expected historical coverage
+[x] Batch 26
+01. [x] [271] Japan MHLW Pharmaceutical Industry Production Statistics — Verify expected historical coverage
     1. Select statistics code 00450151 and confirm reporting year 2016, not merely upload year. 2.
     Download product-category tables and explanatory notes/layouts. 3. Record production, shipments and
     stocks as separate measures with their valuation units. 4. Split pre-2019 and redesigned series until
     a documented … See the TSV for the full action.
-02. [ ] [272] Lawrence Berkeley National Laboratory Queued Up interconnection project dataset — Verify expected historical coverage
+    Note: Verified e-Stat 00450151 and archived 647 in-scope originals for 128 reporting months
+      from January 2016 through August 2026 and annual reporting years 2016–2024. The 2016
+      annual issue was published September 20, 2018. Production, shipments and end-period stocks
+      remain separate, with the January 2019 redesign kept as a series break. The 2025 annual
+      release was scheduled for December 28, after the cutoff.
+02. [x] [272] Lawrence Berkeley National Laboratory Queued Up interconnection project dataset — Verify expected historical coverage
     Request a contemporaneous utility/ISO 2016 queue snapshot for selected markets, preserving native
     project IDs and dates. Keep the current Queued Up workbook under its actual release. Official route
     Compare the expected releases through 27 November 2026 and repair only confirmed omissions.
-    Note: Archived the current workbook and schema. A contemporaneous 2016 ISO or utility queue
-      snapshot remains outstanding.
-    Hold the remaining 8 slots for unresolved earlier items.
+    Note: Recovered the native utility-published June 1, 2016 snapshot for ATC’s portion of
+      MISO. All 17 proposed-project IDs matched the 2026 Berkeley Lab workbook. The ATC scope
+      and 2016 queue date remain separate from the national retrospective workbook, which covers
+      through the end of 2025. No full MISO or national 2016 snapshot is implied.
 
+    Hold the remaining 8 slots for unresolved earlier items.
+    Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batch26/athena-verification/5e2536a1e65fa975c2fd67b7a6fa14f220c62120977c574dccd23dcbca709ebb.json
 
 3 DECEMBER 2026 | HISTORICAL CAPTURE AUDIT AND OPEN FOLLOW-UPS
 
@@ -1821,11 +1864,10 @@ Operational follow-ups
     historical routes reject new dispatches, the catalogue-only daily route remains disabled,
     and one queued invocation was parked. Originals and checkpoints are unchanged. Do not
     retry or resume this source without the owner's direction.
-[ ] [128] IEA EV Explorer, [149] theses.fr — A route is queued but the overview has no exact
-    retained raw-object link for the audited entry. Verify a native original and add the precise
-    receipt before accepting coverage. [137] Techstars, [138] 500 Global, [141] Wefunder/Republic
-    have drained route receipts but no linked native sample in the overview. Confirm original
-    evidence for the relevant cohort or campaign record before closing historical coverage.
+[x] [128] IEA EV, [137] Techstars, [138] 500 Global — Linked and checksum-verified exact
+    scoped originals in the overview. This closes the receipt-link repair for those scopes.
+[ ] [141] Wefunder/Republic and [149] theses.fr — Restore the exact original-object links
+    when retained receipts or files are available. Keep the earlier scoped task checks.
 
 Sources without both an automated trace and a linked raw sample
 

@@ -125,7 +125,7 @@ def from_bytes(source, body, content_format, *, as_of=None, not_before=None, lat
     if content_format == 'html':
         text = body[:MAX_BYTES].decode('utf-8', 'replace')
         if source == 'market_source_270':
-            article = re.search(r'<h1 class="title">[^<]+</h1>\s*<div class="meta">(.*?)'
+            article = re.search(r'<h1 class="title(?: blogtitle)?">[^<]+</h1>\s*<div class="meta">(.*?)'
                                 r'<div class="articleContent">', text, re.S)
             if article:
                 days = re.findall(r'<i class="fa-regular fa-calendar"></i>\s*(\d{2}/\d{2}/\d{4})\s*</div>', article[1])

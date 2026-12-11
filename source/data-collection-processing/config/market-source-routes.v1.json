@@ -1626,7 +1626,12 @@
       "link": "/files/[^/]+/data/[^/]+/[^/?]*_form13f\\.zip$",
       "check_days": 7,
       "metadata_eligible": true,
-      "max_mb": 64
+      "archive_member_patterns": [
+        "SUBMISSION\\.tsv",
+        "COVERPAGE\\.tsv",
+        "INFOTABLE\\.tsv"
+      ],
+      "max_mb": 128
     },
     {
       "catalog_entry": 257,
@@ -1636,12 +1641,11 @@
       "current": [
         "https://interests-api.parliament.uk/api/v2/Interests/csv"
       ],
-      "format": "csv",
-      "scope": "UK Parliament official Commons published interests CSV under the Open Parliament Licence.",
-      "tokens": [
-        "member",
-        "category",
-        "interest"
+      "format": "zip",
+      "scope": "UK Parliament official Commons ZIP of published interests CSVs under the Open Parliament Licence.",
+      "tokens": [],
+      "archive_member_patterns": [
+        "PublishedInterest-Category_(?:Commons_)?\\d+(?:\\.\\d+)?(?:_[^/]+)?\\.csv"
       ],
       "fields": [],
       "path": [],
@@ -1857,7 +1861,7 @@
       "tokens": [],
       "fields": [],
       "path": [],
-      "link": "/wp-content/uploads/(?:\\d{4}/\\d{2}/)?JMTBA-NOTES-20(?:1[6-9]|2\\d)[^/?]*\\.pdf$",
+      "link": "/wp-content/uploads/(?:\\d{4}/\\d{2}/)?JMTBA[-_]NOTES[-_]20(?:1[6-9]|2\\d)[^/?]*\\.pdf$",
       "check_days": 7,
       "metadata_eligible": true
     },
@@ -1882,8 +1886,8 @@
       ],
       "tokens": [
         "robot",
-        "orders",
-        "record"
+        "order|shipment",
+        "articleContent"
       ],
       "fields": [],
       "path": [],
@@ -1891,6 +1895,8 @@
       "check_days": 7,
       "metadata_eligible": true,
       "seed_is_document_history": true,
+      "require_publication": true,
+      "unavailable_pattern": "this content from Association for Advancing Automation is no longer available",
       "capture_revision": "a3-2016-releases-v2"
     },
     {

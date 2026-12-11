@@ -38,6 +38,20 @@ All 269 catalogue entries, including derived feeds, have a section-only fallback
 
 A known catalogue source with a missing or invalid mapping is a registry validation error and must be surfaced, not silently treated as mapped. The existing provisional section **K** policy is an emergency default only when there is no usable source mapping. It must record explicit `routing_policy` evidence and a fallback reason. This is distinct from a source whose configured fallback is **K**, which records `source_registry` evidence.
 
+## Two-layer ISIC readout — entity-depth sandbox
+
+The v1.1 fields remain unchanged for existing consumers. The sandbox readout adds three separate fields. The empty verified tier is not a missing source fallback.
+
+| Field | Assignment and evidence |
+| --- | --- |
+| `isic_verified` | One evidence-backed primary activity or null. Admit an original explicitly using ISIC Rev. 5, a recorded review of the exact original activity, or an exact relevant registry assertion verified and known at the availability cutoff. Retain code, scope, evidence, review basis and verification ID. A reviewed procurement activity classifies the thing being bought, not the buyer or supplier. |
+| `isic_associated[]` | All distinct evidence-supported classification associations found in the record. Each preserves code, scope, association kind, verification status, method and evidence. Examples include a native-code crosswalk candidate, a dominant or additional activity, and a product-context association. The verified primary may be listed here with its same verification ID and must not count as new evidence. Preserve multiple roles even when they share a code. Never copy incidental mentions or ungrounded shortlist scores into this array. |
+| `isic_source_group` | Versioned source-level fallback for routing and aggregation, kept outside the associated-activity array. This is not a content or company classification and cannot populate the verified tier. |
+
+The entity-depth sandbox binds FDA Dashboard rows by the unique native full-row hash before it reads the organization field. An FDA establishment identifier can support facility context, but it does not resolve a legal-entity UUID. The WTO ePing notifier uses the original member field and notice ID. It distinguishes a place from an intergovernmental organization, and does not turn jurisdictions merely mentioned in the notice into notifiers. Both paths retain exact evidence locators. Development fixtures and fresh native type/role/name controls measure scoped extraction, not general mention recall or registry accuracy.
+
+SEC filing parties and subject organizations are separate roles backed by the original header, not interchangeable registrants. The index can verify named-party presence without independently verifying the filing roles on selected proxy and merger forms.
+
 ## Controlled entity types — entity-types@1.0.0
 
 Store one canonical `entity_type` per registry entity, with an optional controlled `entity_subtype` and the vocabulary version. Keep a source's original label separately as `native_entity_type`. Use lowercase snake_case for canonical codes, and qualify identifiers by namespace and jurisdiction where needed. For example, LEI identifies an organization, an NCT identifier identifies a trial, and an IMO ship number identifies a vessel. Name similarity alone does not verify identity.

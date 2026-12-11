@@ -10,28 +10,28 @@
     "resumed": true,
     "runtime_update": null
   },
-  "last_checked_at": 1796939469.3119996,
+  "last_checked_at": 1796950628.6917057,
   "last_counts": {
     "historical": 36,
     "metadata": 0,
     "publication": null
   },
-  "last_history_check_at": 1796939469.3119996,
+  "last_history_check_at": 1796950628.6917057,
   "last_history_work": {
-    "authorization_seconds": 1822129,
+    "authorization_seconds": 1810970,
     "capture_enabled": true,
-    "estimated_seconds": 88020,
+    "estimated_seconds": 87660,
     "has_work": true,
-    "leased": 3,
+    "leased": 2,
     "openalex": {
       "bytes": 0,
       "estimated_seconds": 0,
       "parts": 0,
       "provider_rows": 0
     },
-    "queue_estimated_seconds": 88020,
+    "queue_estimated_seconds": 87660,
     "ready": 0,
-    "specialist_ready_windows": 2893,
+    "specialist_ready_windows": 2092,
     "specialist_sources": {
       "biorxiv_medrxiv_preprints": {
         "ready": 0,
@@ -52,16 +52,16 @@
         "status": "source_cooldown"
       },
       "edinet_filings": {
-        "ready": 1956,
-        "remaining": 1969,
+        "ready": 1948,
+        "remaining": 1961,
         "source": "edinet_filings",
         "status": "checkpoint_and_plan"
       },
       "epo_ops_patent_legal_events": {
-        "ready": 793,
-        "remaining": 981,
+        "ready": 0,
+        "remaining": 978,
         "source": "epo_ops_patent_legal_events",
-        "status": "checkpoint_and_plan"
+        "status": "source_cooldown"
       },
       "hugging_face_hub_models_and_datasets": {
         "ready": 0,

@@ -1,0 +1,46 @@
+{
+  "sanofi": {
+    "uei": "NCXBGGQ8YTU9",
+    "names": ["Sanofi Pasteur Inc.", "Sanofi Vaccines US Inc.", "Aventis Pasteur Inc.", "Connaught Laboratories, Inc.", "Pasteur Merieux Connaught"],
+    "negative_parent_names": ["Sanofi", "Sanofi S.A."],
+    "identity_refs": {
+      "award_uei": "https://sam.gov/opp/63f6d09280284fa884d5e3cde916b736/view",
+      "name_history": "https://apps.sos.wv.gov/business/corporations/organization.aspx?org=131761",
+      "issuer_filing_corroborating_name_change": "https://www.sec.gov/Archives/edgar/data/1121404/000162828026008403/sny-20251231.htm"
+    },
+    "linked_identifiers": [
+      {"kind": "UEI", "value": "NCXBGGQ8YTU9", "registry_namespaces": ["UEI", "US_UEI", "SAM_UEI"]},
+      {"kind": "CAGE", "value": "7V915", "registry_namespaces": ["CAGE", "US_CAGE", "SAM_CAGE"]},
+      {"kind": "WV registration", "value": "131761", "registry_namespaces": ["WV_BUSINESS_ID", "US_WV_BUSINESS_ID", "WV_REGISTRATION"]}
+    ]
+  },
+  "listings": [
+    {
+      "issuer_cik": "0001612042",
+      "exchange": "B3",
+      "display_symbol": "A1SN34",
+      "aliases": ["A1SN34", "A1SN34.SA"],
+      "listing_key": "listing:B3:A1SN34",
+      "provider_key": "EODHD:A1SN34.SA",
+      "listed_isin": "BRA1SNBDR008",
+      "underlying_isin": "DK0060606333",
+      "instrument_kind": "brazilian_depositary_receipt",
+      "evidence_url": "https://finservices.b3.com.br/documents/823983/1006460/Programa_BRA1SNBDR008.pdf/7abc639b-221f-d78b-b016-458d1a8e0a0d?download=true&objectDefinitionExternalReferenceCode=805594e2-a093-3426-1ba6-2854f57b04a1&objectEntryExternalReferenceCode=0f9a2591-adfe-c196-d0a7-aa666bc4394b&t=1776888717137&version=3.0#page=18",
+      "evidence_basis": "The depositary's program identifies A1SN34 and the BDR ISIN and names the represented Ascendis common equity."
+    },
+    {
+      "issuer_cik": "0000016988",
+      "exchange": "BMV",
+      "display_symbol": "CAJ N",
+      "aliases": ["CAJ N", "CAJN.MX"],
+      "listing_key": "listing:BMV:CAJ-N",
+      "provider_key": "EODHD:CAJN.MX",
+      "listed_isin": "US1380063099",
+      "instrument_kind": "american_depositary_receipt",
+      "evidence_url": "https://www.bmv.com.mx/docs-pub/sicderec/sicderec_1199759_1.pdf#page=1",
+      "issuer_instrument_evidence_url": "https://www.sec.gov/Archives/edgar/data/16988/000119312523084415/d394490dex23.htm",
+      "instrument_isin_corroboration_url": "https://www.sec.gov/Archives/edgar/data/92500/000114554920074335/primary_doc.xml",
+      "evidence_basis": "The BMV identifies Canon, symbol CAJ, series N, and the ISIN. The issuer filing identifies the depositary shares as representing Canon common stock. No common-share ISIN is asserted in this test."
+    }
+  ]
+}

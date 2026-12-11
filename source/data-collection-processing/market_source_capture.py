@@ -244,6 +244,8 @@ def validated(path, profile, url):
             raise ValueError('invalid_sas_transport')
     elif fmt in ('html', 'text', 'csv', 'xml'):
         body = path.read_bytes().decode(profile.get('encoding','utf-8-sig'), 'replace')
+        if profile.get('unavailable_pattern') and re.search(profile['unavailable_pattern'], body[:262144], re.I):
+            raise ValueError('provider_document_unavailable')
         if not all(re.search(token, body[:262144], re.I) for token in tokens):
             raise ValueError('expected_content_fields_missing')
         if fmt == 'csv' and (len(body.splitlines())<2 or not re.search(r'[,;\t|]',body.splitlines()[0])):
@@ -393,6 +395,49 @@ def clear_superseded_url_gap(state, partition, url, receipt):
     return None
 
 
+def commit_original(s3, bucket, profile, mode, url, partition, file, source_url, headers,
+                    sha, size, previous=None, *, verify=False):
+    """Validate and retain original bytes, without reading or moving a live cursor."""
+    if not allowed(profile, url) or not allowed(profile, source_url):
+        raise ValueError('destination_outside_reviewed_provider_hosts')
+    if size > profile.get('max_mb', 16) * 1024**2:
+        raise ValueError('original_exceeds_configured_byte_limit')
+    details = validated(Path(file.name), profile, source_url)
+    if details is None:
+        return {'status': 'checked_no_data', 'checked_at': utcnow().isoformat()}, False
+    publication = publication_from_path(profile['source'], Path(file.name), profile['format'])
+    if profile.get('require_publication') and not publication:
+        raise ValueError('provider_document_publication_missing')
+    if previous and previous.get('sha256') == sha:
+        return previous, False
+    media = headers.get('Content-Type', 'application/octet-stream')
+    key = f"{MARKET}/objects/{profile['source']}/{sha}"
+    file.seek(0)
+    immutable_put(s3, bucket, key, file, sha, media, verify=verify)
+    receipt = {
+        'source': profile['source'], 'catalog_entry': profile['catalog_entry'], 'dataset': profile['dataset'],
+        'resource_url': url, 'source_url': source_url, 'retrieved_at': utcnow().isoformat(),
+        'artifact_uri': f's3://{bucket}/{key}', 'sha256': sha, 'bytes': size, 'media_type': media, 'mode': mode,
+        'artifact_kind': 'public_document', 'market_original': True, 'validation': details, 'partition': partition,
+        'scope_note': profile['scope'], 'historical_target_start': '2016-01-01', 'available_at': None,
+        'etag': headers.get('ETag'), 'last_modified': headers.get('Last-Modified'),
+        'previous_sha256': previous.get('sha256') if previous else None,
+    }
+    if publication:
+        receipt['publication_evidence'] = publication
+    receipt_identity = hashlib.sha256(url.encode()).hexdigest()
+    validator_identity = hashlib.sha256(json_bytes(details)).hexdigest()[:16]
+    receipt_key = f"{MARKET}/receipts/{mode}/{profile['source']}/{profile['dataset']}/{receipt_identity}/{sha}-{validator_identity}.jsonl"
+    receipt['evidence_receipt_key'] = receipt_key
+    # Overlapping windows preserve the first immutable receipt.
+    from public_source_capture import read_json
+    existing, _ = read_json(s3, receipt_key)
+    if existing:
+        return existing, False
+    retain_json(s3, bucket, receipt_key, receipt)
+    return receipt, True
+
+
 def capture(session, s3, bucket, profile, mode, url, partition, previous=None, *, verify=False):
     conditional = {}
     if previous:
@@ -418,40 +463,8 @@ def capture(session, s3, bucket, profile, mode, url, partition, previous=None, *
                 file.write(chunk)
                 digest.update(chunk)
             file.flush()
-            details = validated(Path(file.name),profile,response.url)
-            if details is None:
-                return {'status':'checked_no_data', 'checked_at':utcnow().isoformat()}, False
-            publication = publication_from_path(profile['source'], Path(file.name), profile['format'])
-            sha = digest.hexdigest()
-            if previous and previous.get('sha256')==sha:
-                return previous, False
-            media = response.headers.get('Content-Type','application/octet-stream')
-            key = f"{MARKET}/objects/{profile['source']}/{sha}"
-            file.seek(0)
-            immutable_put(s3,bucket,key,file,sha,media,verify=verify)
-            receipt = {
-                'source':profile['source'],'catalog_entry':profile['catalog_entry'],'dataset':profile['dataset'],
-                'resource_url':url,'source_url':response.url,'retrieved_at':utcnow().isoformat(),
-                'artifact_uri':f's3://{bucket}/{key}','sha256':sha,'bytes':size,'media_type':media,'mode':mode,
-                'artifact_kind':'public_document','market_original':True,'validation':details,'partition':partition,
-                'scope_note':profile['scope'],'historical_target_start':'2016-01-01','available_at':None,
-                'etag':response.headers.get('ETag'),'last_modified':response.headers.get('Last-Modified'),
-                'previous_sha256':previous.get('sha256') if previous else None,
-            }
-            if publication:
-                receipt['publication_evidence'] = publication
-            receipt_identity = hashlib.sha256(url.encode()).hexdigest()
-            validator_identity = hashlib.sha256(json_bytes(details)).hexdigest()[:16]
-            receipt_key = f"{MARKET}/receipts/{mode}/{profile['source']}/{profile['dataset']}/{receipt_identity}/{sha}-{validator_identity}.jsonl"
-            receipt['evidence_receipt_key'] = receipt_key
-            # Identical versions may appear in overlapping windows. Preserve
-            # the first immutable receipt, and verify the original independently.
-            from public_source_capture import read_json
-            existing, _ = read_json(s3,receipt_key)
-            if existing:
-                return existing,False
-            retain_json(s3,bucket,receipt_key,receipt)
-            return receipt,True
+            return commit_original(s3, bucket, profile, mode, url, partition, file, response.url,
+                                   response.headers, digest.hexdigest(), size, previous, verify=verify)
 
 
 def pilot_one(args):

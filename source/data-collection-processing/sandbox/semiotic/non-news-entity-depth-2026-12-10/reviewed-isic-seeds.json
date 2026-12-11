@@ -1,0 +1,45 @@
+[
+  {
+    "observation_id": "obs_65acc20e5010329cfcad578553fa6a8028198c88cf20093b2fb5f42a870176d2",
+    "sha256": "3c5b62b9d68e3072cf28f7025e6a7051c5d4034604ac8ed7c030c7ef8cfa0527",
+    "native_cell": "description",
+    "excerpt": "LYJO JANITORIAL SERVICES",
+    "scope": "object",
+    "code": "81",
+    "review_status": "verified",
+    "reviewer": "sandbox_assistant_original_review_2026-12-10",
+    "rationale": "The procurement object is janitorial services. The record supports ISIC Rev. 5 division 81, without establishing a narrower cleaning method or the recipient's principal industry.",
+    "taxonomy_reference": "https://unstats.un.org/UNSDWebsite/statcom/session_55/documents/BG-4e-ISIC5_Exp_Notes-E.pdf"
+  },
+  {
+    "observation_id": "obs_e6fe849b4f9defd21d6eb9ef4aa9e3563b8e1760d27a71a3c6aa152766eddcad",
+    "sha256": "3c5b62b9d68e3072cf28f7025e6a7051c5d4034604ac8ed7c030c7ef8cfa0527",
+    "native_cell": "description",
+    "excerpt": "JANITORIAL SERVICES FOR FALCON DAM POWER PLANT",
+    "scope": "object",
+    "code": "81",
+    "review_status": "verified",
+    "reviewer": "sandbox_assistant_original_review_2026-12-10",
+    "rationale": "The award buys janitorial services. The power plant is the location and client context, not the supplied service or evidence of electricity generation by the recipient.",
+    "taxonomy_reference": "https://unstats.un.org/UNSDWebsite/statcom/session_55/documents/BG-4e-ISIC5_Exp_Notes-E.pdf"
+  },
+  {
+    "observation_id": "obs_94d57f1640ecceaf74c69897152094b38b9c36dc340f9e19daf3c8adbcbbfd0c",
+    "sha256": "3b79a34d6ac85c7acfbfe99d59c63b84fc3a937aa8cf2782e76536d8fede6304",
+    "native_cell": "title",
+    "excerpt": "Custodial, Pest Control, and Grounds Maintenance Service Contract",
+    "scope": "object",
+    "code": "81",
+    "review_status": "verified",
+    "reviewer": "sandbox_assistant_original_review_2026-12-10",
+    "rationale": "These named services support the broad buildings and landscape services division. The notice does not establish each component's economic weight or a single narrower activity.",
+    "taxonomy_reference": "https://unstats.un.org/UNSDWebsite/statcom/session_55/documents/BG-4e-ISIC5_Exp_Notes-E.pdf",
+    "additional_associations": [
+      {
+        "code": "8130",
+        "excerpt": "Grounds Maintenance",
+        "note": "The title explicitly includes grounds maintenance. This is a landscape-service component, not the verified primary classification or a statement about the buyer's industry."
+      }
+    ]
+  }
+]

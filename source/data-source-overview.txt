@@ -874,6 +874,8 @@ Fallbacks are deliberately section-only, even where a representative division co
     Raw evidence 1         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/eia_battery_generators/b62d1f38f90709f9c510e65d4d617ff61db1aa6aa30f19da904f7ea8dfc4dc18
     Raw evidence 2         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/eia_battery_generators/6876f2e13d0830a482de14eb70f825062f09af2057a4f810e8001d56e6d86908
     Raw evidence 3         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/eia_battery_generators/18b37ac0aeb9e78da6fb0733dc857df2ed5c8f33dc506872fac7cdd61ab98a2c
+    Historical repair     10 verified EIA-860M archive workbooks for other 2016 months, registered as Athena release-inventory rows. First-publication vintage remains unverified.
+    Repair evidence        https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/run-report-review/validated/a4a3ed8d66968f406be44563a51a0b655793e2f68434526d43f155d7f5a36afc.json
 
 054 EIA generator index [eia_generator_index]
     Metadata version       ME-17@1.0.0 — Bulk release package
@@ -1962,10 +1964,10 @@ Fallbacks are deliberately section-only, even where a representative division co
     Athena      0 data rows in checked raw views
     Labelled    0 rows / 0 verified metadata releases (source-wide)
     Metadata    Off (stopped at raw validation) | 844 outstanding input files (4 with raw-validation failures)
-    First raw publication  No verified file
-    Latest raw publication Unverified
-    Raw file description   None identified in the reviewed archive.
-    Raw evidence           No qualifying retained original verified in the files checked.
+    First raw publication  2016-05-30 (verified scoped original)
+    Latest raw publication Unverified (source-wide)
+    Raw file description   IEA Global EV Outlook 2016 original PDF. The Explorer extract is a separate release.
+    Raw evidence 1          https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_128/recovery-2026-12-02/262065f0d3d285d280dae1e68b19a31a10f6b7142e2189c05de4506d3afe0635/Global_EV_Outlook_2016.pdf
 
 129 FAOSTAT food balances [faostat_food_balances]
     Metadata version       ME-17@1.0.0 — Bulk release package
@@ -2083,10 +2085,10 @@ Fallbacks are deliberately section-only, even where a representative division co
     Athena      0 data rows in checked raw views
     Labelled    0 rows / 0 verified metadata releases (source-wide)
     Metadata    Enabled | 6 outstanding input files (6 with raw-validation failures)
-    First raw publication  2025-06-30
-    Latest raw publication 2025-06-30 (only one verified publication date in reviewed evidence)
-    Raw file description   Archived Techstars HTML portfolio update for June 2025. Date from the article publication metadata.
-    Raw evidence           No qualifying retained original verified in the files checked.
+    First raw publication  2016-02-18 (verified scoped original)
+    Latest raw publication 2025-06-30 (latest dated item in this review)
+    Raw file description   Archived Techstars Boulder 2016 announcement for 11 companies. Demo day is a separate date. Also retained in prior review is a June 2025 portfolio update.
+    Raw evidence 1          https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/batch17/originals/137/c7e9bfb92869104dc0d90660997718d9c29b7085d0e590760879189256946ef7/137-boulder-replay.htm
 
 138 500 Global portfolio and cohorts [500_global_portfolio_and_cohorts]
     Metadata version       ME-09@1.0.0 — Official HTML document (provisional route)
@@ -2096,10 +2098,11 @@ Fallbacks are deliberately section-only, even where a representative division co
     Athena      0 data rows in checked raw views
     Labelled    0 rows / 0 verified metadata releases (source-wide)
     Metadata    Off (stopped at raw validation) | 6 outstanding input files (4 with raw-validation failures)
-    First raw publication  No verified file
-    Latest raw publication Unverified
-    Raw file description   None identified in the reviewed archive.
-    Raw evidence           No qualifying retained original verified in the files checked.
+    First raw publication  2016-11-18 (verified scoped original)
+    Latest raw publication Unverified (source-wide)
+    Raw file description   500 Global Batch 19 announcement and linked publisher image for the 44-company Mountain View cohort.
+    Raw evidence 1          https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/run-report-review/originals/138/6646aa6643c213926eaf0c74d005d6c5a269f02585a25bdd9e9b9b54c047c000/138-batch19.html
+    Raw evidence 2          https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/run-report-review/originals/138/31aeace9114d2f966472b551fd788b246e497d4c87c878c66373c3a477ff2934/138-batch19-publisher-image-1.png
 
 139 Antler early-stage portfolio [antler_early_stage_portfolio]
     Metadata version       ME-02@1.0.0 — Press release or public announcement
@@ -3199,7 +3202,7 @@ Fallbacks are deliberately section-only, even where a representative division co
     Latest raw publication 2016-05-04 (only one verified publication date in reviewed evidence)
     Raw file description   CELLAR RDF/XML for the English GDPR expression. Date of the Official Journal publication. https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/
     Raw evidence 1         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_216/law/2016/ab8cf60f651d9f0903ffd03543449dd6c42697fd2f304dfb411bde1db64bfb8f
-    Raw evidence           1 of 3 examples verified in the files checked.
+    Raw evidence 2         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/run-report-review/originals/216/bd84e63f5b622b739a83389afc3b30d240f792bb88d8eb03a816c9a82b0c2499/216-gdpr-cellar.pdf  (original English OJ PDF, Athena verified)
 
 217 Regulations.gov dockets, supporting documents and public comments [market_source_217]
     Metadata version       ME-10@1.0.0 — Clinical, regulatory, or legal record
@@ -3325,7 +3328,7 @@ Fallbacks are deliberately section-only, even where a representative division co
     Metadata version       ME-11@1.0.0 — Procurement and awards
     ISIC fallback          P — Public administration and defence; compulsory social security | basis=dedicated_feed_subject
     Monthly     Manual tender and purchase-order export on the first day (UTC).
-    Historical  Manual purchase-order imports cover both 2016 semesters for four sectors. Standalone tender exports are open.
+    Historical  Manual purchase-order imports cover both 2016 semesters for four sectors. The November 2026 tender tail is verified separately.
     Athena      3,906,438 purchase-order lines / 24 Parquet files · 8 original 7z archives in S3 · optima_chilecompra_archive.orders_windows
     Metadata    Off (unregistered) | 0 outstanding input files
     First raw publication  Unverified
@@ -3334,6 +3337,8 @@ Fallbacks are deliberately section-only, even where a representative division co
     Raw evidence 1         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_226/archives/supplied/39c5003b6612b83ef96eed74ab49183052ebba33ea4d4d970a3f9a2ff71afaa2  (FuerzasArmadas.7z)
     Raw evidence 2         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_226/archives/supplied/4dd30b07eecb009b7b99e1f3bbd2d9bad076d79f5516bb6897d1b48833cbda3d  (FuerzasArmadas (1).7z)
     Raw evidence 3         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_226/archives/supplied/fda80c7a482286877dbad978c5e4c4a22fd43b847bd60e6442a78595c2ee07aa  (GobCentralUniversidades.7z)
+    Historical repair     595 distinct tender IDs, 7,029 native item rows, November 22–30, 2026.
+    Repair evidence        https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_226/recurring-monthly-v1/originals/lic/2026/11/national-source-for-four-sector-tail/33d393f757926a1fd9c3f4c9803c6bc47c479e7e782f22c84f4aaaa7a2a30849.zip
 
 227 USPTO Trademark Case Files and TSDR/bulk updates [market_source_227]
     Metadata version       ME-10@1.0.0 — Clinical, regulatory, or legal record (provisional route)

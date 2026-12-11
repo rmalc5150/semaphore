@@ -49,13 +49,12 @@ rerun the filing index or count the rejected ZIP as an original.
 Receipt: s3://data-collection-059416028963-us-east-1-an/research-data/operations/specialists/filing-original-repair/south_korea_fss_opendart/20160113000338/77f6593aa65e7fdba2a2f862c07e87d258b0ef6af27f91ba1af0e6812fd48ae1.json
 
 [142] OpenAlex
-Continue the bridge from November 10, last at 32,000 of 51,250. The December 4
-bridge cap of 2,100 pages was reached. Earlier exhausted windows remain partial
-because their provider totals changed. Verified October 29 at 296,733 unique IDs
-against provider totals of 296,687–296,783, and October 30 at 394,013 against
-393,862–394,048. November 4 exhausted at 38,079 distinct IDs against 38,052–38,104.
-Verify repaired coverage from a stable replay that contains all archived IDs.
-Keep conflicting dates open and leave the snapshot untouched.
+Keep the 1,898 snapshot parts untouched. The bridge queue reached November 19.
+November 10 exhausted at 51,320 distinct IDs against changing totals of
+51,250–51,332. November 4, 14 and 16 also remain pending count/ID stability.
+Review the October 16 replay mismatch before more retries. October 23 is gated
+until December 11. Use one writer, the existing 2,100-page UTC cap, and only
+close windows after stable full replay includes all archived IDs.
 Queue: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/research-feeds/v1/progress/openalex_scholarly_graph/bridge-repairs.json
 
 [143] DataCite
@@ -127,12 +126,6 @@ Request the official January 2016 legacy monthly report and sample exact refusal
 IDs against it. The Dashboard starts October 1, 2016 and cannot fill this gap.
 https://datadashboard.fda.gov/oii/cd/imprefusals.htm
 
-[226] ChileCompra
-Check the next four-sector bulk release and recover November 22–30, 2026
-tenders only. Purchase orders already reach November 30. Reconcile tender IDs
-and archive counts separately from purchase orders before advancing the tail.
-https://datos-abiertos.chilecompra.cl/descargas
-
 [254] UK FCA National Storage Mechanism
 Continue from March 2016 in the retained dated index. January and February are
 reconciled. Resolve only missing PDFs using migration ID, issuer, notice date
@@ -166,24 +159,23 @@ Batch 03 evidence: s3://data-collection-059416028963-us-east-1-an/research-data/
 
 BATCH 04 | REMAINING PUBLIC ORIGINALS AND MONTHLY COVERAGE
 
-[185] Brazil CADE — public 2016 documents only
-Check optima-cade-docket-2016-batch04.service and its per-document receipts for
-case 08700.002792/2016-47. Continue only linked public IDs without a verified
-original. The one-time follow-up starts with 355 candidates after recovering
-seven opinions and votes. Keep process ID, SEI document ID, document date and
-registration date separate. Resume transient failures from the recorded IDs and
-stop if the provider denies or challenges access.
-  Reconciled index and pilot receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch04/cade-08700.002792-2016-47/case-recovery-a2414e21e3515fe39b29402b8fcd9e0c63bed3610943946b17739615c04272d7.json
-  Live progress: /home/ec2-user/.local/state/optima/batch04/cade-current-progress.json
+[185] Brazil CADE — one accessible-index document needs a readable copy
+Ask CADE for a readable public copy of SEI 0236076 in case 08700.002792/2016-47.
+The exact link returned HTTP 200 with an encrypted PDF on recheck. Do not count
+it as an original or retry restricted SEI 0186658. The bounded follow-up is
+finished with 353 verified originals out of 355 candidates. Do not rerun the
+docket or reopen the excluded national bulk file.
+  Completed follow-up: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch04/cade-08700.002792-2016-47/progress/recovery-b8acfcc2a783609e83884444046d62a6c60783833dc34bcc1ad46356bacfea05.json
+  Exact-file recheck evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/run-report-review/validated/a4a3ed8d66968f406be44563a51a0b655793e2f68434526d43f155d7f5a36afc.json
 
-[223] NASA Black Marble — pinned monthly archive only
-Let optima-blackmarble-monthly-20261202.service continue from the live checkpoint.
-After it stops, reconcile the 131 pinned months against the pinned tile counts
-and checksums. Resume only unresolved tiles under the same lock if needed.
-Keep November 2026 provisional unless LAADS identifies a final production for
-the complete 540-tile set. Daily remains deferred.
-  Checkpoint: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_223/vnp46a3-v002/runs/2026-11-27-monthly/progress.json
-  November evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch04/blackmarble-november-check-8cce3db5deccddc1514e00ac69c25f0e4e5b5d77774079a5514ba15b372e187f.json
+[223] NASA Black Marble — final November 2026 composite only
+Keep the pinned archive. All 131 months and 70,607 granules were verified.
+The December 10 CMR check returned the same 540 November tiles, all produced
+November 13. Confirm with LAADS whether a distinct final production is expected.
+Only if it is published, reconcile the new 540-tile inventory and checksums.
+Do not recopy the pinned archive or start the deferred daily lane.
+  Completed archive: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_223/vnp46a3-v002/runs/2026-11-27-monthly/receipts/summary-07fd6b716d965084ba98f18da652e6660c56fd72a5bfeb2a5241f4756596c7b7.json
+  December 10 CMR evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/run-report-review/validated/a4a3ed8d66968f406be44563a51a0b655793e2f68434526d43f155d7f5a36afc.json
 
 BATCH 05 | PROVIDER ARCHIVES AND APPROVED EXPORTS
 
@@ -215,9 +207,8 @@ Batch 05 evidence: s3://data-collection-059416028963-us-east-1-an/research-data/
 
 BATCH 06 | REMAINING ARCHIVES AND APPROVED EXPORTS
 
-The project owner confirmed that all four requests were sent. The OECD attachment
-has arrived. Await the remaining replies.
-World Bank PPI checks against the retained panel can continue independently.
+The project owner confirmed sending all four requests. Await the remaining
+provider and account-owner replies.
 
 [133] LinkedIn
 Confirm account IDs, date range and reporting entitlements in the owner's reply. Use an
@@ -236,31 +227,6 @@ projects with later events and keep close, approval, signing and investment date
 separate. Leave source-unreported fields blank.
 https://ppi.worldbank.org/en/ppidata
   Verified 2017 additions: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-04/batch06/ppi-bangladesh-document-crosswalk-3ee831218c264818bf2488e64f52c0dd132fc2c375688c2e8064a9b6714634d2.json
-
-[222] OECD CRS
-The owner supplied the 2016 data ZIP and the text of OECD's reply. The ZIP passed CRC checks
-and contains 232,361 activity-level rows for reporting year 2016. The original,
-public OECD codebook and receipt are archived in project S3 with verified SHA-256
-checksums. The public codebook matches the core fields but omits five column names.
-Verified 232,361 rows in Athena view optima_collected_data.oecd_crs_activities_2016
-and 232,361 distinct, archive-linked metadata observations in
-optima_metadata_engine.source_observations for market_source_222. Source 222 is
-registered under the native archive row contract. No inferred dates were added.
-The 2016 backfill is complete. The owner confirmed the ZIP came from OECD's
-official download link and accepted the listed v20261006 as the working edition.
-This is an accepted assumption, not an OECD verification. The exact publication
-date remains unknown. Neither the October 8 dataflow update nor the October 16
-ZIP member modification is a publication date. No provider follow-up is needed.
-Leave unmatched columns in their native form. Keep native IDs,
-commitments, disbursements, amounts received, currencies and price bases distinct.
-  Native ZIP: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-05/batch06/crs-2016/raw/CRS-2016-data-11445b9201ffaad391548b4bfd11c23b00ee1e2fe8c46812fc61afc832f75a17.zip
-  S3 receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-05/batch06/crs-2016/audit/CRS-2016-receipt-b381e90b829fa2c1c6ebb18ae0252da1839477a96af66b4dd6007a89e62bf783.json
-  Receipt: /home/ec2-user/.local/state/optima/batch06/crs-2016-attachment-receipt.json
-  Athena and metadata verification: /home/ec2-user/.local/state/optima/batch06/crs-2016-athena-receipt.json
-  OECD reply excerpt: /home/ec2-user/.local/state/optima/batch06/crs-2016-oecd-reply.txt
-https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.DCD.FSD&df%5Bds%5D=DSD_CRS%40DF_CRS&df%5Bid%5D=DSD_CRS%40DF_CRS&lc=en
-https://webfs-dcd.oecd.org/files/dotStat/DSD_CRS/CRS%202016%20data.zip
-https://www.oecd.org/en/about/programmes/oecd-data-collection-programme/development.html
 
 [225] Copernicus Sentinel
 Await an approved CDSE download session or the untouched native SAFE ZIPs for
@@ -423,12 +389,14 @@ and H4/HS 2012 against the retained UN row. Request release date, tariff revisio
 dictionary and customs/CIF value basis. The dated FT900 summary is not the
 exact commodity row. https://www.census.gov/foreign-trade/index.html
 
-[053] EIA battery generators
-Use the EIA-860M archive or ask EIA Electricity Data Experts for the other ten
-as-issued 2016 reporting-month workbooks. January and July already have verified
-original dates and bytes. Require a dated release schedule or posting, exact
-workbook, checksum and separate correction record. Do not repeat the retained
-October 2026 release. https://www.eia.gov/electricity/data/eia860m/
+[053] EIA battery generators — first-release evidence for ten months
+Ask EIA Electricity Data Experts for first public release dates and whether the
+official archive copies for February–June and August–December 2016 match the
+as-released files. All ten workbooks are verified and queryable as archive
+copies. Only request a replacement if EIA identifies a different vintage.
+January and July are already dated. HTTP Last-Modified is not publication.
+https://www.eia.gov/electricity/data/eia860m/
+  Athena and original-file manifest: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-10/run-report-review/validated/a4a3ed8d66968f406be44563a51a0b655793e2f68434526d43f155d7f5a36afc.json
 
 OTHER KNOWN GAPS AND CHECKED-SCOPE FOLLOW-UPS
 
@@ -437,18 +405,10 @@ Use the accessible post-2016 Main Board calendar to verify any expected missing
 issue found by index comparison. The eight older 404 samples do not prove
 historical absence. Leave the accepted 2016 exception and paid route unchanged.
 
-[195] BLS QCEW
-Find the native September 7, 2016 Q1 edition and compare it to the release notice.
-Keep later revised annual carriers separate.
-
 [198] EPA GHGRP
 Verify the exact 2016 facility population using facility IDs, unit/fuel detail and
 the official crosswalk. Compare the retained 2023 summary cutoff with later
 facility and parent-company releases separately.
-
-[214] EudraCT
-Obtain first public posting/version history for GB trial 2016-001694-32. November
-24, 2016 is the authority date. Keep EudraCT separate from CTIS.
 
 [248] VAERS interim ZIP
 Complete the publisher's interactive verification in a normal authorized browser.
@@ -462,16 +422,11 @@ using the public Quarterly Filings or authorized Selective Filings route. Verify
 native 2016 Q2–Q4 packages against their respective indexes. Do not substitute
 PUDL or repeat the retained Q1 archive. https://eqrreportviewer.ferc.gov/
 
-[272] Berkeley Lab Queued Up
-Request the contemporaneous 2016 ISO or utility queue snapshots for the selected
-markets. Join by native project ID and preserve publication and queue dates.
-Keep the later national workbook separate.
-
-Receipt-link repair from the December 3 audit
-Verify and attach exact original-object links in the overview for [128] IEA EV,
-[149] theses.fr, [137] Techstars, [138] 500 Global and [141] Wefunder/Republic.
-Use the already scoped cohort or campaign and any retained originals first.
-A missing overview link does not reopen a checked recovery or prove data loss.
+Remaining receipt links from the December 3 audit
+Supply the retained receipt paths for [141] Wefunder/Republic's two exact Form C
+and campaign originals and [149] theses.fr NNT 2016SACLS171 PDF, or share the
+untouched files. The exact official theses.fr PDF was located, but direct
+download timed out. Do not reopen either checked recovery solely for a link.
 Audit: ../data-collection-processing/repair-notes/2026-12-03-historical-audit/source-audit.tsv
 
 BATCH 12 | PROVIDER CONFIRMATION ONLY
@@ -746,9 +701,9 @@ BATCH 23 | OWNER OR JOINT ACTIONS
 [216] EUR-Lex exact native cutoff-day index and originals
 Use the normal EUR-Lex browser or the registered webservice to export the
 27 November 2026 Official Journal L and C act index with CELEX/ELI and native
-documents. Ask the Helpdesk for the supported route and the original English
-GDPR publication in OJ L 119, 4 May 2016. The 2016 issue index, CELLAR work
-graph and matching legislative procedure are retained.
+documents. Ask the Helpdesk for the supported route. Do not request the 2016
+GDPR PDF again. The original English OJ L 119/1–88, dated May 4, 2016, was
+verified and registered in Athena via the official CELLAR file.
 Send to EURLEX-HELPDESK@publications.europa.eu or use
 https://eur-lex.europa.eu/content/contact/contact.html
 
@@ -789,3 +744,24 @@ https://amc.ecdc.europa.eu/
 Dashboard help: ESAC-Net@ecdc.europa.eu
 
 Browser export details: /home/ec2-user/.local/state/optima/batch24/provider-requests.txt
+
+BATCH 25 | OWNER OR JOINT ACTIONS
+
+[257] Legacy Commons Register full PDFs
+Ask the Registrar for a supported route to the original pre-2024 editions,
+starting with the 20 docketed 2016 registers. The legacy publisher returned
+HTTP 403 for the exact full-register PDFs; the two official edition lists
+were verified separately. The 55 modern API editions are complete.
+Email: CommonsRegistrar@parliament.uk
+https://publications.parliament.uk/pa/cm/cmregmem/contents1516.htm
+https://publications.parliament.uk/pa/cm/cmregmem/contents1617.htm
+
+[270] A3/RIA two original 2021 public press releases
+Ask Market Intelligence for the native copies and first issue dates for
+“Q1 Robot Orders Surge 20% Over 2020” and “Robot Orders Increase 67% in Q2
+2021 Over Same Period in 2020.” A3 currently serves removal notices. Do not
+treat the wire mirror or an archived index as the original. Ask only for
+previously public material, not the member-only statistics.
+https://www.automate.org/a3/meet-our-staff
+
+Unsent drafts: /home/ec2-user/.local/state/optima/batch25/provider-requests.txt

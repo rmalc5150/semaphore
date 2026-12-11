@@ -28,6 +28,52 @@ class ObjectStore:
 
 
 class MarketSourcesTests(unittest.TestCase):
+    def test_13f_accepts_documented_release_size_and_requires_native_tables(self):
+        r = next(p for p in capture.configuration()['routes'] if p['catalog_entry'] == 251)
+        self.assertGreater(r['max_mb'], 100)
+        with tempfile.TemporaryDirectory() as d:
+            z = Path(d) / '13f.zip'
+            rows = ['quarter/INFOTABLE.tsv', 'quarter/COVERPAGE.tsv', 'quarter/SUBMISSION.tsv']
+            with ZipFile(z, 'w') as out:
+                for name in rows[:-1]:
+                    out.writestr(name, 'fixture')
+            with self.assertRaisesRegex(ValueError, 'expected_archive_members_missing'):
+                capture.validated(z, r, r['history'][0])
+            with ZipFile(z, 'a') as out:
+                out.writestr(rows[-1], 'fixture')
+            self.assertEqual(capture.validated(z, r, r['history'][0])['native_members'], rows)
+
+    def test_jmtba_current_archive_accepts_hyphens_and_underscores(self):
+        r = next(p for p in capture.configuration()['routes'] if p['catalog_entry'] == 269)
+        p = '/english/wjmtbap/wp-content/uploads/2025/02/'
+        self.assertTrue(re.search(r['link'], p + 'JMTBA_NOTES_2025-02.pdf'))
+        self.assertTrue(re.search(r['link'], p + 'JMTBA-NOTES-2025-02.pdf'))
+        self.assertFalse(re.search(r['link'], p + 'INTERVIEW-2025-02.pdf'))
+
+    def test_commons_csv_endpoint_is_a_zip_of_native_category_exports(self):
+        r = next(p for p in capture.configuration()['routes']
+                 if p['catalog_entry'] == 257 and p['dataset'] == 'current_register')
+        with tempfile.TemporaryDirectory() as d:
+            z = Path(d) / 'register'
+            for name in ('PublishedInterest-Category_1.1.csv',
+                         'PublishedInterest-Category_Commons_1.1_Employment and earnings.csv'):
+                with ZipFile(z, 'w') as out:
+                    out.writestr(name, 'ID,Category,Member\n')
+                self.assertEqual(capture.validated(z, r, r['current'][0])['native_members'], [name])
+
+    def test_a3_tombstone_is_not_an_original_and_blog_date_is_supported(self):
+        from provider_publication import from_bytes
+        r = next(p for p in capture.configuration()['routes'] if p['catalog_entry'] == 270)
+        head = (b'<html><h1 class="title blogtitle">Robot orders</h1><div class="meta">'
+                b'<div><i class="fa-regular fa-calendar"></i> 02/19/2019</div></div>'
+                b'<div class="articleContent">')
+        self.assertEqual(from_bytes(r['source'], head, 'html', as_of=date(2026, 12, 10))['value'], '2019-02-19')
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'article.html'
+            f.write_bytes(head + b'this content from Association for Advancing Automation is no longer available')
+            with self.assertRaisesRegex(ValueError, 'provider_document_unavailable'):
+                capture.validated(f, r, r['history'][0])
+
     def test_uscs_checks_native_archive_members_independently_of_zip_order(self):
         r = next(p for p in capture.configuration()['routes'] if p['catalog_entry'] == 240)
         with tempfile.TemporaryDirectory() as d:

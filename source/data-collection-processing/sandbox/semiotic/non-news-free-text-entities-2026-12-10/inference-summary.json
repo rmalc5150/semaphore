@@ -1,0 +1,1 @@
+{"model_path":"/home/ec2-user/semiotic-run/isic-news-benchmark/independent-field-tests-dec08/gliner/model","passages":94,"prediction_sha256":"d8bde0fa2efe567bc0504ff208ecf0e2dce9e4c26e0786d216ab8e74556e6366","seconds":34.59,"threshold":0.35,"variants":["baseline","evidence_union"]}
