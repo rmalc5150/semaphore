@@ -1,0 +1,14 @@
+{
+  "fixtures": {
+    "two_for_one_corrected": true,
+    "second_horizon_uses_same_exchange_calendar": true,
+    "short_followup_censored": true,
+    "missing_session_not_silently_skipped": true,
+    "unqualified_bar_censored": true,
+    "missing_split_coverage_censored": true,
+    "late_signal_not_in_close_features": true,
+    "late_signal_is_available_at_next_cutoff": true,
+    "wrong_listing_excluded": true
+  },
+  "scope": "synthetic outcome/cutoff contract tests only"
+}

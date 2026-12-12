@@ -682,7 +682,7 @@
     }
   },
   "receipts": {
-    "as_of": "2026-12-10T21:45:57+00:00",
+    "as_of": "2026-12-11T05:30:12+00:00",
     "basis": "verified_publication_receipt_ledger",
     "sources": {
       "500_global_portfolio_and_cohorts": {

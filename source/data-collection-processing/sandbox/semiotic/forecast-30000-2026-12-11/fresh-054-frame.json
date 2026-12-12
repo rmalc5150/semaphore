@@ -1,0 +1,1 @@
+{"batch_id":"fresh-054","catalog_candidate_counts":{"011":35,"025":35,"028":35,"046":16,"142":35},"catalog_original_ref_rejects":{"053":64,"253":64},"faults":{"no_eligible_original_reference":128},"fresh_candidates":156,"requires_original_transfer":3,"sha256":"5545d45d704a1992a8482acdbc2c389e12ca9de966930de5c092c6811c98aa31","worker":"i-0bc32e0dd5683f801"}

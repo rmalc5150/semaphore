@@ -12,7 +12,7 @@ Monthly identifies manual downloads or release checks on the first calendar day 
 Committed counts are from optima_collected_data.committed_records, with batch files counted from the same published manifests.
 File-inventory counts are from optima_regulatory_pilot.constellation_public_artifacts. Provider originals are counted by distinct S3 URI.
 Labelled counts are source-wide where indicated and come from the saved verified publication ledger. Archive-specific counts use their publication receipts and state the dataset scope.
-Saved metadata publication counts 2026-12-10T21:45:57+00:00 — s3://data-collection-059416028963-us-east-1-an/research-data/monitoring/health/metadata-publication-counts.json
+Saved metadata publication counts 2026-12-11T05:30:12+00:00 — s3://data-collection-059416028963-us-east-1-an/research-data/monitoring/health/metadata-publication-counts.json
 Grouped metadata Athena verification 2026-11-24T23:10:11+00:00 — 900cac1b-b1f2-48fd-bf46-c8b6737c3be1
 The Athena views can overlap. A zero applies to the views checked.
 Outstanding counts are distinct raw input paths in the metadata queue, including queued, running, retrying, uncommitted and raw-validation failures.
@@ -653,6 +653,10 @@ Fallbacks are deliberately section-only, even where a representative division co
     Raw evidence 1         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/google_patents_bigquery/b6bd48c448ed5b6e94636c706a84170abf3f30ac0b78611da71ca515106df55e
     Raw evidence 2         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/google_patents_bigquery/4695c8a38c81163ebbc3572ccd42188ac797d763ba6b995968764eb70b12da59
     Raw evidence 3         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/google_patents_bigquery/1fc4ab462fb8f06f85bc3e1d19b3839eb0cf5f787ff2fb30df2ad160710f6144
+    Separate gap coverage  October 1–November 27, 2026 office records are queryable in optima_collected_data.patent_office_publications_2026_tail. The USPTO and EPO originals do not replace the Google worldwide feed.
+    Repair evidence        https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-11/patent-office-tail/athena-verification/821ee9fa33f70e3b81d8afd80d1f5c68a71c2ce9a33c2164908edbca03c98ef0.json
+    Metadata handoff      205,451 verified native USPTO/EPO bibliography rows in optima_collected_data.patent_office_metadata_ready_2026_tail. Source contracts registered with official day precision, original checksums and exact record locators.
+    Handoff evidence      https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-11/patent-office-tail/metadata-ready/receipts/086108845ae87331097a6e5f74be9342d313570a22af8030d128c4426dbaba0c.json
 
 040 USPTO Open Data Portal [uspto_odp]
     Metadata version       ME-21@1.0.0 — Patent publication or prosecution record
@@ -669,6 +673,8 @@ Fallbacks are deliberately section-only, even where a representative division co
     Raw evidence 1         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/uspto_odp/280d014c54af54e022c4975dee565f1aa8fef24745cd32bafac5c5c6b21c5aa7
     Raw evidence 2         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/uspto_odp/ab6b5d8ed75ec84745a46835662f7907eb3a63d46dc671f95a66536560c57e2b
     Raw evidence 3         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/uspto_odp/52812eb49c91f8a37e863cf4d139073c6bd64bef287e048cbc4243b8bd671493
+    Separate office batch  October 1–November 27, 2026, 17 APPBLXML/PTBLXML weekly release dates and one grant revision. Reconciled 155,538 listed records to the November 28 authority files, with 1,659 withdrawals flagged.
+    Repair evidence        https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-11/patent-office-tail/raw-manifests/65d82332d7c031d2b5333e5f23e68a7e44823a9c3d8d4e72e0802a64f7f41b4d.json
 
 041 USPTO assignment histories [uspto_assignment_histories]
     Metadata version       ME-21@1.0.0 — Patent publication or prosecution record
@@ -1398,16 +1404,18 @@ Fallbacks are deliberately section-only, even where a representative division co
     ISIC fallback          R — Human health and social work activities | basis=dedicated_feed_subject
     Daily       Official report or bulk file download with Decodo where configured
     Historical  Official archive crawl and file downloads
-    Athena      19 file-inventory rows / 5 distinct originals
+    Athena      19 file-inventory rows / 5 distinct originals in prior views; 1 archived 2016 recommendation row in optima_collected_data.archive_native_rows
     Labelled    15 rows / 15 verified metadata releases (source-wide)
     Athena grouped 15 rows / 15 job partitions (source-wide, as of grouped check)
     Metadata    Enabled | 0 outstanding input files
-    First raw publication  2024-04-02
-    Latest raw publication 2024-04-02 (only one verified publication date in reviewed evidence)
-    Raw file description   CADTH final reimbursement recommendation for inebilizumab, SR0793. The journal's dated download matches the retained PDF checksum.
+    First raw publication  2016-06-03 (verified scoped original)
+    Latest raw publication 2024-04-02 (latest dated item in this review)
+    Raw file description   Original CADTH pCODR final recommendation for nivolumab (Opdivo), published June 3, 2016 per the archived review tracker. The separate inebilizumab SR0793 is retained.
     Raw evidence 1         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/objects/canada_cda_amc_cadth_reimbursement_reviews/4930ce1157ad6f8feccafa9c5399c030b22d61c4a5263c08df9ff07457013a7c
     Raw evidence 2         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/objects/canada_cda_amc_cadth_reimbursement_reviews/e76ecc30c7758185136c9c4c9d6eca2642c2e3545d89a1aee41fbec54f6d1693
     Raw evidence 3         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/objects/canada_cda_amc_cadth_reimbursement_reviews/550f3d0570066246cf4c10d16bd1307dc372d2ca328c2728ab1f6709bb30f402
+    Raw evidence 4         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-11/batch14-cda-amc-reply/originals/089/7e067f7e6eb0201a9b4c73801d98274c198362ab630287373800180a403e8563/089-2016-final-recommendation.pdf  (archived original pCODR final PDF)
+    Raw evidence 5         https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-11/batch14-cda-amc-reply/originals/089/8f3808b0c5be116430d5e0e8b8a9b721c0b02c9da185b64840251cc778ee7a90/089-2016-tracker.html  (archived official CADTH publication record)
 
 090 France Assurance Maladie Open Medic [france_assurance_maladie_open_medic]
     Metadata version       ME-17@1.0.0 — Bulk release package

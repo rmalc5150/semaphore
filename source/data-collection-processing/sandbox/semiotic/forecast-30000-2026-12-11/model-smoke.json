@@ -1,0 +1,78 @@
+{
+  "worker": "i-0bc32e0dd5683f801",
+  "version": "factor-fusion-tft-style-smoke@1.0.0",
+  "training_data": "synthetic only",
+  "price_forecast_performance_claim": false,
+  "horizons_trading_sessions": [
+    1,
+    5,
+    20
+  ],
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "test_rows": 960,
+  "train_rows": 3184,
+  "validation_rows": 832,
+  "same_holdout": true,
+  "purged_horizons": true,
+  "methods": {
+    "zero_change": {
+      "mae_by_horizon": {
+        "1": 0.5895777940750122,
+        "5": 1.3905014991760254,
+        "20": 2.7314984798431396
+      },
+      "pinball": 0.501745879650116,
+      "interval_coverage": 0.7638888888888888
+    },
+    "ridge_market": {
+      "mae_by_horizon": {
+        "1": 0.5644993154561385,
+        "5": 1.4001610405710283,
+        "20": 2.7852118612558496
+      },
+      "pinball": 0.5048221686871153,
+      "interval_coverage": 0.7652777777777777
+    },
+    "ridge_all_signals": {
+      "mae_by_horizon": {
+        "1": 0.5445027778832969,
+        "5": 1.3937279390504693,
+        "20": 2.7615014085926712
+      },
+      "pinball": 0.5002716929767684,
+      "interval_coverage": 0.7496527777777777
+    },
+    "tft_style_market": {
+      "mae_by_horizon": {
+        "1": 0.5956430435180664,
+        "5": 1.4095672369003296,
+        "20": 2.836688995361328
+      },
+      "pinball": 0.5117877125740051,
+      "interval_coverage": 0.7659722222222223,
+      "mean_gate_activation": [
+        0.43882912397384644,
+        0.5611708164215088
+      ]
+    },
+    "tft_style_all_signals": {
+      "mae_by_horizon": {
+        "1": 0.43933743238449097,
+        "5": 1.3588640689849854,
+        "20": 2.720686435699463
+      },
+      "pinball": 0.4776057004928589,
+      "interval_coverage": 0.7729166666666667,
+      "mean_gate_activation": [
+        0.1458437740802765,
+        0.2568979561328888,
+        0.3667072057723999,
+        0.23055106401443481
+      ]
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "assertions": 3730,
+  "batch_id": "fresh-007",
+  "catalogue_counts": {
+    "002": 35,
+    "003": 35,
+    "004": 1,
+    "005": 35,
+    "006": 35,
+    "008": 1,
+    "013": 20,
+    "014": 16,
+    "015": 35,
+    "017": 35,
+    "018": 35,
+    "019": 35,
+    "024": 35,
+    "029": 28,
+    "030": 2,
+    "032": 35,
+    "033": 35,
+    "034": 35,
+    "036": 35,
+    "039": 35,
+    "045": 1,
+    "047": 35,
+    "048": 35,
+    "056": 35,
+    "058": 10,
+    "062": 35,
+    "066": 10,
+    "074": 35,
+    "086": 2,
+    "087": 1,
+    "100": 35,
+    "102": 2,
+    "103": 1,
+    "110": 1,
+    "126": 1,
+    "151": 1,
+    "156": 35,
+    "205": 2,
+    "229": 1,
+    "243": 2
+  },
+  "columns": [
+    {
+      "Name": "run_id",
+      "Type": "string"
+    },
+    {
+      "Name": "batch_id",
+      "Type": "string"
+    },
+    {
+      "Name": "observation_id",
+      "Type": "string"
+    },
+    {
+      "Name": "source_key",
+      "Type": "string"
+    },
+    {
+      "Name": "producer_version",
+      "Type": "string"
+    },
+    {
+      "Name": "profile_version",
+      "Type": "string"
+    },
+    {
+      "Name": "original_sha256",
+      "Type": "string"
+    },
+    {
+      "Name": "original_uri",
+      "Type": "string"
+    },
+    {
+      "Name": "original_committed_receipt",
+      "Type": "string"
+    },
+    {
+      "Name": "evidence_known_at_utc",
+      "Type": "string"
+    },
+    {
+      "Name": "clock_basis",
+      "Type": "string"
+    },
+    {
+      "Name": "event_group",
+      "Type": "string"
+    },
+    {
+      "Name": "diagnostic_replay",
+      "Type": "boolean"
+    },
+    {
+      "Name": "versions_json",
+      "Type": "string"
+    },
+    {
+      "Name": "entity_mention_count",
+      "Type": "bigint"
+    },
+    {
+      "Name": "resolved_uuid_count",
+      "Type": "bigint"
+    },
+    {
+      "Name": "as_of_projection_eligible",
+      "Type": "boolean"
+    },
+    {
+      "Name": "output_json",
+      "Type": "string"
+    }
+  ],
+  "diagnostic_replay": false,
+  "free_text_mentions": 472,
+  "input_sha256": "68f893d253e8b79478e2c3ce9b617f9fe3d7844c049152ad348d849f21539203",
+  "observations": 838,
+  "parquet_sha256": "42404e88e88ffb5b824e04b4b25734ab219077462d5d8623e408301baa30fc31",
+  "point_in_time_registry_links": 0,
+  "producer_version": "semiotic-forecast-observations@1.0.0",
+  "records_with_free_text_pass": 53,
+  "run_id": "forecast-30000-2026-12-11",
+  "sources": {
+    "brazil_abve_electric_vehicle_registrations": 1,
+    "caiso_prices": 35,
+    "clinicaltrials_gov": 35,
+    "cms_coverage": 28,
+    "cms_coverage_documents": 2,
+    "cpsc_recalls": 35,
+    "drugsfda_applications": 35,
+    "edinet_filings": 1,
+    "ema_medicines": 35,
+    "eodhd": 35,
+    "eodhd_market": 35,
+    "epo_ops_patent_legal_events": 35,
+    "fda_dd_compliance_actions": 35,
+    "fda_dd_import_refusals": 35,
+    "fda_dd_inspections_citations": 35,
+    "fda_ires_recalls": 35,
+    "fda_openfda": 35,
+    "federal_register": 35,
+    "france_has_medicine_assessment_opinions": 1,
+    "fred_alfred_series_and_vintages": 10,
+    "germany_g_ba_drug_benefit_assessments": 2,
+    "google_patents_bigquery": 35,
+    "hkex_prices": 1,
+    "hugging_face_hub_models_and_datasets": 35,
+    "india_ibm_mineral_production": 2,
+    "indonesia_esdm_and_geological_agency_mineral_statistics": 1,
+    "market_source_205": 2,
+    "market_source_229": 1,
+    "market_source_243": 2,
+    "nist_robotics_methods": 1,
+    "nmpa_trials": 35,
+    "nsf_awards": 1,
+    "people_rss": 20,
+    "personnel_archive": 16,
+    "peru_minem_mining_bulletins_and_yearbooks": 1,
+    "ror_institutions": 10,
+    "sam_gov_opportunities": 35,
+    "sec_companyfacts": 35,
+    "sec_edgar": 35,
+    "taiwan_twse_mops_issuer_and_revenue_archives": 35
+  },
+  "worker": "i-0bc32e0dd5683f801",
+  "athena_query_id": "1c176e48-8e47-4e6d-9826-853a24b02424",
+  "athena_database": "optima_semiotic_forecast_test",
+  "athena_table": "versioned_observations_20261211",
+  "s3_object": "s3://data-collection-059416028963-us-east-1-an/research-data/sandbox/semiotic/forecast-30000-2026-12-11/observations/fresh-007/part.parquet",
+  "status": "committed"
+}

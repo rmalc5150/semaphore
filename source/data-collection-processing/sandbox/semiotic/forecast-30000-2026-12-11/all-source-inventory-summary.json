@@ -1,0 +1,21 @@
+{
+  "registry_sha256": "57649b7a8a98cad837049db6aea82a2386f6d37e63c46aadc131af9e8f87c06f",
+  "catalogue_rows": 269,
+  "distinct_source_keys": 267,
+  "registered_rds_keys": 212,
+  "source_keys_with_discovered_receipts": 176,
+  "status_by_catalogue_row": {
+    "no_published_metadata_receipt_found": 91,
+    "pending_exact_original_sampling": 175,
+    "shared_key_requires_dataset_and_route_binding": 3
+  },
+  "candidate_only_rows": 189287396,
+  "candidate_jobs": 7785,
+  "shared_routes": {
+    "uspto_odp": [
+      "040",
+      "063",
+      "064"
+    ]
+  }
+}

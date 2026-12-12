@@ -1,0 +1,25 @@
+{
+  "query_id": "6ec4f378-030a-4570-b822-02fe8607444a",
+  "sampled_price_rows": 2192,
+  "listing_symbol_count": 12,
+  "raw_daily_bars_by_symbol": {
+    "ALFEN.AS": 22,
+    "ALBPS.PA": 2,
+    "ATCO-B.ST": 253,
+    "PYT.VI": 254,
+    "000070.KO": 245,
+    "000880.KO": 248,
+    "AUTO.JK": 241,
+    "0118.KLSE": 242,
+    "0227.HK": 246,
+    "BIIB.MX": 253,
+    "000850.KO": 20,
+    "A1LB34.SA": 166
+  },
+  "daily_market_keys": 2192,
+  "candidate_listing_id_rows": 2192,
+  "eligible_price_rows": 0,
+  "release": "diagnostic_not_ml_ready",
+  "first_event_date": "2021-01-04",
+  "last_event_date": "2026-11-03"
+}

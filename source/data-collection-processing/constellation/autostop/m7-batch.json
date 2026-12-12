@@ -10,17 +10,17 @@
     "resumed": true,
     "runtime_update": null
   },
-  "last_checked_at": 1796950628.6917057,
+  "last_checked_at": 1797039218.5365562,
   "last_counts": {
     "historical": 36,
     "metadata": 0,
     "publication": null
   },
-  "last_history_check_at": 1796950628.6917057,
+  "last_history_check_at": 1797039218.5365562,
   "last_history_work": {
-    "authorization_seconds": 1810970,
+    "authorization_seconds": 1722380,
     "capture_enabled": true,
-    "estimated_seconds": 87660,
+    "estimated_seconds": 85140,
     "has_work": true,
     "leased": 2,
     "openalex": {
@@ -29,9 +29,9 @@
       "parts": 0,
       "provider_rows": 0
     },
-    "queue_estimated_seconds": 87660,
+    "queue_estimated_seconds": 85140,
     "ready": 0,
-    "specialist_ready_windows": 2092,
+    "specialist_ready_windows": 3736,
     "specialist_sources": {
       "biorxiv_medrxiv_preprints": {
         "ready": 0,
@@ -40,7 +40,7 @@
         "status": "source_cooldown"
       },
       "cninfo_mainland_china_company_disclosures": {
-        "ready": 122,
+        "ready": 130,
         "remaining": 130,
         "source": "cninfo_mainland_china_company_disclosures",
         "status": "checkpoint_and_plan"
@@ -52,16 +52,16 @@
         "status": "source_cooldown"
       },
       "edinet_filings": {
-        "ready": 1948,
-        "remaining": 1961,
+        "ready": 1892,
+        "remaining": 1908,
         "source": "edinet_filings",
         "status": "checkpoint_and_plan"
       },
       "epo_ops_patent_legal_events": {
-        "ready": 0,
-        "remaining": 978,
+        "ready": 936,
+        "remaining": 975,
         "source": "epo_ops_patent_legal_events",
-        "status": "source_cooldown"
+        "status": "checkpoint_and_plan"
       },
       "hugging_face_hub_models_and_datasets": {
         "ready": 0,
@@ -82,10 +82,10 @@
         "status": "source_cooldown"
       },
       "zenodo_research_artifacts_and_usage": {
-        "ready": 0,
-        "remaining": 1001,
+        "ready": 756,
+        "remaining": 974,
         "source": "zenodo_research_artifacts_and_usage",
-        "status": "source_cooldown"
+        "status": "checkpoint_and_plan"
       }
     }
   },
@@ -137,9 +137,9 @@
     "files_changed": 4,
     "status": "applied"
   },
-  "started_at": 1796914152.0,
-  "stopped_at": 1796869837.9120345,
+  "started_at": 1797001406.0,
+  "stopped_at": 1796958015.0017421,
   "wake_reason": "historical_work_threshold",
-  "wake_requested_at": 1796914150.210359,
+  "wake_requested_at": 1797001404.16468,
   "workload_mode": "historical_only"
 }

@@ -1,0 +1,111 @@
+{
+  "assertions": 20036,
+  "batch_id": "fresh-003",
+  "columns": [
+    {
+      "Name": "run_id",
+      "Type": "string"
+    },
+    {
+      "Name": "batch_id",
+      "Type": "string"
+    },
+    {
+      "Name": "observation_id",
+      "Type": "string"
+    },
+    {
+      "Name": "source_key",
+      "Type": "string"
+    },
+    {
+      "Name": "producer_version",
+      "Type": "string"
+    },
+    {
+      "Name": "profile_version",
+      "Type": "string"
+    },
+    {
+      "Name": "original_sha256",
+      "Type": "string"
+    },
+    {
+      "Name": "original_uri",
+      "Type": "string"
+    },
+    {
+      "Name": "original_committed_receipt",
+      "Type": "string"
+    },
+    {
+      "Name": "evidence_known_at_utc",
+      "Type": "string"
+    },
+    {
+      "Name": "clock_basis",
+      "Type": "string"
+    },
+    {
+      "Name": "event_group",
+      "Type": "string"
+    },
+    {
+      "Name": "diagnostic_replay",
+      "Type": "boolean"
+    },
+    {
+      "Name": "versions_json",
+      "Type": "string"
+    },
+    {
+      "Name": "entity_mention_count",
+      "Type": "bigint"
+    },
+    {
+      "Name": "resolved_uuid_count",
+      "Type": "bigint"
+    },
+    {
+      "Name": "as_of_projection_eligible",
+      "Type": "boolean"
+    },
+    {
+      "Name": "output_json",
+      "Type": "string"
+    }
+  ],
+  "diagnostic_replay": false,
+  "free_text_mentions": 54,
+  "input_sha256": "cee36f62f98f01023005b873cd127afc5142a48cc5bf0ce405a9c2477cb4bb1c",
+  "observations": 4802,
+  "parquet_sha256": "aa88ab8e8d33f7673925f4355a5c06851c79834d5eb859abd6b12d9efe4c4189",
+  "point_in_time_registry_links": 0,
+  "producer_version": "semiotic-forecast-observations@1.0.0",
+  "records_with_free_text_pass": 10,
+  "run_id": "forecast-30000-2026-12-11",
+  "sources": {
+    "cninfo_mainland_china_company_disclosures": 22,
+    "cpsc_recalls": 188,
+    "ember_electricity_demand_and_generation": 694,
+    "england_nhsbsa_prescribing_data": 296,
+    "eodhd": 352,
+    "google_patents_bigquery": 704,
+    "imf_portwatch_shipping_activity": 176,
+    "international_federation_of_robotics_world_robotics": 4,
+    "japan_mhlw_ndb_open_data": 19,
+    "nasa_power_weather_and_solar_resource": 22,
+    "nih_reporter": 536,
+    "south_korea_fss_opendart": 21,
+    "us_census_international_trade_api": 549,
+    "usgs_earthquakes": 528,
+    "wto_eping_sps_tbt_notifications": 10,
+    "wto_timeseries_api": 681
+  },
+  "worker": "i-0bc32e0dd5683f801",
+  "athena_query_id": "f8276169-4489-4a56-a4ab-99015ca223a4",
+  "athena_database": "optima_semiotic_forecast_test",
+  "athena_table": "versioned_observations_20261211",
+  "s3_object": "s3://data-collection-059416028963-us-east-1-an/research-data/sandbox/semiotic/forecast-30000-2026-12-11/observations/fresh-003/part.parquet",
+  "status": "committed"
+}

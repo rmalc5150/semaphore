@@ -1,0 +1,175 @@
+{
+  "assertions": 2609,
+  "batch_id": "fresh-006",
+  "catalogue_counts": {
+    "002": 35,
+    "005": 35,
+    "006": 35,
+    "013": 20,
+    "014": 19,
+    "020": 35,
+    "024": 35,
+    "039": 35,
+    "040": 35,
+    "042": 35,
+    "043": 35,
+    "045": 1,
+    "047": 32,
+    "050": 4,
+    "052": 1,
+    "058": 13,
+    "062": 35,
+    "067": 35,
+    "082": 1,
+    "083": 3,
+    "100": 35,
+    "107": 1,
+    "147": 35,
+    "151": 4,
+    "155": 2,
+    "158": 3,
+    "229": 2,
+    "230": 16,
+    "234": 1,
+    "236": 1,
+    "241": 2,
+    "242": 2,
+    "243": 2,
+    "244": 1,
+    "268": 2,
+    "269": 2,
+    "D01": 2,
+    "D02": 1,
+    "D05": 1
+  },
+  "columns": [
+    {
+      "Name": "run_id",
+      "Type": "string"
+    },
+    {
+      "Name": "batch_id",
+      "Type": "string"
+    },
+    {
+      "Name": "observation_id",
+      "Type": "string"
+    },
+    {
+      "Name": "source_key",
+      "Type": "string"
+    },
+    {
+      "Name": "producer_version",
+      "Type": "string"
+    },
+    {
+      "Name": "profile_version",
+      "Type": "string"
+    },
+    {
+      "Name": "original_sha256",
+      "Type": "string"
+    },
+    {
+      "Name": "original_uri",
+      "Type": "string"
+    },
+    {
+      "Name": "original_committed_receipt",
+      "Type": "string"
+    },
+    {
+      "Name": "evidence_known_at_utc",
+      "Type": "string"
+    },
+    {
+      "Name": "clock_basis",
+      "Type": "string"
+    },
+    {
+      "Name": "event_group",
+      "Type": "string"
+    },
+    {
+      "Name": "diagnostic_replay",
+      "Type": "boolean"
+    },
+    {
+      "Name": "versions_json",
+      "Type": "string"
+    },
+    {
+      "Name": "entity_mention_count",
+      "Type": "bigint"
+    },
+    {
+      "Name": "resolved_uuid_count",
+      "Type": "bigint"
+    },
+    {
+      "Name": "as_of_projection_eligible",
+      "Type": "boolean"
+    },
+    {
+      "Name": "output_json",
+      "Type": "string"
+    }
+  ],
+  "diagnostic_replay": false,
+  "free_text_mentions": 512,
+  "input_sha256": "091cd074ef6fb2b460d16c834ed6a60ecb50e2a84cdbe73a9431cade8507e972",
+  "observations": 594,
+  "parquet_sha256": "7c65180ff5ae216aacd634a31e0707b7deeed4505beaa9ddb5df2d15e201980b",
+  "point_in_time_registry_links": 0,
+  "producer_version": "semiotic-forecast-observations@1.0.0",
+  "records_with_free_text_pass": 96,
+  "run_id": "forecast-30000-2026-12-11",
+  "sources": {
+    "chile_cochilco_production_and_mining_economics": 1,
+    "cpsc_recalls": 32,
+    "doe_storage_benchmarks": 2,
+    "doe_storage_documents": 1,
+    "doe_storage_program": 1,
+    "eodhd": 35,
+    "google_patents_bigquery": 35,
+    "market_source_229": 2,
+    "market_source_230": 16,
+    "market_source_234": 1,
+    "market_source_236": 1,
+    "market_source_241": 2,
+    "market_source_242": 2,
+    "market_source_243": 2,
+    "market_source_244": 1,
+    "market_source_268": 2,
+    "market_source_269": 2,
+    "nist_robotics_documents": 1,
+    "nist_robotics_methods": 1,
+    "nmpa_trials": 35,
+    "nsf_awards": 4,
+    "people_rss": 20,
+    "personnel_archive": 19,
+    "ror_institutions": 13,
+    "sam_gov_opportunities": 35,
+    "sec_companyfacts": 35,
+    "sec_edgar": 35,
+    "semi_worldwide_equipment_billings": 3,
+    "sia_wsts_public_semiconductor_sales": 1,
+    "taiwan_twse_mops_issuer_and_revenue_archives": 35,
+    "ted_notices": 35,
+    "uk_mhra": 35,
+    "ukri_gateway_to_research": 2,
+    "unido_iip_and_indstat": 35,
+    "university_technology_transfer_catalogs_and_reports": 3,
+    "usa_spending": 35,
+    "usgs_minerals": 4,
+    "uspto_odp": 35,
+    "zenodo_research_artifacts_and_usage": 35
+  },
+  "worker": "i-0bc32e0dd5683f801",
+  "athena_query_id": "6878e6b0-d0ec-4f9a-ad5c-8592d1efe9e5",
+  "athena_database": "optima_semiotic_forecast_test",
+  "athena_table": "versioned_observations_20261211",
+  "s3_object": "s3://data-collection-059416028963-us-east-1-an/research-data/sandbox/semiotic/forecast-30000-2026-12-11/observations/fresh-006/part.parquet",
+  "status": "committed"
+}

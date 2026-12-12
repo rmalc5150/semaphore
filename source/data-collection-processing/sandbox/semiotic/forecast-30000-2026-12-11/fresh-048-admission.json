@@ -1,0 +1,1 @@
+{"admitted_by_catalogue":{},"failures":{"blocked:native_repository_blob_identity_missing":3,"intake_only:original_retrieval_not_attempted":105,"not_run:original_exceeds_sandbox_byte_budget":32,"skipped_original_review:discovery_or_excerpt_only":35},"fresh_admitted":0,"fresh_candidates":175,"not_admitted_by_catalogue":{"011":35,"025":35,"028":35,"046":35,"142":35}}

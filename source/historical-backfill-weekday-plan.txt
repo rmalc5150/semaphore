@@ -21,8 +21,18 @@ The TSV includes the gap job ID when one already exists and preserves full actio
 01. [ ] [039] Google Patents BigQuery — Continue active backfill
     Read the current BigQuery month checkpoint. Resume the first missing eligible month through 2020
     under the existing query caps. Reconcile the later year windows separately.
-    Note: Published through July 2019. Resume August 2019 when the query cap permits. Verify later
-      month completeness separately from published partition counts.
+    Note: Google catch-up through 2020 and the separate September 2026 supplement
+      are verified. Native office verification for October 1–November 27, 2026:
+      [x] USPTO — 155,538 listed publications verified against official originals
+          and indexed in Athena for metadata processing.
+      [x] EPO — 49,913 publication records verified against official originals
+          and indexed in Athena for metadata processing.
+      Both bounded metadata contracts are registered. The 1,659 U.S. withdrawals
+      stay in the raw view and outside metadata-ready rows. No inferred availability
+      time or ownership was added. Worldwide Google coverage remains open.
+      Metadata-ready view: optima_collected_data.patent_office_metadata_ready_2026_tail
+      Metadata-ready receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-11/patent-office-tail/metadata-ready/receipts/086108845ae87331097a6e5f74be9342d313570a22af8030d128c4426dbaba0c.json
+      Evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-11/patent-office-tail/athena-verification/821ee9fa33f70e3b81d8afd80d1f5c68a71c2ce9a33c2164908edbca03c98ef0.json
 02. [ ] [011] Finlight news — Continue active backfill
     Check the separate 2016–2020 cursor. Resume the oldest incomplete Finlight date and verify full
     originals from the configured language and sector queries.
@@ -879,9 +889,9 @@ The TSV includes the gap job ID when one already exists and preserves full actio
       Decision and effective date February 4, 2016. Official Gazette publication March 11
       (BAnz AT 11.03.2016 B3). The first G-BA web posting is not independently dated.
 
-[ ] Batch 14
-    Requests for [089] and [090] sent December 8, 2026 UTC. Only [089] remains
-    open for this batch. The [090] catalog dates were accepted for Athena.
+[x] Batch 14
+    Closed the last open item [089] using the archived CADTH final PDF and its
+    dated tracker. The [090] catalog dates were accepted for Athena.
     Scope: Completed the dated historical cohorts and compared bounded live receipts
     and controls to the November 27, 2026 cutoff. This is not a full audit of every
     provider release. Only exact confirmed omissions were replayed.
@@ -893,13 +903,16 @@ The TSV includes the gap job ID when one already exists and preserves full actio
     Note: Matched the HUMIRA CT13902 native PDF to the July 6, 2016 HAS listing.
       Assessment March 16, amended June 22. Rejected an unrelated 2015 opinion
       linked from another 2016 page. Checked the November 23, 2026 export receipts.
-02. [ ] [089] Canada CDA-AMC / CADTH reimbursement reviews — Verify expected historical coverage
+02. [x] [089] Canada CDA-AMC / CADTH reimbursement reviews — Verify expected historical coverage
     Find the final public 2016 drug recommendation by product/indication. Save the native PDF and
     official first posting record. Compare the expected releases through 27 November 2026 and repair only
     confirmed omissions.
-    Note: Located the 2016 nivolumab NSCLC final recommendation and contemporary
-      corroboration. The agency download returned HTTP 403, and first public
-      posting remains unverified. Browser download or provider reply needed.
+    Note: CDA-AMC supplied the review page. Its current download returned HTTP 403,
+      but the October 18, 2016 archive preserved the original 12-page final PDF
+      and CADTH's tracker. The exact document is labelled published June 3, 2016.
+      The March 17 committee meeting, May 19 reconsideration and June 20 notice
+      to implement are separate dates. Verified the exact recommendation in Athena.
+      Evidence: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-11/batch14-cda-amc-reply/athena-verification/6576268b157ace3fb0d2ab6fb6d0d6b87e8dcb4ff01fb38998fafab5657b9cb3.json
 03. [x] [090] France Assurance Maladie Open Medic — Verify expected historical coverage
     Recover a data edition public during 2016 plus exact resource release, native file, code book and
     reference year. Keep any 2016 dispensing package issued later under its actual publication date.
@@ -1885,7 +1898,7 @@ result and verify only the still-unproven provider scope. Do not reopen shelved 
 
 Progress notes, not new work items
 
-  [039] Google Patents catch-up advanced to April 2020 as the next month after 51 captured months.
+  [039] October–November 2026 U.S. and EPO publications are covered by native releases. Worldwide Google scope awaits a refresh.
   [011] Finlight's confirmed next discovery dates were December 20, 2016 and April 4, 2024 on the
         always-on worker. Original article bodies remain a separate check.
   [142] OpenAlex retained all 1,898 snapshot parts. The November 4 bridge remains partial at

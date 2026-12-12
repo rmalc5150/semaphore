@@ -1,5 +1,5 @@
 OPTIMA HISTORICAL BACKFILL | REMAINING FIXES
-Updated December 10, 2026 UTC. Historical coverage target ends November 27, 2026,
+Updated December 11, 2026 UTC. Historical coverage target ends November 27, 2026,
 unless a source has a separately approved scope.
 
 Start with the live checkpoint, provider release calendar and current hold. Replay
@@ -16,13 +16,19 @@ remaining worklist is maintained in those plan files.
 
 BATCH 01 | RESUME OR RECONCILE EXISTING LANES
 
-[039] Google Patents BigQuery
-Resume August 2020 from the existing catch-up timer when quota resets. The
-December 4 worker used all four UTC query reservations, and April–July 2020
-publication receipts and verification checksums match. Keep the 2021+ stream
-separate. Its 69 verified monthly windows end before September 23, 2026. Match
-that boundary to the later daily/reconciliation receipts through November 27
-before deciding whether another query is needed.
+[039] Google Patents BigQuery — worldwide October–November tail remains open
+The U.S. and EPO publication gap is filled from official office data for
+October 1–November 27, 2026. Athena verified 155,538 listed USPTO publications
+and 49,913 EPO publication records. A further 1,659 U.S. withdrawals are
+flagged separately and excluded from the metadata-ready set. The 205,451
+first-party records are verified in optima_collected_data.patent_office_metadata_ready_2026_tail.
+Both bounded metadata contracts are registered. This does not close the Google gap.
+Do not rerun these native office windows or treat them as global Google coverage.
+The two Google queries returned zero matches on the September 23 source revision.
+Revisit the worldwide Google scope only after the provider refreshes its table.
+  Native office Athena receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-11/patent-office-tail/athena-verification/821ee9fa33f70e3b81d8afd80d1f5c68a71c2ce9a33c2164908edbca03c98ef0.json
+  Metadata-ready receipt: s3://data-collection-059416028963-us-east-1-an/research-data/constellation-backfill/owner-gap-worker/v1/evidence/2026-12-11/patent-office-tail/metadata-ready/receipts/086108845ae87331097a6e5f74be9342d313570a22af8030d128c4426dbaba0c.json
+  Google query receipt: s3://data-collection-059416028963-us-east-1-an/research-data/operations/patents/global-backfill/streams/876946f289ba99b634c2be70219cb00a52d6b8fae4187990d86562c9007bdd2c/authorized-tail-2026-12-11/receipts/7acbbf221f44566e3a237c8b5266a3e7ba9ba52eb9c8ef14e7f549746003a116.json
 
 [011] Finlight news
 Continue on the existing ARM archive schedule with all eight language/sector
@@ -465,17 +471,6 @@ https://www.semi.org/en/semi-reports-third-quarter-2016-worldwide-semiconductor-
 Send to sbahou@semi.org or use https://www.semi.org/en/news-media-press/newsroom
 
 Unsent drafts: /home/ec2-user/.local/state/optima/batch13/provider-requests.txt
-
-BATCH 14 | AWAITING PROVIDER REPLIES
-
-The two requests still in scope were sent on December 8, 2026 UTC.
-
-[089] CDA-AMC / CADTH 2016 final recommendation
-Await the native nivolumab NSCLC final-recommendation PDF and its first public
-posting record. The workspace received HTTP 403 on the legacy download.
-https://www.cda-amc.ca/contact-us
-
-Sent request copies: /home/ec2-user/.local/state/optima/batch14/provider-requests.txt
 
 BATCH 15 | OWNER OR JOINT ACTIONS
 

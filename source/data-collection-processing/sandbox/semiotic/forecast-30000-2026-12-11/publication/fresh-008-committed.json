@@ -1,0 +1,183 @@
+{
+  "assertions": 4507,
+  "batch_id": "fresh-008",
+  "catalogue_counts": {
+    "002": 35,
+    "003": 35,
+    "005": 35,
+    "006": 35,
+    "007": 35,
+    "008": 2,
+    "013": 13,
+    "014": 14,
+    "015": 35,
+    "017": 35,
+    "018": 35,
+    "019": 35,
+    "020": 10,
+    "024": 35,
+    "029": 35,
+    "030": 1,
+    "032": 35,
+    "033": 35,
+    "034": 35,
+    "036": 35,
+    "039": 35,
+    "040": 35,
+    "042": 35,
+    "043": 35,
+    "047": 35,
+    "048": 35,
+    "050": 4,
+    "056": 35,
+    "058": 2,
+    "062": 35,
+    "066": 10,
+    "067": 35,
+    "074": 35,
+    "086": 1,
+    "089": 2,
+    "102": 2,
+    "110": 1,
+    "147": 35,
+    "155": 2,
+    "156": 35,
+    "158": 2,
+    "D01": 1,
+    "D05": 1
+  },
+  "columns": [
+    {
+      "Name": "run_id",
+      "Type": "string"
+    },
+    {
+      "Name": "batch_id",
+      "Type": "string"
+    },
+    {
+      "Name": "observation_id",
+      "Type": "string"
+    },
+    {
+      "Name": "source_key",
+      "Type": "string"
+    },
+    {
+      "Name": "producer_version",
+      "Type": "string"
+    },
+    {
+      "Name": "profile_version",
+      "Type": "string"
+    },
+    {
+      "Name": "original_sha256",
+      "Type": "string"
+    },
+    {
+      "Name": "original_uri",
+      "Type": "string"
+    },
+    {
+      "Name": "original_committed_receipt",
+      "Type": "string"
+    },
+    {
+      "Name": "evidence_known_at_utc",
+      "Type": "string"
+    },
+    {
+      "Name": "clock_basis",
+      "Type": "string"
+    },
+    {
+      "Name": "event_group",
+      "Type": "string"
+    },
+    {
+      "Name": "diagnostic_replay",
+      "Type": "boolean"
+    },
+    {
+      "Name": "versions_json",
+      "Type": "string"
+    },
+    {
+      "Name": "entity_mention_count",
+      "Type": "bigint"
+    },
+    {
+      "Name": "resolved_uuid_count",
+      "Type": "bigint"
+    },
+    {
+      "Name": "as_of_projection_eligible",
+      "Type": "boolean"
+    },
+    {
+      "Name": "output_json",
+      "Type": "string"
+    }
+  ],
+  "diagnostic_replay": false,
+  "free_text_mentions": 678,
+  "input_sha256": "6c9b8e46cf12d00663b5e74834472304af7b2f3dfd2495f2a683fe46ca3d39f7",
+  "observations": 1013,
+  "parquet_sha256": "d61242e697929d87e14d12b7e96188c7b2ac2c5e9cf2358547c692e8d43bdb96",
+  "point_in_time_registry_links": 0,
+  "producer_version": "semiotic-forecast-observations@1.0.0",
+  "records_with_free_text_pass": 85,
+  "run_id": "forecast-30000-2026-12-11",
+  "sources": {
+    "caiso_prices": 35,
+    "canada_cda_amc_cadth_reimbursement_reviews": 2,
+    "clinicaltrials_gov": 35,
+    "cms_coverage": 35,
+    "cms_coverage_documents": 1,
+    "cpsc_recalls": 35,
+    "doe_storage_benchmarks": 1,
+    "drugsfda_applications": 35,
+    "edinet_filings": 2,
+    "ema_medicines": 35,
+    "eodhd": 35,
+    "eodhd_market": 35,
+    "epo_ops_patent_legal_events": 35,
+    "fda_dd_compliance_actions": 35,
+    "fda_dd_import_refusals": 35,
+    "fda_dd_inspections_citations": 35,
+    "fda_ires_recalls": 35,
+    "fda_openfda": 35,
+    "federal_register": 35,
+    "fred_alfred_series_and_vintages": 10,
+    "germany_g_ba_drug_benefit_assessments": 1,
+    "google_patents_bigquery": 35,
+    "hkex_news": 35,
+    "hugging_face_hub_models_and_datasets": 35,
+    "india_ibm_mineral_production": 2,
+    "nist_robotics_documents": 1,
+    "nmpa_trials": 35,
+    "people_rss": 13,
+    "personnel_archive": 14,
+    "peru_minem_mining_bulletins_and_yearbooks": 1,
+    "ror_institutions": 2,
+    "sam_gov_opportunities": 35,
+    "sec_companyfacts": 35,
+    "sec_edgar": 35,
+    "ted_notices": 35,
+    "uk_mhra": 10,
+    "ukri_gateway_to_research": 2,
+    "unido_iip_and_indstat": 35,
+    "university_technology_transfer_catalogs_and_reports": 2,
+    "usa_spending": 35,
+    "usgs_minerals": 4,
+    "uspto_odp": 35,
+    "zenodo_research_artifacts_and_usage": 35
+  },
+  "worker": "i-0bc32e0dd5683f801",
+  "athena_query_id": "474c46c7-694c-4675-83a6-e0d2ba5e802c",
+  "athena_database": "optima_semiotic_forecast_test",
+  "athena_table": "versioned_observations_20261211",
+  "s3_object": "s3://data-collection-059416028963-us-east-1-an/research-data/sandbox/semiotic/forecast-30000-2026-12-11/observations/fresh-008/part.parquet",
+  "status": "committed"
+}

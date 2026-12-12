@@ -1,0 +1,1531 @@
+[
+  {
+    "source_key": "canada_noc",
+    "catalogue_id": "022",
+    "dataset": "specialist_inputs",
+    "profile": "ME-10@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/canada_noc/specialist_inputs/4f5d34e5f12d88f04d52ce088ba0dac9892b9a70ffb20a229359744cd77baa5b/files.txt",
+    "committed_manifest_sha256": "4f5d34e5f12d88f04d52ce088ba0dac9892b9a70ffb20a229359744cd77baa5b",
+    "listed_raw_batches": 1956,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=canada_noc/dataset=specialist_inputs/ingestion_date=2026-11-26/run_id=run_d57e349c-f9bf-4766-8e06-a775f254143a/page-00000001-part-00003-0a984235f33a378ce6e7812bba247dc4cccd3e461ea1530b5e767cd49268993b.jsonl",
+        "sha256": "0a984235f33a378ce6e7812bba247dc4cccd3e461ea1530b5e767cd49268993b",
+        "bytes": 1871374
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=canada_noc/dataset=specialist_inputs/ingestion_date=2026-10-09/run_id=run_510b184e-afbe-4cab-9228-832914e2b27b/page-00000000-part-00000-38b48d283f350f8464dba1ee8d7e4da0edde6fa4d5185d3ba9ae90a00df3959f.jsonl",
+        "sha256": "38b48d283f350f8464dba1ee8d7e4da0edde6fa4d5185d3ba9ae90a00df3959f",
+        "bytes": 2344429
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=canada_noc/dataset=specialist_inputs/ingestion_date=2026-11-17/run_id=run_e0e81270-8fce-4071-a1d7-632c1ca90b6a/page-00000019-part-00002-b935703d9956f196d5b99685ec25a66895e32ad93817b49f87bf5ced470cf31d.jsonl",
+        "sha256": "b935703d9956f196d5b99685ec25a66895e32ad93817b49f87bf5ced470cf31d",
+        "bytes": 1078752
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_219",
+    "catalogue_id": "219",
+    "dataset": "contributions",
+    "profile": "ME-10@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_219/contributions/ea65f6d7fd2546c6c244773d6109b6c2d3d208ce15b8f5f9e376960f6ef8843f/files.txt",
+    "committed_manifest_sha256": "ea65f6d7fd2546c6c244773d6109b6c2d3d208ce15b8f5f9e376960f6ef8843f",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_219/dataset=contributions/ingestion_date=2026-11-21/run_id=run_d179f576-7084-442c-bac7-f89a3fe504b6/page-00000000-part-00000-16e7a67c1b2067a8aeefbeb244d20eb40812be2abfcea79b679453b9ee456c96.jsonl",
+        "sha256": "16e7a67c1b2067a8aeefbeb244d20eb40812be2abfcea79b679453b9ee456c96",
+        "bytes": 85633
+      }
+    ]
+  },
+  {
+    "source_key": "europe_pmc",
+    "catalogue_id": "026",
+    "dataset": "specialist_inputs",
+    "profile": "ME-04@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/europe_pmc/specialist_inputs/3334e5e54a3c3522fc72b0f9c184326ddb61242962e9bfc6d5037efa0cdbab3a/files.txt",
+    "committed_manifest_sha256": "3334e5e54a3c3522fc72b0f9c184326ddb61242962e9bfc6d5037efa0cdbab3a",
+    "listed_raw_batches": 5575,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=europe_pmc/dataset=specialist_inputs/ingestion_date=2026-11-26/run_id=run_c00bdd7f-2b44-4b89-8b0d-44c1c2e964bf/page-00000000-part-00000-8b09352991722fc24b811c7dfec440c245a0898b46cdbf3d697579ee763d795a.jsonl",
+        "sha256": "8b09352991722fc24b811c7dfec440c245a0898b46cdbf3d697579ee763d795a",
+        "bytes": 370172
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=europe_pmc/dataset=specialist_inputs/ingestion_date=2026-10-09/run_id=run_429192dd-b343-4372-8d31-967e988e4744/page-00000000-part-00000-e09bc13264e6007a56f0068def2dca9bff5073648bef9efe0ca99c85d6c629ec.jsonl",
+        "sha256": "e09bc13264e6007a56f0068def2dca9bff5073648bef9efe0ca99c85d6c629ec",
+        "bytes": 615397
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=europe_pmc/dataset=specialist_inputs/ingestion_date=2026-10-27/run_id=run_21cfefcd-7005-41d1-a214-7ada8d0d7b2f/page-00000007-part-00000-d8c934cfd7f083d6663063f70852a87503f7fc8ffbd125dff50affe81a78c0d2.jsonl",
+        "sha256": "d8c934cfd7f083d6663063f70852a87503f7fc8ffbd125dff50affe81a78c0d2",
+        "bytes": 1123843
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_247",
+    "catalogue_id": "247",
+    "dataset": "esac_net",
+    "profile": "ME-17@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_247/esac_net/fd6c9762d6e2695f622493626bf3f9e6cbffd364d99d67d49def656111bc724c/files.txt",
+    "committed_manifest_sha256": "fd6c9762d6e2695f622493626bf3f9e6cbffd364d99d67d49def656111bc724c",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_247/dataset=esac_net/ingestion_date=2026-11-21/run_id=run_3048f606-b901-4d23-9da0-9d4798c51fad/page-00000000-part-00000-ff019705b48fc3ae4ee05095cd4aa381c09003a83574ce7c64d92899844eb002.jsonl",
+        "sha256": "ff019705b48fc3ae4ee05095cd4aa381c09003a83574ce7c64d92899844eb002",
+        "bytes": 1250136
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_250",
+    "catalogue_id": "250",
+    "dataset": "schedule_13g",
+    "profile": "ME-05@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_250/schedule_13g/93a71e455326f19f409364f7df02abf360fbe7d6c0cc29a81a2dc58b1495c10d/files.txt",
+    "committed_manifest_sha256": "93a71e455326f19f409364f7df02abf360fbe7d6c0cc29a81a2dc58b1495c10d",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_250/dataset=schedule_13g/ingestion_date=2026-11-21/run_id=run_bc59617a-c174-4be7-b619-5579061612af/page-00000000-part-00000-f558ac0d77d72c6afae2d3d36db1c70ad23246982437da1bea0689d262cfff14.jsonl",
+        "sha256": "f558ac0d77d72c6afae2d3d36db1c70ad23246982437da1bea0689d262cfff14",
+        "bytes": 2137
+      }
+    ]
+  },
+  {
+    "source_key": "gleif_legal_entities",
+    "catalogue_id": "001",
+    "dataset": "specialist_inputs",
+    "profile": "ME-25@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/gleif_legal_entities/specialist_inputs/2d5bd55a44b25796f0c47c88709fd7e3d6a5f1f86b370c650a2cc7a9ec114f22/files.txt",
+    "committed_manifest_sha256": "2d5bd55a44b25796f0c47c88709fd7e3d6a5f1f86b370c650a2cc7a9ec114f22",
+    "listed_raw_batches": 324,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=gleif_legal_entities/dataset=specialist_inputs/ingestion_date=2026-11-25/run_id=run_effdc283-67b1-4373-a89c-c219d7770650/page-00000000-part-00000-7da56732b5c2dbf2410ac59c59a026cef6b2dd8add8ad99bd52a42613e15fd85.jsonl",
+        "sha256": "7da56732b5c2dbf2410ac59c59a026cef6b2dd8add8ad99bd52a42613e15fd85",
+        "bytes": 3985
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=gleif_legal_entities/dataset=specialist_inputs/ingestion_date=2026-10-09/run_id=run_00920dbd-d1a6-4c10-b5fa-dbb97c851a5a/page-00000000-part-00000-62b9a21cf3e838ce83a27c4308849a81f71afd6ea70ca6852b654148b312a9aa.jsonl",
+        "sha256": "62b9a21cf3e838ce83a27c4308849a81f71afd6ea70ca6852b654148b312a9aa",
+        "bytes": 4551
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=gleif_legal_entities/dataset=specialist_inputs/ingestion_date=2026-11-12/run_id=run_670c1338-b581-4bdb-9b11-ca306d6addd6/page-00000000-part-00000-d0dcd33778b861bb9702e7f40a060d4315671a9262020c84f3f80f8c0dbe8804.jsonl",
+        "sha256": "d0dcd33778b861bb9702e7f40a060d4315671a9262020c84f3f80f8c0dbe8804",
+        "bytes": 4372
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_193",
+    "catalogue_id": "193",
+    "dataset": "provider_data",
+    "profile": "ME-15@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_193/provider_data/8ab54338fa1f3dd42d754d02ea38e1464ef819dd57bff4cc1f5618f67d095ccb/files.txt",
+    "committed_manifest_sha256": "8ab54338fa1f3dd42d754d02ea38e1464ef819dd57bff4cc1f5618f67d095ccb",
+    "listed_raw_batches": 2,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_193/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_6ce5a1e5-5fd4-4498-9d1b-b0bb86140ff3/page-00000000-part-00000-f4bf6befa68ee5ddbb02e676fb7726095c99c6dba1b516fb5e6699f73cb80985.jsonl",
+        "sha256": "f4bf6befa68ee5ddbb02e676fb7726095c99c6dba1b516fb5e6699f73cb80985",
+        "bytes": 2396
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_193/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_2f6bf5ee-dfa5-4f58-a504-0f91cdb1541a/page-00000000-part-00000-fc247754c7f5fec9ecf9e0962b33e017cbad9c8090f73a0155f30aca5699ee4f.jsonl",
+        "sha256": "fc247754c7f5fec9ecf9e0962b33e017cbad9c8090f73a0155f30aca5699ee4f",
+        "bytes": 121047
+      }
+    ]
+  },
+  {
+    "source_key": "datacite_dissertations_datasets_software_and_usage",
+    "catalogue_id": "143",
+    "dataset": "specialist_inputs",
+    "profile": "ME-19@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/datacite_dissertations_datasets_software_and_usage/specialist_inputs/d79cbfdbf3a01809c7e88696763a0d8898a36214a35b20085a8b50767a5a8b66/files.txt",
+    "committed_manifest_sha256": "d79cbfdbf3a01809c7e88696763a0d8898a36214a35b20085a8b50767a5a8b66",
+    "listed_raw_batches": 36088,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=datacite_dissertations_datasets_software_and_usage/dataset=specialist_inputs/ingestion_date=2026-11-25/run_id=run_f7756d6f-51ec-45c3-a04d-30755655d6b5/page-00000071-part-00000-e20891cd2a6d8c1321d94a52fe6e9d7841e923a971ec34cd0670e2d43ccb383a.jsonl",
+        "sha256": "e20891cd2a6d8c1321d94a52fe6e9d7841e923a971ec34cd0670e2d43ccb383a",
+        "bytes": 562355
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=datacite_dissertations_datasets_software_and_usage/dataset=specialist_inputs/ingestion_date=2026-10-26/run_id=run_0078d8e6-0574-431b-902e-e3e5f07a60a9/page-00000000-part-00000-ca2dc1e51145b13eabfbaacea813c3851182a7536ed8bbac4ad574ed9b0cd94d.jsonl",
+        "sha256": "ca2dc1e51145b13eabfbaacea813c3851182a7536ed8bbac4ad574ed9b0cd94d",
+        "bytes": 2344629
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=datacite_dissertations_datasets_software_and_usage/dataset=specialist_inputs/ingestion_date=2026-11-15/run_id=run_e8229975-eae6-42a0-b1b5-67bc48c0c74a/page-00000044-part-00000-f52d8ec72a7e1da7f6a084328b87eeb772bcaa25cd3eebbbf1fafc7b7a858e40.jsonl",
+        "sha256": "f52d8ec72a7e1da7f6a084328b87eeb772bcaa25cd3eebbbf1fafc7b7a858e40",
+        "bytes": 689069
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_172",
+    "catalogue_id": "172",
+    "dataset": "ripe_ris",
+    "profile": "ME-26@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_172/ripe_ris/48053f1dfc4d9935a1a5cd1b2de2bd41b472de0bea4fd94568e3114e5ad5c35d/files.txt",
+    "committed_manifest_sha256": "48053f1dfc4d9935a1a5cd1b2de2bd41b472de0bea4fd94568e3114e5ad5c35d",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_172/dataset=ripe_ris/ingestion_date=2026-11-21/run_id=run_9c2125a6-38df-4424-87b8-f334d42ab5ad/page-00000000-part-00000-396521b3773a47ecf97ad190bbe4215c8314ac3614a692dc71bebedce1e86458.jsonl",
+        "sha256": "396521b3773a47ecf97ad190bbe4215c8314ac3614a692dc71bebedce1e86458",
+        "bytes": 5463
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_189",
+    "catalogue_id": "189",
+    "dataset": "archive_objects",
+    "profile": "ME-10@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_189/archive_objects/398bd087977cb71f3821d531275b31593da7df2ad639a495189662a840e86db2/files.txt",
+    "committed_manifest_sha256": "398bd087977cb71f3821d531275b31593da7df2ad639a495189662a840e86db2",
+    "listed_raw_batches": 3,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_189/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_580ed8be-1343-439a-9bc2-b8011ce546a6/page-00000000-part-00000-5e0213aeee6949bf4b6df47f941a1f2cba2a5264413bdf22c8f4b453a33d7bbf.jsonl",
+        "sha256": "5e0213aeee6949bf4b6df47f941a1f2cba2a5264413bdf22c8f4b453a33d7bbf",
+        "bytes": 2427
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_189/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_270f999c-35c0-4c14-b0df-7a36a93e35e4/page-00000000-part-00000-226e606b6d7a24bb60de409fecbf2faeb24470f967f55b702527ace2c142be9a.jsonl",
+        "sha256": "226e606b6d7a24bb60de409fecbf2faeb24470f967f55b702527ace2c142be9a",
+        "bytes": 2064
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_189/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_27ce7873-5c20-4baf-9578-eb3d469f3374/page-00000000-part-00000-0d624c88ca9f9400c5ecd92f2d997a44bdd24146d9ee69020df415b5085b8c7e.jsonl",
+        "sha256": "0d624c88ca9f9400c5ecd92f2d997a44bdd24146d9ee69020df415b5085b8c7e",
+        "bytes": 2074
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_254",
+    "catalogue_id": "254",
+    "dataset": "archive_objects",
+    "profile": "ME-07@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_254/archive_objects/66d0fbcaeb4ee2dfd6c2031d4ef989d005dcad5cc1bbfcce226f82a474692e02/files.txt",
+    "committed_manifest_sha256": "66d0fbcaeb4ee2dfd6c2031d4ef989d005dcad5cc1bbfcce226f82a474692e02",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_254/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_8d2ccaaf-a322-4634-b245-a99b286945b7/page-00000000-part-00000-6003bbedcc6127317d2e79d4d5f5ec88ed17edee0bab6a78d9ce953ece7bbbdd.jsonl",
+        "sha256": "6003bbedcc6127317d2e79d4d5f5ec88ed17edee0bab6a78d9ce953ece7bbbdd",
+        "bytes": 2428
+      }
+    ]
+  },
+  {
+    "source_key": "pubmed_abstracts",
+    "catalogue_id": "025",
+    "dataset": "specialist_inputs",
+    "profile": "ME-04@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/pubmed_abstracts/specialist_inputs/036736462fb8ec124e8e03cb6c0e72fc9eb5b46a4cf909ae11521169deb4d4ef/files.txt",
+    "committed_manifest_sha256": "036736462fb8ec124e8e03cb6c0e72fc9eb5b46a4cf909ae11521169deb4d4ef",
+    "listed_raw_batches": 8356,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=pubmed_abstracts/dataset=specialist_inputs/ingestion_date=2026-11-26/run_id=run_7cc5e2b2-7fc9-4f06-90cb-d9862b11f3ff/page-00000000-part-00000-bfea1a9dc1761139252ef478fde0af97b8475207f518cd7eb1e173f8d6411325.jsonl",
+        "sha256": "bfea1a9dc1761139252ef478fde0af97b8475207f518cd7eb1e173f8d6411325",
+        "bytes": 745532
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=pubmed_abstracts/dataset=specialist_inputs/ingestion_date=2026-10-09/run_id=run_47a27980-63cf-4351-88ac-a2e5805821aa/page-00000000-part-00000-095be59e064ff3cb25b5cc5516364ce1e4ebeb8948c48ac6d34bf8d32cf60618.jsonl",
+        "sha256": "095be59e064ff3cb25b5cc5516364ce1e4ebeb8948c48ac6d34bf8d32cf60618",
+        "bytes": 454214
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=pubmed_abstracts/dataset=specialist_inputs/ingestion_date=2026-10-17/run_id=run_0194e386-40ee-4b8b-bb33-42799a9bc91c/page-00000000-part-00000-86d8325df27003d371e84af0635bf5a5f8614a58bb92b96bd1819f874d178f7d.jsonl",
+        "sha256": "86d8325df27003d371e84af0635bf5a5f8614a58bb92b96bd1819f874d178f7d",
+        "bytes": 48441
+      }
+    ]
+  },
+  {
+    "source_key": "usda_fas_production_supply_and_distribution",
+    "catalogue_id": "125",
+    "dataset": "specialist_inputs",
+    "profile": "ME-12@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/usda_fas_production_supply_and_distribution/specialist_inputs/574367226756f08d06954e63a685ec9d57d866f9ca0109815f720e3bac2babcc/files.txt",
+    "committed_manifest_sha256": "574367226756f08d06954e63a685ec9d57d866f9ca0109815f720e3bac2babcc",
+    "listed_raw_batches": 464,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=usda_fas_production_supply_and_distribution/dataset=specialist_inputs/ingestion_date=2026-11-26/run_id=run_f5b8940c-6dbb-4212-853d-54300b8535f5/page-00000000-part-00001-e2f69d8611e3a0397af296a9ddfb6f3ab169240e7f5bd196901224a3e65d41be.jsonl",
+        "sha256": "e2f69d8611e3a0397af296a9ddfb6f3ab169240e7f5bd196901224a3e65d41be",
+        "bytes": 1743849
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=usda_fas_production_supply_and_distribution/dataset=specialist_inputs/ingestion_date=2026-11-08/run_id=run_0179753f-4f19-419d-b511-58e429cc8060/page-00000000-part-00000-8bf7f235030169b0935cac346309b544d9833f93cdcf67762f908089c40cc954.jsonl",
+        "sha256": "8bf7f235030169b0935cac346309b544d9833f93cdcf67762f908089c40cc954",
+        "bytes": 2013246
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=usda_fas_production_supply_and_distribution/dataset=specialist_inputs/ingestion_date=2026-11-14/run_id=run_1620a4c4-eeb6-4e78-9f02-9eb4a6a80ae1/page-00000000-part-00000-5aa0b475426f4dfceb2a2de147f748396382b2148a77bdf7dd49089f05b6f614.jsonl",
+        "sha256": "5aa0b475426f4dfceb2a2de147f748396382b2148a77bdf7dd49089f05b6f614",
+        "bytes": 2063602
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_235",
+    "catalogue_id": "235",
+    "dataset": "archive_objects",
+    "profile": "ME-15@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_235/archive_objects/da5e72ced50c63bc877cd0baae27b6f95a5997c3b2eb1b0c9d7afa1bc31b4355/files.txt",
+    "committed_manifest_sha256": "da5e72ced50c63bc877cd0baae27b6f95a5997c3b2eb1b0c9d7afa1bc31b4355",
+    "listed_raw_batches": 2,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_235/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_993b04be-41ae-4a17-8b8f-f59b7eb1c786/page-00000000-part-00000-1116a19b78e122f95255fc5bde7c40664ae944e88616f6d49450e54da6cf43fe.jsonl",
+        "sha256": "1116a19b78e122f95255fc5bde7c40664ae944e88616f6d49450e54da6cf43fe",
+        "bytes": 2166
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_235/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_33471d3f-58a8-434d-92fa-4d607bd1dd3d/page-00000000-part-00000-9f4a3706dd8292acd8a7f09760da48f76c30957487dcf3d025e78557211cad64.jsonl",
+        "sha256": "9f4a3706dd8292acd8a7f09760da48f76c30957487dcf3d025e78557211cad64",
+        "bytes": 2457
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_174",
+    "catalogue_id": "174",
+    "dataset": "filing_documents",
+    "profile": "ME-07@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_174/filing_documents/fa1580c239489694a3469a7b0cefde756f421a5141f696f847406bca15a09831/files.txt",
+    "committed_manifest_sha256": "fa1580c239489694a3469a7b0cefde756f421a5141f696f847406bca15a09831",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_174/dataset=filing_documents/ingestion_date=2026-11-22/run_id=run_d6ca4d22-d243-413e-9997-deab25fdf627/page-00000000-part-00000-afc6ef01703f1f7e2636ca9963a5c2a84fb8b90d26079c3c6f6f76f3a0f1cfb7.jsonl",
+        "sha256": "afc6ef01703f1f7e2636ca9963a5c2a84fb8b90d26079c3c6f6f76f3a0f1cfb7",
+        "bytes": 3079
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_271",
+    "catalogue_id": "271",
+    "dataset": "provider_data",
+    "profile": "ME-08@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_271/provider_data/650a2f06d46e028fe6b79773ed5073b94b029f3dffa824d736ce38d5940e1faf/files.txt",
+    "committed_manifest_sha256": "650a2f06d46e028fe6b79773ed5073b94b029f3dffa824d736ce38d5940e1faf",
+    "listed_raw_batches": 2,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_271/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_034d861b-8666-48f3-8661-414f821369ec/page-00000000-part-00001-610f795748864e4cf691034b160dd8f24a971eb6c377c7e70c22936bb28109bf.jsonl",
+        "sha256": "610f795748864e4cf691034b160dd8f24a971eb6c377c7e70c22936bb28109bf",
+        "bytes": 426571
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_271/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_034d861b-8666-48f3-8661-414f821369ec/page-00000000-part-00000-7c16b4659c6a4735e1024cd28a8cc73e45819bd2a22b06270317aa70b0e9a6b5.jsonl",
+        "sha256": "7c16b4659c6a4735e1024cd28a8cc73e45819bd2a22b06270317aa70b0e9a6b5",
+        "bytes": 1919861
+      }
+    ]
+  },
+  {
+    "source_key": "finlight",
+    "catalogue_id": "011",
+    "dataset": "news_articles",
+    "profile": "ME-01@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/finlight/news_articles/8874fce58f73c3deb7d67933883a2b32aa3658be6d4aab993f93a65a97c9617f/files.txt",
+    "committed_manifest_sha256": "8874fce58f73c3deb7d67933883a2b32aa3658be6d4aab993f93a65a97c9617f",
+    "listed_raw_batches": 5335,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=finlight/dataset=news_articles/ingestion_date=2026-11-26/run_id=run_f94f6b5f-9dbc-4eba-b111-e223405a46bb/page-00000000-part-00000-1da50caf65fad4a626581d320f3c263a0de4b52080026d844c8215ed42379a97.jsonl",
+        "sha256": "1da50caf65fad4a626581d320f3c263a0de4b52080026d844c8215ed42379a97",
+        "bytes": 3250
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=finlight/dataset=news_articles/ingestion_date=2026-09-24/run_id=run_0388d578-ed73-4d88-a2e1-926ff942369a/page-00000000-part-00000-d98a7965fdfece5783e9159009eab733a1a572ddb2ac9ad5c56a45c0ffdec59c.jsonl",
+        "sha256": "d98a7965fdfece5783e9159009eab733a1a572ddb2ac9ad5c56a45c0ffdec59c",
+        "bytes": 296757
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=finlight/dataset=news_articles/ingestion_date=2026-11-11/run_id=run_86056056-43b2-47dd-aee6-767f667e02c6/page-00000000-part-00000-04bd68928a0efb96009ff43697eaa9bc34c7d24b99261569d5da31abd762464a.jsonl",
+        "sha256": "04bd68928a0efb96009ff43697eaa9bc34c7d24b99261569d5da31abd762464a",
+        "bytes": 402156
+      }
+    ]
+  },
+  {
+    "source_key": "trade_screening",
+    "catalogue_id": "049",
+    "dataset": "specialist_inputs",
+    "profile": "ME-15@1.0.0",
+    "trace_state": "pending_exact_original_sampling",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/trade_screening/specialist_inputs/28b6dd5837652ae9230a327668d28818f9940bb712ef801a856740b523af6aeb/files.txt",
+    "committed_manifest_sha256": "28b6dd5837652ae9230a327668d28818f9940bb712ef801a856740b523af6aeb",
+    "listed_raw_batches": 702,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=trade_screening/dataset=specialist_inputs/ingestion_date=2026-11-23/run_id=run_5b4fb66f-0fce-4789-af7d-b188264e089f/page-00000000-part-00026-a84fc55ed25cf6eabca80b628fd74fda258960dc4975f8b294e7a7966c4cbe63.jsonl",
+        "sha256": "a84fc55ed25cf6eabca80b628fd74fda258960dc4975f8b294e7a7966c4cbe63",
+        "bytes": 736163
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=trade_screening/dataset=specialist_inputs/ingestion_date=2026-10-09/run_id=run_33b3f2a7-2145-41bd-98eb-fbfe5d3093a8/page-00000000-part-00000-90fb6dc839e08a7f2bf17fbd3ca038b77fb03024a1644262a49c84fa1e9951df.jsonl",
+        "sha256": "90fb6dc839e08a7f2bf17fbd3ca038b77fb03024a1644262a49c84fa1e9951df",
+        "bytes": 2343610
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=trade_screening/dataset=specialist_inputs/ingestion_date=2026-10-23/run_id=run_1d160f3e-0594-4fae-ba11-cafe39a11f6c/page-00000000-part-00000-d159b05fe61270431f6405e8a586bb700eac2881729a0af2c2afb4ca8a8c1b22.jsonl",
+        "sha256": "d159b05fe61270431f6405e8a586bb700eac2881729a0af2c2afb4ca8a8c1b22",
+        "bytes": 2367129
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_256",
+    "catalogue_id": "256",
+    "dataset": "archive_objects",
+    "profile": "ME-20@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_256/archive_objects/b8a4f37101e477ae5f556a8f8329969baa7c1ac26959cec595d43d6245bcc976/files.txt",
+    "committed_manifest_sha256": "b8a4f37101e477ae5f556a8f8329969baa7c1ac26959cec595d43d6245bcc976",
+    "listed_raw_batches": 3,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_256/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_8cbe64de-1bd2-480d-b78c-a3c3df11fcd4/page-00000000-part-00000-2358f44ffceb5ffd888b9bc62362dc0290dda0a9e7f21a1c89c371e81a869532.jsonl",
+        "sha256": "2358f44ffceb5ffd888b9bc62362dc0290dda0a9e7f21a1c89c371e81a869532",
+        "bytes": 2107
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_256/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_28037b1e-e421-4c15-94dc-5030c67a28a5/page-00000000-part-00000-a505dec56ac301a25eb526440c014231e721f6a1ef4e33ed9e2b5cc94641b563.jsonl",
+        "sha256": "a505dec56ac301a25eb526440c014231e721f6a1ef4e33ed9e2b5cc94641b563",
+        "bytes": 2450
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_256/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_497fd3d6-1d15-49f0-a85a-e527d532fcce/page-00000000-part-00000-11e13f7a4701b5416e7277bddca7a4e8ae07c78dee096307aa38d07170bae397.jsonl",
+        "sha256": "11e13f7a4701b5416e7277bddca7a4e8ae07c78dee096307aa38d07170bae397",
+        "bytes": 2415
+      }
+    ]
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalogue_id": "046",
+    "dataset": "specialist_inputs",
+    "profile": "ME-19@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/mlperf_results/specialist_inputs/dfee1b2cc7a6f40f3c284c6a974e3b953ad1b906f406d6edfc44224ce64a97a0/files.txt",
+    "committed_manifest_sha256": "dfee1b2cc7a6f40f3c284c6a974e3b953ad1b906f406d6edfc44224ce64a97a0",
+    "listed_raw_batches": 8906,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=mlperf_results/dataset=specialist_inputs/ingestion_date=2026-10-26/run_id=run_ff6c2e56-7bd5-4273-8a54-442e5957801f/page-00000000-part-00000-9ba2e6afa8f4991ef7553a0a47e83f951b42ba28dd8674189ca0eade5c2999c6.jsonl",
+        "sha256": "9ba2e6afa8f4991ef7553a0a47e83f951b42ba28dd8674189ca0eade5c2999c6",
+        "bytes": 22621
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=mlperf_results/dataset=specialist_inputs/ingestion_date=2026-10-19/run_id=run_705b1ebf-8ad7-4e5e-8fd3-76533b8ff9fa/page-00000000-part-00000-89f49ccfe3a9f41de839c122c874784d8c5c23df3f0ae884f8dc7f2fb9c22ea8.jsonl",
+        "sha256": "89f49ccfe3a9f41de839c122c874784d8c5c23df3f0ae884f8dc7f2fb9c22ea8",
+        "bytes": 22063
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_200",
+    "catalogue_id": "200",
+    "dataset": "provider_data",
+    "profile": "ME-12@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_200/provider_data/1ae35295962dde028266e0bb8b5105f18bb01941db3640c59ef4a77754754e62/files.txt",
+    "committed_manifest_sha256": "1ae35295962dde028266e0bb8b5105f18bb01941db3640c59ef4a77754754e62",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_200/dataset=provider_data/ingestion_date=2026-11-23/run_id=run_bdc0a4f6-105b-4f3b-9af6-b3b6a090e300/page-00000000-part-00000-f3aecd322aa251ed350731d38612a1bfdf6a116dc672f8a085ca49622bb14293.jsonl",
+        "sha256": "f3aecd322aa251ed350731d38612a1bfdf6a116dc672f8a085ca49622bb14293",
+        "bytes": 1792370
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_202",
+    "catalogue_id": "202",
+    "dataset": "provider_data",
+    "profile": "ME-08@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_202/provider_data/abf7ffc80319b1d666b24be6f600a4bae997edefe758e88c8cee23072d5c4c7c/files.txt",
+    "committed_manifest_sha256": "abf7ffc80319b1d666b24be6f600a4bae997edefe758e88c8cee23072d5c4c7c",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_202/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_7a89203d-d19b-4a67-b0c5-3e928a9378f8/page-00000000-part-00000-0433eb83c4c4b348412590b001a5838a10e07d7061804216e25be4ece8bda841.jsonl",
+        "sha256": "0433eb83c4c4b348412590b001a5838a10e07d7061804216e25be4ece8bda841",
+        "bytes": 772734
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_255",
+    "catalogue_id": "255",
+    "dataset": "archive_objects",
+    "profile": "ME-07@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_255/archive_objects/6a675ca48ae0a89ab29380986685f4705f05ec8c689b24553b4d5b69154cc7f2/files.txt",
+    "committed_manifest_sha256": "6a675ca48ae0a89ab29380986685f4705f05ec8c689b24553b4d5b69154cc7f2",
+    "listed_raw_batches": 3,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_255/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_bb544bbd-518b-417b-a990-4ea70243b639/page-00000000-part-00000-70276d9973dd4f5d34784f57e0946f8c276c0a7979b43f9f702fc6daa35eec86.jsonl",
+        "sha256": "70276d9973dd4f5d34784f57e0946f8c276c0a7979b43f9f702fc6daa35eec86",
+        "bytes": 2417
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_255/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_074c63a6-ee69-45a9-92dd-4354f108bc63/page-00000000-part-00000-98590a4cf8fa413815b3b8a13f9b4c8e11a8e36d5f1474470bf1cef2e140b7b2.jsonl",
+        "sha256": "98590a4cf8fa413815b3b8a13f9b4c8e11a8e36d5f1474470bf1cef2e140b7b2",
+        "bytes": 2126
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_255/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_28c611a7-2815-4f25-86f2-5715eed81128/page-00000000-part-00000-743470db28562956e4664c563c3a801449f88cb29deca712b588e2fd1f7e4913.jsonl",
+        "sha256": "743470db28562956e4664c563c3a801449f88cb29deca712b588e2fd1f7e4913",
+        "bytes": 2458
+      }
+    ]
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalogue_id": "053",
+    "dataset": "specialist_inputs",
+    "profile": "ME-16@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/eia_battery_generators/specialist_inputs/d2e8633af623c6de88beff50af145fca396c6139f4c6c06105d3df17915e7f32/files.txt",
+    "committed_manifest_sha256": "d2e8633af623c6de88beff50af145fca396c6139f4c6c06105d3df17915e7f32",
+    "listed_raw_batches": 291,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=eia_battery_generators/dataset=specialist_inputs/ingestion_date=2026-11-25/run_id=run_b823a097-ae6d-43bb-8f61-28c39489dd9d/page-00000000-part-00001-73a0b856e5b2a979ec76222219747bfe6d3454a01c21ea7c980050f33b8987a3.jsonl",
+        "sha256": "73a0b856e5b2a979ec76222219747bfe6d3454a01c21ea7c980050f33b8987a3",
+        "bytes": 2176125
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=eia_battery_generators/dataset=specialist_inputs/ingestion_date=2026-10-09/run_id=run_013e6509-1bf4-4f3a-befc-a676605ba2b8/page-00000000-part-00000-465d4f23ea7004e13db075ffb24d91c8b87583b797647e01cfea3f6cffa2b529.jsonl",
+        "sha256": "465d4f23ea7004e13db075ffb24d91c8b87583b797647e01cfea3f6cffa2b529",
+        "bytes": 1087448
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=eia_battery_generators/dataset=specialist_inputs/ingestion_date=2026-10-26/run_id=run_77b94613-e327-4350-ba65-d098bda82e2c/page-00000000-part-00000-22c623211f9ea3d4c17bd2a84554ef96449ab5067896fdbc59fdbc59486663db.jsonl",
+        "sha256": "22c623211f9ea3d4c17bd2a84554ef96449ab5067896fdbc59fdbc59486663db",
+        "bytes": 254712
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_172",
+    "catalogue_id": "172",
+    "dataset": "routeviews",
+    "profile": "ME-26@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_172/routeviews/8dfbb64ed0028c6e558df23d9ae9a8e58a4d1b881b33fda45cc11079ea2d4c63/files.txt",
+    "committed_manifest_sha256": "8dfbb64ed0028c6e558df23d9ae9a8e58a4d1b881b33fda45cc11079ea2d4c63",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_172/dataset=routeviews/ingestion_date=2026-11-21/run_id=run_8049b9ff-9eb7-4d6b-ab87-7f0e5c2c8b9d/page-00000000-part-00000-d2b1bb84dceb39a26a4dbe7f0556eaaba695a41f5eadf0e4cb3b927eaa25258c.jsonl",
+        "sha256": "d2b1bb84dceb39a26a4dbe7f0556eaaba695a41f5eadf0e4cb3b927eaa25258c",
+        "bytes": 3645
+      }
+    ]
+  },
+  {
+    "source_key": "cms_payments_catalog",
+    "catalogue_id": "031",
+    "dataset": "specialist_inputs",
+    "profile": "ME-19@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/cms_payments_catalog/specialist_inputs/ba15e4ef9f81ea2b6e00b40a1cadbe39e3372309b15a6ee43657ae6a8e305507/files.txt",
+    "committed_manifest_sha256": "ba15e4ef9f81ea2b6e00b40a1cadbe39e3372309b15a6ee43657ae6a8e305507",
+    "listed_raw_batches": 32,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=cms_payments_catalog/dataset=specialist_inputs/ingestion_date=2026-11-26/run_id=run_63562f73-cabc-47e3-a0ff-6e4f1e03d0a8/page-00000000-part-00000-705cf870b86fe78a2d784299ca45e3b009dd388295d529cc72cde025a9104f27.jsonl",
+        "sha256": "705cf870b86fe78a2d784299ca45e3b009dd388295d529cc72cde025a9104f27",
+        "bytes": 109410
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=cms_payments_catalog/dataset=specialist_inputs/ingestion_date=2026-10-09/run_id=run_84b17943-5a3a-4374-8192-afa528b2ba0b/page-00000000-part-00000-b94311d35b437d07bc00e649d2a463f87a5f01947649e86a83dfcac62000fc16.jsonl",
+        "sha256": "b94311d35b437d07bc00e649d2a463f87a5f01947649e86a83dfcac62000fc16",
+        "bytes": 106490
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=cms_payments_catalog/dataset=specialist_inputs/ingestion_date=2026-11-11/run_id=run_de3e1443-aa56-41df-afb1-fe8eb6b27c38/page-00000000-part-00000-79e3b7208b90d695ad2555550712d2e5a459e5197e6a6926fe329e6afdad8b6c.jsonl",
+        "sha256": "79e3b7208b90d695ad2555550712d2e5a459e5197e6a6926fe329e6afdad8b6c",
+        "bytes": 106490
+      }
+    ]
+  },
+  {
+    "source_key": "fda_dd_inspections_classifications",
+    "catalogue_id": "035",
+    "dataset": "specialist_inputs",
+    "profile": "ME-10@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/fda_dd_inspections_classifications/specialist_inputs/bd9b5a8cc81814849d4152d6a53baa8dbfd6c5bc80e231c47739ca05ab33a091/files.txt",
+    "committed_manifest_sha256": "bd9b5a8cc81814849d4152d6a53baa8dbfd6c5bc80e231c47739ca05ab33a091",
+    "listed_raw_batches": 3433,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=fda_dd_inspections_classifications/dataset=specialist_inputs/ingestion_date=2026-11-26/run_id=run_f0a80535-90e7-43d6-be93-0a032231294b/page-00000007-part-00000-eef3a436c4fda0db7cf6bdc73cc1e7a67e5a578eb1e0767dd7c212c73c952a0d.jsonl",
+        "sha256": "eef3a436c4fda0db7cf6bdc73cc1e7a67e5a578eb1e0767dd7c212c73c952a0d",
+        "bytes": 83413
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=fda_dd_inspections_classifications/dataset=specialist_inputs/ingestion_date=2026-10-11/run_id=run_36f1f17c-ef19-4bdd-825c-4a8aa5d4d241/page-00000000-part-00000-bea0207aa51b6b39746a0a891017c43c50474682415752a5f6b6dae8ea9aef24.jsonl",
+        "sha256": "bea0207aa51b6b39746a0a891017c43c50474682415752a5f6b6dae8ea9aef24",
+        "bytes": 246815
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=fda_dd_inspections_classifications/dataset=specialist_inputs/ingestion_date=2026-10-26/run_id=run_86fe2871-da04-4f9c-9192-9cd0fe54d5fa/page-00000002-part-00000-5368bfad8bc1b5fc7427f32025fda1d23beaa1edb91d327934ff7a877ccd4969.jsonl",
+        "sha256": "5368bfad8bc1b5fc7427f32025fda1d23beaa1edb91d327934ff7a877ccd4969",
+        "bytes": 244989
+      }
+    ]
+  },
+  {
+    "source_key": "bluesky_search",
+    "catalogue_id": "061",
+    "dataset": "social_records",
+    "profile": "ME-22@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/bluesky_search/social_records/8c51618666a49087f163cd663856d95b12b2f9e122f4b3bc469a523880f9680f/files.txt",
+    "committed_manifest_sha256": "8c51618666a49087f163cd663856d95b12b2f9e122f4b3bc469a523880f9680f",
+    "listed_raw_batches": 15,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=bluesky_search/dataset=social_records/ingestion_date=2026-10-21/run_id=run_84b140db-948d-497e-8e10-fe43c0f12812/page-00000000-part-00000-8cc3a4dc29f85eba1051e1e461396e5802615ac8b3218c3f5aeb97ea900946e0.jsonl",
+        "sha256": "8cc3a4dc29f85eba1051e1e461396e5802615ac8b3218c3f5aeb97ea900946e0",
+        "bytes": 147673
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=bluesky_search/dataset=social_records/ingestion_date=2026-10-12/run_id=run_0d5a469a-f0c4-4e67-8239-0a858c306141/page-00000000-part-00000-092c09ff1bce24b6fb8ca4b629470ec49fd2ab824828076f13e04c83ba6c9075.jsonl",
+        "sha256": "092c09ff1bce24b6fb8ca4b629470ec49fd2ab824828076f13e04c83ba6c9075",
+        "bytes": 346532
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=bluesky_search/dataset=social_records/ingestion_date=2026-10-15/run_id=run_aaf25f9e-41aa-4e85-b632-716b39b0d96e/page-00000000-part-00000-9747502a2b89a35c128a58a5b2609df32583f123d6b96ee8052fcabbfc24d087.jsonl",
+        "sha256": "9747502a2b89a35c128a58a5b2609df32583f123d6b96ee8052fcabbfc24d087",
+        "bytes": 173915
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_216",
+    "catalogue_id": "216",
+    "dataset": "law",
+    "profile": "ME-10@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_216/law/9b5a9e0c3b519ae0eca44ec0ea0e9685a68e66f1134321ef6f8e403a733de1c8/files.txt",
+    "committed_manifest_sha256": "9b5a9e0c3b519ae0eca44ec0ea0e9685a68e66f1134321ef6f8e403a733de1c8",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_216/dataset=law/ingestion_date=2026-11-21/run_id=run_46dff29f-0ac8-4fd4-8006-bc8dd9549d9a/page-00000000-part-00000-efa4ae9fee38cb9771b18730e03e0d1360ffa268755f596ecea5234f269ae199.jsonl",
+        "sha256": "efa4ae9fee38cb9771b18730e03e0d1360ffa268755f596ecea5234f269ae199",
+        "bytes": 12167
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_166",
+    "catalogue_id": "166",
+    "dataset": "provider_data",
+    "profile": "ME-15@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_166/provider_data/1e58af14ae7acaef0344e3cafa817d24304a206bf1e17ef4968a8a3098dadd8c/files.txt",
+    "committed_manifest_sha256": "1e58af14ae7acaef0344e3cafa817d24304a206bf1e17ef4968a8a3098dadd8c",
+    "listed_raw_batches": 8,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_166/dataset=provider_data/ingestion_date=2026-11-23/run_id=run_fffe2bb4-a2b4-4842-8760-99fa840717b5/page-00000000-part-00000-a78367470cb869dffb33562de7951f395a769c686f4080a347e03a78d81af920.jsonl",
+        "sha256": "a78367470cb869dffb33562de7951f395a769c686f4080a347e03a78d81af920",
+        "bytes": 109405
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_166/dataset=provider_data/ingestion_date=2026-11-23/run_id=run_0df4c4a7-280e-4b46-9370-09ff36889f7a/page-00000000-part-00000-a4ff55b0012c5bb93fda0ce4d66cb987383ded4bcaf8e7a2f2577079074cfff2.jsonl",
+        "sha256": "a4ff55b0012c5bb93fda0ce4d66cb987383ded4bcaf8e7a2f2577079074cfff2",
+        "bytes": 109197
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_166/dataset=provider_data/ingestion_date=2026-11-23/run_id=run_7225de62-7a78-44d4-9c7f-c2bb47b49e57/page-00000000-part-00000-f8cdcc6af0479ecbe5c24fb9c089d4ee7f25a718bfa533c13031a895bfbb2784.jsonl",
+        "sha256": "f8cdcc6af0479ecbe5c24fb9c089d4ee7f25a718bfa533c13031a895bfbb2784",
+        "bytes": 442562
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_197",
+    "catalogue_id": "197",
+    "dataset": "provider_data",
+    "profile": "ME-17@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_197/provider_data/ad943ea51781b5a101b30e45cb212486894d35e743d52fb4e850a57bc9965982/files.txt",
+    "committed_manifest_sha256": "ad943ea51781b5a101b30e45cb212486894d35e743d52fb4e850a57bc9965982",
+    "listed_raw_batches": 22,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_197/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_f328d666-12eb-4971-b20f-f0d39fdee9aa/page-00000001-part-00002-05aaf7a2789dbc9e973dbf280d46caf38745aa7e28e946fa0fd847b5d61c8fa8.jsonl",
+        "sha256": "05aaf7a2789dbc9e973dbf280d46caf38745aa7e28e946fa0fd847b5d61c8fa8",
+        "bytes": 360633
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_197/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_27d567a9-2b35-439c-b041-59276ebef0aa/page-00000003-part-00002-558f84fb25de5d009a988dedd12e54989db6e299c08e5edc9a761a598e1763f8.jsonl",
+        "sha256": "558f84fb25de5d009a988dedd12e54989db6e299c08e5edc9a761a598e1763f8",
+        "bytes": 3895832
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_181",
+    "catalogue_id": "181",
+    "dataset": "provider_data",
+    "profile": "ME-10@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_181/provider_data/a3ff92212590ed8f881c31fe8b8b644e4e2664f335ff8625078ed82840c716fa/files.txt",
+    "committed_manifest_sha256": "a3ff92212590ed8f881c31fe8b8b644e4e2664f335ff8625078ed82840c716fa",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_181/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_7a3c577d-ca89-4ece-856a-e6ae49f93850/page-00000000-part-00000-ec5a23aea705f87ecaa1c2f3abe412c2fe17bee23a057cd386ddd00e53ad31b2.jsonl",
+        "sha256": "ec5a23aea705f87ecaa1c2f3abe412c2fe17bee23a057cd386ddd00e53ad31b2",
+        "bytes": 145158
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_237",
+    "catalogue_id": "237",
+    "dataset": "provider_data",
+    "profile": "ME-12@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_237/provider_data/dc0ec7e44799fad7de08a822e20a8ef3e856e8178675a958fdadb6efb79a7a1e/files.txt",
+    "committed_manifest_sha256": "dc0ec7e44799fad7de08a822e20a8ef3e856e8178675a958fdadb6efb79a7a1e",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_237/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_643fe285-6212-44ca-adce-ec2b6c134570/page-00000000-part-00000-ef51e8c5be2a1c6590ef6ed26c26f08e742e038e0dc5341d3a0027f3b8aa6de2.jsonl",
+        "sha256": "ef51e8c5be2a1c6590ef6ed26c26f08e742e038e0dc5341d3a0027f3b8aa6de2",
+        "bytes": 440894
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_217",
+    "catalogue_id": "217",
+    "dataset": "documents",
+    "profile": "ME-10@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_217/documents/cc9d8c330261ab91448e086db54f36cd5b9bf519dbbd02a07b71817276ccd3ec/files.txt",
+    "committed_manifest_sha256": "cc9d8c330261ab91448e086db54f36cd5b9bf519dbbd02a07b71817276ccd3ec",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_217/dataset=documents/ingestion_date=2026-11-23/run_id=run_40d4a3b9-af34-4caa-8b43-8c2efc32f726/page-00000000-part-00000-1256cca22a864f20a12be15714826f773dd9f68a00c176145492ef182cc8078f.jsonl",
+        "sha256": "1256cca22a864f20a12be15714826f773dd9f68a00c176145492ef182cc8078f",
+        "bytes": 12526
+      }
+    ]
+  },
+  {
+    "source_key": "uspto_odp",
+    "catalogue_id": "064",
+    "dataset": "patent_office_actions",
+    "profile": "ME-21@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/uspto_odp/patent_office_actions/5e29670fce413f81fb005aa1a58b7abe7417b0b10c2deb522737db99d355bcde/files.txt",
+    "committed_manifest_sha256": "5e29670fce413f81fb005aa1a58b7abe7417b0b10c2deb522737db99d355bcde",
+    "listed_raw_batches": 2010,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=uspto_odp/dataset=patent_office_actions/ingestion_date=2026-11-26/run_id=run_f9790f2e-917f-47f4-aee2-2c03207a14dd/page-00000035-part-00000-6e25024da7014908e333898e90e26794010db0e0dbfb6fe617d82d59f2aa422e.jsonl",
+        "sha256": "6e25024da7014908e333898e90e26794010db0e0dbfb6fe617d82d59f2aa422e",
+        "bytes": 81641
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=uspto_odp/dataset=patent_office_actions/ingestion_date=2026-10-14/run_id=run_14a54073-6ec3-4e95-a05a-e03460e94aba/page-00000011-part-00000-aa37b27d7aa8637a67cd9bf688ea14ed45fb3dd106fd3d52d5733a425c7d6f2b.jsonl",
+        "sha256": "aa37b27d7aa8637a67cd9bf688ea14ed45fb3dd106fd3d52d5733a425c7d6f2b",
+        "bytes": 60158
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=uspto_odp/dataset=patent_office_actions/ingestion_date=2026-11-06/run_id=run_4f0001d0-2973-4b49-a574-6909c6239bb8/page-00000006-part-00000-dee25d32128623e675e64d39806cfa972b0f2fb80e0979e8b5d6b24c22fedc06.jsonl",
+        "sha256": "dee25d32128623e675e64d39806cfa972b0f2fb80e0979e8b5d6b24c22fedc06",
+        "bytes": 70643
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_266",
+    "catalogue_id": "266",
+    "dataset": "archive_objects",
+    "profile": "ME-17@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_266/archive_objects/dd8c2503df990cda684ad4db873366575fdeed4ab4ce1cf25a0f950fc0413fb3/files.txt",
+    "committed_manifest_sha256": "dd8c2503df990cda684ad4db873366575fdeed4ab4ce1cf25a0f950fc0413fb3",
+    "listed_raw_batches": 88,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_266/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_fe8bd982-fcbc-4249-99ec-9d36c905b18d/page-00000000-part-00000-a19c221b287828be84ea528de9d99b3b11f4f8568564454318c1a844c8c8461b.jsonl",
+        "sha256": "a19c221b287828be84ea528de9d99b3b11f4f8568564454318c1a844c8c8461b",
+        "bytes": 2253
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_266/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_03ca90c1-1713-4607-a94c-032d07ea0488/page-00000000-part-00000-3c155eca0e3d907ee0b1dad9f08cd6afd7d025ee1e0ce40006f36746e3674465.jsonl",
+        "sha256": "3c155eca0e3d907ee0b1dad9f08cd6afd7d025ee1e0ce40006f36746e3674465",
+        "bytes": 2276
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_266/dataset=archive_objects/ingestion_date=2026-11-25/run_id=run_9c4ba9e8-32df-4b1c-87e6-36ec637ec0b7/page-00000000-part-00000-15ace1d3d979af154ab0b180277b7cc1872188b2b161e064ad5147dc1b21bd38.jsonl",
+        "sha256": "15ace1d3d979af154ab0b180277b7cc1872188b2b161e064ad5147dc1b21bd38",
+        "bytes": 2276
+      }
+    ]
+  },
+  {
+    "source_key": "federal_register_documents",
+    "catalogue_id": "D04",
+    "dataset": "specialist_inputs",
+    "profile": "ME-10@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/federal_register_documents/specialist_inputs/a221f3f62f22e2f9df2e0beb963ecb42abb13af033c73f1e2c92973b63ec85c9/files.txt",
+    "committed_manifest_sha256": "a221f3f62f22e2f9df2e0beb963ecb42abb13af033c73f1e2c92973b63ec85c9",
+    "listed_raw_batches": 1143,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=federal_register_documents/dataset=specialist_inputs/ingestion_date=2026-11-25/run_id=run_f89af561-d97b-4f52-b3c3-41787cf472bb/page-00000000-part-00000-e198c9c03f079060c9199d39d917abbf7f89f3efcf083d02954bf405cf94c443.jsonl",
+        "sha256": "e198c9c03f079060c9199d39d917abbf7f89f3efcf083d02954bf405cf94c443",
+        "bytes": 66336
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=federal_register_documents/dataset=specialist_inputs/ingestion_date=2026-10-18/run_id=run_04af1e41-209a-4960-a5c9-0a86a3390033/page-00000000-part-00000-22f4da2c1dcf85155322e85c9230117fbae7228d3f43a69bb3b1e917ee740460.jsonl",
+        "sha256": "22f4da2c1dcf85155322e85c9230117fbae7228d3f43a69bb3b1e917ee740460",
+        "bytes": 82617
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=federal_register_documents/dataset=specialist_inputs/ingestion_date=2026-10-26/run_id=run_31109491-a4b5-4607-9798-5a430874574c/page-00000000-part-00000-35d5de395287ce971d58d7b990095089c5df08a57fd379d982b18628aa243ff1.jsonl",
+        "sha256": "35d5de395287ce971d58d7b990095089c5df08a57fd379d982b18628aa243ff1",
+        "bytes": 27416
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_245",
+    "catalogue_id": "245",
+    "dataset": "wuenic",
+    "profile": "ME-16@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_245/wuenic/d99274e87b8800ebd8558aaa39f3af1363e043e1496338355baca185386ead52/files.txt",
+    "committed_manifest_sha256": "d99274e87b8800ebd8558aaa39f3af1363e043e1496338355baca185386ead52",
+    "listed_raw_batches": 15,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_245/dataset=wuenic/ingestion_date=2026-11-21/run_id=run_a92397d5-3df6-41af-ab5f-a296fb7be6ab/page-00000007-part-00000-ead184389cbeca6b0a83245cc07856945b63afd576dbf9f22f0862944e4d0824.jsonl",
+        "sha256": "ead184389cbeca6b0a83245cc07856945b63afd576dbf9f22f0862944e4d0824",
+        "bytes": 2128176
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_245/dataset=wuenic/ingestion_date=2026-11-21/run_id=run_a92397d5-3df6-41af-ab5f-a296fb7be6ab/page-00000000-part-00000-12a9606ba81aae6fa02d85db59008177fa61288f5dda334b3b90449159ea0c1e.jsonl",
+        "sha256": "12a9606ba81aae6fa02d85db59008177fa61288f5dda334b3b90449159ea0c1e",
+        "bytes": 2156164
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_245/dataset=wuenic/ingestion_date=2026-11-21/run_id=run_a92397d5-3df6-41af-ab5f-a296fb7be6ab/page-00000003-part-00001-058b99196dc0c0b63a82e0c3ea4f2c5738e2a3ac97ea15b8c43fe84eef6ba1ff.jsonl",
+        "sha256": "058b99196dc0c0b63a82e0c3ea4f2c5738e2a3ac97ea15b8c43fe84eef6ba1ff",
+        "bytes": 2145933
+      }
+    ]
+  },
+  {
+    "source_key": "bls_wages",
+    "catalogue_id": "057",
+    "dataset": "specialist_inputs",
+    "profile": "ME-12@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/bls_wages/specialist_inputs/01612070cecd224e35a3657b748462aade4a0de68838bcf3a1c8a0f46a1c9b69/files.txt",
+    "committed_manifest_sha256": "01612070cecd224e35a3657b748462aade4a0de68838bcf3a1c8a0f46a1c9b69",
+    "listed_raw_batches": 273,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=bls_wages/dataset=specialist_inputs/ingestion_date=2026-11-26/run_id=run_220ab678-3722-40bf-a19a-ec649d2ec630/page-00000000-part-00000-63608a1c85bcf8710f4815d51beb434a01f762681cd35fdcee6f6614ed855a46.jsonl",
+        "sha256": "63608a1c85bcf8710f4815d51beb434a01f762681cd35fdcee6f6614ed855a46",
+        "bytes": 237648
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=bls_wages/dataset=specialist_inputs/ingestion_date=2026-10-09/run_id=run_308b3a24-c879-4e3c-ab5c-d3c1eddfa6f3/page-00000000-part-00000-8fd2040d12196c33519d3214a725b164febb3dcd2a6bfa7b96fac6517ce43296.jsonl",
+        "sha256": "8fd2040d12196c33519d3214a725b164febb3dcd2a6bfa7b96fac6517ce43296",
+        "bytes": 21518
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_219",
+    "catalogue_id": "219",
+    "dataset": "registrations_and_reports",
+    "profile": "ME-10@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_219/registrations_and_reports/1a214183b70cb5755840a669cead9258dff315f42db22ac06771f5ff59e20ce0/files.txt",
+    "committed_manifest_sha256": "1a214183b70cb5755840a669cead9258dff315f42db22ac06771f5ff59e20ce0",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_219/dataset=registrations_and_reports/ingestion_date=2026-11-21/run_id=run_51abd9da-2f65-4c17-811a-b4347aa938fa/page-00000000-part-00000-a8b63ecafd0871d6bfe0cf0ef55a39ac122c18406a02ef5cc27c1b60530fec29.jsonl",
+        "sha256": "a8b63ecafd0871d6bfe0cf0ef55a39ac122c18406a02ef5cc27c1b60530fec29",
+        "bytes": 121702
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_206",
+    "catalogue_id": "206",
+    "dataset": "provider_data",
+    "profile": "ME-08@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_206/provider_data/dd3ff028f99db1f468bacc90c60fa686e978f97500f3a2b1a825cb5ba765e927/files.txt",
+    "committed_manifest_sha256": "dd3ff028f99db1f468bacc90c60fa686e978f97500f3a2b1a825cb5ba765e927",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_206/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_8db416a3-a731-402c-b0ff-9c4f9af18ea5/page-00000000-part-00000-d830616e3c0f6877318869d617eb22f5192bbcdc25b14894e2b48df12eb74f2e.jsonl",
+        "sha256": "d830616e3c0f6877318869d617eb22f5192bbcdc25b14894e2b48df12eb74f2e",
+        "bytes": 15527
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_161",
+    "catalogue_id": "161",
+    "dataset": "provider_data",
+    "profile": "ME-09@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_161/provider_data/38394245d4a507818ccab664397d6815b13c4dbda9e6b100ff61e99bb1bc6cbb/files.txt",
+    "committed_manifest_sha256": "38394245d4a507818ccab664397d6815b13c4dbda9e6b100ff61e99bb1bc6cbb",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_161/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_3c62eab3-2950-4038-a279-d409fd822577/page-00000000-part-00000-99b176e3d88e13c8c963fd79f02c8a88101b085ed906ea7339e2d9cdd2e7f198.jsonl",
+        "sha256": "99b176e3d88e13c8c963fd79f02c8a88101b085ed906ea7339e2d9cdd2e7f198",
+        "bytes": 3312
+      }
+    ]
+  },
+  {
+    "source_key": "uspto_assignment_histories",
+    "catalogue_id": "041",
+    "dataset": "specialist_inputs",
+    "profile": "ME-21@1.0.0",
+    "trace_state": "pending_exact_original_sampling",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/uspto_assignment_histories/specialist_inputs/6bb44bc18f89fa6426f0da0964b084546bfec19baff395240801fbe30ad7e5dc/files.txt",
+    "committed_manifest_sha256": "6bb44bc18f89fa6426f0da0964b084546bfec19baff395240801fbe30ad7e5dc",
+    "listed_raw_batches": 188,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=uspto_assignment_histories/dataset=specialist_inputs/ingestion_date=2026-11-26/run_id=run_f20d0188-329d-4880-9390-145a2fb6ddf5/page-00000000-part-00000-d53c176e6f4c3a88e7bec4e22cef3adeaf9bc6432b862ed7adb7a1db2e5a4f52.jsonl",
+        "sha256": "d53c176e6f4c3a88e7bec4e22cef3adeaf9bc6432b862ed7adb7a1db2e5a4f52",
+        "bytes": 18196
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=uspto_assignment_histories/dataset=specialist_inputs/ingestion_date=2026-10-09/run_id=run_493b9db1-98fd-47e2-8ccb-e60d0095a041/page-00000000-part-00000-de4f4ff61cedf950a505539f4fd017cb85b0a8bb534f2329aa23f390e59638ca.jsonl",
+        "sha256": "de4f4ff61cedf950a505539f4fd017cb85b0a8bb534f2329aa23f390e59638ca",
+        "bytes": 4830
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=uspto_assignment_histories/dataset=specialist_inputs/ingestion_date=2026-11-15/run_id=run_451ac22c-723b-4fce-8b5c-5115b16bcd2a/page-00000000-part-00000-32235385866753e1a0f68786f1989e0ae96593b81b423e0fe112efedd65c39ec.jsonl",
+        "sha256": "32235385866753e1a0f68786f1989e0ae96593b81b423e0fe112efedd65c39ec",
+        "bytes": 3956
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_186",
+    "catalogue_id": "186",
+    "dataset": "provider_data",
+    "profile": "ME-08@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_186/provider_data/78d158e5c54fd451564749517f3ebe1e23f8e65b5a2c6fdfcce8ea46d06260da/files.txt",
+    "committed_manifest_sha256": "78d158e5c54fd451564749517f3ebe1e23f8e65b5a2c6fdfcce8ea46d06260da",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_186/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_72d7ac67-7021-4825-9868-4b923d7c37fe/page-00000000-part-00000-638daa8436c1b377ef9aaa5e3586999c067062a0e0e51c62aa8b0d7bae3edf08.jsonl",
+        "sha256": "638daa8436c1b377ef9aaa5e3586999c067062a0e0e51c62aa8b0d7bae3edf08",
+        "bytes": 27144
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_246",
+    "catalogue_id": "246",
+    "dataset": "annual_reports",
+    "profile": "ME-08@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_246/annual_reports/8be1bd7a970720078c26b9c2ec5c8d19b936cc904c4fbd3ce6ffde9c05688c8d/files.txt",
+    "committed_manifest_sha256": "8be1bd7a970720078c26b9c2ec5c8d19b936cc904c4fbd3ce6ffde9c05688c8d",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_246/dataset=annual_reports/ingestion_date=2026-11-21/run_id=run_03d4b7f1-6822-4cfa-9144-e963044ee8a4/page-00000000-part-00000-58aa9c9514618e32a71517d315afc240bc3687bf8f370be90f92b094d954eeb7.jsonl",
+        "sha256": "58aa9c9514618e32a71517d315afc240bc3687bf8f370be90f92b094d954eeb7",
+        "bytes": 50806
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_239",
+    "catalogue_id": "239",
+    "dataset": "brfss",
+    "profile": "ME-24@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_239/brfss/6439b3a55c87c05c86aa2b9aadcc61d85f17a0a32a26000d1120f18b764d565f/files.txt",
+    "committed_manifest_sha256": "6439b3a55c87c05c86aa2b9aadcc61d85f17a0a32a26000d1120f18b764d565f",
+    "listed_raw_batches": 25,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_239/dataset=brfss/ingestion_date=2026-11-21/run_id=run_a6e1e0b4-fa11-4ffa-bcc7-aa2fe62a0fdc/page-00000012-part-00000-d6d1d646fba304ff7f71005399dfb927829d0ca65823d271dfdf59d4ead23d74.jsonl",
+        "sha256": "d6d1d646fba304ff7f71005399dfb927829d0ca65823d271dfdf59d4ead23d74",
+        "bytes": 1829005
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_239/dataset=brfss/ingestion_date=2026-11-21/run_id=run_a6e1e0b4-fa11-4ffa-bcc7-aa2fe62a0fdc/page-00000000-part-00000-182785851868bffe34a4d5b4bac267ce9798f4413f2a86da9affee83fdb60c42.jsonl",
+        "sha256": "182785851868bffe34a4d5b4bac267ce9798f4413f2a86da9affee83fdb60c42",
+        "bytes": 1826834
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_239/dataset=brfss/ingestion_date=2026-11-21/run_id=run_a6e1e0b4-fa11-4ffa-bcc7-aa2fe62a0fdc/page-00000006-part-00000-2bdc43fcb148b9efb2185b1ec5f6b5b173b49c9d402a1e5339185e98dcd6af55.jsonl",
+        "sha256": "2bdc43fcb148b9efb2185b1ec5f6b5b173b49c9d402a1e5339185e98dcd6af55",
+        "bytes": 1829019
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_173",
+    "catalogue_id": "173",
+    "dataset": "provider_data",
+    "profile": "ME-14@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_173/provider_data/4e05c03b1b1b7d76856178cdb2db068fcf041cf5ee0ee0c4d52fd588be3d9053/files.txt",
+    "committed_manifest_sha256": "4e05c03b1b1b7d76856178cdb2db068fcf041cf5ee0ee0c4d52fd588be3d9053",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_173/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_37a97b54-87c4-4988-8491-42cf2056c79a/page-00000000-part-00000-9f7c6690660ded1e0d230eaf2d89d3c54c30aaf3cfd26517eb70963896e0d723.jsonl",
+        "sha256": "9f7c6690660ded1e0d230eaf2d89d3c54c30aaf3cfd26517eb70963896e0d723",
+        "bytes": 31487
+      }
+    ]
+  },
+  {
+    "source_key": "uspto_odp",
+    "catalogue_id": "064",
+    "dataset": "patent_petition_decisions",
+    "profile": "ME-21@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/uspto_odp/patent_petition_decisions/479ce6b0b162f5c3a406e05f86258adfadb84c1d23bfdca426671381e67c8de6/files.txt",
+    "committed_manifest_sha256": "479ce6b0b162f5c3a406e05f86258adfadb84c1d23bfdca426671381e67c8de6",
+    "listed_raw_batches": 2180,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=uspto_odp/dataset=patent_petition_decisions/ingestion_date=2026-11-26/run_id=run_b6d97410-2f61-4106-beb4-236cac34306e/page-00000002-part-00000-d187fe02f162c004a1a7621fa47e1b8eb1bb184b7302f37dff3df145cfa9d062.jsonl",
+        "sha256": "d187fe02f162c004a1a7621fa47e1b8eb1bb184b7302f37dff3df145cfa9d062",
+        "bytes": 21715
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=uspto_odp/dataset=patent_petition_decisions/ingestion_date=2026-10-14/run_id=run_0d4517aa-7f53-4bb0-8edb-bfc78ea6ff91/page-00000000-part-00000-d257c2f423b52c749492995887216f027a3ff583336614fdee357f2239feb29d.jsonl",
+        "sha256": "d257c2f423b52c749492995887216f027a3ff583336614fdee357f2239feb29d",
+        "bytes": 4173
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=uspto_odp/dataset=patent_petition_decisions/ingestion_date=2026-11-03/run_id=run_06d648f5-3bea-4705-9c33-20feab951c04/page-00000027-part-00000-e0ccbc88963c9377eb507352f9db87a06848dc7576c2868e999e550cb6020588.jsonl",
+        "sha256": "e0ccbc88963c9377eb507352f9db87a06848dc7576c2868e999e550cb6020588",
+        "bytes": 21305
+      }
+    ]
+  },
+  {
+    "source_key": "ema_ctis",
+    "catalogue_id": "016",
+    "dataset": "research_records",
+    "profile": "ME-10@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/ema_ctis/research_records/43e6c8935c6d2712af031ad475d72302eb352584e76be69cc9227a4a3bde9f67/files.txt",
+    "committed_manifest_sha256": "43e6c8935c6d2712af031ad475d72302eb352584e76be69cc9227a4a3bde9f67",
+    "listed_raw_batches": 617,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=ema_ctis/dataset=research_records/ingestion_date=2026-11-26/run_id=run_4ede73cc-d9b4-4e11-beda-8cd474c9aa7b/page-00000000-part-00000-8456788301b8c83e170161ee09c3e58129a04230c980614d3d5f9c82f3058488.jsonl",
+        "sha256": "8456788301b8c83e170161ee09c3e58129a04230c980614d3d5f9c82f3058488",
+        "bytes": 829930
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=ema_ctis/dataset=research_records/ingestion_date=2026-09-18/run_id=run_47c68290-d781-4844-a156-3e7271f0a983/page-00000000-part-00000-76f60bf69119f7cda55f767823780933517888f47b2e4a959f20cafd51c1e4de.jsonl",
+        "sha256": "76f60bf69119f7cda55f767823780933517888f47b2e4a959f20cafd51c1e4de",
+        "bytes": 637218
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=ema_ctis/dataset=research_records/ingestion_date=2026-11-13/run_id=run_d37860df-4b1f-4d1e-a781-925257e251c5/page-00000031-part-00000-62762e7890164e9c91a937b6ab22936e3ea570714727a5e7ecdc4917b6a642f2.jsonl",
+        "sha256": "62762e7890164e9c91a937b6ab22936e3ea570714727a5e7ecdc4917b6a642f2",
+        "bytes": 649911
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_250",
+    "catalogue_id": "250",
+    "dataset": "schedule_13d",
+    "profile": "ME-05@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_250/schedule_13d/5d06295f154adaa729c4ac0ec476cfe937ac64e8b615bba1dcc86a8ce857dcb9/files.txt",
+    "committed_manifest_sha256": "5d06295f154adaa729c4ac0ec476cfe937ac64e8b615bba1dcc86a8ce857dcb9",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_250/dataset=schedule_13d/ingestion_date=2026-11-21/run_id=run_84d403fb-5e1d-45d4-8992-f8cc1794a66c/page-00000000-part-00000-467593c20129ff145f7e826ae335fdbca182739efc7e5121051cb5042c8afac3.jsonl",
+        "sha256": "467593c20129ff145f7e826ae335fdbca182739efc7e5121051cb5042c8afac3",
+        "bytes": 2298
+      }
+    ]
+  },
+  {
+    "source_key": "biorxiv_medrxiv_preprints",
+    "catalogue_id": "145",
+    "dataset": "specialist_inputs",
+    "profile": "ME-04@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/biorxiv_medrxiv_preprints/specialist_inputs/36671d9821f7a17701d012401859507036f5379e8ff418908a42f6089185cfbb/files.txt",
+    "committed_manifest_sha256": "36671d9821f7a17701d012401859507036f5379e8ff418908a42f6089185cfbb",
+    "listed_raw_batches": 11719,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=biorxiv_medrxiv_preprints/dataset=specialist_inputs/ingestion_date=2026-11-21/run_id=run_1ca9efa9-1d94-42bf-9576-90ada25d5250/page-00000000-part-00000-c9961bb5a787d5fcfaee00cd2afabcd07a9117855bcb2fca0eea6183413457f2.jsonl",
+        "sha256": "c9961bb5a787d5fcfaee00cd2afabcd07a9117855bcb2fca0eea6183413457f2",
+        "bytes": 203045
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=biorxiv_medrxiv_preprints/dataset=specialist_inputs/ingestion_date=2026-10-26/run_id=run_0022fd82-e85d-4994-aa4c-7d3ee58f90fc/page-00000000-part-00000-4db8a094158cb80dbdcfc9467df02da1d821474b2d4cf6a02de9fdb5d2a7482e.jsonl",
+        "sha256": "4db8a094158cb80dbdcfc9467df02da1d821474b2d4cf6a02de9fdb5d2a7482e",
+        "bytes": 138744
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=biorxiv_medrxiv_preprints/dataset=specialist_inputs/ingestion_date=2026-10-27/run_id=run_aed155f3-251b-46c0-b9d6-c843c4d99b64/page-00000026-part-00000-1c746bb4b646f54221785ad9d8cee7683225f65cf513607916b080d50c6dbb17.jsonl",
+        "sha256": "1c746bb4b646f54221785ad9d8cee7683225f65cf513607916b080d50c6dbb17",
+        "bytes": 137206
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_192",
+    "catalogue_id": "192",
+    "dataset": "sold_production",
+    "profile": "ME-13@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_192/sold_production/bddc7c5ef98618e614116bc4659d554ed80c871c78da55bce16ed8dcb95ebb89/files.txt",
+    "committed_manifest_sha256": "bddc7c5ef98618e614116bc4659d554ed80c871c78da55bce16ed8dcb95ebb89",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_192/dataset=sold_production/ingestion_date=2026-11-22/run_id=run_8b40730f-da80-47af-9eb6-0333e35c89cb/page-00000000-part-00000-c732ecc2843c9c6143391a322fe7ba8d76ee34fe60508dcc771e280a1b9d0e4f.jsonl",
+        "sha256": "c732ecc2843c9c6143391a322fe7ba8d76ee34fe60508dcc771e280a1b9d0e4f",
+        "bytes": 45897
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_239",
+    "catalogue_id": "239",
+    "dataset": "nhis",
+    "profile": "ME-24@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_239/nhis/499e0106d2c83c604258012e46abe9b60ee581fdb9fb01a2d22acac14cdcd141/files.txt",
+    "committed_manifest_sha256": "499e0106d2c83c604258012e46abe9b60ee581fdb9fb01a2d22acac14cdcd141",
+    "listed_raw_batches": 34,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_239/dataset=nhis/ingestion_date=2026-11-21/run_id=run_f344fd26-e6e8-4e63-b08b-4c7a96230ee3/page-00000016-part-00001-b73f33972f30d23bcf7d9b9d69fd1b5b27f195e1fde7188e5b610d32796e51bc.jsonl",
+        "sha256": "b73f33972f30d23bcf7d9b9d69fd1b5b27f195e1fde7188e5b610d32796e51bc",
+        "bytes": 51330
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_239/dataset=nhis/ingestion_date=2026-11-21/run_id=run_f344fd26-e6e8-4e63-b08b-4c7a96230ee3/page-00000000-part-00000-4fe6720e148d90d6c18c0b82f7cd4b5e992877d51e3a1698352da3a2a685e22d.jsonl",
+        "sha256": "4fe6720e148d90d6c18c0b82f7cd4b5e992877d51e3a1698352da3a2a685e22d",
+        "bytes": 1831104
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_239/dataset=nhis/ingestion_date=2026-11-21/run_id=run_f344fd26-e6e8-4e63-b08b-4c7a96230ee3/page-00000008-part-00001-5548f2ba7a6990ba8e13e669f366b1c9f614ebc33f481632ab733a596d11d97c.jsonl",
+        "sha256": "5548f2ba7a6990ba8e13e669f366b1c9f614ebc33f481632ab733a596d11d97c",
+        "bytes": 1833189
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_253",
+    "catalogue_id": "253",
+    "dataset": "issuer_events",
+    "profile": "ME-07@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_253/issuer_events/dd354872fce03f072b2c073b6f2d0e745a5ed3fd10f55f2dde79b6d782df60d7/files.txt",
+    "committed_manifest_sha256": "dd354872fce03f072b2c073b6f2d0e745a5ed3fd10f55f2dde79b6d782df60d7",
+    "listed_raw_batches": 20,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_253/dataset=issuer_events/ingestion_date=2026-11-24/run_id=run_ff2b1158-86fd-4dc5-bf01-02c30d333bfb/page-00000000-part-00000-7d46fd28795973b2ab83ce3b21c188d0e1069d18d6a5359f1b3653a88f1f5523.jsonl",
+        "sha256": "7d46fd28795973b2ab83ce3b21c188d0e1069d18d6a5359f1b3653a88f1f5523",
+        "bytes": 1119758
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_253/dataset=issuer_events/ingestion_date=2026-11-24/run_id=run_0bacc0d1-a429-4797-bedf-00511ed1f84c/page-00000000-part-00000-5d470f5ba3d6e08f7e34874f6c52827661118614ff483a707038ddc23d8e3e8a.jsonl",
+        "sha256": "5d470f5ba3d6e08f7e34874f6c52827661118614ff483a707038ddc23d8e3e8a",
+        "bytes": 1125763
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_253/dataset=issuer_events/ingestion_date=2026-11-24/run_id=run_a64eae9f-38e0-4261-99d0-45b1ab8c0999/page-00000000-part-00000-0f9909e2522b31daffa95a2bb120c3db38c61d54a089b27b5aede3742b20258d.jsonl",
+        "sha256": "0f9909e2522b31daffa95a2bb120c3db38c61d54a089b27b5aede3742b20258d",
+        "bytes": 1103040
+      }
+    ]
+  },
+  {
+    "source_key": "crossref_proceedings",
+    "catalogue_id": "028",
+    "dataset": "conference_records",
+    "profile": "ME-04@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/crossref_proceedings/conference_records/18111c1e564eabc2f59f6844817756ee1e9e2db9ee9490ca90cbc6c68c1e032c/files.txt",
+    "committed_manifest_sha256": "18111c1e564eabc2f59f6844817756ee1e9e2db9ee9490ca90cbc6c68c1e032c",
+    "listed_raw_batches": 17990,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=crossref_proceedings/dataset=conference_records/ingestion_date=2026-11-26/run_id=run_49cd7961-3201-40ce-ad93-4b2352377d14/page-00000011-part-00000-e809699cc075da47a1fe5e4f169f8366686b089441e5a778a07eae6770312e81.jsonl",
+        "sha256": "e809699cc075da47a1fe5e4f169f8366686b089441e5a778a07eae6770312e81",
+        "bytes": 1912453
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=crossref_proceedings/dataset=conference_records/ingestion_date=2026-09-24/run_id=run_00c28805-6310-4d8f-929e-76f703e05db2/page-00000000-part-00000-0707b7c233eb59b5cbb546af182421ca114d4804dec515f6d5fa6efc5e840781.jsonl",
+        "sha256": "0707b7c233eb59b5cbb546af182421ca114d4804dec515f6d5fa6efc5e840781",
+        "bytes": 83124
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=crossref_proceedings/dataset=conference_records/ingestion_date=2026-11-12/run_id=run_b0542bfc-c960-4d87-93f5-5e7d018eae49/page-00000000-part-00000-2e730472516af68634595918d2524c61484c5a8cadd2ad3fc1825bc72979bdea.jsonl",
+        "sha256": "2e730472516af68634595918d2524c61484c5a8cadd2ad3fc1825bc72979bdea",
+        "bytes": 2891649
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_267",
+    "catalogue_id": "267",
+    "dataset": "machinery",
+    "profile": "ME-08@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_267/machinery/e2b50a00c4c16fbe00b8fa78282783a1454dc461fcbdfe1d20f63ecb33677ea9/files.txt",
+    "committed_manifest_sha256": "e2b50a00c4c16fbe00b8fa78282783a1454dc461fcbdfe1d20f63ecb33677ea9",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_267/dataset=machinery/ingestion_date=2026-11-21/run_id=run_b5f790c7-f671-4315-91e3-051f8dd14f29/page-00000000-part-00000-494806e69cf9549eec2a517a30c89ca60e9f0b78a9daf95dc50eb41ebeceecb7.jsonl",
+        "sha256": "494806e69cf9549eec2a517a30c89ca60e9f0b78a9daf95dc50eb41ebeceecb7",
+        "bytes": 1331967
+      }
+    ]
+  },
+  {
+    "source_key": "eia_generator_index",
+    "catalogue_id": "054",
+    "dataset": "specialist_inputs",
+    "profile": "ME-17@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/eia_generator_index/specialist_inputs/10807a012022a3e524d5cdd27302c60e510ed56d6312f49c2e65b5cd48bf8e1d/files.txt",
+    "committed_manifest_sha256": "10807a012022a3e524d5cdd27302c60e510ed56d6312f49c2e65b5cd48bf8e1d",
+    "listed_raw_batches": 339,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=eia_generator_index/dataset=specialist_inputs/ingestion_date=2026-11-25/run_id=run_dd564804-e288-44a0-aedd-d80ee84a179e/page-00000003-part-00000-3350bfba92bf45836fde59b65eaa2e43088aeb78f00c928a2240ab7985509811.jsonl",
+        "sha256": "3350bfba92bf45836fde59b65eaa2e43088aeb78f00c928a2240ab7985509811",
+        "bytes": 148075
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=eia_generator_index/dataset=specialist_inputs/ingestion_date=2026-10-09/run_id=run_c144027c-1318-4ee8-afce-15fad3405d89/page-00000000-part-00000-76bbc03dde93974db8dea679b88756f89566f605ffb43a8123dbde73be73ddb3.jsonl",
+        "sha256": "76bbc03dde93974db8dea679b88756f89566f605ffb43a8123dbde73be73ddb3",
+        "bytes": 227017
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=eia_generator_index/dataset=specialist_inputs/ingestion_date=2026-10-19/run_id=run_3cf6d138-c343-4506-a9cf-a50d0230fdb0/page-00000026-part-00000-bdd8271dd3fa5ccbde03801a4bbc829e90ef7b951461d9392d50f9a97c87fd54.jsonl",
+        "sha256": "bdd8271dd3fa5ccbde03801a4bbc829e90ef7b951461d9392d50f9a97c87fd54",
+        "bytes": 80502
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_168",
+    "catalogue_id": "168",
+    "dataset": "provider_data",
+    "profile": "ME-24@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_168/provider_data/a7c98c6199b9c51139ba4bfabc09d679b71104ecda4d3fcf7053db762ef6223d/files.txt",
+    "committed_manifest_sha256": "a7c98c6199b9c51139ba4bfabc09d679b71104ecda4d3fcf7053db762ef6223d",
+    "listed_raw_batches": 57,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_168/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_dcfcffb3-1f82-46e2-8b85-12a026b0ce83/page-00000028-part-00000-26ca49d22705118fb84a55f95a0a8f307b34a39b15f22a34c72c001fcba7670f.jsonl",
+        "sha256": "26ca49d22705118fb84a55f95a0a8f307b34a39b15f22a34c72c001fcba7670f",
+        "bytes": 60995
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_168/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_dcfcffb3-1f82-46e2-8b85-12a026b0ce83/page-00000000-part-00000-a0e78906cc942b287ce71cd05a0b4c4af5da6a5729e286b6e0feb5fd6e86ec18.jsonl",
+        "sha256": "a0e78906cc942b287ce71cd05a0b4c4af5da6a5729e286b6e0feb5fd6e86ec18",
+        "bytes": 2067555
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_168/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_dcfcffb3-1f82-46e2-8b85-12a026b0ce83/page-00000014-part-00000-8b8fcdb50100ddf8911aef8dbe7bae5f7eb4f5c5eb2c52047c05a94e5149921d.jsonl",
+        "sha256": "8b8fcdb50100ddf8911aef8dbe7bae5f7eb4f5c5eb2c52047c05a94e5149921d",
+        "bytes": 2068046
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_218",
+    "catalogue_id": "218",
+    "dataset": "provider_data",
+    "profile": "ME-10@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_218/provider_data/d8ce4b8ecf5e0f380aa91d2280b91909555e7817790e1ab65d46587aabf4e68c/files.txt",
+    "committed_manifest_sha256": "d8ce4b8ecf5e0f380aa91d2280b91909555e7817790e1ab65d46587aabf4e68c",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_218/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_05ccf2e9-924b-4e03-9b78-387988a9ee9e/page-00000000-part-00000-b2aecb362efce6e078d1f3aefa1863a8489aefa548a53de2e8ac4ed04dc82c85.jsonl",
+        "sha256": "b2aecb362efce6e078d1f3aefa1863a8489aefa548a53de2e8ac4ed04dc82c85",
+        "bytes": 15482
+      }
+    ]
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalogue_id": "075",
+    "dataset": "specialist_inputs",
+    "profile": "ME-18@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/copernicus_era5_era5_land/specialist_inputs/8063513d4869528a4b6b8bbb4a68eacad4e6ff49f779ca4f16a2ea9c0c56ea4c/files.txt",
+    "committed_manifest_sha256": "8063513d4869528a4b6b8bbb4a68eacad4e6ff49f779ca4f16a2ea9c0c56ea4c",
+    "listed_raw_batches": 536,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=copernicus_era5_era5_land/dataset=specialist_inputs/ingestion_date=2026-11-26/run_id=run_f4ce819e-2a9c-44ac-a0b9-8569d4c3c5ab/page-00000001-part-00000-5aaef739ba1e782b0ec64ce2213865ac557508586e34ea2e4b6513c5124d404a.jsonl",
+        "sha256": "5aaef739ba1e782b0ec64ce2213865ac557508586e34ea2e4b6513c5124d404a",
+        "bytes": 3560
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=copernicus_era5_era5_land/dataset=specialist_inputs/ingestion_date=2026-11-05/run_id=run_0f56ca9b-3bad-4694-9993-3903c39f6f3f/page-00000001-part-00000-1ff1a666947cfc19de728433606cc5130c53050ead355b4d19a005abb8b73e51.jsonl",
+        "sha256": "1ff1a666947cfc19de728433606cc5130c53050ead355b4d19a005abb8b73e51",
+        "bytes": 3601
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=copernicus_era5_era5_land/dataset=specialist_inputs/ingestion_date=2026-11-16/run_id=run_5a1a556b-4516-4360-abb7-91a7d0f40ace/page-00000000-part-00000-bee8c983bca5bcdac5ec11bc0ab6cea18afd352f2cf3300a13e89cd4dcb674a1.jsonl",
+        "sha256": "bee8c983bca5bcdac5ec11bc0ab6cea18afd352f2cf3300a13e89cd4dcb674a1",
+        "bytes": 3645
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_208",
+    "catalogue_id": "208",
+    "dataset": "tiva",
+    "profile": "ME-13@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_208/tiva/3286b14dbac7256ac284e09e4e150b1d64d41fd20b253947125b7d58bb71bae5/files.txt",
+    "committed_manifest_sha256": "3286b14dbac7256ac284e09e4e150b1d64d41fd20b253947125b7d58bb71bae5",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_208/dataset=tiva/ingestion_date=2026-11-21/run_id=run_3eba0291-fc1e-480e-860a-6d6770433310/page-00000000-part-00000-5faef42cdd883f3e9eb8805e5da9d6d4dbef6d4805de60a1ea9a45c784b4910d.jsonl",
+        "sha256": "5faef42cdd883f3e9eb8805e5da9d6d4dbef6d4805de60a1ea9a45c784b4910d",
+        "bytes": 2105
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_203",
+    "catalogue_id": "203",
+    "dataset": "provider_data",
+    "profile": "ME-12@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_203/provider_data/4d7730363847b8c0e0a23306749298e291626246c7f3a61d784b66ac932bb51e/files.txt",
+    "committed_manifest_sha256": "4d7730363847b8c0e0a23306749298e291626246c7f3a61d784b66ac932bb51e",
+    "listed_raw_batches": 1,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_203/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_58024b47-d601-47ee-b8e6-62cca45e4a9d/page-00000000-part-00000-09842fe9b4e2db9d72765136efa59a96b236cc7e1d54b4f37323079b59d87dc1.jsonl",
+        "sha256": "09842fe9b4e2db9d72765136efa59a96b236cc7e1d54b4f37323079b59d87dc1",
+        "bytes": 42325
+      }
+    ]
+  },
+  {
+    "source_key": "github_sdk",
+    "catalogue_id": "044",
+    "dataset": "specialist_inputs",
+    "profile": "ME-14@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/github_sdk/specialist_inputs/eb48cf5513a93ba3e36653da7a6243534c4905c2b96f4b40d6416a7da4cd86e7/files.txt",
+    "committed_manifest_sha256": "eb48cf5513a93ba3e36653da7a6243534c4905c2b96f4b40d6416a7da4cd86e7",
+    "listed_raw_batches": 98,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=github_sdk/dataset=specialist_inputs/ingestion_date=2026-10-19/run_id=run_48b5a90d-5e42-42a7-811d-dc43845e8495/page-00000001-part-00000-d1cd0bb554d566cd588bcf2059f803e0b3dc61b619d34dae30222a7ed95cf084.jsonl",
+        "sha256": "d1cd0bb554d566cd588bcf2059f803e0b3dc61b619d34dae30222a7ed95cf084",
+        "bytes": 88513
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=github_sdk/dataset=specialist_inputs/ingestion_date=2026-10-09/run_id=run_02a131fa-f7a0-4f3a-b6a1-df74d209586f/page-00000000-part-00000-e8e3f40d6e8fc91e490ad85ca3f25fb3f66419bf451e841fb770bc96be2b862d.jsonl",
+        "sha256": "e8e3f40d6e8fc91e490ad85ca3f25fb3f66419bf451e841fb770bc96be2b862d",
+        "bytes": 375890
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=github_sdk/dataset=specialist_inputs/ingestion_date=2026-10-14/run_id=run_fe8a8725-6155-44ee-93e6-75f26e491fd3/page-00000000-part-00000-d0ab384b8ccdeaf36a903d2cf4cc51f925b289a5049fa0284ffcc634abee6836.jsonl",
+        "sha256": "d0ab384b8ccdeaf36a903d2cf4cc51f925b289a5049fa0284ffcc634abee6836",
+        "bytes": 1011591
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_257",
+    "catalogue_id": "257",
+    "dataset": "legacy_register",
+    "profile": "ME-07@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_257/legacy_register/809631592406adc700fed05ec05f383bfa2361b00b8383afbff9203e3a98b08f/files.txt",
+    "committed_manifest_sha256": "809631592406adc700fed05ec05f383bfa2361b00b8383afbff9203e3a98b08f",
+    "listed_raw_batches": 4,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_257/dataset=legacy_register/ingestion_date=2026-11-21/run_id=run_ded0c974-39b4-42d6-bb5e-4a05319f0bfa/page-00000000-part-00000-64678a8c950a26382523186cc9c21d6bf51714c8b32bac9de61d2029b4019d6b.jsonl",
+        "sha256": "64678a8c950a26382523186cc9c21d6bf51714c8b32bac9de61d2029b4019d6b",
+        "bytes": 7055
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_257/dataset=legacy_register/ingestion_date=2026-11-21/run_id=run_013d282f-0d0b-4bc9-9c55-608935a31519/page-00000000-part-00000-93bce15754e0d7d65e2070e25bc499915b2c9bc8479d241189af24e0fe950b64.jsonl",
+        "sha256": "93bce15754e0d7d65e2070e25bc499915b2c9bc8479d241189af24e0fe950b64",
+        "bytes": 5702
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_257/dataset=legacy_register/ingestion_date=2026-11-21/run_id=run_421615c7-9f6a-46b5-9f56-15b7ade00f22/page-00000000-part-00000-be739fcba069671b38e7eb93443e3ad6e03d996a4cd763d42c13c99d041de578.jsonl",
+        "sha256": "be739fcba069671b38e7eb93443e3ad6e03d996a4cd763d42c13c99d041de578",
+        "bytes": 4433
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_199",
+    "catalogue_id": "199",
+    "dataset": "provider_data",
+    "profile": "ME-15@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_199/provider_data/6694161e31dc8aadd5e8abdaeb1cffeb162ef66d643b8504345a1f5e0b991eb5/files.txt",
+    "committed_manifest_sha256": "6694161e31dc8aadd5e8abdaeb1cffeb162ef66d643b8504345a1f5e0b991eb5",
+    "listed_raw_batches": 35,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_199/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_37cb5bc6-e35c-46ea-8855-1d870a5730ee/page-00000017-part-00000-36e6dd428aaeb4e415112c172952760bc650361d0964429ca8cfe6587cf42cf6.jsonl",
+        "sha256": "36e6dd428aaeb4e415112c172952760bc650361d0964429ca8cfe6587cf42cf6",
+        "bytes": 2077036
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_199/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_37cb5bc6-e35c-46ea-8855-1d870a5730ee/page-00000000-part-00000-f0af3f8d3999c1d6eb7291cbf4ec7b1f999af1fa8144edc7ad807ff134902f62.jsonl",
+        "sha256": "f0af3f8d3999c1d6eb7291cbf4ec7b1f999af1fa8144edc7ad807ff134902f62",
+        "bytes": 2071636
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_199/dataset=provider_data/ingestion_date=2026-11-21/run_id=run_37cb5bc6-e35c-46ea-8855-1d870a5730ee/page-00000008-part-00001-3053269572b9cf44b0e291d7f1945fa8010d065c5930a052509411d320690c9e.jsonl",
+        "sha256": "3053269572b9cf44b0e291d7f1945fa8010d065c5930a052509411d320690c9e",
+        "bytes": 2102863
+      }
+    ]
+  },
+  {
+    "source_key": "uspto_odp",
+    "catalogue_id": "064",
+    "dataset": "patent_assignment_records",
+    "profile": "ME-21@1.0.0",
+    "trace_state": "attempted_no_committed_original",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/uspto_odp/patent_assignment_records/8a4dc8a4b45cab2d10eccee046b83ffcfe880a415759aa20819ff25d5d448b2c/files.txt",
+    "committed_manifest_sha256": "8a4dc8a4b45cab2d10eccee046b83ffcfe880a415759aa20819ff25d5d448b2c",
+    "listed_raw_batches": 23,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=uspto_odp/dataset=patent_assignment_records/ingestion_date=2026-09-23/run_id=run_65d78ea3-aa1c-4702-86ae-a538e93f486e/page-00000014-part-00000-2e0abcc64ae11b5dd807090a68f710e013d0ddfe2490bed006a9c2d6b6d0af45.jsonl",
+        "sha256": "2e0abcc64ae11b5dd807090a68f710e013d0ddfe2490bed006a9c2d6b6d0af45",
+        "bytes": 8870
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=uspto_odp/dataset=patent_assignment_records/ingestion_date=2026-09-22/run_id=run_2a6246d1-6e9d-4797-9877-77d9a359647b/page-00000000-part-00000-92f3268714fd632604f7eda2877b5ef61bbd9793a1373821d94a2c49e401b5da.jsonl",
+        "sha256": "92f3268714fd632604f7eda2877b5ef61bbd9793a1373821d94a2c49e401b5da",
+        "bytes": 12044
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=uspto_odp/dataset=patent_assignment_records/ingestion_date=2026-09-23/run_id=run_65d78ea3-aa1c-4702-86ae-a538e93f486e/page-00000003-part-00000-fbca3b8b91728d5155ece0390585d73b94dea181a14fd8eff392c330ce9840ce.jsonl",
+        "sha256": "fbca3b8b91728d5155ece0390585d73b94dea181a14fd8eff392c330ce9840ce",
+        "bytes": 10563
+      }
+    ]
+  },
+  {
+    "source_key": "market_source_179",
+    "catalogue_id": "179",
+    "dataset": "issuer_ifrs",
+    "profile": "ME-07@1.0.0",
+    "trace_state": "no_published_metadata_receipt_found",
+    "committed_partition_manifest": "s3://data-collection-059416028963-us-east-1-an/research-data/athena-committed/manifests/market_source_179/issuer_ifrs/8bd460f33f555ef2f169d3844dd575bd022dd09cbd58df6d8f320d022ebbbb39/files.txt",
+    "committed_manifest_sha256": "8bd460f33f555ef2f169d3844dd575bd022dd09cbd58df6d8f320d022ebbbb39",
+    "listed_raw_batches": 134,
+    "examples": [
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_179/dataset=issuer_ifrs/ingestion_date=2026-11-22/run_id=run_b6cb3f2a-9147-46a7-88af-1f4ebcb01a1e/page-00000066-part-00001-e636f6bae33db3f3677e84fd57d44faa69cd90e3645bad645ad2d3e50d951fe0.jsonl",
+        "sha256": "e636f6bae33db3f3677e84fd57d44faa69cd90e3645bad645ad2d3e50d951fe0",
+        "bytes": 492620
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_179/dataset=issuer_ifrs/ingestion_date=2026-11-22/run_id=run_b6cb3f2a-9147-46a7-88af-1f4ebcb01a1e/page-00000000-part-00000-f92abafafa97a8b93226c36aa3c5a09349bd344ffb92f2927a55e7e9518ed928.jsonl",
+        "sha256": "f92abafafa97a8b93226c36aa3c5a09349bd344ffb92f2927a55e7e9518ed928",
+        "bytes": 2144208
+      },
+      {
+        "s3_uri": "s3://data-collection-059416028963-us-east-1-an/research-data/raw/source=market_source_179/dataset=issuer_ifrs/ingestion_date=2026-11-22/run_id=run_b6cb3f2a-9147-46a7-88af-1f4ebcb01a1e/page-00000033-part-00001-9de0c3d5d3d58cec3f98085d7ae359939bebb4a3a843199a018041e0c66a2259.jsonl",
+        "sha256": "9de0c3d5d3d58cec3f98085d7ae359939bebb4a3a843199a018041e0c66a2259",
+        "bytes": 2142764
+      }
+    ]
+  }
+]

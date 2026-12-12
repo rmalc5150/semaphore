@@ -13,7 +13,7 @@
   },
   {
     "path": "data-source-overview.txt",
-    "sha256": "00be9dfdfc7d3adcf57cde8e05faa973764e825ba6231a55c53f1ebc86530cfc"
+    "sha256": "f73207ee3e7c0794d649d726f7b0841e7173a421d98f3fa6f3649ea26af6c60b"
   },
   {
     "path": "data-source-status-2026-10-26.md",
@@ -29,7 +29,7 @@
   },
   {
     "path": "historical-backfill-weekday-plan.txt",
-    "sha256": "2c4dc159f5256124f2547c266d524786b06021f876880f34627aa46305aa67fe"
+    "sha256": "a389157ba14e92aa32a6e7f8c5e5f33cb68ebe4d26229bc60f9c7063a67499aa"
   },
   {
     "path": "historical-gap-actions.md",
@@ -57,7 +57,7 @@
   },
   {
     "path": "public-source-rollout-2026-10-26.md",
-    "sha256": "486510368be436d80bf5fb30ad4d2cefdf05712de8e8a1c49f2d5dd0f3004ef0"
+    "sha256": "e0134258e0e270c75d5805f303c612b7bc94da190e9a345c6afa8a0d0854e609"
   },
   {
     "path": "raw-time-field-audit.md",
@@ -874,6 +874,70 @@
   {
     "path": "data-collection-processing/finlight_content_backfill.py",
     "sha256": "5e0e37f30da42f7310c1cbe0e19c4e5086a09cfe6f856e366ebd51dbaea1d8b6"
+  },
+  {
+    "path": "data-collection-processing/forecast30_breadth_inventory.py",
+    "sha256": "442d52bf9eec8efb17a3049544f55f3070b846bdbd9b9bffdd8f9b1aa47d6294"
+  },
+  {
+    "path": "data-collection-processing/forecast30_continue.py",
+    "sha256": "dde391f40f23911ccd7c08f14861222b871576354b9312dc7451d63cbcd21c84"
+  },
+  {
+    "path": "data-collection-processing/forecast30_controller.py",
+    "sha256": "a6d724daeeae245802225217bdb17503f5a93531e6eb39209535df2b0407a680"
+  },
+  {
+    "path": "data-collection-processing/forecast30_inventory.py",
+    "sha256": "3811d8394f6acf57d3940517b3900e2216ce57a05b49c8cc0d5180650648cf89"
+  },
+  {
+    "path": "data-collection-processing/forecast30_provision.py",
+    "sha256": "1b0d78937b1c4fe24d9d8804d255d609fb5ba7fee6e551ab9e0f6052faa0e68f"
+  },
+  {
+    "path": "data-collection-processing/forecast30_resume_breadth.py",
+    "sha256": "b456b4b4ac6c7c97e13af19fbd2981686e49844902157f8995685b8117d28cc7"
+  },
+  {
+    "path": "data-collection-processing/forecast30_worker.py",
+    "sha256": "e07134f0259d6b2f7c09e5f0d6a1c46bbc611bc207c675e364de692b1f45eab4"
+  },
+  {
+    "path": "data-collection-processing/forecast_breadth_recovery_report.py",
+    "sha256": "8921bb880debe88827e7c5e294dcc07e038e4caca9cfce325f631fa3c7aff5f6"
+  },
+  {
+    "path": "data-collection-processing/forecast_bridge_contracts.py",
+    "sha256": "4e7e5cca0f1ae9e9e0767927ae2eb1629d35fb9850179ef15808d018b44ed16c"
+  },
+  {
+    "path": "data-collection-processing/forecast_bridge_launch.py",
+    "sha256": "8904ba72b45bf0e1f2737123d739d67ca71be6e78a3b7b9358ee9b30b8f50158"
+  },
+  {
+    "path": "data-collection-processing/forecast_bridge_worker.py",
+    "sha256": "688cedef5d103048f9bf94ed3949491443d47970efc76bfd79d93f576b3c4c6a"
+  },
+  {
+    "path": "data-collection-processing/forecast_catalog_bridge_inventory.py",
+    "sha256": "79b72ed7ef4699bc9ea47caa95125e124ed939113b87be372938893ee45f4cb5"
+  },
+  {
+    "path": "data-collection-processing/forecast_eodhd_baseline.py",
+    "sha256": "a800d5fe3f1188e69a9ddef4d19ce3256e92f6c476c9660d547f6a9799c32870"
+  },
+  {
+    "path": "data-collection-processing/forecast_eodhd_baseline_launch.py",
+    "sha256": "95f2925519000196fdeea43661d8886c6568d06ae7b872748e998b108f796c49"
+  },
+  {
+    "path": "data-collection-processing/forecast_price_panel.py",
+    "sha256": "5660ccce44cff19cd31d58a58b48809347421619f8a4bb0d71315e0bd542b59b"
+  },
+  {
+    "path": "data-collection-processing/forecast_signal_lab.py",
+    "sha256": "e60e06e43373cee16ca2c83c5bd60a84234f2b69fe8556ccfdcc5ad043565152"
   },
   {
     "path": "data-collection-processing/free_text_entity_controller.py",
@@ -4249,7 +4313,7 @@
   },
   {
     "path": "data-collection-processing/constellation/autostop/m7-batch.json",
-    "sha256": "73652e67ed429a78e912233d6f6264918459f4f34aecc3b451e2756ed30bb626"
+    "sha256": "9242223189514d075486b08e171f78157dee4773d5bbca9446b0959ea6895c36"
   },
   {
     "path": "data-collection-processing/constellation/autostop/m7-historical-openalex-parts.json",
@@ -4273,7 +4337,7 @@
   },
   {
     "path": "data-collection-processing/constellation/autostop/specialist-wake-cache.json",
-    "sha256": "2052a3bf1127c5ca236b229c6c8f372a3523b4aeb1156decd81036878726f95d"
+    "sha256": "338fe500b821d2dc5b960f2e8c499360bdada065824dddd5d2df4bed55d6e26a"
   },
   {
     "path": "data-collection-processing/constellation/autostop/state.json",
@@ -4385,19 +4449,19 @@
   },
   {
     "path": "data-collection-processing/constellation/autostop/specialist-dispatch-deferrals/constellation-specialist-biorxiv_medrxiv_preprints.service.json",
-    "sha256": "030fc1713c9a17d306826c014e09cfd4bfd4ceb35d4201a3662f38fb9aaf1e7d"
+    "sha256": "e23adf29245feca183e0e13fc6d118a70115eefdb962e8e1a12c6eee4fbce3cf"
   },
   {
     "path": "data-collection-processing/constellation/autostop/specialist-dispatch-deferrals/constellation-specialist-datacite_dissertations_datasets_software_and_usage.service.json",
-    "sha256": "de112f879940d1487e963fdbddf32d22ddd4168f7698d4ca81455df64330c957"
+    "sha256": "a3e60deaf97e26107673afa22a076367c7ba742ae9e2b98cc41f11203dffbba3"
   },
   {
     "path": "data-collection-processing/constellation/autostop/specialist-dispatch-deferrals/constellation-specialist-epo_ops_patent_legal_events.service.json",
-    "sha256": "b5232ff01201392786faff1ef7f8433a83cf4635f896945ea292d6e0c6ef69b5"
+    "sha256": "a421f298a6cceefbf8406315ea9385f3d535ac60d4674e68e244cc085bc9f638"
   },
   {
     "path": "data-collection-processing/constellation/autostop/specialist-dispatch-deferrals/constellation-specialist-hugging_face_hub_models_and_datasets.service.json",
-    "sha256": "fc7eb2c1ac006ecc661433e4d1d3d89f1c8752ef084a0dfbf150a9612010745f"
+    "sha256": "4020bb76cf2f1f1b7e36f36a9ba6a6a09f37148cc2405926b4e0d24375888314"
   },
   {
     "path": "data-collection-processing/constellation/autostop/specialist-dispatch-deferrals/constellation-specialist-us_census_international_trade_api.service.json",
@@ -4405,11 +4469,11 @@
   },
   {
     "path": "data-collection-processing/constellation/autostop/specialist-dispatch-deferrals/constellation-specialist-wto_timeseries_api.service.json",
-    "sha256": "afef514e99336694387d05a6e2cc99add86c755d8a23c88b70bf7eb71478362f"
+    "sha256": "ec5285a0ab4f0a217662d05bb79fd49aebec177e8cbcf0e1d6c46f9bfe8d153e"
   },
   {
     "path": "data-collection-processing/constellation/autostop/specialist-dispatch-deferrals/constellation-specialist-zenodo_research_artifacts_and_usage.service.json",
-    "sha256": "6162a3445d0b33a60385928895cfb4ed958f674f11a20ace55e449d114bb2192"
+    "sha256": "37b31f23ecf51c242b09909f5da87ca46be7f2d8e221db86985ed3af5e601381"
   },
   {
     "path": "data-collection-processing/constellation/baseline-2026-10-26/biotech-specialists.json",
@@ -11640,6 +11704,42 @@
     "sha256": "d7802b2ad7697e530f870d8a20ca836c55091a533705031ee063c573ba441a4b"
   },
   {
+    "path": "data-collection-processing/forecast_dashboard/README.md",
+    "sha256": "dbbc991a7ab85afb0a2128824187cdd7b76b8ab958f12e5d4be5c5715d9264ee"
+  },
+  {
+    "path": "data-collection-processing/forecast_dashboard/bridge.py",
+    "sha256": "d817a71dac0802f3920652863a1e3179bdcf0ec0107746de62cc5706fd4460a2"
+  },
+  {
+    "path": "data-collection-processing/forecast_dashboard/dashboard.css",
+    "sha256": "6e9bcc98b1ecce3af99275e4e47722dae8c4ce5305a9ab4fc0bde3ad1225a3bf"
+  },
+  {
+    "path": "data-collection-processing/forecast_dashboard/dashboard.js",
+    "sha256": "c4acf06967ac7c59ab1405ab3fe309caf7347281c9a312d0777789aa3b986c67"
+  },
+  {
+    "path": "data-collection-processing/forecast_dashboard/deploy.py",
+    "sha256": "2184b6f9b7de45984439498622f6f47a681c262c7698e1c3b31bf5b5fbdbe936"
+  },
+  {
+    "path": "data-collection-processing/forecast_dashboard/index.html",
+    "sha256": "5fbce44468133f26ecba62431167a9e3c95f78f9c4b753e172f000cb4affeb5a"
+  },
+  {
+    "path": "data-collection-processing/forecast_dashboard/server.py",
+    "sha256": "f155d7463e3eaf5880a5b311d03b5cbad62d55e0224113698ef46ad55006963c"
+  },
+  {
+    "path": "data-collection-processing/forecast_dashboard/telemetry.py",
+    "sha256": "a9cf6c070cc1869d4b6e9839c844b519cd0734afd31cb3be16090394d5f6da4c"
+  },
+  {
+    "path": "data-collection-processing/forecast_dashboard/verify.py",
+    "sha256": "e29e235c45d3be0acf6cb6f6eb5190984fa43c80c7408e3cfffe38f45c767563"
+  },
+  {
     "path": "data-collection-processing/metadata_engine/__init__.py",
     "sha256": "56fdbabf21f5f7d04b5d4352065b175d0d4838151c06f3663783b688316217b0"
   },
@@ -17992,6 +18092,1274 @@
     "sha256": "74e721d2b50606155f7e088352fdb89e97678486cbe290c43120bacb3169e3b9"
   },
   {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/ML-CONTRACT.md",
+    "sha256": "130557164bb398db4c609576adcc54f70064c53bdf44c8572451d41ed6e17fc8"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/README.md",
+    "sha256": "8543b2c33d7189061b1ab973af6694a17a0e8d9547bfd176d5fed7641b202e91"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/all-source-cohort-inventory.json",
+    "sha256": "2af843e12f294470005c3eb3e7fd67fcf6c68f8d8cbde2939f3cc740d26d2ec1"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/all-source-inventory-summary.json",
+    "sha256": "724dc7d3b3ba17d8fd13a413cb90e692a38490f5b046e93c93a49493afef3aa9"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/alternative-committed-route-summary.json",
+    "sha256": "16b84189d3797574ae20f27df26ffd9f2d203da03b1c3c1339d9c84380f26890"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/alternative-committed-routes.json",
+    "sha256": "29b37317a2f972d989f7cd3f7e8261577f17ed1f6616e06571c2a0368d45ded2"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/bridge-admission-audit.json",
+    "sha256": "262c1fc7ed42d43422b94b29b0af09fbd0d713104c70f63a5f3f4f9c65526b48"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/bridge-contracts.json",
+    "sha256": "3189b516a41c48dfb8a9576b42771ed2b9b614ddbdf4444016abafb8d8080223"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/bridge-intake-audit.json",
+    "sha256": "edbb47246b9477c71a490443afeb2fd9b739ad4b40d658f9e428e7cb98f5a75a"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/bridge-original-requests.json",
+    "sha256": "b4c80fc5464dcee695de3874a38e5d955dffd93357b5a9ba899d48fdba6aa30a"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/bridge-originals-relay.json",
+    "sha256": "b5e89ef98018c8fda94512b670a49def4b1cb048d928823c0a5700852052489f"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/bridge-raw-relay.json",
+    "sha256": "044764ea822701299c817192bef361509335ff0668fcf90e31215d9346432f6c"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/bridge-staging-audit.json",
+    "sha256": "418a1e4a1f94ed019c16d7f273aade1177e24b41200371522bab1aacf58f7a47"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/committed-job-inventory.json",
+    "sha256": "c7b21696a2cd23c81a99422acc76ac214d4978a979653b33aa1fa99396be49af"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/eodhd-model-input-provenance.json",
+    "sha256": "90d63ced75a59c36379d9c3f76eec6fd4dc61e9331e0229b9d07ac3644837d2d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/eodhd-real-market-baseline.json",
+    "sha256": "5001d6ad002af16a15346a597200e9a61b242288279d6ee13c0d8085742040df"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/frame-summary.json",
+    "sha256": "562e7576e51f733b8661aadbc1b7ace772542de2e10e9f80f51b4110145ab7ec"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-001-admission.json",
+    "sha256": "999fc336685dd920533ba4480a7e3fe0c007da201fc90ad881650869fb384e33"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-002-admission.json",
+    "sha256": "e0c24779229d53fe5552417ddfcda87a590a5ce170d1063c6f778a83d0e4664a"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-003-admission.json",
+    "sha256": "558144f106f63256310f9fb4537338ae2be0775eaaed929833e4c9475225e673"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-004-admission.json",
+    "sha256": "8def3bb141a4e138e2f40887ee8fcd4d780d26470dead9b10ee141e38c1332ee"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-005-admission.json",
+    "sha256": "bcfb85bdb0039198b664900fd3bbb6542dbcc252921134f61cefde4258afffb2"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-005-frame.json",
+    "sha256": "867a055846aa3d7e07de2f495357e0188402279a38faeb0a75fc32fb1565d3db"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-006-admission.json",
+    "sha256": "041748d75381ad09a870d7113c05d527ad33684664345e520ab4f52fdde668d0"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-006-frame.json",
+    "sha256": "2671e950a6d360e892721f4f2a056eabb848481ac3164914ac9556add18507d3"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-007-admission.json",
+    "sha256": "e86a474351458117613ac0949e2fa0428133c5b0e3c214cf7cf0dbc633967ea6"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-007-frame.json",
+    "sha256": "e3745a7dc05d26eababa1bd5272f16323e485210eb2ed10bd1ff98a81a737e70"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-008-admission.json",
+    "sha256": "310841b42d3441dd08933b78474ec76579a3cbccc2661ed0c415fe5021f10c8d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-008-frame.json",
+    "sha256": "df7649faca73bffeb55c1ffa1e4eb828973c4e707594d27e4b646ecbad12889d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-009-admission.json",
+    "sha256": "bce7d411439afa0210e36e08447bebde7472e0912b7125f683cc52ac5c69ed56"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-009-frame.json",
+    "sha256": "7c26805c311b22277b1a0e3a901fe2c179a1c698b176e07fbf3a92063083d089"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-010-admission.json",
+    "sha256": "804203df2ffade4210d27852824c5032a87bf97c7ee4039bbb88527482759cfc"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-010-frame.json",
+    "sha256": "cec416888ebffb97de789b98f44d817ac79102c44deeb00e448f8f83c0260cdb"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-011-admission.json",
+    "sha256": "297f539a0a0592859c810b479147dc8aed6cb2880eaaa618f28c0795ba113b18"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-011-frame.json",
+    "sha256": "7abf73fb9640abc613317d276300c91e445caf0b973c707f964d95a8ccc329ab"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-012-admission.json",
+    "sha256": "1d1e863c362f9844c968fe15997374fdfe61fa0e4d76e76be008eaadaa28332d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-012-frame.json",
+    "sha256": "023c0bfcf07170a1266a04c5553daf8c442b16376ece31958da42464c9fbfa53"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-013-admission.json",
+    "sha256": "996da1748e3cd6cd19dd1ebb70be90f5d73591b052d6cc6417ca93e2bdb14875"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-013-frame.json",
+    "sha256": "5b77b9f74dc8a16e70d0293b00cab0c61a4c55d209e6f61263e8199364f04498"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-014-admission.json",
+    "sha256": "19dbf86d788af138b524fe4b5ae4d887210b3bfb8c02e7bd210ac9ad7ed8d196"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-014-frame.json",
+    "sha256": "3038b44c7c90c520db1cd35a31106c2d1e4261ddc1de4a83c4846ed1e1d45695"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-015-admission.json",
+    "sha256": "8b4cbf40dbc72fc4fa8d7e839db552ac96397c5991310dc2ff047d4be6f2545d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-015-frame.json",
+    "sha256": "0cb223a71187a6bea60855f12a3d4352ad56b0a1a7617c6245f5e0e9942f626c"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-016-admission.json",
+    "sha256": "22472aeb6bde827de919333bb6b26a2e9732010eaaca28c4462c092a12af9515"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-016-frame.json",
+    "sha256": "431fbc592d07dc17563f595286228275a6e0ed527e60b25a2b309c0d54f82ee2"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-017-admission.json",
+    "sha256": "99e7315478d62effdd1b040f6c25b98cc82f22e1a5fb5ef8697047e3e54cfd61"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-017-frame.json",
+    "sha256": "b700bf539b20792081daf5989db43bd50d147e3a7e069b7f8e437dfcdec19eb2"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-018-admission.json",
+    "sha256": "2c2d8058adb788b049e8ccb4b3c9e0d847e8768622f5cf682b9b945096ee4596"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-018-frame.json",
+    "sha256": "ef9a7fcc7bc0647b36122408355cc982bfa13040e8cf628b55d19680a4941470"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-019-admission.json",
+    "sha256": "53402d8a1506e6901361aa4d09220b26bf12bc4f5752b0ff84f5a0bbf149597a"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-019-frame.json",
+    "sha256": "0c3513cdb2060b5cb101565ced3a00eb87525abd8c02a368e39e78f85e11b05d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-020-admission.json",
+    "sha256": "08c337e87f42364cf6e9c2bdbe40cf17554ae68da3d8a358b90956353dd7f5c6"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-020-frame.json",
+    "sha256": "99de566ac495ce4a3edeacf0364d91449bf7289d019517f1ade45b9d14533bec"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-021-admission.json",
+    "sha256": "9b2ee1e74da8b27d73dc2a8fde73077e100abaeb22fff0db89d50e0dbf62b8fd"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-021-frame.json",
+    "sha256": "1b5baaa04153c9fadc49709e4776e7831e6b8fc4bfae9bc5f755aa3447504811"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-022-admission.json",
+    "sha256": "00cc227708525b7152e3c6f034ca4cb84a8644ec7981afaea63bf83419c16075"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-022-frame.json",
+    "sha256": "c4685dedaafd283e4de3108a035bd0a2de164c976d7390024a679404da7221f6"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-023-admission.json",
+    "sha256": "84d04719251e8968fdcdb15496839135aeb56cb991f3f8f4302f0531b3edd0d7"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-023-frame.json",
+    "sha256": "c0169c0842acd727166be888246f3e07251e02018cceda864b829aa577ebbcbc"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-024-admission.json",
+    "sha256": "4fdec25ef5578e8bd0d88515605af5bdc52d865670e6297ce244df5819710416"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-024-frame.json",
+    "sha256": "dd329a4d26c42337e5ea18b85805a722eb66560e1b62ffe89f1bad0a1258e3ed"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-025-admission.json",
+    "sha256": "4c5d98abdb66141d78e1b3aa90e0edd611a1a5cc4ab8ac9bb9d319025e164540"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-025-frame.json",
+    "sha256": "b9bbbd54fe7c3046d42a1b9af4cbe6a1e6fe2279c164232f14198095b42cda79"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-026-admission.json",
+    "sha256": "31dc6ed071e82d9768cefc62e24216f41cc35a232a2081156371fa13bfd5b0d5"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-026-frame.json",
+    "sha256": "18941e53bb46caeb8ee6e6655724bac80ebe6340fb64666bfc6c32768d43d5d4"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-027-admission.json",
+    "sha256": "de1e96e4b094f808121c214cb3f422a6e22ccbe9dd0c22dd5d7b10b29cc1b3f7"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-027-frame.json",
+    "sha256": "ad0dbca7bd78bb09606bc06a1b34eaf502136ad5ed8979e6ed0c45122ee39636"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-028-admission.json",
+    "sha256": "9e922d5d097a978c01a8a67c4b434a50e2c70792682aba885deea0098468dfcc"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-028-frame.json",
+    "sha256": "e8ef009d4404cb9bcfe490030ebe10d51e2936f9405c9c39ba9096cbc1339eba"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-029-admission.json",
+    "sha256": "b305676938967639298bfe1c1a02accf9c2420191f810d84f31d4a545e1faaae"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-029-frame.json",
+    "sha256": "af2653d0481a3ba8a5865a61e3ca736f84b99261f51cafa168bb4ca1fbc841dd"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-030-admission.json",
+    "sha256": "31dc6ed071e82d9768cefc62e24216f41cc35a232a2081156371fa13bfd5b0d5"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-030-frame.json",
+    "sha256": "8f4e1fb9c52f0ce4b497fde20086aeddf0292ddad7f1b259aeb6f33acbe601f9"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-031-admission.json",
+    "sha256": "31dc6ed071e82d9768cefc62e24216f41cc35a232a2081156371fa13bfd5b0d5"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-031-frame.json",
+    "sha256": "715f7064aadd54297efd290c5c9778d823a30d6f4a8e0ecc60ecc654b1109c1f"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-032-admission.json",
+    "sha256": "31dc6ed071e82d9768cefc62e24216f41cc35a232a2081156371fa13bfd5b0d5"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-032-frame.json",
+    "sha256": "8543ceeb9fe88eeb45eec5d3cace6d08645615211827f783e27966bea40b3984"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-033-admission.json",
+    "sha256": "9e922d5d097a978c01a8a67c4b434a50e2c70792682aba885deea0098468dfcc"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-033-frame.json",
+    "sha256": "41e5ee8749f38b6de6abe6ce8cfb43ae02132c4f33fd9bf873870c42b02e6df6"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-034-admission.json",
+    "sha256": "9e922d5d097a978c01a8a67c4b434a50e2c70792682aba885deea0098468dfcc"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-034-frame.json",
+    "sha256": "47794dce48b8f9c8f1aff6ebd0f75b7c606a7090f18587eaefbce1a9487d1352"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-035-admission.json",
+    "sha256": "31dc6ed071e82d9768cefc62e24216f41cc35a232a2081156371fa13bfd5b0d5"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-035-frame.json",
+    "sha256": "75ac249dfb907a0c411e0e611fe100c3d095e5d8865d499d097b203a7e59199b"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-036-admission.json",
+    "sha256": "31dc6ed071e82d9768cefc62e24216f41cc35a232a2081156371fa13bfd5b0d5"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-036-frame.json",
+    "sha256": "9a4152ca993c071de3d2b5cc1895a2817e6271f2f8bf2d3d770445296156f1ae"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-037-admission.json",
+    "sha256": "31dc6ed071e82d9768cefc62e24216f41cc35a232a2081156371fa13bfd5b0d5"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-037-frame.json",
+    "sha256": "c29e1a242873f52a3885b4bbd30037ab2327a8d599b17ab2ee161ed86298e6fb"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-038-admission.json",
+    "sha256": "9e922d5d097a978c01a8a67c4b434a50e2c70792682aba885deea0098468dfcc"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-038-frame.json",
+    "sha256": "c8b3f72a5d51d9b7045be4938fffbdbbcf0c5dd1ae7b622fb0b7413baf6e2bf8"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-039-admission.json",
+    "sha256": "b305676938967639298bfe1c1a02accf9c2420191f810d84f31d4a545e1faaae"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-039-frame.json",
+    "sha256": "8f62ebf8775bcb2da4b4b07637c378760b061ee287d76268251dc835993c2941"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-040-admission.json",
+    "sha256": "de1e96e4b094f808121c214cb3f422a6e22ccbe9dd0c22dd5d7b10b29cc1b3f7"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-040-frame.json",
+    "sha256": "29b18890b4292fa217e67e52e40f3bfbd5fb50662c1e7db7879119588a13bd17"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-041-admission.json",
+    "sha256": "9e922d5d097a978c01a8a67c4b434a50e2c70792682aba885deea0098468dfcc"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-041-frame.json",
+    "sha256": "c4ebde05884c9b6fff0f619073ff3d0f1a36c1941b441a5546a6ac5ac1117b78"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-042-admission.json",
+    "sha256": "b305676938967639298bfe1c1a02accf9c2420191f810d84f31d4a545e1faaae"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-042-frame.json",
+    "sha256": "38bef0b35da5174eaf53d8f83c4edf4cf3eb43c1d398f20e3a4b0a713803e230"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-043-admission.json",
+    "sha256": "9e922d5d097a978c01a8a67c4b434a50e2c70792682aba885deea0098468dfcc"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-043-frame.json",
+    "sha256": "f88927a65b56e3311f77c73474216ae750a396703acb7f40a3d4cbc3411ab890"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-044-admission.json",
+    "sha256": "ecea0d2076375e4faa628bbe8408dacb5f950cf11e7c8cfc90cd3c85d71fc3c7"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-044-frame.json",
+    "sha256": "da917b9d665e4b26ba1512a62a50523045396b528611903aa29ae3edd46c71b8"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-045-admission.json",
+    "sha256": "866e31fc39ee5fcd577aff8dcb2b5e90d2eeba06de89c42d8f33c69ba4c0d8b6"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-045-frame.json",
+    "sha256": "0ec6f0bed7cc942cd9f65a4728e5c06ec41ff7db4d68704fb8ca4fd348474802"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-046-admission.json",
+    "sha256": "7de1d104f798c752cadc64ddc8360b2ef0cd350d371b3bf87789d7f84cc1099b"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-046-frame.json",
+    "sha256": "8fed3540bcede714064b3defe24621bb8020abdfec4cea5aab1b51c324c172b9"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-047-admission.json",
+    "sha256": "1d25c2350a76f3d4fef31f43342fb733e81d2bf7caf8c198c421d4287eff7f18"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-047-frame.json",
+    "sha256": "9534f878289e37613047ee8aeba92f568c050dbfa3ca7a1e78cfde24e9831a93"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-048-admission.json",
+    "sha256": "0d30b2ef3015d7c97abcf4cae66273b96d3a7e2610ca6bc7a6a49b2fd688328c"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-048-frame.json",
+    "sha256": "53b40e9bec3684d2dbab983d05487daaed046ef6c2c3166091d030307b945fb0"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-049-admission.json",
+    "sha256": "92a92d49dbcfd46475ffffa3be5c33fe9417efc2e32cedfd3b2b8e9e11e6a13d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-049-frame.json",
+    "sha256": "16c679218335e1185aaa31fb2c29e7554363772a9266200a943b5d727da905d7"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-050-admission.json",
+    "sha256": "b03614991f1272f9800c2da5e86cf3c7db74283d4d7caf5dc7e8e982a84eb14a"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-050-frame.json",
+    "sha256": "58f9768579e3be3e0b2d762dc29bd5e2cf50d57f16b9eaf47f534cdc938a6739"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-051-admission.json",
+    "sha256": "0d30b2ef3015d7c97abcf4cae66273b96d3a7e2610ca6bc7a6a49b2fd688328c"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-051-frame.json",
+    "sha256": "1dbca50dc3ac96d34c550be69edfa25b3f22a2ff99af60976991104fe9e04d2c"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-052-admission.json",
+    "sha256": "7de1d104f798c752cadc64ddc8360b2ef0cd350d371b3bf87789d7f84cc1099b"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-052-frame.json",
+    "sha256": "2b1f2e02a02656bb1b09ab95bfe85e43f023eb894893032b266ac8e53ff85213"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-053-admission.json",
+    "sha256": "e78f1a53f3da9bcb380970fbe8b6ea16924ee512a8b3ac9dc22c0e2fdb3a0c25"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-053-frame.json",
+    "sha256": "dbad3b716a958a270bd5648a5e92913476e9e5cabc36d00e935ab3527e6e98b6"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-054-admission.json",
+    "sha256": "5eeecebfabcfb51a830688eecdb1d5b51af17b4e5dd1c7b9078f146d37b4db89"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-054-frame.json",
+    "sha256": "8cc4e300505d57665b5f29022ff1f62c12e6656088bfd41971d076a649474266"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-055-admission.json",
+    "sha256": "2e5510a81457335fd24e3c90da6986ac2553d404bc5f6edeafabeea9d2af81b3"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-055-frame.json",
+    "sha256": "f48f6467e6884dbb2341881982bd4900792507743d5a30f26882f85fdb31c5f2"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-056-admission.json",
+    "sha256": "79b6c9615317faa1e7650fcecc972dd6686abbf8d0ca2b89c4d77876337aeeee"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-056-frame.json",
+    "sha256": "c693144959df94276f2ba52d9893f4df2809552e96bfad851f6a75f275f99156"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-057-admission.json",
+    "sha256": "5bf106f78cd995997cb5ebc83ad9fc50fe9f39df3a0f77ccc11a6a188d18b008"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-057-frame.json",
+    "sha256": "f6db9b0be45b7e3eb57b8ddab4456713613bc59fbc7e63d5831f50f9f657dcd9"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-058-admission.json",
+    "sha256": "d5093811761e40d1a4220681ea72903a33a80bc0351b71c031a8da33c5e2d669"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-058-frame.json",
+    "sha256": "612403bf31ccfac471bbeacd3c59512b70cb9a8abe6b1b57f5a1c29e0595a695"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-059-admission.json",
+    "sha256": "d5093811761e40d1a4220681ea72903a33a80bc0351b71c031a8da33c5e2d669"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-059-frame.json",
+    "sha256": "4300840163ad27530e4ed449ee8645b5377ae1303b915320af8a81b48062e701"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-060-admission.json",
+    "sha256": "5bf106f78cd995997cb5ebc83ad9fc50fe9f39df3a0f77ccc11a6a188d18b008"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-060-frame.json",
+    "sha256": "0860a6d8bd8f09a63bc23d7daf187d2b0f3bcf8825f93289e8632c1d9ea1e81c"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-061-admission.json",
+    "sha256": "5bf106f78cd995997cb5ebc83ad9fc50fe9f39df3a0f77ccc11a6a188d18b008"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-061-frame.json",
+    "sha256": "5031bfa5ac6aeeb1d05450d930fbc480af8b09420a7fa1b163c5067e85a75007"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-062-admission.json",
+    "sha256": "5bf106f78cd995997cb5ebc83ad9fc50fe9f39df3a0f77ccc11a6a188d18b008"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-062-frame.json",
+    "sha256": "bf13cd35cf44a7463f627bcfeacec54ca69571cd3416d0428f0b1b4dd1301206"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-063-admission.json",
+    "sha256": "309b26cec9bc288217ee0b1efec6abbe6499a4c71973bdddb931245d46883369"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-063-frame.json",
+    "sha256": "ab142631aac0504f5616cbe36cb22d1d32dff9f58382c6dfa576d3310ac447f0"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-064-admission.json",
+    "sha256": "5bf106f78cd995997cb5ebc83ad9fc50fe9f39df3a0f77ccc11a6a188d18b008"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-064-frame.json",
+    "sha256": "b27d4e769289aace63a04fd03dd3731672f380a79ae0e6b7113db51041bbb565"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-065-admission.json",
+    "sha256": "5bf106f78cd995997cb5ebc83ad9fc50fe9f39df3a0f77ccc11a6a188d18b008"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-065-frame.json",
+    "sha256": "d8884d5581f41284550cc29cab82eedf73d4e5b445f454e28f075db174552f99"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-066-admission.json",
+    "sha256": "21b38332941f29cd16b127e69a100c46e4e74b937e33fb86460cc9a68fe901cd"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-066-frame.json",
+    "sha256": "e31844570ba73ad3d8ef2779932649d9bb911dd41b172f6370099e11eee4c642"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-067-admission.json",
+    "sha256": "5bf106f78cd995997cb5ebc83ad9fc50fe9f39df3a0f77ccc11a6a188d18b008"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-067-frame.json",
+    "sha256": "8661ad4117f6baa0118f1df154f3a201be21a824571997a1c71613bb50db8d09"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-068-admission.json",
+    "sha256": "83d608f6e243633544f3b77cbe492f06c1078dd3b9719b33de35ce9a8813c828"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-068-frame.json",
+    "sha256": "ccf9f3021ed4f263a539c6922f85249f00f624ead68941a58adc6c6ce86fa291"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-069-admission.json",
+    "sha256": "8c3752aed03d9dee0d623c55bd6aaa52e1a173dd5466d8d48624d76f04a6369d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-069-frame.json",
+    "sha256": "45a79e514975c8025f3b70914ce5685f7e518937361340f308a2c9a14a18c851"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-070-admission.json",
+    "sha256": "c95bc571b51476593579d313c3eb73d16e335c4f2922621c00d44ff6a954afdd"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-070-frame.json",
+    "sha256": "2099376eb75e8a2fdf6bbb94e769daad31ccb9cf0e1f10fbd61ac4df36a3a780"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-071-admission.json",
+    "sha256": "4f16ce9499583368d6e06365fd345363f707ce9107fa2e1c0dc4507079a8980d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-071-frame.json",
+    "sha256": "32acef51625fd5fba2a2fd4fb2c2198f1f465d955d5f256cf7b37abbf10642a5"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-072-admission.json",
+    "sha256": "58ee373dab5ea54976e3910f6f7476a3e073d0c37519c96568c45b2a973f5c85"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-072-frame.json",
+    "sha256": "3a9078db8012a6ccfb9772ec30856b02ba54d9abbe9fd2a1c6dbd60b87dfc8d2"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-073-admission.json",
+    "sha256": "52ee36b22ba8b8459f18cf2be2d5e3a487e191df2f2d5b4cc11df4fb39fcf62d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-073-frame.json",
+    "sha256": "7d1610b4f539d45f3e9ee685b503e24ea2ce98f469adbee194eb91ae44ffc434"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-074-admission.json",
+    "sha256": "05443fda155518bf70ee27c0feb6f77c79e66ef5992bda160e067abc80ff89b1"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-074-frame.json",
+    "sha256": "39e5a844bf427f4bc363ea64727ec09c5b43537647d10a6d87edae3617665dfb"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-075-admission.json",
+    "sha256": "9b247a5880e64e9497b6999f84a970fcbc2f434985ed7f4446f9f8b57371f2fb"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/fresh-075-frame.json",
+    "sha256": "562e7576e51f733b8661aadbc1b7ace772542de2e10e9f80f51b4110145ab7ec"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/market-observability-audit.json",
+    "sha256": "ebf94464abcd27c3d4576f813ff932ca6e670b75088b975fa7517f131db31626"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/market-panel-admission.json",
+    "sha256": "5fe4da7531ae3fcb6cba15b03f84999d003702478d365640dd6d93d99caddfe0"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/metadata-jobs-relay.json",
+    "sha256": "f78e8c205c035e3ba8289bd0dbc59444cd95e16cfabbcae7c402f9347fc3b9a3"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/model-smoke.json",
+    "sha256": "7535bca1d2dea3bb43f34c43fa7fd44ad61a715d9cc9fba1a12dd00e7dcac0b9"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/original-requests.json",
+    "sha256": "85f32d001742ea70ca888a4f9dc14ea9fc0040e17cd62c5b86b202ae8cf226df"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/originals-relay.json",
+    "sha256": "3169c40a40327dcb8a70db96c9ca221dbb0ba88d1a80372aaa62c6787c8ece43"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/price-window-qualification-audit.json",
+    "sha256": "e94dfef6b2e977ac03bca6421b5cb4ac75d1b1409d35ac18c603a59d701dcab6"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/run-status.json",
+    "sha256": "0ed44fd52e19520246fb72db79ee40d12787ee2896d20806e3e6aa8beceea6c2"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-entries.json",
+    "sha256": "f21114a687a5c020db91c24ce3c2df90add2882097082140ef6993a5c30cf8f8"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/target-contract-smoke.json",
+    "sha256": "f171f89a6ed2f098adae077661a1ed9383789709e0a71fa22e96380ef62a784b"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/canary-000-athena-readback.json",
+    "sha256": "8710f2b35f3264d58364c2e6d21944900f69bf343bf2212e32a98adfa3b10212"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/canary-000-committed.json",
+    "sha256": "828dc471d13c5e14f73f9bed33880269dcb34d771d8a93e154a791abc328c71f"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/canary-000-manifest.json",
+    "sha256": "5910a5e3baf9078209b17a48325aacc2232046a6fa839949eae3ae219b617ab6"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-001-athena-readback.json",
+    "sha256": "3a52959ad0e790d3f7000c747e821c467b9b1661ad3581585144ee9c89d2cc26"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-001-committed.json",
+    "sha256": "029cc8dd399bc6a2e163a84971a9ae4ebb2e06054bfe6ffa5f34ab17f1ed8303"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-001-manifest.json",
+    "sha256": "f741ad14ef9a6e0c739cb6eef60a7d2a410c6e9dbe5417fb3a038d453231af63"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-002-athena-readback.json",
+    "sha256": "da747b7af8fcc21c2348061ce505f7e07e4a55eed1be34c133b319b39c82b02c"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-002-committed.json",
+    "sha256": "15fe8d149d5c3cae4d8c561218aea130d9af0e9afe0879d89ecebc0298772c78"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-002-manifest.json",
+    "sha256": "aed91c1edca4a77bb796f67a82d3de72d4f04708b9a959cdb9841f634f7b437d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-003-athena-readback.json",
+    "sha256": "06900ec392cbfe48115525c71a71828d48edc23cfd4e481ddb744f27acd9c4a2"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-003-committed.json",
+    "sha256": "084b117a1b02424ce68360926885f61c09830ca6025acec26b9dbb4c203a3f6e"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-003-manifest.json",
+    "sha256": "5166488ca5b13c48a598b958aec6b92943104841cef124772e53768664473b24"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-004-athena-readback.json",
+    "sha256": "4b6179dfaf7897882cb8f28380885d7dc4f6707d095e0889964f8abe362db1eb"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-004-committed.json",
+    "sha256": "25fb3d8c01401bef441a01ae70876fed78e89600e5ef0f8038a8c92f2ae3294d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-004-manifest.json",
+    "sha256": "1d34f2694cc6b7b5377a61aaa129a1cfae91428219ad166d44137d1a14996e55"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-005-athena-readback.json",
+    "sha256": "0613feaba78c86646b5628a22e65493e4356e3b7bd70f0ff667b9cc573e23b38"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-005-committed.json",
+    "sha256": "a91d8e21ad4f2324c8f91ab6f4c45b7aa357118de8001caa736a3598dfdd2016"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-005-manifest.json",
+    "sha256": "4c4e0ed20671d4d17982aab96c616d320e412d9007c054bb74838eb745c9c988"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-006-athena-readback.json",
+    "sha256": "ad0d66227f1a1d616c4f7bb4cfe1159674995dd44eb51eb7790fcf99c67af631"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-006-committed.json",
+    "sha256": "5bd25d0abc6d6936aed2915850a17e94c4f6ba923cefdf8358b41c4d7804c62c"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-006-manifest.json",
+    "sha256": "e15bf5920bb8987cf0864d349263c2800c90d56fe4a07a2867e5c306341fbc32"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-007-athena-readback.json",
+    "sha256": "d9835620a8d96c7a90cd55709bf76d5537bb4002283fb1818a7f1caef426a714"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-007-committed.json",
+    "sha256": "64750ba3f9438fe772474968c5492a70c139ca4ee5087cd6925b9df4bf99c457"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-007-manifest.json",
+    "sha256": "201e62555460082cd15eba4f4eb7f3f60a7ddbb378ee65f288eede3452ebd855"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-008-athena-readback.json",
+    "sha256": "3b8d1ac6c226548d39c2b116acf20b6ddf8503c15fb9aeead4f136cf95f8db36"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-008-committed.json",
+    "sha256": "2ee494d50ff83fba09aa51eb85062b2314ca5e54134ac79b746bea37ef4384cb"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-008-manifest.json",
+    "sha256": "32b43a6716047496c65b185cf40565b76fe839f58c85364f615376f88b8bd440"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-009-athena-readback.json",
+    "sha256": "f150cf8c88070e3ffaad130e4df577bbe531b510a8ab219ca9e3f2a3af1061e3"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-009-committed.json",
+    "sha256": "3534fef7dba34e90d70ae9547e51180f6a43bd36be43afda1584cd496ee73db6"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-009-manifest.json",
+    "sha256": "24ed10a52f8f3b9538bcd153dff221ab06ef7fd6b4b17083f1e753e063beccd7"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-010-athena-readback.json",
+    "sha256": "bf0a13f89c17bae84f4ed96faba65314cac5cd58aaa61e5b2cffb885fca4e354"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-010-committed.json",
+    "sha256": "1d16b60dff4082b2fcecd163b1c41509e4c94df4c030a9e37767458f9d4d0a42"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-010-manifest.json",
+    "sha256": "e80e6b22e78201e49d0dfc998c8415e2fce10c913bde84b2fb0aa3b13f11d945"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-011-athena-readback.json",
+    "sha256": "231f9b66ec21fc3e8a4e476205ccf4da9da4c665d97650aeb7ff87af8a208a55"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-011-committed.json",
+    "sha256": "1fbb98bb25707a4ab11fa6de89b09a76e6a4b8823c5e1d5d81d474588e7fa4c5"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-011-manifest.json",
+    "sha256": "b8af78765113c28be4c960ede95598bed41b83a0f3abe06d5c48b490e27f8965"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-012-athena-readback.json",
+    "sha256": "9d515ec994bc4b3e43a491e5484874c75169d28e387235e8793c2a055cacb7b7"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-012-committed.json",
+    "sha256": "f90a4711b3c38be797e78523ebe3bdb7c4c7a7b10a4d324efb2ac3791bdb8344"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-012-manifest.json",
+    "sha256": "c986e21b53e1d0bc9ba0abe534f6651419dcf5a8146389fe80bd7965b9d1ebca"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-013-athena-readback.json",
+    "sha256": "c23a20de6c526f82fdea53fba6a8b8b724ba2ed0422cd9d2c7dfffba83fab944"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-013-committed.json",
+    "sha256": "bbd7ea438f24500d982b18c2f91b3ff20334142fa04c5c75dbcdbbc1ce6938b7"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-013-manifest.json",
+    "sha256": "e550388188d7117ef6ce5fde5d9a8c16bc59c3c2ec57bb058cdb4076cc624d9d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-014-athena-readback.json",
+    "sha256": "65c8a9cf9d01934e6b1d358f22105d0bf31b1389dd80d39b285d542962596ffe"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-014-committed.json",
+    "sha256": "6f1b6242ec5ba83937435b39ee58a387e724a3a0d7a5cb700b90ff315c624e32"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-014-manifest.json",
+    "sha256": "08cfb35e4440059a0fc72a153be159a71577a97384d0f29804039878bca74bf2"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-015-athena-readback.json",
+    "sha256": "b72c1336f1d0e4773dc6b78fa26fb88c48511f5359c04277725a5f9c61d02672"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-015-committed.json",
+    "sha256": "8b9b3ea4726da74488c75fcdb47c63952f68d92c82833d927b13a4a27f20907e"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-015-manifest.json",
+    "sha256": "ebda479003c6e13c705be86f150238649f07b92ccc2ec21b8e588119b147c5a4"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-016-athena-readback.json",
+    "sha256": "f27d14fab95a70096dfe2d2b969443505e1557103e2feaac0614c69b63f9b20e"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-016-committed.json",
+    "sha256": "0d2f2d76d6cf530f211e42f79790ef94235160daf220c70938b996131aded086"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-016-manifest.json",
+    "sha256": "21b5d66741d7f5378b737f96adf6c0c32616e9a12f5d7cfb647cb080e0cc4a30"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-017-athena-readback.json",
+    "sha256": "2ea6f46dc5059430fb8aad370154de7ebf58682095f4ab5e788d7350d9fa1fc9"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-017-committed.json",
+    "sha256": "cf812eccdf819527187911a4790487e0594e5d58e87c0562d6ca814af98a23fa"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-017-manifest.json",
+    "sha256": "f3e254fe91c653e6e198b97c3d260529d00d91494a722963d2375490c191ec3b"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-018-athena-readback.json",
+    "sha256": "3e770c4b380714f756de40bf9433f08996aa0c66b2816a3c799ee3f5eea0ffd9"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-018-committed.json",
+    "sha256": "7a2ece9bf84f90bf74cf4c713378afb7b3acda5a31b93b1fabd485a6df4e06fb"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-018-manifest.json",
+    "sha256": "4a91fc97bfca35911c7196da7ddd6200ca7f8781d11a3675d2b9fdb7c84420d1"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-019-athena-readback.json",
+    "sha256": "7880ac575d84cdd43208f7fcf5341ebe2358578d53502291fd2700482fa48bfc"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-019-committed.json",
+    "sha256": "87100b71991c9635b8daa12fe5d4ed1b0033d12b70c06ec0a5087bdc5914bb19"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-019-manifest.json",
+    "sha256": "111ab39fa0138e7f7024453f325e53e088dcdfa8b7d51eb97e068b57b74bdabf"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-020-athena-readback.json",
+    "sha256": "16d256c89603e676f0e4e964c4399aa873469d13e8eedd28cf0750f69b4f990e"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-020-committed.json",
+    "sha256": "e962237bfdadcb8455f00914cf86d575edc404a21ae5e3b3a106c23dea0eeb06"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-020-manifest.json",
+    "sha256": "1511f78cf5e64992aaec690f32414a0bf3dc81cc71c2f1671502e0542768e809"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-066-athena-readback.json",
+    "sha256": "dd1120fb4c532cd26e4ec90442d24843a5e16a2a7d24773ca3e53f8fc1e5b004"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-066-committed.json",
+    "sha256": "5bd87bb89573037352406aa4dcfeff55e4d8404019ee25c084c30a176a9cb904"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-066-manifest.json",
+    "sha256": "3ae843b2d9b9aaec3c9f9ad55dfdc85760bace0e3a93347b9ba2d8563269d4c9"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-bridge-001-athena-readback.json",
+    "sha256": "50ee61832681fb3431f2695eb741260203c4c0748481bf3d04483a2e8b27c8a4"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-bridge-001-committed.json",
+    "sha256": "72ec8287c3c320c17015b28c23c417dcc9eada2b38f5e88709a8bfd6bc011e8c"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/publication/fresh-bridge-001-manifest.json",
+    "sha256": "40e70008926a5d4b2e63caf836534bd0a0b3e2ed8793b2d1f1cc7ec184870f4d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-001.json",
+    "sha256": "2a562f73fd0e3ddcd369fd5b4e103d047737c7bf28b3bbeb2e74f859270920b6"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-002.json",
+    "sha256": "373e3034cfedc6966a354ff6ccc9c33c8f3ab6bf2a11db547ef91117d02ef478"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-003.json",
+    "sha256": "a7c0058c7a74863e7f0cd2eb08d562eb80c5d512d7a6f89d5440c7f53eeb0f66"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-004.json",
+    "sha256": "fdedf3593a3c445bb8ae206d4b06d9cec3eb3fe488fd8803b757100936a2ef66"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-005.json",
+    "sha256": "97b1a4ea82146278c24190696bd106328bf726aee8320aee3890a0f227078465"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-006.json",
+    "sha256": "3f075c038afe30df93686805f125c3abc2ff8d714a8b11c0a6c3954442e35585"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-007.json",
+    "sha256": "f699b9d24e4a10dfe087797d1a6ae7e5db92c5855863ce74e06ecc30bace55ee"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-008.json",
+    "sha256": "aa3e81d65d05d3b97f39f8fc44537eca1eea10a1e177f061740962e03ae59fb5"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-009.json",
+    "sha256": "6f2fdb8e2077d5f4a53b0948b35de1035a4e67bc1200d8034e37008a0c1adabc"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-010.json",
+    "sha256": "f139ee5fb0abbd73c3f45f2de1c347e7053d8d99cc5b75e0cae81618b6564634"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-011.json",
+    "sha256": "06a32c1fb810f4141d4e07b779bf539504c64154103a11cf9e67240154d614c3"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-012.json",
+    "sha256": "e8df840b014badf079b69ab23fa9b6e29706e5b6d75b6c6160f4efff45a41dc8"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-013.json",
+    "sha256": "71d9964ab053f82cbb63118b8ef95bf353cbcaf0ca4c132f3038264090f33d52"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-014.json",
+    "sha256": "16b891f017549fec8b4fc6e6d938fa94bcdb8f84c61c9311645bbbdfe9ff454a"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-015.json",
+    "sha256": "38dfd19f6757fcd6346469dba98e4bb689e30615222d45f95ee6c2aeb134ab98"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-016.json",
+    "sha256": "d2ae951651d2cc1d68213d7d1f92e739f8b5dee4015bb45a7c403d51c7d772d7"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-017.json",
+    "sha256": "020a8473c6de436a61b36072b7a7a588d48ce96da6c7385433158f270ea028db"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-018.json",
+    "sha256": "19abfbcd3779f326f8240ede5783f96e3bc3936ddc6f1f822a58cedc96f89b69"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-019.json",
+    "sha256": "a918e8e2c876ec479aaa8a3fb174c093c58c5e97fc42562eac7274d6759d0c21"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-020.json",
+    "sha256": "1927fd5eac9a5cf76293d86486077a801d1bb220f585d990c27f4937e10f4d6d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-021.json",
+    "sha256": "19d09345fb585f6731e567c944a130a0db711d72d1f99a46f66dfdf0efe0c5e2"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-022.json",
+    "sha256": "261d48c6abd4ac4c0d383ee6e478bd49c52254a900ff33b550731c7df08657ad"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-023.json",
+    "sha256": "454947092cdc55625c8d81ab8098597a0afad7c931769110489e28d4cac30bd0"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-024.json",
+    "sha256": "c3d8a1e179cc0ca9f7bdb98582cce7a4d0676b02edc4f5d00283edd3b0afa0a9"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-025.json",
+    "sha256": "761cc499a7a94dedd985a30483be3e306d21b423edb81ee4fb6ed02390ab6c05"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-026.json",
+    "sha256": "34a940f94e648eb220e57ceed370955c59e8b58a3ce51e386242f79613b0d7ca"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-027.json",
+    "sha256": "591e67e7ec26af85ff5ab589a29fc2249e57c23d4b8f852f5de1c300891892c0"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-028.json",
+    "sha256": "3288c7895689e29941f865707552c365cfd980cb74e41bfdbba7e0d342422a6c"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-029.json",
+    "sha256": "6c32fac8bfaf9bde1dc932aadc9ddf4b5b5a8f8ec005546939fe2f0d7f91bfd8"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-030.json",
+    "sha256": "855f25bd7c15cbeae0dbaed609fe0a281c8d1c33b79225162fe05443f7e5daec"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-031.json",
+    "sha256": "03159b6982001364912623f5d2586b82262c62bbf8a8c39a350256d0b1eb4de9"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-032.json",
+    "sha256": "02eccaa9ad973f385c2c8b575d0e4da753c9a8d076408b73a3888cbc0b856a35"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-033.json",
+    "sha256": "5d3233e3abb04be6daa41530981609608138451d8c6da16fc2d0487e9cc93b3a"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-034.json",
+    "sha256": "5938e06a28161298e813abffa0eecdd2b5441dd2569ad42e40b6952f8b048516"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-035.json",
+    "sha256": "16b778292d9420e3bfae4b75b5f2cfcd789f855ab95e8b825c8b98e01c6089fa"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-036.json",
+    "sha256": "b17ada7e1c55f4b6d96c9fe0b961ce9328e403e13667f39f7d5be84e48568883"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-037.json",
+    "sha256": "5cc38e4c9706bd8b8952f5992bf4272325e262ab1b354acc9f8fed496b7dd212"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-038.json",
+    "sha256": "4b7da0088a6637e8fbda708e12e665d7e72c4f070dd5f1165d84ea501ea8ab85"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-039.json",
+    "sha256": "5545a0c5084a291c5f06048681f440656b28d2af86ae6e4e8eb5f9fbf5b37013"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-040.json",
+    "sha256": "38d3830dc1da24176f3fbb9d5b063e51ba4f61d87536dc5963f02a140c21441a"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-041.json",
+    "sha256": "ae4a6bfa0654247eeda88ed0c727e7240b23f5d4875973e7372946e34587837d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-042.json",
+    "sha256": "da248db8d6c1d7b6e43a91db79168c13619f236023382f3cb52abaaf3f782364"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-043.json",
+    "sha256": "1e62cfbb87b3db1a54d17fbe3ccff3ca6d9939360f02ee6e79e4d0706abcde6d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-044.json",
+    "sha256": "7662c2afe1286cf9a7981504e37f371dc3dc9d1dec6105ceec85b10ee470f18d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-045.json",
+    "sha256": "3e60cce180aa289cfa6c4be69f0810f483bc253ed69c7e394bb260f67b832545"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-046.json",
+    "sha256": "5dc43447680ba4547688f9e807cc54523a9e7c516d2968937c897b8ea052f893"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-047.json",
+    "sha256": "9918b1fa609e20d3e335545b1f9349e8521cce46e557d1e5102bd4ffd98382fd"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-048.json",
+    "sha256": "661538d349e398f72673cd40309544ffd3bf2e1fcf3938ab14b7a1a7d5b45234"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-049.json",
+    "sha256": "849a5a5aea1cbf0fc15d231fcb5468711d1345bb2bef2d4904ec770ca629c366"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-050.json",
+    "sha256": "4549e1a1a4c6f73d291dbad991564ee6e0871a9790779143dc4ddad1d705da06"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-051.json",
+    "sha256": "e4f8a1e0b7477c330aee512b5a6ad7896699a6ea4c2722becc04538fb4b3772f"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-052.json",
+    "sha256": "bd6aeab47d4360d99025184593b86ff168260e9072c93350cf2b570ece09e370"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-053.json",
+    "sha256": "55047899297bc5e3904bd0a7e090c98bd5f492cf5e1d6d1c04dce538b2c42d27"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-054.json",
+    "sha256": "d5618f210ee22494843ac72cedcaaa03353a3107814dda137a760868e5c449a3"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-055.json",
+    "sha256": "9ef18f250f3f5a6f77812df9be8a5f26b081917559e265a4805fef490d7231bd"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-056.json",
+    "sha256": "b01a28fdf17bd6efc02bcb9ae280f3c649a7a4dcac7e380c5ea5587d8617bff7"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-057.json",
+    "sha256": "a9d6ea19811e0a3841904ddda5d3050f94aa5ee093f9955d76818a631cdc4d95"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-058.json",
+    "sha256": "4b251370849927b785c3817f25724b7683a2dac6538951d0ace831f18ce6eb25"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-059.json",
+    "sha256": "cc4a9a3f58243293f2611ce97e12b1f5117ca14670d5170324078bb2fc5eec80"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-060.json",
+    "sha256": "e83bf71befc5537552d2f7e8cfaa5dbba3461390692994e0c6c575d192612470"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-061.json",
+    "sha256": "97a3ab19aa2052b6a982faf06e5962f4fc59de86b3f3c28ea5b39e3fec2fbcff"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-062.json",
+    "sha256": "0af5e44a596f1da835da3abd46daf6929a6ddf78c3f1d043486f1bd83e6e1513"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-063.json",
+    "sha256": "55a3060d18e81704cc073bf2fb8eff8f5b0b685eceb1a9726131923322f4954f"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-064.json",
+    "sha256": "d720fa69022db4d71e42eecc8479d0362209040f76d800c9efe5de6251bfcf18"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-065.json",
+    "sha256": "6e03a6009ecacb9bc1811fd73edb83b6c20683b461deb2d0f276b1642329dd4d"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-066.json",
+    "sha256": "dcd304a611d502c95f722f43e32379a7bab1023816b3b2223f2a502b54d29d95"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-067.json",
+    "sha256": "e65a746533decca1bb506ddfbfff3b6aa026a9e2e5ded738686f6604cd1bc91f"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-068.json",
+    "sha256": "06f2a51a454dff88a5233d24cd109c105eb6e9687be81f1a088de3f810718522"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-069.json",
+    "sha256": "84bbd3472f4ec4cc4ed693289d707dabd6aede305d3d08eb4fd5717dd1e6106f"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-070.json",
+    "sha256": "c15cd97a3073e13afc6b23698224f66f7e2b24e0337adade2fa311f627e1fe03"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-071.json",
+    "sha256": "cc26aff035ba530d8e0b40cfc7e4212395957542ba7d1fb3585389a2629aacb9"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-072.json",
+    "sha256": "cf4dd159416d6697df6705c31c3a7efe7e7893ea50c0c24733e7dbc97c35fbf6"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-073.json",
+    "sha256": "d8fb0ea651fcf47fc6a8ac497e86d064d1cedd62d0971c9d07205dfa30122153"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-074.json",
+    "sha256": "2754aed214ce0a4c7bfa09095c942c52d4f2ec96c10cf35553c98deb645d540f"
+  },
+  {
+    "path": "data-collection-processing/sandbox/semiotic/forecast-30000-2026-12-11/source-batches/fresh-075.json",
+    "sha256": "ba1f2437e599114f139def95bce48a2f3b51179de09561a7d33294750b175b27"
+  },
+  {
     "path": "data-collection-processing/sandbox/semiotic/hybrid-2026-11-24/comparison.json",
     "sha256": "6ad779e4d3670d66a8d6859a98702a908354458ad8d1aeee2432c7cf9d9e5e4e"
   },
@@ -19801,11 +21169,11 @@
   },
   {
     "path": "data-collection-processing/state/metadata-publication-counts.json",
-    "sha256": "9be8a22042ae259244f3f92792d013ac5a8faba5ae7569d7dd0906f80c332c73"
+    "sha256": "cd10d126cc17842404324a3e75ebb15ab0df566f0d7c1f255bb488eb85a6a5fb"
   },
   {
     "path": "data-collection-processing/state/public-daily-idle.json",
-    "sha256": "2f0e93b03e0a3020cc9190944345ccbe0380e026e02173fa1f33605bffa40e53"
+    "sha256": "bb8c7369901f2ff6fecc0d38ba3d87cc1b3a23260cd4dfa57d59923d471a5921"
   },
   {
     "path": "data-collection-processing/state/s3-read-reduction-m7-complete.json",
@@ -19813,7 +21181,7 @@
   },
   {
     "path": "data-collection-processing/state/collection-health/health-verified-batches.json",
-    "sha256": "7af5919cc8d094b0775a55460d8fc096f5807ea1225a85675d5b474d75e90c86"
+    "sha256": "e85be262df5e569592cf93dd8bc2358526548253819dcaaddf1bfc9ce3f4becb"
   },
   {
     "path": "data-collection-processing/state/s3-read-reduction-backups/0a27b35f58e904a0-public_source_capture.py",
@@ -21057,7 +22425,7 @@
   },
   {
     "path": "historical-backfill/run-report.txt",
-    "sha256": "d230b8d9a295858205db701bd17bb61738d3ea740d4b56e3b91faa4a201cc277"
+    "sha256": "d7cdfa9e6e381297733133ce2bfba29818a9064d5456a78cc1df53a85210fab8"
   },
   {
     "path": "historical-gap-worker/README.txt",

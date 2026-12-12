@@ -1,0 +1,9 @@
+{
+  "missing_or_uncommitted_sources_checked": 160,
+  "matching_checkpoint_catalogue_partitions": 68,
+  "verified_manifest_partitions": 67,
+  "source_keys_with_alternate_committed_raw_batch_routes": 61,
+  "requested_raw_examples": 145,
+  "from_no_published_metadata_receipt": 36,
+  "note": "Committed collector file references only; original completeness and route still require m7i admission."
+}

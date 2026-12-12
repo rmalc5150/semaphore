@@ -1,0 +1,24 @@
+{
+  "status": "direct_source_routes_exhausted_before_source_target",
+  "target": 30000,
+  "fresh_committed_observations": 30815,
+  "fresh_batches": 22,
+  "fresh_sources": 113,
+  "fresh_free_text_records": 1185,
+  "fresh_assertions_committed": 131219,
+  "launches_are_sequential": true,
+  "canary_replay_not_counted": true,
+  "minimum_distinct_sources": 200,
+  "stretch_distinct_sources": 220,
+  "observation_target_met": true,
+  "source_target_met": false,
+  "source_stretch_target_met": false,
+  "catalogue_rows": 269,
+  "catalogue_rows_committed": 113,
+  "coverage_states": {
+    "no_published_metadata_receipt_found": 55,
+    "processed_and_committed": 113,
+    "attempted_no_admitted_record": 99,
+    "pending_exact_original_sampling": 2
+  }
+}

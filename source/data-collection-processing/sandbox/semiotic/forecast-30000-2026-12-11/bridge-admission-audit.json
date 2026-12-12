@@ -1,0 +1,605 @@
+[
+  {
+    "source_key": "canada_noc",
+    "catalogue_id": "022",
+    "dataset": "specialist_inputs",
+    "admitted": 4,
+    "faults": {}
+  },
+  {
+    "source_key": "market_source_219",
+    "catalogue_id": "219",
+    "dataset": "contributions",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "europe_pmc",
+    "catalogue_id": "026",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "missing_verified_raw_artifacts:full_text": 15
+    }
+  },
+  {
+    "source_key": "market_source_247",
+    "catalogue_id": "247",
+    "dataset": "esac_net",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_250",
+    "catalogue_id": "250",
+    "dataset": "schedule_13g",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "gleif_legal_entities",
+    "catalogue_id": "001",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "already_committed": 1
+    }
+  },
+  {
+    "source_key": "market_source_193",
+    "catalogue_id": "193",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "datacite_dissertations_datasets_software_and_usage",
+    "catalogue_id": "143",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "source_profile_or_dataset_not_bound": 1
+    }
+  },
+  {
+    "source_key": "market_source_172",
+    "catalogue_id": "172",
+    "dataset": "ripe_ris",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_189",
+    "catalogue_id": "189",
+    "dataset": "archive_objects",
+    "admitted": 0,
+    "faults": {
+      "missing_verified_raw_artifacts:dataset_file": 3
+    }
+  },
+  {
+    "source_key": "market_source_254",
+    "catalogue_id": "254",
+    "dataset": "archive_objects",
+    "admitted": 0,
+    "faults": {
+      "missing_verified_raw_artifacts:dataset_file": 1
+    }
+  },
+  {
+    "source_key": "pubmed_abstracts",
+    "catalogue_id": "025",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "intake_only:original_retrieval_not_attempted": 15
+    }
+  },
+  {
+    "source_key": "usda_fas_production_supply_and_distribution",
+    "catalogue_id": "125",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "source_profile_or_dataset_not_bound": 1
+    }
+  },
+  {
+    "source_key": "market_source_235",
+    "catalogue_id": "235",
+    "dataset": "archive_objects",
+    "admitted": 0,
+    "faults": {
+      "missing_verified_raw_artifacts:dataset_file": 2
+    }
+  },
+  {
+    "source_key": "market_source_174",
+    "catalogue_id": "174",
+    "dataset": "filing_documents",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_271",
+    "catalogue_id": "271",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "finlight",
+    "catalogue_id": "011",
+    "dataset": "news_articles",
+    "admitted": 0,
+    "faults": {
+      "skipped_original_review:discovery_or_excerpt_only": 15
+    }
+  },
+  {
+    "source_key": "trade_screening",
+    "catalogue_id": "049",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "no_staged_exact_original": 15
+    }
+  },
+  {
+    "source_key": "market_source_256",
+    "catalogue_id": "256",
+    "dataset": "archive_objects",
+    "admitted": 0,
+    "faults": {
+      "missing_verified_raw_artifacts:dataset_file": 3
+    }
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalogue_id": "046",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "mlperf_summary_not_commit_pinned": 2
+    }
+  },
+  {
+    "source_key": "market_source_200",
+    "catalogue_id": "200",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_202",
+    "catalogue_id": "202",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_255",
+    "catalogue_id": "255",
+    "dataset": "archive_objects",
+    "admitted": 0,
+    "faults": {
+      "missing_verified_raw_artifacts:dataset_file": 2,
+      "no_staged_exact_original": 1
+    }
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalogue_id": "053",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "no_staged_exact_original": 15
+    }
+  },
+  {
+    "source_key": "market_source_172",
+    "catalogue_id": "172",
+    "dataset": "routeviews",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "cms_payments_catalog",
+    "catalogue_id": "031",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "prior_record": 15
+    }
+  },
+  {
+    "source_key": "fda_dd_inspections_classifications",
+    "catalogue_id": "035",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "missing_verified_raw_artifacts:provider_record": 15
+    }
+  },
+  {
+    "source_key": "bluesky_search",
+    "catalogue_id": "061",
+    "dataset": "social_records",
+    "admitted": 0,
+    "faults": {
+      "source_not_enabled": 1
+    }
+  },
+  {
+    "source_key": "market_source_216",
+    "catalogue_id": "216",
+    "dataset": "law",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_166",
+    "catalogue_id": "166",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "KeyError": 15
+    }
+  },
+  {
+    "source_key": "market_source_197",
+    "catalogue_id": "197",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_181",
+    "catalogue_id": "181",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_237",
+    "catalogue_id": "237",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_217",
+    "catalogue_id": "217",
+    "dataset": "documents",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "uspto_odp",
+    "catalogue_id": "064",
+    "dataset": "patent_office_actions",
+    "admitted": 0,
+    "faults": {
+      "already_committed": 1
+    }
+  },
+  {
+    "source_key": "market_source_266",
+    "catalogue_id": "266",
+    "dataset": "archive_objects",
+    "admitted": 0,
+    "faults": {
+      "no_staged_exact_original": 3
+    }
+  },
+  {
+    "source_key": "federal_register_documents",
+    "catalogue_id": "D04",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "fr_original_body_reference_missing": 2,
+      "prior_record": 1
+    }
+  },
+  {
+    "source_key": "market_source_245",
+    "catalogue_id": "245",
+    "dataset": "wuenic",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "bls_wages",
+    "catalogue_id": "057",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "prior_record": 15
+    }
+  },
+  {
+    "source_key": "market_source_219",
+    "catalogue_id": "219",
+    "dataset": "registrations_and_reports",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_206",
+    "catalogue_id": "206",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_161",
+    "catalogue_id": "161",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "uspto_assignment_histories",
+    "catalogue_id": "041",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "prior_record": 5
+    }
+  },
+  {
+    "source_key": "market_source_186",
+    "catalogue_id": "186",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_246",
+    "catalogue_id": "246",
+    "dataset": "annual_reports",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_239",
+    "catalogue_id": "239",
+    "dataset": "brfss",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_173",
+    "catalogue_id": "173",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "uspto_odp",
+    "catalogue_id": "064",
+    "dataset": "patent_petition_decisions",
+    "admitted": 0,
+    "faults": {
+      "already_committed": 1
+    }
+  },
+  {
+    "source_key": "ema_ctis",
+    "catalogue_id": "016",
+    "dataset": "research_records",
+    "admitted": 0,
+    "faults": {
+      "already_committed": 1
+    }
+  },
+  {
+    "source_key": "market_source_250",
+    "catalogue_id": "250",
+    "dataset": "schedule_13d",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "biorxiv_medrxiv_preprints",
+    "catalogue_id": "145",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "source_profile_or_dataset_not_bound": 1
+    }
+  },
+  {
+    "source_key": "market_source_192",
+    "catalogue_id": "192",
+    "dataset": "sold_production",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_239",
+    "catalogue_id": "239",
+    "dataset": "nhis",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_253",
+    "catalogue_id": "253",
+    "dataset": "issuer_events",
+    "admitted": 0,
+    "faults": {
+      "original_or_stable_time_unavailable": 15
+    }
+  },
+  {
+    "source_key": "crossref_proceedings",
+    "catalogue_id": "028",
+    "dataset": "conference_records",
+    "admitted": 0,
+    "faults": {
+      "intake_only:original_retrieval_not_attempted": 15
+    }
+  },
+  {
+    "source_key": "market_source_267",
+    "catalogue_id": "267",
+    "dataset": "machinery",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "eia_generator_index",
+    "catalogue_id": "054",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "missing_verified_raw_artifacts:provider_record": 15
+    }
+  },
+  {
+    "source_key": "market_source_168",
+    "catalogue_id": "168",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_218",
+    "catalogue_id": "218",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalogue_id": "075",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "source_profile_or_dataset_not_bound": 1
+    }
+  },
+  {
+    "source_key": "market_source_208",
+    "catalogue_id": "208",
+    "dataset": "tiva",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_203",
+    "catalogue_id": "203",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "github_sdk",
+    "catalogue_id": "044",
+    "dataset": "specialist_inputs",
+    "admitted": 0,
+    "faults": {
+      "source_not_enabled": 1
+    }
+  },
+  {
+    "source_key": "market_source_257",
+    "catalogue_id": "257",
+    "dataset": "legacy_register",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "market_source_199",
+    "catalogue_id": "199",
+    "dataset": "provider_data",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  },
+  {
+    "source_key": "uspto_odp",
+    "catalogue_id": "064",
+    "dataset": "patent_assignment_records",
+    "admitted": 0,
+    "faults": {
+      "already_committed": 1
+    }
+  },
+  {
+    "source_key": "market_source_179",
+    "catalogue_id": "179",
+    "dataset": "issuer_ifrs",
+    "admitted": 0,
+    "faults": {
+      "no_registered_source_contract": 1
+    }
+  }
+]

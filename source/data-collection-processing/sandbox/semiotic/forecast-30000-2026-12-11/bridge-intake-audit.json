@@ -1,0 +1,3590 @@
+[
+  {
+    "source_key": "canada_noc",
+    "catalogue_id": "022",
+    "profile": "ME-10@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 2576,
+    "rows_with_original_refs": 2576,
+    "bound_original_ref_candidates": 2576,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 2576
+    },
+    "archive_route_roots": {
+      "source_documents": 2576
+    },
+    "original_hosts": {
+      "health-products.canada.ca": 2576
+    }
+  },
+  {
+    "source_key": "market_source_219",
+    "catalogue_id": "219",
+    "profile": "ME-10@1.0.0",
+    "dataset": "contributions",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 25,
+    "rows_with_original_refs": 25,
+    "bound_original_ref_candidates": 25,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 25
+    },
+    "archive_route_roots": {
+      "research-data": 25
+    },
+    "original_hosts": {
+      "lda.gov": 25
+    }
+  },
+  {
+    "source_key": "europe_pmc",
+    "catalogue_id": "026",
+    "profile": "ME-04@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 243,
+    "rows_with_original_refs": 243,
+    "bound_original_ref_candidates": 243,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 243
+    },
+    "archive_route_roots": {
+      "source_documents": 243
+    },
+    "original_hosts": {
+      "www.ebi.ac.uk": 243
+    }
+  },
+  {
+    "source_key": "market_source_247",
+    "catalogue_id": "247",
+    "profile": "ME-17@1.0.0",
+    "dataset": "esac_net",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 594,
+    "rows_with_original_refs": 594,
+    "bound_original_ref_candidates": 594,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 594
+    },
+    "archive_route_roots": {
+      "research-data": 594
+    },
+    "original_hosts": {
+      "www.ecdc.europa.eu": 594
+    }
+  },
+  {
+    "source_key": "market_source_250",
+    "catalogue_id": "250",
+    "profile": "ME-05@1.0.0",
+    "dataset": "schedule_13g",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 1,
+    "rows_with_original_refs": 1,
+    "bound_original_ref_candidates": 1,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 1
+    },
+    "archive_route_roots": {
+      "research-data": 1
+    },
+    "original_hosts": {
+      "www.sec.gov": 1
+    }
+  },
+  {
+    "source_key": "gleif_legal_entities",
+    "catalogue_id": "001",
+    "profile": "ME-25@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 3,
+    "rows_with_original_refs": 3,
+    "bound_original_ref_candidates": 3,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 3
+    },
+    "archive_route_roots": {
+      "source_documents": 3
+    },
+    "original_hosts": {
+      "api.gleif.org": 3
+    }
+  },
+  {
+    "source_key": "market_source_193",
+    "catalogue_id": "193",
+    "profile": "ME-15@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 2,
+    "verified_rows": 52,
+    "rows_with_original_refs": 52,
+    "bound_original_ref_candidates": 52,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 52
+    },
+    "archive_route_roots": {
+      "research-data": 52
+    },
+    "original_hosts": {
+      "www2.census.gov": 52
+    }
+  },
+  {
+    "source_key": "datacite_dissertations_datasets_software_and_usage",
+    "catalogue_id": "143",
+    "profile": "ME-19@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 300,
+    "rows_with_original_refs": 300,
+    "bound_original_ref_candidates": 300,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 300
+    },
+    "archive_route_roots": {
+      "source_documents": 300
+    },
+    "original_hosts": {
+      "api.datacite.org": 300
+    }
+  },
+  {
+    "source_key": "market_source_172",
+    "catalogue_id": "172",
+    "profile": "ME-26@1.0.0",
+    "dataset": "ripe_ris",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 3,
+    "rows_with_original_refs": 3,
+    "bound_original_ref_candidates": 3,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 3
+    },
+    "archive_route_roots": {
+      "research-data": 3
+    },
+    "original_hosts": {
+      "data.ris.ripe.net": 3
+    }
+  },
+  {
+    "source_key": "market_source_189",
+    "catalogue_id": "189",
+    "profile": "ME-10@1.0.0",
+    "dataset": "archive_objects",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 3,
+    "rows_with_original_refs": 3,
+    "bound_original_ref_candidates": 3,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "attachment",
+      "bytes",
+      "inbox_key",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      ".zip": 3
+    },
+    "archive_route_roots": {
+      "research-data": 3
+    },
+    "original_hosts": {
+      "ec.europa.eu": 3
+    }
+  },
+  {
+    "source_key": "market_source_254",
+    "catalogue_id": "254",
+    "profile": "ME-07@1.0.0",
+    "dataset": "archive_objects",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 1,
+    "verified_rows": 1,
+    "rows_with_original_refs": 1,
+    "bound_original_ref_candidates": 1,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "attachment",
+      "bytes",
+      "inbox_key",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      ".zip": 1
+    },
+    "archive_route_roots": {
+      "research-data": 1
+    },
+    "original_hosts": {
+      "data.fca.org.uk": 1
+    }
+  },
+  {
+    "source_key": "pubmed_abstracts",
+    "catalogue_id": "025",
+    "profile": "ME-04@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 44,
+    "rows_with_original_refs": 44,
+    "bound_original_ref_candidates": 88,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 88
+    },
+    "archive_route_roots": {
+      "source_documents": 88
+    },
+    "original_hosts": {
+      "eutils.ncbi.nlm.nih.gov": 88
+    }
+  },
+  {
+    "source_key": "usda_fas_production_supply_and_distribution",
+    "catalogue_id": "125",
+    "profile": "ME-12@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 2845,
+    "rows_with_original_refs": 2845,
+    "bound_original_ref_candidates": 2845,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 2845
+    },
+    "archive_route_roots": {
+      "source_documents": 2845
+    },
+    "original_hosts": {
+      "api.fas.usda.gov": 2845
+    }
+  },
+  {
+    "source_key": "market_source_235",
+    "catalogue_id": "235",
+    "profile": "ME-15@1.0.0",
+    "dataset": "archive_objects",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 2,
+    "verified_rows": 2,
+    "rows_with_original_refs": 2,
+    "bound_original_ref_candidates": 2,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "inbox_key",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url",
+      "attachment"
+    ],
+    "formats": {
+      ".zip": 2
+    },
+    "archive_route_roots": {
+      "research-data": 2
+    },
+    "original_hosts": {
+      "gis.cdc.gov": 2
+    }
+  },
+  {
+    "source_key": "market_source_174",
+    "catalogue_id": "174",
+    "profile": "ME-07@1.0.0",
+    "dataset": "filing_documents",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 1,
+    "rows_with_original_refs": 1,
+    "bound_original_ref_candidates": 2,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "publication_evidence",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 2
+    },
+    "archive_route_roots": {
+      "research-data": 2
+    },
+    "original_hosts": {
+      "find-and-update.company-information.service.gov.uk": 2
+    }
+  },
+  {
+    "source_key": "market_source_271",
+    "catalogue_id": "271",
+    "profile": "ME-08@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 2,
+    "verified_rows": 1222,
+    "rows_with_original_refs": 1222,
+    "bound_original_ref_candidates": 1222,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 1222
+    },
+    "archive_route_roots": {
+      "research-data": 1222
+    },
+    "original_hosts": {
+      "www.e-stat.go.jp": 1222
+    }
+  },
+  {
+    "source_key": "finlight",
+    "catalogue_id": "011",
+    "profile": "ME-01@1.0.0",
+    "dataset": "news_articles",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 142,
+    "rows_with_original_refs": 142,
+    "bound_original_ref_candidates": 347,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 347
+    },
+    "archive_route_roots": {
+      "source_documents": 347
+    },
+    "original_hosts": {
+      "api.finlight.me": 297,
+      "www.prnewswire.com": 50
+    }
+  },
+  {
+    "source_key": "trade_screening",
+    "catalogue_id": "049",
+    "profile": "ME-15@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "pending_exact_original_sampling",
+    "collector_verified": 3,
+    "verified_rows": 2301,
+    "rows_with_original_refs": 2301,
+    "bound_original_ref_candidates": 2301,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 2301
+    },
+    "archive_route_roots": {
+      "source_documents": 2301
+    },
+    "original_hosts": {
+      "data.trade.gov": 2301
+    }
+  },
+  {
+    "source_key": "market_source_256",
+    "catalogue_id": "256",
+    "profile": "ME-20@1.0.0",
+    "dataset": "archive_objects",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 3,
+    "rows_with_original_refs": 3,
+    "bound_original_ref_candidates": 3,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "inbox_key",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url",
+      "attachment"
+    ],
+    "formats": {
+      ".zip": 3
+    },
+    "archive_route_roots": {
+      "research-data": 3
+    },
+    "original_hosts": {
+      "www.nbim.no": 3
+    }
+  },
+  {
+    "source_key": "mlperf_results",
+    "catalogue_id": "046",
+    "profile": "ME-19@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 2,
+    "verified_rows": 2,
+    "rows_with_original_refs": 2,
+    "bound_original_ref_candidates": 17,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 17
+    },
+    "archive_route_roots": {
+      "source_documents": 17
+    },
+    "original_hosts": {
+      "api.github.com": 6,
+      "raw.githubusercontent.com": 11
+    }
+  },
+  {
+    "source_key": "market_source_200",
+    "catalogue_id": "200",
+    "profile": "ME-12@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 729,
+    "rows_with_original_refs": 729,
+    "bound_original_ref_candidates": 729,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 729
+    },
+    "archive_route_roots": {
+      "research-data": 729
+    },
+    "original_hosts": {
+      "web-api.tp.entsoe.eu": 729
+    }
+  },
+  {
+    "source_key": "market_source_202",
+    "catalogue_id": "202",
+    "profile": "ME-08@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 67,
+    "rows_with_original_refs": 67,
+    "bound_original_ref_candidates": 67,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 67
+    },
+    "archive_route_roots": {
+      "research-data": 67
+    },
+    "original_hosts": {
+      "www.irena.org": 67
+    }
+  },
+  {
+    "source_key": "market_source_255",
+    "catalogue_id": "255",
+    "profile": "ME-07@1.0.0",
+    "dataset": "archive_objects",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 3,
+    "rows_with_original_refs": 3,
+    "bound_original_ref_candidates": 3,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "attachment",
+      "bytes",
+      "inbox_key",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      ".zip": 3
+    },
+    "archive_route_roots": {
+      "research-data": 3
+    },
+    "original_hosts": {
+      "www.cnmv.es": 3
+    }
+  },
+  {
+    "source_key": "eia_battery_generators",
+    "catalogue_id": "053",
+    "profile": "ME-16@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 1387,
+    "rows_with_original_refs": 1387,
+    "bound_original_ref_candidates": 1387,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 1387
+    },
+    "archive_route_roots": {
+      "source_documents": 1387
+    },
+    "original_hosts": {
+      "www.eia.gov": 1387
+    }
+  },
+  {
+    "source_key": "market_source_172",
+    "catalogue_id": "172",
+    "profile": "ME-26@1.0.0",
+    "dataset": "routeviews",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 2,
+    "rows_with_original_refs": 2,
+    "bound_original_ref_candidates": 2,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 2
+    },
+    "archive_route_roots": {
+      "research-data": 2
+    },
+    "original_hosts": {
+      "archive.routeviews.org": 2
+    }
+  },
+  {
+    "source_key": "cms_payments_catalog",
+    "catalogue_id": "031",
+    "profile": "ME-19@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 120,
+    "rows_with_original_refs": 120,
+    "bound_original_ref_candidates": 120,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 120
+    },
+    "archive_route_roots": {
+      "source_documents": 120
+    },
+    "original_hosts": {
+      "openpaymentsdata.cms.gov": 120
+    }
+  },
+  {
+    "source_key": "fda_dd_inspections_classifications",
+    "catalogue_id": "035",
+    "profile": "ME-10@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 234,
+    "rows_with_original_refs": 234,
+    "bound_original_ref_candidates": 234,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 234
+    },
+    "archive_route_roots": {
+      "source_documents": 234
+    },
+    "original_hosts": {
+      "api-datadashboard.fda.gov": 234
+    }
+  },
+  {
+    "source_key": "bluesky_search",
+    "catalogue_id": "061",
+    "profile": "ME-22@1.0.0",
+    "dataset": "social_records",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 178,
+    "rows_with_original_refs": 178,
+    "bound_original_ref_candidates": 178,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 178
+    },
+    "archive_route_roots": {
+      "source_documents": 178
+    },
+    "original_hosts": {
+      "api.bsky.app": 178
+    }
+  },
+  {
+    "source_key": "market_source_216",
+    "catalogue_id": "216",
+    "profile": "ME-10@1.0.0",
+    "dataset": "law",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 4,
+    "rows_with_original_refs": 4,
+    "bound_original_ref_candidates": 4,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 4
+    },
+    "archive_route_roots": {
+      "research-data": 4
+    },
+    "original_hosts": {
+      "publications.europa.eu": 4
+    }
+  },
+  {
+    "source_key": "market_source_166",
+    "catalogue_id": "166",
+    "profile": "ME-15@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 313,
+    "rows_with_original_refs": 313,
+    "bound_original_ref_candidates": 313,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 313
+    },
+    "archive_route_roots": {
+      "research-data": 313
+    },
+    "original_hosts": {
+      "trends.google.com": 313
+    }
+  },
+  {
+    "source_key": "market_source_197",
+    "catalogue_id": "197",
+    "profile": "ME-17@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 2,
+    "verified_rows": 412,
+    "rows_with_original_refs": 412,
+    "bound_original_ref_candidates": 412,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 412
+    },
+    "archive_route_roots": {
+      "research-data": 412
+    },
+    "original_hosts": {
+      "www3.epa.gov": 412
+    }
+  },
+  {
+    "source_key": "market_source_181",
+    "catalogue_id": "181",
+    "profile": "ME-10@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 21,
+    "rows_with_original_refs": 21,
+    "bound_original_ref_candidates": 21,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 21
+    },
+    "archive_route_roots": {
+      "research-data": 21
+    },
+    "original_hosts": {
+      "compcases-open-data-portal-files-prod.s3.eu-west-1.amazonaws.com": 21
+    }
+  },
+  {
+    "source_key": "market_source_237",
+    "catalogue_id": "237",
+    "profile": "ME-12@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 200,
+    "rows_with_original_refs": 200,
+    "bound_original_ref_candidates": 200,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 200
+    },
+    "archive_route_roots": {
+      "research-data": 200
+    },
+    "original_hosts": {
+      "data.cdc.gov": 200
+    }
+  },
+  {
+    "source_key": "market_source_217",
+    "catalogue_id": "217",
+    "profile": "ME-10@1.0.0",
+    "dataset": "documents",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 5,
+    "rows_with_original_refs": 5,
+    "bound_original_ref_candidates": 5,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 5
+    },
+    "archive_route_roots": {
+      "research-data": 5
+    },
+    "original_hosts": {
+      "api.regulations.gov": 5
+    }
+  },
+  {
+    "source_key": "uspto_odp",
+    "catalogue_id": "064",
+    "profile": "ME-21@1.0.0",
+    "dataset": "patent_office_actions",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 15,
+    "rows_with_original_refs": 15,
+    "bound_original_ref_candidates": 46,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "key",
+      "request",
+      "sha256",
+      "url"
+    ],
+    "formats": {
+      "<none>": 46
+    },
+    "archive_route_roots": {
+      "source_documents": 46
+    },
+    "original_hosts": {
+      "api.uspto.gov": 46
+    }
+  },
+  {
+    "source_key": "market_source_266",
+    "catalogue_id": "266",
+    "profile": "ME-17@1.0.0",
+    "dataset": "archive_objects",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 3,
+    "rows_with_original_refs": 3,
+    "bound_original_ref_candidates": 3,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "inbox_key",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      ".parquet": 3
+    },
+    "archive_route_roots": {
+      "research-data": 3
+    },
+    "original_hosts": {
+      "s3.us-west-2.amazonaws.com": 3
+    }
+  },
+  {
+    "source_key": "federal_register_documents",
+    "catalogue_id": "D04",
+    "profile": "ME-10@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 3,
+    "rows_with_original_refs": 3,
+    "bound_original_ref_candidates": 9,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 9
+    },
+    "archive_route_roots": {
+      "source_documents": 9
+    },
+    "original_hosts": {
+      "www.federalregister.gov": 6,
+      "www.govinfo.gov": 3
+    }
+  },
+  {
+    "source_key": "market_source_245",
+    "catalogue_id": "245",
+    "profile": "ME-16@1.0.0",
+    "dataset": "wuenic",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 3000,
+    "rows_with_original_refs": 3000,
+    "bound_original_ref_candidates": 3000,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 3000
+    },
+    "archive_route_roots": {
+      "research-data": 3000
+    },
+    "original_hosts": {
+      "cdn.who.int": 3000
+    }
+  },
+  {
+    "source_key": "bls_wages",
+    "catalogue_id": "057",
+    "profile": "ME-12@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 2,
+    "verified_rows": 24,
+    "rows_with_original_refs": 24,
+    "bound_original_ref_candidates": 456,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 456
+    },
+    "archive_route_roots": {
+      "source_documents": 456
+    },
+    "original_hosts": {
+      "api.bls.gov": 168,
+      "www.bls.gov": 288
+    }
+  },
+  {
+    "source_key": "market_source_219",
+    "catalogue_id": "219",
+    "profile": "ME-10@1.0.0",
+    "dataset": "registrations_and_reports",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 25,
+    "rows_with_original_refs": 25,
+    "bound_original_ref_candidates": 25,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 25
+    },
+    "archive_route_roots": {
+      "research-data": 25
+    },
+    "original_hosts": {
+      "lda.gov": 25
+    }
+  },
+  {
+    "source_key": "market_source_206",
+    "catalogue_id": "206",
+    "profile": "ME-08@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 1,
+    "rows_with_original_refs": 1,
+    "bound_original_ref_candidates": 1,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 1
+    },
+    "archive_route_roots": {
+      "research-data": 1
+    },
+    "original_hosts": {
+      "oica.net": 1
+    }
+  },
+  {
+    "source_key": "market_source_161",
+    "catalogue_id": "161",
+    "profile": "ME-09@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 1,
+    "rows_with_original_refs": 1,
+    "bound_original_ref_candidates": 1,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 1
+    },
+    "archive_route_roots": {
+      "research-data": 1
+    },
+    "original_hosts": {
+      "web.archive.org": 1
+    }
+  },
+  {
+    "source_key": "uspto_assignment_histories",
+    "catalogue_id": "041",
+    "profile": "ME-21@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "pending_exact_original_sampling",
+    "collector_verified": 3,
+    "verified_rows": 5,
+    "rows_with_original_refs": 5,
+    "bound_original_ref_candidates": 5,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 5
+    },
+    "archive_route_roots": {
+      "source_documents": 5
+    },
+    "original_hosts": {
+      "api.uspto.gov": 5
+    }
+  },
+  {
+    "source_key": "market_source_186",
+    "catalogue_id": "186",
+    "profile": "ME-08@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 6,
+    "rows_with_original_refs": 6,
+    "bound_original_ref_candidates": 6,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 6
+    },
+    "archive_route_roots": {
+      "research-data": 6
+    },
+    "original_hosts": {
+      "cci.gov.in": 6
+    }
+  },
+  {
+    "source_key": "market_source_246",
+    "catalogue_id": "246",
+    "profile": "ME-08@1.0.0",
+    "dataset": "annual_reports",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 10,
+    "rows_with_original_refs": 10,
+    "bound_original_ref_candidates": 10,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 10
+    },
+    "archive_route_roots": {
+      "research-data": 10
+    },
+    "original_hosts": {
+      "www.ecdc.europa.eu": 10
+    }
+  },
+  {
+    "source_key": "market_source_239",
+    "catalogue_id": "239",
+    "profile": "ME-24@1.0.0",
+    "dataset": "brfss",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 3000,
+    "rows_with_original_refs": 3000,
+    "bound_original_ref_candidates": 3000,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 3000
+    },
+    "archive_route_roots": {
+      "research-data": 3000
+    },
+    "original_hosts": {
+      "www.cdc.gov": 3000
+    }
+  },
+  {
+    "source_key": "market_source_173",
+    "catalogue_id": "173",
+    "profile": "ME-14@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 1,
+    "rows_with_original_refs": 1,
+    "bound_original_ref_candidates": 1,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 1
+    },
+    "archive_route_roots": {
+      "research-data": 1
+    },
+    "original_hosts": {
+      "www.wikidata.org": 1
+    }
+  },
+  {
+    "source_key": "uspto_odp",
+    "catalogue_id": "064",
+    "profile": "ME-21@1.0.0",
+    "dataset": "patent_petition_decisions",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 11,
+    "rows_with_original_refs": 11,
+    "bound_original_ref_candidates": 22,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "key",
+      "request",
+      "sha256",
+      "url"
+    ],
+    "formats": {
+      "<none>": 22
+    },
+    "archive_route_roots": {
+      "source_documents": 22
+    },
+    "original_hosts": {
+      "api.uspto.gov": 22
+    }
+  },
+  {
+    "source_key": "ema_ctis",
+    "catalogue_id": "016",
+    "profile": "ME-10@1.0.0",
+    "dataset": "research_records",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 60,
+    "rows_with_original_refs": 60,
+    "bound_original_ref_candidates": 1903,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 1903
+    },
+    "archive_route_roots": {
+      "source_documents": 1903
+    },
+    "original_hosts": {
+      "euclinicaltrials.eu": 1903
+    }
+  },
+  {
+    "source_key": "market_source_250",
+    "catalogue_id": "250",
+    "profile": "ME-05@1.0.0",
+    "dataset": "schedule_13d",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 1,
+    "rows_with_original_refs": 1,
+    "bound_original_ref_candidates": 1,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 1
+    },
+    "archive_route_roots": {
+      "research-data": 1
+    },
+    "original_hosts": {
+      "www.sec.gov": 1
+    }
+  },
+  {
+    "source_key": "biorxiv_medrxiv_preprints",
+    "catalogue_id": "145",
+    "profile": "ME-04@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 80,
+    "rows_with_original_refs": 80,
+    "bound_original_ref_candidates": 480,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 480
+    },
+    "archive_route_roots": {
+      "source_documents": 480
+    },
+    "original_hosts": {
+      "api.biorxiv.org": 80,
+      "www.biorxiv.org": 400
+    }
+  },
+  {
+    "source_key": "market_source_192",
+    "catalogue_id": "192",
+    "profile": "ME-13@1.0.0",
+    "dataset": "sold_production",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 18,
+    "rows_with_original_refs": 18,
+    "bound_original_ref_candidates": 18,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 18
+    },
+    "archive_route_roots": {
+      "research-data": 18
+    },
+    "original_hosts": {
+      "ec.europa.eu": 18
+    }
+  },
+  {
+    "source_key": "market_source_239",
+    "catalogue_id": "239",
+    "profile": "ME-24@1.0.0",
+    "dataset": "nhis",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 2028,
+    "rows_with_original_refs": 2028,
+    "bound_original_ref_candidates": 2028,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 2028
+    },
+    "archive_route_roots": {
+      "research-data": 2028
+    },
+    "original_hosts": {
+      "ftp.cdc.gov": 2028
+    }
+  },
+  {
+    "source_key": "market_source_253",
+    "catalogue_id": "253",
+    "profile": "ME-07@1.0.0",
+    "dataset": "issuer_events",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 1118,
+    "rows_with_original_refs": 1118,
+    "bound_original_ref_candidates": 1118,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "archive_s3_uri",
+      "archive_sha256",
+      "bytes",
+      "end",
+      "member",
+      "method",
+      "report_generated_at_et",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url",
+      "start"
+    ],
+    "formats": {
+      ".pdf": 1118
+    },
+    "archive_route_roots": {
+      "research-data": 1118
+    },
+    "original_hosts": {
+      "www.sedi.ca": 1118
+    }
+  },
+  {
+    "source_key": "crossref_proceedings",
+    "catalogue_id": "028",
+    "profile": "ME-04@1.0.0",
+    "dataset": "conference_records",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 667,
+    "rows_with_original_refs": 667,
+    "bound_original_ref_candidates": 667,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 667
+    },
+    "archive_route_roots": {
+      "source_documents": 667
+    },
+    "original_hosts": {
+      "api.crossref.org": 667
+    }
+  },
+  {
+    "source_key": "market_source_267",
+    "catalogue_id": "267",
+    "profile": "ME-08@1.0.0",
+    "dataset": "machinery",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 48,
+    "rows_with_original_refs": 48,
+    "bound_original_ref_candidates": 48,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 48
+    },
+    "archive_route_roots": {
+      "research-data": 48
+    },
+    "original_hosts": {
+      "www.e-stat.go.jp": 48
+    }
+  },
+  {
+    "source_key": "eia_generator_index",
+    "catalogue_id": "054",
+    "profile": "ME-17@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 149,
+    "rows_with_original_refs": 149,
+    "bound_original_ref_candidates": 199,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 199
+    },
+    "archive_route_roots": {
+      "source_documents": 199
+    },
+    "original_hosts": {
+      "www.eia.gov": 199
+    }
+  },
+  {
+    "source_key": "market_source_168",
+    "catalogue_id": "168",
+    "profile": "ME-24@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 2030,
+    "rows_with_original_refs": 2030,
+    "bound_original_ref_candidates": 2030,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 2030
+    },
+    "archive_route_roots": {
+      "research-data": 2030
+    },
+    "original_hosts": {
+      "media.githubusercontent.com": 2030
+    }
+  },
+  {
+    "source_key": "market_source_218",
+    "catalogue_id": "218",
+    "profile": "ME-10@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 1,
+    "rows_with_original_refs": 1,
+    "bound_original_ref_candidates": 1,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 1
+    },
+    "archive_route_roots": {
+      "research-data": 1
+    },
+    "original_hosts": {
+      "www.wto.org": 1
+    }
+  },
+  {
+    "source_key": "copernicus_era5_era5_land",
+    "catalogue_id": "075",
+    "profile": "ME-18@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 3,
+    "rows_with_original_refs": 3,
+    "bound_original_ref_candidates": 9,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 9
+    },
+    "archive_route_roots": {
+      "source_documents": 9
+    },
+    "original_hosts": {
+      "cds.climate.copernicus.eu": 6,
+      "object-store.os-api.cci2.ecmwf.int": 3
+    }
+  },
+  {
+    "source_key": "market_source_208",
+    "catalogue_id": "208",
+    "profile": "ME-13@1.0.0",
+    "dataset": "tiva",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 1,
+    "rows_with_original_refs": 1,
+    "bound_original_ref_candidates": 1,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 1
+    },
+    "archive_route_roots": {
+      "research-data": 1
+    },
+    "original_hosts": {
+      "sdmx.oecd.org": 1
+    }
+  },
+  {
+    "source_key": "market_source_203",
+    "catalogue_id": "203",
+    "profile": "ME-12@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 1,
+    "verified_rows": 12,
+    "rows_with_original_refs": 12,
+    "bound_original_ref_candidates": 12,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 12
+    },
+    "archive_route_roots": {
+      "research-data": 12
+    },
+    "original_hosts": {
+      "data.bts.gov": 12
+    }
+  },
+  {
+    "source_key": "github_sdk",
+    "catalogue_id": "044",
+    "profile": "ME-14@1.0.0",
+    "dataset": "specialist_inputs",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 179,
+    "rows_with_original_refs": 179,
+    "bound_original_ref_candidates": 179,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 179
+    },
+    "archive_route_roots": {
+      "source_documents": 179
+    },
+    "original_hosts": {
+      "api.github.com": 179
+    }
+  },
+  {
+    "source_key": "market_source_257",
+    "catalogue_id": "257",
+    "profile": "ME-07@1.0.0",
+    "dataset": "legacy_register",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 3,
+    "rows_with_original_refs": 3,
+    "bound_original_ref_candidates": 3,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 3
+    },
+    "archive_route_roots": {
+      "research-data": 3
+    },
+    "original_hosts": {
+      "publications.parliament.uk": 3
+    }
+  },
+  {
+    "source_key": "market_source_199",
+    "catalogue_id": "199",
+    "profile": "ME-15@1.0.0",
+    "dataset": "provider_data",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 3000,
+    "rows_with_original_refs": 3000,
+    "bound_original_ref_candidates": 3000,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 3000
+    },
+    "archive_route_roots": {
+      "research-data": 3000
+    },
+    "original_hosts": {
+      "sdi.eea.europa.eu": 3000
+    }
+  },
+  {
+    "source_key": "uspto_odp",
+    "catalogue_id": "064",
+    "profile": "ME-21@1.0.0",
+    "dataset": "patent_assignment_records",
+    "trace_state": "attempted_no_committed_original",
+    "collector_verified": 3,
+    "verified_rows": 3,
+    "rows_with_original_refs": 3,
+    "bound_original_ref_candidates": 3,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "key",
+      "retrieved_at",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 3
+    },
+    "archive_route_roots": {
+      "source_documents": 3
+    },
+    "original_hosts": {
+      "api.uspto.gov": 3
+    }
+  },
+  {
+    "source_key": "market_source_179",
+    "catalogue_id": "179",
+    "profile": "ME-07@1.0.0",
+    "dataset": "issuer_ifrs",
+    "trace_state": "no_published_metadata_receipt_found",
+    "collector_verified": 3,
+    "verified_rows": 2229,
+    "rows_with_original_refs": 2229,
+    "bound_original_ref_candidates": 2229,
+    "collector_fields": [
+      "availability_basis",
+      "availability_evidence",
+      "available_at",
+      "company_ids",
+      "dataset",
+      "document_type",
+      "entity_match_status",
+      "event_at",
+      "ingested_at",
+      "listing_ids",
+      "observation_id",
+      "payload",
+      "payload_hash",
+      "person_ids",
+      "product_ids",
+      "record_id",
+      "run_id",
+      "schema_version",
+      "source",
+      "source_record_id",
+      "source_record_id_basis",
+      "source_updated_at",
+      "source_url",
+      "universe_version"
+    ],
+    "original_ref_fields": [
+      "bytes",
+      "method",
+      "retrieved_at",
+      "s3_uri",
+      "sha256",
+      "source_url"
+    ],
+    "formats": {
+      "<none>": 2229
+    },
+    "archive_route_roots": {
+      "research-data": 2229
+    },
+    "original_hosts": {
+      "www.cmfchile.cl": 2229
+    }
+  }
+]
