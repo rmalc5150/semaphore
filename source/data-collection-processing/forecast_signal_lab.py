@@ -86,20 +86,20 @@ def measure(q,y):
             'pinball':float(pin(torch.from_numpy(q),torch.from_numpy(y))),
             'interval_coverage':float(np.mean((q[:,:,0]<=y)&(y<=q[:,:,2])))}
 
-def ridge(x,y,tr,te):
+def ridge(x,y,tr,te,alpha=3):
     a=np.concatenate((x[:,-1],x.mean(axis=1),np.ones((len(x),1))),axis=1)
-    w=np.linalg.solve(a[tr].T@a[tr]+np.eye(a.shape[1])*3,a[tr].T@y[tr])
+    w=np.linalg.solve(a[tr].T@a[tr]+np.eye(a.shape[1])*alpha,a[tr].T@y[tr])
     pred=a[te]@w
     err=y[tr]-a[tr]@w
     return np.stack([pred+np.quantile(err,k,axis=0) for k in Q],axis=-1)
 
-def neural(x,y,tr,va,te,widths):
+def neural(x,y,tr,va,te,widths,epochs=6,learning_rate=.003):
     seed(198)
     x=torch.tensor(x);y=torch.tensor(y)
     m=TemporalPrototype(widths)
-    opts=torch.optim.AdamW(m.parameters(),lr=.003)
+    opts=torch.optim.AdamW(m.parameters(),lr=learning_rate)
     inds=np.flatnonzero(tr);best=float('inf');stage=None
-    for e in range(6):
+    for e in range(epochs):
         m.train()
         for b in np.array_split(np.random.permutation(inds),max(1,len(inds)//64)):
             opts.zero_grad()
@@ -115,19 +115,23 @@ def neural(x,y,tr,va,te,widths):
     assert np.all(np.diff(q,axis=-1)>=0)
     return q,list(map(float,w.mean(0)))
 
-def main():
+def benchmark(output,epochs=6,learning_rate=.003,ridge_alpha=3):
     if Path('/sys/devices/virtual/dmi/id/board_asset_tag').read_text().strip()!=WORKER:raise SystemExit('wrong worker')
     torch.set_num_threads(2);seed(219)
     days,x,y,(tr,va,te)=make_panel()
     n0=np.zeros_like(y[te])
     zero=np.stack([n0+np.quantile(y[tr],min(v,.9),axis=0) if v!=.5 else n0 for v in Q],axis=-1)
-    methods={'zero_change':measure(zero,y[te]),'ridge_market':measure(ridge(x[:,:,:4],y,tr,te),y[te]),
-             'ridge_all_signals':measure(ridge(x,y,tr,te),y[te])}
+    methods={'zero_change':measure(zero,y[te]),'ridge_market':measure(ridge(x[:,:,:4],y,tr,te,alpha=ridge_alpha),y[te]),
+             'ridge_all_signals':measure(ridge(x,y,tr,te,alpha=ridge_alpha),y[te])}
     for label,ws,s in [('tft_style_market',(2,2),4),('tft_style_all_signals',(2,2,2,2),8)]:
-        q,g=neural(x[:,:,:s],y,tr,va,te,ws);methods[label]={**measure(q,y[te]),'mean_gate_activation':g}
+        q,g=neural(x[:,:,:s],y,tr,va,te,ws,epochs,learning_rate);methods[label]={**measure(q,y[te]),'mean_gate_activation':g}
     summary={'worker':WORKER,'version':VERSION,'training_data':'synthetic only','price_forecast_performance_claim':False,
              'horizons_trading_sessions':H,'quantiles':Q,'test_rows':int(te.sum()),'train_rows':int(tr.sum()),
              'validation_rows':int(va.sum()),'same_holdout':True,'purged_horizons':True,'methods':methods}
-    p=Path(sys.argv[1]);p.write_text(json.dumps(summary,indent=2)+'\n')
+    output.write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps({'synthetic_methods_completed':list(methods),'same_holdout_test_rows':int(te.sum()),'worker':WORKER}),flush=True)
+    return summary
+
+def main():
+    benchmark(Path(sys.argv[1]))
 if __name__=='__main__':main()

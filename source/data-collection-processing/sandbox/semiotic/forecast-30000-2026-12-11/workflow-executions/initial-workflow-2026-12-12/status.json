@@ -1,0 +1,280 @@
+{
+  "jobs": {
+    "A": {
+      "artifacts": {
+        "source_manifest": {
+          "path": "A/source-manifest.json",
+          "sha256": "3aa964b9ea063d2ce4a6d20b2e908667a48b0f99f08937eb1a34121b942c025c"
+        }
+      },
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [],
+      "metrics": {
+        "batches": 22,
+        "observations": 30815,
+        "sources": 113
+      },
+      "stage": "A",
+      "state": "succeeded",
+      "updated_at": "2026-12-12T11:52:24+00:00"
+    },
+    "B": {
+      "artifacts": {
+        "evidence": {
+          "path": "B/point-in-time-evidence.parquet",
+          "sha256": "4a5d2c1fcd28386a8b925ba32eeb1423b32895d95c8870447f5f201961b1cb31"
+        }
+      },
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "A"
+      ],
+      "metrics": {
+        "after_cutoff": 0,
+        "availability_unverified": 4,
+        "eligible": 30811
+      },
+      "stage": "B",
+      "state": "succeeded",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "C": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "B"
+      ],
+      "metrics": {},
+      "reason": "Implementation pending for this stage.",
+      "stage": "C",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "D": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "C"
+      ],
+      "metrics": {},
+      "reason": "Waiting for stage C.",
+      "stage": "D",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "E": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "C"
+      ],
+      "metrics": {},
+      "reason": "Waiting for stage C.",
+      "stage": "E",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "F": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "E"
+      ],
+      "metrics": {},
+      "reason": "Waiting for stage E.",
+      "stage": "F",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "G": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "D",
+        "C"
+      ],
+      "metrics": {},
+      "reason": "Waiting for stage D, C.",
+      "stage": "G",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "H": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "F",
+        "B"
+      ],
+      "metrics": {},
+      "reason": "Waiting for stage F.",
+      "stage": "H",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "I": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "G",
+        "H"
+      ],
+      "metrics": {},
+      "reason": "Waiting for stage G, H.",
+      "stage": "I",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "J": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "I"
+      ],
+      "metrics": {},
+      "reason": "Waiting for stage I.",
+      "stage": "J",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "K": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "B"
+      ],
+      "metrics": {},
+      "reason": "Implementation pending for this stage.",
+      "stage": "K",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "L": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "H",
+        "K"
+      ],
+      "metrics": {},
+      "reason": "Waiting for stage H, K.",
+      "stage": "L",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "M": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "L"
+      ],
+      "metrics": {},
+      "reason": "Waiting for stage L.",
+      "stage": "M",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "P": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "M",
+        "B"
+      ],
+      "metrics": {},
+      "reason": "Waiting for stage M.",
+      "stage": "P",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "Q": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "P",
+        "L",
+        "M",
+        "B"
+      ],
+      "metrics": {},
+      "reason": "Waiting for stage P, L, M.",
+      "stage": "Q",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    },
+    "R": {
+      "artifacts": {},
+      "cutoff": "2026-12-12T11:52:20+00:00",
+      "earlier_inputs": {},
+      "execution": "initial-workflow-2026-12-12",
+      "inputs": [
+        "Q"
+      ],
+      "metrics": {},
+      "reason": "Waiting for stage Q.",
+      "stage": "R",
+      "state": "blocked",
+      "updated_at": "2026-12-12T11:52:25+00:00"
+    }
+  },
+  "manifest": {
+    "adapter_sha256": null,
+    "conditional_input_sha256": null,
+    "cutoff": "2026-12-12T11:52:20+00:00",
+    "execution": "initial-workflow-2026-12-12",
+    "order": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "P",
+      "Q",
+      "R"
+    ],
+    "prior_execution": null,
+    "run_id": "forecast-30000-2026-12-11",
+    "runner_sha256": "5360c5b83060c7f5ae85203b9a3d774bf00f846b591052e72821860d453cbf54",
+    "scenario": null,
+    "schema_version": 1,
+    "workflow_sha256": "8a60559e8179977f2aa265c2adfc0645a2e3209a22ebbe0661bfc38a7224a880"
+  }
+}

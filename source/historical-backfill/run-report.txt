@@ -445,10 +445,16 @@ Await CAISO's reply on the original publication or issue timestamp for the Janua
 are already verified. Keep the archive object's modified date separate.
 
 [064] USPTO first public petition release
-Await USPTO's reply on a dated public-access log or docket snapshot for application
-14/678,579, decision 042dcd57-a15a-55e3-88c5-18d0881af478 and PPH.DECISION
-IJE7U3JKPXXIFW4. The PDF and matching docket are already retained. January 6
-is the API decision date and January 7 is the printed mail date.
+USPTO FOIA referred the request to the Inventors Assistance Center. Call
+800-786-9199 and ask for the dated public-access log, docket snapshot or
+release record for application 14/678,579, document IJE7U3JKPXXIFW4
+(PPH.DECISION), decision 042dcd57-a15a-55e3-88c5-18d0881af478. If the
+center cannot locate the record, ask which office maintains it. The PDF
+and docket are retained. The API decision date is January 6, 2016. The
+printed mail and docket dates are January 7, 2016. First public access
+to the decision is unverified.
+https://www.uspto.gov/learning-and-resources/support-centers/inventors-assistance-center-iac
+Call script: /home/ec2-user/.local/state/optima/batch12/uspto-foia-referral/iac-follow-up.txt
 
 Sent request drafts for reference: /home/ec2-user/.local/state/optima/batch12/provider-requests.txt
 

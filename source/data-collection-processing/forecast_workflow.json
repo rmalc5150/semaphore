@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "groups": [
+    {"id": "evidence", "label": "Evidence and extraction", "stages": ["A", "B", "C", "D", "E"]},
+    {"id": "graph", "label": "Graph and link prediction", "stages": ["F", "G", "H", "I", "J"]},
+    {"id": "state", "label": "State and next action", "stages": ["K", "L", "N", "O", "M"]},
+    {"id": "forecast", "label": "Forecast and calibration", "stages": ["P", "Q", "R"]}
+  ],
+  "stages": {
+    "A": {
+      "name": "Documents, measurements and events", "short": "Source inputs",
+      "job": "Admit original evidence and retain source provenance.",
+      "output": "Versioned document, measurement and event records.",
+      "acceptance": "Reconcile recorded observations with the verified publication receipts and source catalogue."
+    },
+    "B": {
+      "name": "Point-in-time evidence store", "short": "Point-in-time evidence",
+      "job": "Build an evidence snapshot from verified releases using the observation availability clocks and a UTC cutoff.",
+      "output": "An as-of snapshot with observation IDs, original evidence references, availability timestamps and batch lineage.",
+      "acceptance": "Verify checksums and unique observation IDs. Admit only observations with a qualified availability clock at or before the cutoff."
+    },
+    "C": {
+      "name": "Language model and semantic embeddings", "short": "Language and embeddings",
+      "job": "Extract entities, activities, claims and events. Compute versioned embeddings over the eligible evidence.",
+      "output": "Evidence-linked extractions and versioned semantic vectors.",
+      "acceptance": "Measure field-level accuracy on reviewed evidence and fit any learned transforms using only the applicable training fold."
+    },
+    "D": {
+      "name": "ISIC classification proposals", "short": "ISIC proposals",
+      "job": "Generate activity-scoped ISIC proposals with code, revision, evidence and confidence.",
+      "output": "Versioned proposed ISIC codes with cited support.",
+      "acceptance": "Report review accuracy, confidence calibration and coverage by source and ISIC revision."
+    },
+    "E": {
+      "name": "Relationship extraction", "short": "Cited relationships",
+      "job": "Extract documented connections with resolved endpoints and citations.",
+      "output": "Relationship assertions with evidence locators and effective and known-at timestamps.",
+      "acceptance": "Review relation type, endpoint identity, citation support and availability time before graph admission."
+    },
+    "F": {
+      "name": "Evidence graph", "short": "Evidence graph",
+      "job": "Publish dated, source-supported relationships as a versioned graph snapshot.",
+      "output": "Evidence graph release keyed by edge, provenance, effective date and availability.",
+      "acceptance": "Replay a historical cutoff and verify every edge against its source assertion."
+    },
+    "G": {
+      "name": "Candidate relationship discovery", "short": "Relationship candidates",
+      "job": "Generate candidate pairs using ISIC, semantic similarity and event patterns available at the cutoff.",
+      "output": "Candidate pairs with timestamped generation rationale and feature versions.",
+      "acceptance": "Measure candidate recall and inspect non-links sampled within each training cutoff."
+    },
+    "H": {
+      "name": "Temporal Graph Network", "short": "Temporal Graph Network",
+      "job": "Update entity representations in event order using evidence and graph snapshots.",
+      "output": "Versioned temporal entity representations and replay checkpoints.",
+      "acceptance": "Replay the same cutoff and confirm that latent edges originate from strictly earlier update steps."
+    },
+    "I": {
+      "name": "Temporal link-prediction decoder", "short": "Link-prediction decoder",
+      "job": "Score candidate relationships using entity state as of the scoring cutoff.",
+      "output": "Timestamped link scores with candidate and model versions.",
+      "acceptance": "Compare ranking and probability calibration on later edges with time-appropriate candidates."
+    },
+    "J": {
+      "name": "Latent graph", "short": "Latent graph",
+      "job": "Publish inferred edges with their confidence, timestamps and scoring lineage.",
+      "output": "Versioned confidence-scored inferred-edge snapshot for subsequent TGN updates.",
+      "acceptance": "Verify that each edge carries its original scoring cutoff and the earliest subsequent update at which it is eligible."
+    },
+    "K": {
+      "name": "HMM or hidden semi-Markov model", "short": "Operating regimes",
+      "job": "Fit an HMM or hidden semi-Markov model to estimate operating regimes.",
+      "output": "Filtered regime probabilities and, if modeled, duration estimates.",
+      "acceptance": "Evaluate stability and predictive value on later periods using filtered states at each historical cutoff."
+    },
+    "L": {
+      "name": "Readiness representation", "short": "Readiness representation",
+      "job": "Combine entity and regime state with accumulated evidence of enablers and blockers.",
+      "output": "Versioned readiness and evidence features per entity and cutoff.",
+      "acceptance": "Trace enablers and blockers to dated supporting evidence and quantify missing inputs."
+    },
+    "M": {
+      "name": "Neural Hawkes or survival model", "short": "Next action and timing",
+      "job": "Estimate which action occurs next and when, using readiness or conditional state.",
+      "output": "Action probabilities and time-to-event distributions.",
+      "acceptance": "Validate event definition, censoring, timing accuracy and action-probability calibration."
+    },
+    "N": {
+      "name": "Observed or hypothetical next input", "short": "Observed or hypothetical input",
+      "job": "Ingest the next timestamped observation or define a reproducible hypothetical input.",
+      "output": "Versioned input with observed or hypothetical provenance and a scenario ID where applicable.",
+      "acceptance": "Verify the availability cutoff for observations and retain assumptions for hypothetical inputs."
+    },
+    "O": {
+      "name": "Conditional state update", "short": "Conditional state update",
+      "job": "Apply the specified input to the starting readiness state at its cutoff.",
+      "output": "An updated factual state for an observed input or a scenario state for a hypothetical input.",
+      "acceptance": "Replay identical inputs and verify that each state retains its scenario or observation lineage."
+    },
+    "P": {
+      "name": "Temporal Fusion Transformer (TFT)", "short": "TFT business outcomes",
+      "job": "Forecast downstream business outcomes using eligible evidence and action and timing signals.",
+      "output": "Horizon-specific business-outcome forecasts and uncertainty estimates.",
+      "acceptance": "Evaluate the specified business targets on a locked chronological holdout with aligned forecast cutoffs."
+    },
+    "Q": {
+      "name": "Return forecasting ensemble", "short": "Return forecasting ensemble",
+      "job": "Train LightGBM with eligible market and evidence inputs plus validated TFT, readiness and timing specialists.",
+      "output": "Horizon-specific return forecasts and constituent model versions.",
+      "acceptance": "Match EODHD targets to dated listings and exchange sessions, verify split coverage, and compare forward out-of-fold results against zero-change and price-only baselines."
+    },
+    "R": {
+      "name": "Calibration and evaluation", "short": "Calibration and evaluation",
+      "job": "Evaluate probabilities, uncertainty and forecast accuracy on locked chronological holdouts.",
+      "output": "Versioned metrics by horizon, coverage and sample scope.",
+      "acceptance": "Report calibration, interval coverage, forecast error and the contribution of each specialist on aligned evaluation cohorts."
+    }
+  },
+  "connections": [
+    ["A", "B"], ["B", "C"], ["C", "D"], ["C", "E"], ["E", "F"],
+    ["D", "G"], ["C", "G"], ["F", "H"], ["B", "H"], ["G", "I"],
+    ["H", "I"], ["I", "J"], ["J", "H", "Next eligible update", "feedback"], ["B", "K"],
+    ["H", "L"], ["K", "L"], ["L", "M"], ["N", "O"], ["L", "O"],
+    ["O", "M", "When an input is supplied", "conditional"], ["M", "P"], ["B", "P"], ["P", "Q"], ["L", "Q"],
+    ["M", "Q"], ["B", "Q"], ["Q", "R"]
+  ]
+}

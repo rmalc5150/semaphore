@@ -10,9 +10,12 @@ ROOT=HERE.parent
 sys.path.insert(0,str(ROOT))
 from metadata_profile_worker_controller import worker_connection,remote
 from bridge import WORKER_DASH, PORT, FEED, put_snapshot, DEFAULT
+from server import DIAGRAM
+from telemetry import DAILY, HISTORICAL
 
 WORKER_UNIT='optima-forecast-dashboard.service'
 MIRROR_UNIT='optima-forecast-dashboard-mirror.service'
+COLLECTION_CHECKS={'semaphore-historical-status':HISTORICAL,'semaphore-daily-status':DAILY}
 SYSTEM_DIR='/etc/systemd/system'
 worker_unit=f'''[Unit]
 Description=Optima private forecast dashboard on m7i
@@ -21,12 +24,13 @@ Description=Optima private forecast dashboard on m7i
 Type=simple
 User=ec2-user
 WorkingDirectory={WORKER_DASH}
-ExecStart=/usr/bin/python3 {WORKER_DASH}/server.py --feed {FEED} --port {PORT}
+ExecStart=/usr/bin/python3 {WORKER_DASH}/server.py --feed {FEED} --port {PORT} --control-dir {WORKER_DASH}/control
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=read-only
+ReadWritePaths={WORKER_DASH}/control
 PrivateTmp=yes
 UMask=0077
 
@@ -74,6 +78,17 @@ def disable_previous_user_unit(s,uid,unit):
             remote(s,['rm','-f','--',link],check=True,timeout=8)
 
 
+def install_collection_checks():
+    HISTORICAL.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    units=[str(HERE/'systemd'/f'{name}.{kind}') for name in COLLECTION_CHECKS for kind in ('service','timer')]
+    subprocess.run(['sudo','-n','install','-o','root','-g','root','-m','0644',*units,SYSTEM_DIR+'/'],check=True)
+    for args in [('daemon-reload',),('enable','--now',*(f'{name}.timer' for name in COLLECTION_CHECKS))]:
+        subprocess.run(['sudo','-n','systemctl',*args],check=True)
+    for name,path in COLLECTION_CHECKS.items():
+        if not path.is_file():
+            subprocess.run(['sudo','-n','systemctl','start',f'{name}.service'],check=True)
+
+
 def main():
     assets_only='--assets-only' in sys.argv[1:]
     with worker_connection() as s:
@@ -81,18 +96,33 @@ def main():
         uid=remote(s,['id','-u'],capture_output=True,text=True,check=True,timeout=8).stdout.strip()
         if not uid.isdecimal():raise SystemExit('Unexpected worker identity')
         remote(s,['install','-d','-m','700',WORKER_DASH],check=True,timeout=12)
-        for name in ('server.py','index.html','dashboard.css','dashboard.js'):
+        for name in ('server.py','cockpit.py','cockpit.js','control_job.py','index.html','dashboard.css','dashboard.js','semaphoreLogo.webp'):
             upload(s,WORKER_DASH+'/'+name,(HERE/name).read_bytes())
+        code_dir=WORKER_DASH+'/control-code'
+        remote(s,['install','-d','-m','700',code_dir,WORKER_DASH+'/control'],check=True,timeout=12)
+        for name in ('forecast_workflow.py','forecast_workflow.json','forecast_configurations.py','forecast_configurations.json',
+                     'forecast_signal_lab.py','forecast_eodhd_baseline.py','forecast_regime_diagnostic.py'):
+            upload(s,code_dir+'/'+name,(ROOT/name).read_bytes())
+        upload(s,code_dir+'/experiments.py',(HERE/'experiments.py').read_bytes())
+        diagram_dir=WORKER_DASH+'/diagrams'
+        remote(s,['install','-d','-m','700',diagram_dir],check=True,timeout=12)
+        for file in sorted((HERE/'diagrams').glob('*')):
+            if DIAGRAM.fullmatch(file.name):
+                upload(s,diagram_dir+'/'+file.name,file.read_bytes())
         if assets_only:
             remote(s,['sudo','-n','systemctl','restart',WORKER_UNIT],check=True,timeout=20)
-            return
-        transfer=WORKER_DASH+'/'+WORKER_UNIT
-        upload(s,transfer,worker_unit.encode())
-        put_snapshot(s,DEFAULT)
-        disable_previous_user_unit(s,uid,WORKER_UNIT)
-        remote(s,['sudo','-n','install','-o','root','-g','root','-m','0644','--',transfer,SYSTEM_DIR+'/'+WORKER_UNIT],check=True,timeout=12)
-        for args in [('daemon-reload',),('enable',WORKER_UNIT),('restart',WORKER_UNIT),('is-active',WORKER_UNIT)]:
-            remote(s,['sudo','-n','systemctl',*args],check=True,timeout=20)
+        else:
+            transfer=WORKER_DASH+'/'+WORKER_UNIT
+            upload(s,transfer,worker_unit.encode())
+            put_snapshot(s,DEFAULT)
+            disable_previous_user_unit(s,uid,WORKER_UNIT)
+            remote(s,['sudo','-n','install','-o','root','-g','root','-m','0644','--',transfer,SYSTEM_DIR+'/'+WORKER_UNIT],check=True,timeout=12)
+            for args in [('daemon-reload',),('enable',WORKER_UNIT),('restart',WORKER_UNIT),('is-active',WORKER_UNIT)]:
+                remote(s,['sudo','-n','systemctl',*args],check=True,timeout=20)
+    if assets_only:
+        if '--restart-mirror' in sys.argv[1:]:
+            subprocess.run(['sudo','-n','systemctl','restart',MIRROR_UNIT],check=True)
+        return
     uid=os.getuid(); prev=Path.home()/'.config/systemd/user'/MIRROR_UNIT
     if prev.is_file():
         env={**os.environ,'XDG_RUNTIME_DIR':f'/run/user/{uid}','DBUS_SESSION_BUS_ADDRESS':f'unix:path=/run/user/{uid}/bus'}
@@ -102,5 +132,6 @@ def main():
         subprocess.run(['sudo','-n','install','-o','root','-g','root','-m','0644','--',draft.name,SYSTEM_DIR+'/'+MIRROR_UNIT],check=True)
     for args in [('daemon-reload',),('enable',MIRROR_UNIT),('restart',MIRROR_UNIT),('is-active',MIRROR_UNIT)]:
         subprocess.run(['sudo','-n','systemctl',*args],check=True)
+    install_collection_checks()
 
 if __name__=='__main__':main()

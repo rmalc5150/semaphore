@@ -1,6 +1,7 @@
 """Verify both private listeners and interact with the deployed UI through the controller."""
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -33,9 +34,29 @@ def ensure_heartbeat():
     raise AssertionError('controller feed did not refresh')
 
 
+def click_diagram_stage(page, stage):
+    diagram=page.locator('#workflow-diagram-image')
+    coords=page.wait_for_function('''stage => {
+        const area=document.querySelector(`#workflow-node-map area[data-stage="${stage}"]`);
+        const {width,height}=document.querySelector('#workflow-diagram-image').getBoundingClientRect();
+        const size=[width,height,width,height];
+        const expected=area.dataset.bounds.split(',').map((value,i)=>Math.round(Number(value)*size[i])).join(',');
+        return width>0 && area.coords===expected && expected;
+    }''',arg=stage).json_value()
+    x1,y1,x2,y2=map(int,coords.split(','))
+    y=(y1+y2)/2
+    diagram.evaluate('(img, y) => window.scrollBy(0,img.getBoundingClientRect().top+y-innerHeight/2)',y)
+    image=diagram.bounding_box()
+    page.mouse.click(image['x']+(x1+x2)/2,image['y']+y)
+
+
 def verify_ui():
     from playwright.sync_api import sync_playwright,expect
-    baseline=next(x for x in get('/api/snapshot')['models'] if x['id']=='eodhd')['methods']['zero_change']['mae_by_horizon']
+    snapshot=get('/api/snapshot')
+    baseline=next(x for x in snapshot['models'] if x['id']=='eodhd')['methods']['zero_change']['mae_by_horizon']
+    registered={source['key'] for source in snapshot['sources']}
+    observed={source['key'] for mode in ('daily','historical') for source in snapshot[mode]['sources']}
+    catalogue_size=len(snapshot['sources'])+len(observed-registered)
     with sync_playwright() as playwright:
         browser=playwright.chromium.launch(headless=True,args=['--no-sandbox']);page=browser.new_page(viewport={'width':1366,'height':900})
         page.set_default_timeout(9000)
@@ -43,22 +64,163 @@ def verify_ui():
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('request',lambda r:off_origin.append(r.url) if not r.url.startswith(BASE) else None)
         page.goto(BASE+'/',wait_until='networkidle')
+        expect(page).to_have_title('Semaphore | Forecast operations')
+        expect(page.locator('.brand')).to_have_text('Semaphore')
+        expect(page.locator('.brand strong')).to_have_css('font-weight','300')
+        expect(page.locator('#title')).to_have_css('font-weight','200')
+        expect(page.locator('#subtitle')).to_have_css('font-weight','300')
+        expect(page.locator('link[rel="icon"]')).to_have_attribute('href','/semaphoreLogo.webp')
+        page.wait_for_function('document.querySelector(".brand img")?.naturalWidth === 48')
+        assert page.evaluate('getComputedStyle(document.documentElement).backgroundColor') == 'oklch(0.129 0.042 264.695)'
+        with urlopen(BASE+'/semaphoreLogo.webp',timeout=4) as logo:
+            assert logo.headers.get_content_type() == 'image/webp'
+            assert logo.read() == (HERE/'semaphoreLogo.webp').read_bytes()
         expect(page.locator('#live')).to_have_text('Live feed')
+        expect(page.locator('#live')).to_have_css('font-weight','500')
+        status_text='oklch(0.129 0.042 264.695)'
+        expect(page.locator('#live')).to_have_css('background-color','oklch(0.765 0.177 163.223)')
+        expect(page.locator('#live')).to_have_css('color',status_text)
+        expect(page.locator('.nav-link[aria-current]')).to_have_css('background-color','oklch(0.372 0.044 257.287)')
+        expect(page.locator('.nav-link[aria-current]')).to_have_css('box-shadow','none')
+        caution=page.locator('#readiness .pill').filter(has_text='Synthetic only')
+        expect(caution).to_have_css('background-color','oklch(0.828 0.189 84.429)')
+        expect(caution).to_have_css('color',status_text)
         expect(page.locator('#cards .card')).to_have_count(4)
+        expect(page.locator('#cards .big').first).to_have_css('font-weight','200')
         page.get_by_role('link',name='Data sources',exact=True).click()
+        expect(page.locator('#catalogue-total')).to_have_css('background-color','oklch(0.869 0.022 252.894)')
+        expect(page.locator('#catalogue-total')).to_have_css('color',status_text)
+        expect(page.get_by_role('columnheader',name='Daily collection',exact=True)).to_be_visible()
+        expect(page.get_by_role('columnheader',name='Historical collection',exact=True)).to_be_visible()
+        expect(page.locator('#source-table tr.clickrow')).to_have_count(catalogue_size)
+        expect(page.locator('#source-table [data-status-mode="daily"] .pill')).to_have_count(catalogue_size)
+        expect(page.locator('#source-table [data-status-mode="historical"] .pill')).to_have_count(catalogue_size)
+        expect(page.get_by_role('combobox',name='Sort',exact=True)).to_have_count(0)
+        expect(page.get_by_role('button',name='Next',exact=True)).to_have_count(0)
+        columns=('Source','Daily collection','Historical collection','Profile','Coverage','Inventory rows','Rows committed here')
+        for index,label in enumerate(columns):
+            numeric=index>=5
+            header=page.get_by_role('columnheader',name=label,exact=True)
+            button=header.get_by_role('button',name=label,exact=True)
+            directions=('descending','ascending') if index==0 or numeric else ('ascending','descending')
+            for direction in directions:
+                button.click()
+                expect(header).to_have_attribute('aria-sort',direction)
+                expect(button).to_be_focused()
+                ordered=page.locator('#source-table tr.clickrow').evaluate_all('''(rows, {index, numeric, direction}) => {
+                    const collator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+                    const values=rows.map(row=>index===0
+                        ? row.cells[0].querySelector('button').textContent.trim().slice(0,-2)
+                        : row.cells[index].textContent.trim());
+                    const recorded=values.filter(value=>value!=='—');
+                    if(values.slice(0,recorded.length).includes('—'))return false;
+                    const sign=direction==='ascending'?1:-1;
+                    return recorded.slice(1).every((value,i)=>{
+                        const order=numeric?Number(recorded[i].replaceAll(',',''))-Number(value.replaceAll(',',''))
+                            :collator.compare(recorded[i],value);
+                        return order*sign<=0;
+                    });
+                }''',{'index':index,'numeric':numeric,'direction':direction})
+                assert ordered,(label,direction)
+        page.get_by_role('columnheader',name='Source',exact=True).get_by_role('button').click()
         page.get_by_label('Search sources').fill('eodhd')
         expect(page.locator('#source-table tbody tr')).not_to_have_count(0)
-        page.locator('#source-table button').first.click();expect(page.locator('#source-table .row-detail')).to_contain_text('Verified batch IDs')
+        page.locator('#source-table tr.clickrow button').first.click();expect(page.locator('#source-table .row-detail')).to_contain_text('Verified batch IDs')
+        market=page.locator('#source-table [data-source="003"]')
+        if market.get_attribute('aria-expanded') != 'true':
+            market.click()
+        expect(page.get_by_role('heading',name='Available data',exact=True)).to_be_visible()
+        expect(page.get_by_role('heading',name='Processing route',exact=True)).to_be_visible()
+        page.locator('[data-native-route="003"] summary').click()
+        expect(page.get_by_role('table',name='Native metadata field coverage')).to_contain_text('measurements')
+        expect(page.locator('#source-table .row-detail')).to_contain_text('listing-day qualification')
         page.get_by_role('combobox',name='Coverage',exact=True).select_option('committed');expect(page.locator('#source-table tbody tr')).not_to_have_count(0)
         page.get_by_label('Search sources').fill('source not found sentinel');expect(page.locator('#source-table')).to_contain_text('No source matches')
+        page.get_by_role('combobox',name='Coverage',exact=True).select_option('')
+        expect(page.get_by_role('link',name='Daily collection',exact=True)).to_have_count(0)
+        expect(page.get_by_role('link',name='Historical collection',exact=True)).to_have_count(0)
+        page.get_by_label('Search sources').fill('finlight')
+        finlight=page.locator('#source-table [data-source="011"]')
+        row=page.locator('#source-table tr.clickrow').filter(has=page.locator('[data-source="011"]'))
+        expect(row.locator('[data-status-mode="daily"] .pill')).to_be_visible()
+        expect(row.locator('[data-status-mode="historical"] .pill')).to_be_visible()
+        finlight.click()
+        daily=page.locator('[data-collection="daily:011"]')
+        daily.locator('summary').click()
+        expect(daily).to_contain_text('News capture checkpoint')
+        expect(daily).to_contain_text('Athena route verified')
+        expect(daily).to_contain_text('Last checked')
+        historical=page.locator('[data-collection="historical:011"]')
+        historical.locator('summary').click()
+        expect(historical).to_contain_text('Earlier capture checkpoint')
+        expect(historical).to_contain_text('Next cursor')
+        expect(historical).to_contain_text('i-08311762628a9830f')
+        page.get_by_label('Search sources').fill('marketaux')
+        marketaux=page.locator('#source-table tr.clickrow')
+        expect(marketaux).to_have_count(1)
+        expect(marketaux).to_contain_text('Collection only')
+        expect(marketaux.locator('[data-status-mode="historical"] .pill')).to_have_text('No record')
+        marketaux.get_by_role('button').click()
+        page.locator('[data-collection="daily:collection:marketaux"] summary').click()
+        expect(page.locator('[data-collection="daily:collection:marketaux"]')).to_contain_text('News capture checkpoint')
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Source catalogue has horizontal document overflow on mobile'
+        page.set_viewport_size({'width':1366,'height':900})
+        page.evaluate("location.hash='history'")
+        expect(page).to_have_url(BASE+'/#sources')
+        page.get_by_role('link',name='ML workflow',exact=True).click()
+        expect(page.locator('#workflow-jobs .workflow-job')).to_have_count(18)
+        expect(page.locator('#workflow-detail')).to_contain_text('Point-in-time evidence store')
+        diagram=page.locator('#workflow-diagram-image')
+        expect(diagram).to_have_attribute('alt',re.compile('18 stages and 27 connections'))
+        page.wait_for_function('document.querySelector("#workflow-diagram-image")?.naturalWidth > 0')
+        diagram_section=page.get_by_role('region',name='Workflow diagram',exact=True)
+        expect(diagram_section).to_have_css('background-color','rgba(0, 0, 0, 0)')
+        expect(diagram_section.get_by_role('heading')).to_have_count(0)
+        expect(page.locator('#workflow-diagram')).to_have_css('overflow','visible')
+        expect(page.locator('#workflow-diagram')).to_have_css('max-height','none')
+        assert diagram.evaluate('(img) => img.height') > page.viewport_size['height']
+        expect(page.get_by_role('button',name=re.compile('^(Zoom (in|out)|Fit (width|all))$'))).to_have_count(0)
+        expect(page.get_by_role('link',name='Download SVG')).to_be_visible()
+        page.get_by_text('Mermaid source',exact=True).click()
+        expect(page.locator('.diagram-source pre')).to_contain_text('J -.->|Next eligible update| H')
+        expect(page.locator('.diagram-source pre')).to_have_css('overflow','visible')
+        click_diagram_stage(page,'R')
+        expect(page.locator('#workflow-detail h2')).to_have_text('Calibration and evaluation')
+        expect(page.locator('#workflow-detail')).to_be_focused()
+        page.locator('#workflow-jobs [data-stage="H"]').click()
+        expect(page.locator('#workflow-detail')).to_contain_text('Next eligible update')
+        page.locator('#workflow-detail [data-stage="J"]').click()
+        expect(page.locator('#workflow-detail h2')).to_have_text('Latent graph')
         page.get_by_role('link',name='Batches',exact=True).click()
         page.get_by_role('combobox',name='Outcome',exact=True).select_option('committed')
         page.locator('#batch-table button').first.click();expect(page.locator('#batch-table .row-detail')).to_contain_text('Athena query ID')
         page.get_by_role('link',name='ML experiments',exact=True).click()
-        page.get_by_role('combobox',name='Experiment',exact=True).select_option('eodhd');page.get_by_role('combobox',name='Horizon',exact=True).select_option('5')
-        expect(page.locator('#model-detail')).to_contain_text(f"{baseline['5']:.2f}");expect(page.locator('#model-detail')).to_contain_text('Archived EODHD prices')
+        expect(page.get_by_role('combobox',name='Test',exact=True)).to_have_value('A')
+        expect(page.locator('#model-detail')).to_contain_text('First workflow execution')
+        expect(page.locator('#model-detail')).to_contain_text('Blocked')
+        problem=page.locator('#model-detail .pill').filter(has_text='Blocked')
+        expect(problem).to_have_css('background-color','oklch(0.712 0.194 13.428)')
+        expect(problem).to_have_css('color',status_text)
+        page.get_by_role('combobox',name='Configuration',exact=True).select_option('2@1')
+        page.get_by_role('combobox',name='Horizon',exact=True).select_option('5')
+        expect(page.locator('#model-detail')).to_contain_text(f"{baseline['5']:.2f}");expect(page.locator('#model-detail')).to_contain_text('EODHD price-only holdout')
         page.get_by_role('combobox',name='Horizon',exact=True).select_option('1');expect(page.locator('#model-detail')).to_contain_text(f"{baseline['1']:.2f}")
-        page.get_by_role('combobox',name='Experiment',exact=True).select_option('synthetic');expect(page.locator('#model-detail')).to_contain_text('Synthetic inputs and targets')
+        page.get_by_role('combobox',name='Configuration',exact=True).select_option('3@1')
+        expect(page.locator('#model-detail')).to_contain_text('Synthetic inputs and targets')
+        page.get_by_role('link',name='ML workflow',exact=True).click()
+        expect(page.get_by_role('combobox',name='Configuration',exact=True)).to_have_value('3@1')
+        expect(page.locator('#workflow-jobs .workflow-job')).to_have_count(6)
+        expect(diagram).to_have_attribute('alt',re.compile('6 stages and 7 connections'))
+        page.get_by_role('combobox',name='Configuration',exact=True).select_option('1@1')
+        page.wait_for_function('document.querySelector("#workflow-diagram-image")?.naturalWidth > 0')
+        page.screenshot(path='/tmp/optima-forecast-mermaid-check.png',full_page=False)
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Workflow mobile page has horizontal overflow'
+        assert diagram.evaluate('(img) => img.width < img.naturalWidth'), 'Diagram did not resize to mobile width'
+        click_diagram_stage(page,'R')
+        expect(page.locator('#workflow-detail h2')).to_have_text('Calibration and evaluation')
+        page.set_viewport_size({'width':1366,'height':900})
         page.get_by_role('link',name='Overview',exact=True).click()
         page.screenshot(path='/tmp/optima-forecast-dashboard-check.png',full_page=True)
         page.set_viewport_size({'width':390,'height':844});page.screenshot(path='/tmp/optima-forecast-dashboard-mobile-check.png',full_page=True)
@@ -68,14 +230,82 @@ def verify_ui():
         browser.close()
 
 
+def verify_controls():
+    from playwright.sync_api import sync_playwright, expect
+
+    def submit(page, label):
+        with page.expect_response(lambda response: response.url.endswith('/api/cockpit/jobs') and response.request.method=='POST') as pending:
+            page.get_by_role('button', name=label, exact=True).click()
+        reply = pending.value
+        assert reply.status == 202, reply.json()
+        return reply.json()['id']
+
+    def wait_job(identifier):
+        for _ in range(45):
+            job = next(j for j in get('/api/cockpit')['jobs'] if j['id']==identifier)
+            if job['state'] not in {'queued','running','cancelling'}:
+                assert job['state']=='complete', job
+                return job['result']
+            time.sleep(1)
+        raise AssertionError('Control validation job failed to complete in time')
+
+    with sync_playwright() as playwright:
+        browser=playwright.chromium.launch(headless=True,args=['--no-sandbox'])
+        page=browser.new_page(viewport={'width':1366,'height':900})
+        page.set_default_timeout(11000)
+        page.goto(BASE+'/#workflow',wait_until='networkidle')
+        expect(page.locator('#workflow-node-map area')).to_have_count(18)
+        click_diagram_stage(page,'B')
+        expect(page.locator('#workflow-detail h2')).to_have_text('Point-in-time evidence store')
+        expect(page.locator('#workflow-detail')).to_be_focused()
+        page.locator('#stage-controls [name=test]').fill('Cockpit-check')
+        evidence=submit(page,'Run stage')
+        assert wait_job(evidence)['jobs']['B']['metrics']['eligible']>0
+        page.locator('#workflow-jobs [data-stage="K"]').click()
+        page.locator('#stage-controls [name=test]').fill('Cockpit-check')
+        page.locator('#stage-controls [name=iterations]').fill('5')
+        regime=wait_job(submit(page,'Run stage'))['jobs']['K']['metrics']
+        assert regime['market_run']=='DAM' and regime['holdout_rows']>0
+        assert abs(sum(regime['latest_filtered_state'])-1)<1e-8
+
+        page.get_by_role('combobox',name='Configuration',exact=True).select_option('3@1')
+        page.locator('#workflow-jobs [data-stage="FUSED"]').click()
+        page.locator('#stage-controls [name=test]').fill('Cockpit-check')
+        page.locator('#stage-controls [name=epochs]').fill('1')
+        result=wait_job(submit(page,'Run holdout calibration'))
+        assert result['settings']['epochs']==1 and result['metrics']['holdout_rows']>0
+        page.get_by_role('link',name='ML experiments',exact=True).click()
+        page.get_by_role('combobox',name='Test',exact=True).select_option('Cockpit-check')
+        expect(page.locator('#model-detail')).to_contain_text('Synthetic inputs and targets')
+
+        page.get_by_role('link',name='ML workflow',exact=True).click()
+        page.locator('#workflow-config').select_option('2@1')
+        page.locator('#workflow-jobs [data-stage="TFT"]').click()
+        page.locator('#stage-controls [name=test]').fill('Cockpit-check')
+        page.locator('#stage-controls [name=epochs]').fill('1')
+        market=wait_job(submit(page,'Run holdout calibration'))
+        assert market['metrics']['scope']=='retrospective' and market['metrics']['holdout_rows']>0
+
+        page.get_by_role('link',name='Data sources',exact=True).click()
+        page.get_by_label('Search sources').fill('eodhd_market')
+        page.locator('#source-table [data-source="003"]').click()
+        page.get_by_role('button',name='Tag controls',exact=True).click()
+        page.locator('#source-controls [name=field]').fill('measurements')
+        page.locator('#source-controls [name=limit]').fill('1')
+        replay=wait_job(submit(page,'Recheck metadata tag'))
+        assert replay['checked']==1 and replay['rows_with_tag']==1, replay
+        browser.close()
+    print('Clickable Mermaid nodes, evidence execution, regime and benchmark calibrations, and source tag replay verified.',flush=True)
+
+
 def main():
-    assert_loopback(subprocess.check_output(['ss','-lnt','( sport = :8796 )'],text=True))
     for _ in range(10):
         try:
             assert get('/healthz')['binding']=='loopback';break
         except URLError:
             time.sleep(1)
     else:raise AssertionError('controller tunnel did not become reachable')
+    assert_loopback(subprocess.check_output(['ss','-lnt','( sport = :8796 )'],text=True))
     with worker_connection() as s:
         assert_loopback(remote(s,['ss','-lnt','( sport = :8796 )'],capture_output=True,text=True,check=True).stdout)
         remote(s,['systemctl','is-active','optima-forecast-dashboard.service'],check=True)
@@ -86,8 +316,18 @@ def main():
         else:raise AssertionError(f'Unexpectedly exposed {path}')
     live=ensure_heartbeat()
     assert len(live['sources'])==live['status']['catalogue_rows']>200
+    audit=live['source_audit']['summary']
+    assert audit['catalogue_routes']==len(live['sources'])
+    assert audit['audited_rows']==sum(source['audit']['audited'] for source in live['sources'])
     verify_ui()
-    print(json.dumps({'status':'passed','private_listeners':2,'fresh_feed_verified':True,'browser_views_verified':4,
+    if '--controls' in sys.argv:
+        verify_controls()
+    assert len(live['workflow']['stages']) == 18 and len(live['workflow']['connections']) == 27
+    configs=live['workflow_configurations']
+    recorded = {(c['key'],t['test'],t['state']) for c in configs for t in c['tests']}
+    assert {('1@1','A','blocked'),('2@1','A','complete'),('3@1','A','complete')} <= recorded
+    print(json.dumps({'status':'passed','private_listeners':2,'fresh_feed_verified':True,'browser_views_verified':5,
+                      'historical_sources':len(live['historical']['sources']),'daily_sources':len(live['daily']['sources']),
                       'catalogue_rows':len(live['sources']),'source_keys_committed':live['status']['fresh_sources'],
                       'committed_observations':live['status']['fresh_committed_observations'],'processing_state':live['status']['status']},indent=2))
 

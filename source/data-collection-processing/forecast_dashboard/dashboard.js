@@ -8,21 +8,26 @@ const esc = v => String(v ?? '—').replace(/[&<>"']/g, a=>({'&':'&amp;','<':'&l
 const words = v => String(v || 'Unknown').replace(/[_:]+/g,' ').replace(/^./,c=>c.toUpperCase());
 const utc = v => v ? String(v).slice(0,19).replace('T',' ')+' UTC' : '—';
 const pill = (label, cls='') => `<span class="pill ${esc(cls)}">${esc(label)}</span>`;
-const progress = (v,m,label,green=false) => `<progress${green?' class="progress-green"':''} aria-label="${esc(label)}" value="${Math.max(0, Math.min(Number(m)||1,Number(v)||0))}" max="${Math.max(1,Number(m)||1)}"></progress>`;
+const progress = (v,m,label,tone='neutral') => `<progress data-tone="${esc(tone)}" aria-label="${esc(label)}" value="${Math.max(0, Math.min(Number(m)||1,Number(v)||0))}" max="${Math.max(1,Number(m)||1)}"></progress>`;
 const no = v => `<div class="empty">${esc(v)}</div>`;
 const tabs={overview:['Overview','Forecast operations','Follow source evidence through metadata, publication, and model testing.'],
-  sources:['Data sources','Data sources','See the profile, receipts, and admission outcome for each catalogue route.'],
+  sources:['Data sources','Data sources','See daily and historical collection status, metadata profiles, and coverage by source.'],
   batches:['Batches','Batch ledger','Separate intake and extraction attempts from verified RDS and Athena releases.'],
-  models:['ML experiments','ML experiments','Compare forecasts on the same holdout. Keep synthetic tests separate from market evidence.']};
+  workflow:['ML workflow','ML workflow','Choose a configuration to see its model sequence, dependencies, and job receipts.'],
+  models:['ML experiments','ML experiments','Choose a configuration and test to inspect its evaluation results.'],
+  runs:['Worker jobs','Worker jobs','Monitor workflow runs, parser replays, and recorded repairs.']};
 const sourceLabels={committed:'Committed',not_admitted:'Checked, no admission',pending:'Pending review',no_receipt:'No receipt found',held:'On hold'};
 const batchLabels={committed:'Committed',no_admission:'No admission',processing:'Processing',planned:'Reading receipts',pending_publish:'Publishing'};
 const stages=[['Read receipts','Check committed input'],['Check originals','Verify and parse source bytes'],['Extract metadata','Apply versioned tags and links'],['Publish and verify','Read back RDS and Athena'],['Calibrate ML','Compare on a locked holdout']];
 const modelLabels={zero_change:'Zero change',ridge_market_only:'Ridge · market only',tft_style_market_only:'TFT-style · market only',
   ridge_market:'Ridge · market only',ridge_all_signals:'Ridge · all factors',tft_style_market:'TFT-style · market only',tft_style_all_signals:'TFT-style · fused factors'};
-const sourcePageSize=20;
-let data=null, view='overview', lastSignature='', sourcePage=0, sourceOpen=null, batchOpen=null, requestRunning=false;
+let data=null, view='overview', lastSignature='', sourceOpen=null, batchOpen=null, requestRunning=false;
+let selectedStage='B', selectedConfiguration=null;
 function updateNav() {
-  const route=location.hash.slice(1); view=Object.hasOwn(tabs,route)?route:'overview';
+  const route=location.hash.slice(1);
+  const collectionLink=['daily','history'].includes(route);
+  view=collectionLink?'sources':Object.hasOwn(tabs,route)?route:'overview';
+  if(collectionLink)history.replaceState(null,'','#sources');
   for (const a of document.querySelectorAll('[data-view]')) {
     if(a.dataset.view===view)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   }
@@ -32,18 +37,18 @@ function updateNav() {
   window.scrollTo(0,0);
 }
 function paintConnection(value,msg) {
-  const live=$('live'); const label={live:'Live feed',stale:'Feed delayed',waiting:'Connecting',held:'Disconnected'};
+  const live=$('live'); const label={live:'Live feed',stale:'Feed delayed',waiting:'Connecting',disconnected:'Disconnected'};
   if(live.textContent!==label[value]){live.textContent=label[value];live.className=`pill ${value}`;}
   $('last-sync').textContent=msg;
 }
-function notice(msg='') {$('notice').hidden=!msg;$('notice').textContent=msg;}
+function notice(msg='',tone='caution') {$('notice').hidden=!msg;$('notice').textContent=msg;$('notice').dataset.tone=tone;}
 function metric(title,icon,num,sub,n=null,m=null,okay=false){
-  return `<article class="card"><div class="card-top">${esc(title)}<span class="metric-icon" aria-hidden="true">${esc(icon)}</span></div><strong class="big">${count(num)}</strong>${m?progress(n,m,title,okay):''}<small>${esc(sub)}</small></article>`;
+  return `<article class="card"><div class="card-top">${esc(title)}<span class="metric-icon" aria-hidden="true">${esc(icon)}</span></div><strong class="big">${count(num)}</strong>${m?progress(n,m,title,okay?'good':'caution'):''}<small>${esc(sub)}</small></article>`;
 }
 function readiness(){
   const real=data.models.find(e=>e.id==='eodhd'), mock=data.models.find(e=>e.id==='synthetic');
-  return `<div class="ready-line"><div><strong>EODHD raw closes</strong><small>${real?`${count(real.holdout_rows)} holdout outputs · price only`:'No result received'}</small></div>${pill(real?'Benchmarked':'Awaiting result',real?'green':'')}</div>
-  <div class="ready-line"><div><strong>Neural factor fusion</strong><small>Separate channels feed a TFT-style temporal model</small></div>${pill(mock?'Synthetic only':'Awaiting result','blue')}</div>
+  return `<div class="ready-line"><div><strong>EODHD raw closes</strong><small>${real?`${count(real.holdout_rows)} holdout outputs · price only`:'No result received'}</small></div>${pill(real?'Benchmarked':'Awaiting result',real?'green':'waiting')}</div>
+  <div class="ready-line"><div><strong>Neural factor fusion</strong><small>Separate channels feed a TFT-style temporal model</small></div>${pill(mock?'Synthetic only':'Awaiting result','waiting')}</div>
   <div class="ready-line"><div><strong>Metadata and graph inputs</strong><small>Need dated listing matches and evidence available at the forecast cutoff</small></div>${pill('Not evaluated','waiting')}</div>`;
 }
 function details(items){return `<dl>${items.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;}
@@ -61,15 +66,15 @@ function renderOverview(){
     metric('Verified batches','⇄',s.fresh_batches,`${count(s.fresh_assertions_committed)} versioned assertions`),
     metric('Free-text records','≡',s.fresh_free_text_records,'Records with the free-text extraction pass')].join('');
   const running=s.status==='running'||s.status==='alternate_archive_admission';
-  const halted=s.status&&s.status.includes('before');
-  $('run-state').className=`pill ${running?'blue':halted?'waiting':'green'}`;
+  const statusColor=s.status?.includes('before')?'waiting':s.observation_target_met&&s.source_target_met?'green':'held';
+  $('run-state').className=`pill ${running?'active':statusColor}`;
   $('run-state').textContent=running?(s.observation_target_met&&!s.source_target_met?'Source coverage pass':'Run active'):({direct_source_routes_exhausted_before_source_target:'Source routes exhausted',direct_inventory_exhausted_before_targets:'Direct inventory exhausted',volume_and_minimum_source_target_met:'Minimum targets met',volume_and_stretch_source_target_met:'Stretch targets met'}[s.status]||words(s.status));
   const phase=active?.phase;
   $('steps').innerHTML=stages.map(([title,hint],i)=>`<div class="step ${title===phase?'hot':''}"><span class="step-num">0${i+1}</span><strong>${esc(title)}</strong><small>${esc(hint)}</small></div>`).join('');
   $('active-run').hidden=!active;
   if(active){const p=active.progress;$('active-run').innerHTML=`<div><strong>${esc(active.id)} · ${esc(active.phase)}</strong><small>${esc(active.progress_label||(active.candidates!=null?`${count(active.candidates)} frame candidates`:'Waiting for batch counters'))}</small></div>${p?`<div>${progress(p[0],p[1],active.progress_label)}<small>${count(p[0])} / ${count(p[1])}</small></div>`:''}`;}
   const totals={}; for(const src of data.sources)totals[src.state]=(totals[src.state]||0)+1;
-  $('coverage').innerHTML=Object.entries(sourceLabels).map(([key, label])=>`<div class="cov-line"><span>${esc(label)}</span><strong>${count(totals[key]||0)}</strong>${progress(totals[key],data.sources.length,label,key==='committed')}</div>`).join('')+
+  $('coverage').innerHTML=Object.entries(sourceLabels).map(([key, label])=>`<div class="cov-line"><span>${esc(label)}</span><strong>${count(totals[key]||0)}</strong>${progress(totals[key],data.sources.length,label,key==='committed'?'good':'caution')}</div>`).join('')+
     `<small class="muted">${count(data.sources.length)} catalogue routes · ${count(s.distinct_source_keys)} distinct source keys in inventory</small>`;
   $('readiness').innerHTML=readiness();
   $('recent').innerHTML=batchTable(data.batches.slice(-5).reverse(),false);
@@ -80,51 +85,376 @@ function reloadProfiles(){
   const options='<option value="">All profiles</option>'+profiles.map(v=>`<option>${esc(v)}</option>`).join('');
   if(p.dataset.options!==options){p.innerHTML=options;p.value=profiles.includes(value)?value:'';p.dataset.options=options;}
 }
+
+const sourceTagLabels = {
+  purpose: 'Publication purpose', isic_verified: 'Reviewed observation ISIC', isic_associated: 'Candidate ISIC',
+  isic_actor_object_candidate: 'Actor or activity ISIC candidates', isic_product_context: 'Product-context ISIC candidates',
+  isic_source_group: 'Source-level ISIC grouping', entity_mention: 'Entity mentions', free_text_mentions: 'Free-text mentions',
+  registry_uuid: 'Resolved registry identity', native_profile_fields: 'Native field records', measurements: 'Structured measurements',
+  dated_numeric_measurements: 'Numeric measurements with their own date', measurements_with_unit: 'Measurements with reported unit or currency',
+  relationship_assertions: 'Documented relationships'
+};
+
+function countedEntries(values) {
+  return Object.entries(values||{}).map(([key,n])=>`${key} (${count(n)})`).join(' · ') || '—';
+}
+
+function sourceAuditCards() {
+  const section=$('source-audit-summary');
+  const summary=data.source_audit?.summary;
+  section.hidden=!summary;
+  if(!summary)return;
+  section.innerHTML=[
+    metric('Catalogue routes','▤',summary.catalogue_routes,`${count(summary.audited_routes)} with audited observations`),
+    metric('Audited observations','⇄',summary.audited_rows,`${count(summary.batches)} checksum-verified releases`),
+    metric('Point-in-time evidence','↗',summary.point_in_time_rows,`Cutoff ${utc(data.source_audit.cutoff)}`),
+    metric('Reviewed observation ISIC','≡',summary.tag_rows.isic_verified,`${count(summary.tag_rows.isic_associated)} observations with candidate codes`)
+  ].join('');
+}
+
+function nativeTagTable(audit,profile) {
+  const configured=profile?.native_fields?.join(', ');
+  const fields=(audit.native_fields||[]).slice().sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  return `<details class="source-tag-disclosure" data-native-route="${esc(audit.catalogue_id)}"><summary>Native metadata fields · ${count(fields.length)} observed field paths</summary>
+  ${configured?`<p class="muted">Configured source-specific fields include ${esc(configured)}.</p>`:''}
+  ${fields.length?`<div class="table-scroll source-tag-scroll"><table aria-label="Native metadata field coverage">
+    <thead><tr><th scope="col">Field path</th><th scope="col" class="num">With value</th><th scope="col" class="num">With value at cutoff</th><th scope="col" class="num">Evidence refs</th><th scope="col" class="num">Missing</th><th scope="col" class="num">N/A</th><th scope="col" class="num">Failed</th></tr></thead>
+    <tbody>${fields.map(([field,...values])=>`<tr><td><button class="expand" data-source-control="tag" data-tag="${esc(field)}">${esc(field)}</button></td>${values.map(n=>`<td class="num">${count(n)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:no('No native metadata fields were observed for this route in the audited sandbox releases.')}</details>`;
+}
+
+function sourceAuditDetails(source) {
+  const a=source.audit;
+  if(!a)return '';
+  const profile=data.source_audit.profiles[String(a.supported_profile)];
+  const inventory=a.inventory;
+  const byDataset=Object.entries(a.raw_cache_by_dataset);
+  const ranges=Object.entries(a.date_ranges).map(([kind,[first,last,n]])=>[words(kind),`${first} to ${last} (${count(n)} rows)`]);
+  const cache=byDataset.map(([key,v])=>[key,`${count(v.rows)} raw rows in ${count(v.batches)} checked files, ${v.first} to ${v.last} UTC`]);
+  const issue=Object.entries(a.issues).map(([key,n])=>`${words(key)} (${count(n)})`).join(' · ');
+  const review=a.sample_checks;
+  const flags=review.original_checksum_mismatch||review.pointer_unresolved||review.literal_mismatch;
+  const sample=review.sampled_observations?`${count(review.sampled_observations)} sampled · ${count(review.original_checksum_verified||0)} original checksums matched · ${count(review.literal_checks||0)} native text checks`:null;
+  const prices=a.price_panel_sample;
+  return `<div class="source-audit-detail">
+    <div class="source-control-links"><button type="button" class="dependency" data-source-control="engine">Engine controls</button><button type="button" class="dependency" data-source-control="tag">Tag controls</button><button type="button" class="dependency" data-source-control="problem">Problems and repairs</button></div>
+    <div class="source-audit-grid"><div><h3>Available data</h3><p>${esc(a.raw_description||'No original format description is recorded for this route.')}</p>
+    ${details([['Registered datasets',a.datasets.join(', ')||'—'],['First raw publication',a.first_raw_publication],['Latest raw publication',a.latest_raw_publication],
+      ['Committed rows reported in source overview',count(inventory.athena_committed_rows)],['Verified metadata rows reported in source overview',count(inventory.verified_metadata_rows)],
+      ['Saved Athena grouped rows',count(inventory.athena_grouped_rows)],['Archived file inventory',count(inventory.registered_archive_objects)]])}
+    ${a.shared_source_key?'<p class="muted">Several routes share this source key. Source-wide inventory counts overlap.</p>':''}
+    ${cache.length?`<details class="source-tag-disclosure"><summary>Verified raw cache by dataset</summary>${details(cache)}</details>`:''}
+    </div><div><h3>Processing route</h3><p>${esc(a.routing_rule||'No routing rule is recorded for this source.')}</p>
+      ${details([['Daily collection',a.daily_route],['Historical collection',a.historical_route],['Ingest adapter',[a.adapter.adapter,a.adapter.adapter_version].filter(Boolean).join(' ')||'—'],
+        ['Configured profile',a.configured_profile],['Observed profile versions',countedEntries(a.profiles_executed)],['Observed parsers',countedEntries(a.parsers_executed)],
+        ['Source ISIC grouping',a.source_isic],['Availability clock bases',countedEntries(a.clock_bases)],['Rows with free-text pass',count(a.other_counts.free_text_pass||0)]])}
+    </div></div>
+    <div class="source-audit-grid"><div><h3>Tags in this run</h3><p>${count(a.audited)} audited observations · ${count(a.point_in_time)} passed the availability cutoff</p>
+      ${a.audited?details(Object.entries(sourceTagLabels).map(([key,label])=>[label,count(a.tag_rows[key]||0)])):no('This route has no observations in the audited sandbox releases.')}
+    </div><div><h3>Validation and dates</h3>
+      ${ranges.length?details(ranges):no('Date coverage from this run is unavailable for this route.')}
+      ${sample?`<p class="muted">${esc(sample)}</p>`:''}
+    ${prices?.sampled_price_rows?`<p class="muted">Price-target audit · ${count(prices.eligible_price_rows)} of ${count(prices.sampled_price_rows)} sampled bars passed listing-day qualification.</p>`:''}
+      ${flags?`<p class="muted">Review ${count(review.original_checksum_mismatch||0)} checksum mismatches, ${count(review.pointer_unresolved||0)} unresolved pointers and ${count(review.literal_mismatch||0)} literal mismatches.</p>`:''}
+      ${issue?`<p class="callout">${esc(issue)}</p>`:''}
+    </div></div>
+    ${nativeTagTable(a,profile)}${sourceControls(source)}
+  </div>`;
+}
+
+const catalogueCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+const catalogueColumns={
+  source:{label:'Source',value:({source})=>source.name||source.key},
+  daily:{label:'Daily collection',value:({collection})=>collectionLabel(collection[0].state)},
+  historical:{label:'Historical collection',value:({collection})=>collectionLabel(collection[1].state)},
+  profile:{label:'Profile',value:({source})=>source.profile||null},
+  coverage:{label:'Coverage',value:({coverage})=>coverage},
+  inventory:{label:'Inventory rows',numeric:true,value:({source})=>source.audit?.inventory.athena_committed_rows},
+  committed:{label:'Rows committed here',numeric:true,value:({source})=>source.committed}
+};
+let catalogueSort={key:'source',direction:'ascending'};
+
+function compareCatalogueRows(a,b){
+  const column=catalogueColumns[catalogueSort.key];
+  const left=column.value(a),right=column.value(b);
+  if(left==null&&right!=null)return 1;
+  if(right==null&&left!=null)return -1;
+  const order=left==null?0:column.numeric?left-right:catalogueCollator.compare(left,right);
+  return (catalogueSort.direction==='ascending'?order:-order)
+    || catalogueCollator.compare(catalogueColumns.source.value(a),catalogueColumns.source.value(b))
+    || catalogueCollator.compare(a.source.id,b.source.id);
+}
+
+function catalogueHeader(){
+  return Object.entries(catalogueColumns).map(([key,column])=>{
+    const direction=key===catalogueSort.key?catalogueSort.direction:null;
+    const indicator=direction==='ascending'?'↑':direction==='descending'?'↓':'↕';
+    return `<th scope="col"${column.numeric?' class="num"':''}${direction?` aria-sort="${direction}"`:''}>
+      <button type="button" class="catalogue-sort" data-catalogue-sort="${key}">${column.label}
+        <span aria-hidden="true">${indicator}</span>
+      </button></th>`;
+  }).join('');
+}
+
 function renderSources(){
+  sourceAuditCards();
   reloadProfiles();
-  const query=$('source-search').value.trim().toLowerCase(), stage=$('source-state').value, profile=$('source-profile').value, sort=$('source-sort').value;
-  let result=data.sources.filter(s=>(!stage||s.state===stage)&&(!profile||s.profile===profile)&&(!query||[s.id,s.key,s.name,s.profile,s.blocker,words(s.blocker),s.next_action,words(s.next_action)].some(v=>String(v||'').toLowerCase().includes(query))));
-  result.sort((a,b)=>(sort==='volume'?b.committed-a.committed:sort==='blockers'?b.not_admitted-a.not_admitted:0)||String(a.name).localeCompare(String(b.name)));
-  const pages=Math.max(1,Math.ceil(result.length/sourcePageSize));sourcePage=Math.min(sourcePage,pages-1);
-  const base=sourcePage*sourcePageSize,current=result.slice(base,base+sourcePageSize);
+  const modes=[collectionIndex('daily',data.daily),collectionIndex('historical',data.historical)];
+  const archiveOnly=new Map(modes.flatMap(mode=>[...mode.sources]));
+  for(const {key} of data.sources)archiveOnly.delete(key);
+  const catalogue=[...data.sources,...Array.from(archiveOnly.values(),s=>({
+    id:`collection:${s.key}`,key:s.key,name:s.name,aliases:s.aliases,collectionOnly:true
+  }))];
+  const query=$('source-search').value.trim().toLowerCase(), stage=$('source-state').value, profile=$('source-profile').value;
+  const result=catalogue.filter(s=>(!stage||s.state===stage)&&(!profile||s.profile===profile)&&(!query||[s.id,s.key,s.name,s.profile,s.blocker,words(s.blocker),s.next_action,words(s.next_action),...(s.aliases||[])].some(v=>String(v||'').toLowerCase().includes(query))))
+    .map(source=>{
+      const collection=modes.map(mode=>{
+        const jobs=mode.sources.get(source.key)?.jobs||[];
+        return {mode,jobs,state:collectionState(mode.snapshot,jobs)};
+      });
+      const coverage=source.collectionOnly?'Collection only':sourceLabels[source.state]||words(source.state);
+      return {source,collection,coverage};
+    });
+  result.sort(compareCatalogueRows);
   $('catalogue-total').textContent=`${count(data.sources.length)} catalogue routes`;
-  $('source-summary').textContent=result.length?`Showing ${count(base+1)}–${count(base+current.length)} of ${count(result.length)} routes`:'0 matching routes';
-  $('source-table').innerHTML=!result.length?no('No source matches these filters. Try a broader search.'):`<div class="table-scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Profile</th><th scope="col">Coverage</th><th scope="col" class="num">Receipts sampled</th><th scope="col" class="num">Committed rows</th></tr></thead><tbody>${current.map(s=>{
+  $('source-summary').textContent=`${count(result.length)} matching entries`;
+  const table=$('source-table');
+  const scrollLeft=table.querySelector('.table-scroll')?.scrollLeft||0;
+  const sortFocus=table.contains(document.activeElement)?document.activeElement.dataset.catalogueSort:null;
+  const nativeOpen=table.querySelector('[data-native-route][open]')?.dataset.nativeRoute;
+  const openCollections=new Set([...table.querySelectorAll('.source-collection[open]')].map(el=>el.dataset.collection));
+  table.innerHTML=!result.length?no('No source matches these filters. Try a broader search.'):`<div class="table-scroll"><table><thead><tr>${catalogueHeader()}</tr></thead><tbody>${result.map(({source:s,collection,coverage})=>{
     const open=sourceOpen===s.id;
-    return `<tr class="clickrow"><td><button class="expand" data-source="${esc(s.id)}" aria-expanded="${open}">${esc(s.name||s.key)} ${open?'−':'+'}</button><small class="key">${esc(s.id)} · ${esc(s.key)}</small></td><td>${esc(s.profile||'—')}</td><td>${pill(sourceLabels[s.state]||words(s.state),s.state)}</td><td class="num">${count(s.receipts_sampled)}</td><td class="num">${count(s.committed)}</td></tr>${open?`<tr class="row-detail"><td colspan="5">${details([['Source configuration',words(s.configured_state)],['Receipts in bounded inventory',count(s.available_receipts)],['Frame candidates',count(s.candidates)],['Sampled records not admitted',count(s.not_admitted)],['Alternate archive routes checked',count(s.alternate_paths)],['Observed blocker',s.blocker?words(s.blocker):'—'],['Next action',s.next_action?words(s.next_action):'—'],['Verified batch IDs',s.batches.join(', ')||'—']])}</td></tr>`:''}`;
+    const statuses=collection.map(({mode,state})=>`<td class="source-status" data-status-mode="${mode.id}">${collectionBadge(state)}</td>`).join('');
+    const sourceKey=s.collectionOnly?s.key:`${s.id} · ${s.key}`;
+    const coverageTone=s.state==='held'?'waiting':s.state;
+    return `<tr class="clickrow"><td><button class="expand" data-source="${esc(s.id)}" aria-expanded="${open}">${esc(s.name||s.key)} ${open?'−':'+'}</button><small class="key">${esc(sourceKey)}</small></td>${statuses}<td>${esc(s.profile||'—')}</td><td>${pill(coverage,coverageTone)}</td><td class="num">${count(s.audit?.inventory.athena_committed_rows)}</td><td class="num">${count(s.committed)}</td></tr>
+    ${open?`<tr class="row-detail"><td colspan="7">
+      <div class="source-collection-grid">${collection.map(item=>sourceCollectionDetails(item,s,openCollections)).join('')}</div>
+      ${s.collectionOnly?'':sourceAuditDetails(s)+details([['Source configuration',words(s.configured_state)],['Receipts in bounded inventory',count(s.available_receipts)],['Receipts sampled',count(s.receipts_sampled)],['Frame candidates',count(s.candidates)],['Sampled records not admitted',count(s.not_admitted)],['Alternate archive routes checked',count(s.alternate_paths)],['Observed blocker',s.blocker?words(s.blocker):'—'],['Next action',s.next_action?words(s.next_action):'—'],['Verified batch IDs',s.batches.join(', ')||'—']])}
+      </td></tr>`:''}`;
   }).join('')}</tbody></table></div>`;
-  $('source-pager').innerHTML=pages>1?`<button data-page="-1" ${sourcePage===0?'disabled':''}>Previous</button><span>Page ${sourcePage+1} of ${pages}</span><button data-page="1" ${sourcePage+1>=pages?'disabled':''}>Next</button>`:'';
+  const scroll=table.querySelector('.table-scroll');
+  if(scroll)scroll.scrollLeft=scrollLeft;
+  if(sortFocus)table.querySelector(`[data-catalogue-sort="${sortFocus}"]`)?.focus({preventScroll:true});
+  if(nativeOpen===sourceOpen){
+    const disclosure=$('source-table').querySelector('[data-native-route]');
+    if(disclosure)disclosure.open=true;
+  }
+  refreshJobLists();
 }
 function renderBatches(){
   const status=$('batch-state').value;
   $('batch-table').innerHTML=batchTable(data.batches.filter(b=>!status||b.status===status||(status==='active'&&['processing','planned','pending_publish'].includes(b.status))).slice().reverse());
   const xs=data.failure_counts;
-  $('failures').innerHTML=!xs.length?no('No admission failures recorded.'): `<div class="failure-list">${xs.map(([k,n])=>`<div class="failure-item"><span>${esc(words(k))}</span>${progress(n,xs[0][1],words(k))}<strong>${count(n)}</strong></div>`).join('')}</div>`;
+  $('failures').innerHTML=!xs.length?no('No admission failures recorded.'): `<div class="failure-list">${xs.map(([k,n])=>`<div class="failure-item"><span>${esc(words(k))}</span>${progress(n,xs[0][1],words(k),'problem')}<strong>${count(n)}</strong></div>`).join('')}</div>`;
+}
+
+const collectionStates={
+  running:['Running','active'],route_drained:['Route drained','green'],windows_recorded:['Recorded windows resolved','green'],
+  checkpoint:['Checkpoint saved','green'],last_run_succeeded:['Last run succeeded','green'],scheduled:['Scheduled','held'],
+  cooldown:['Provider cooldown','waiting'],queued:['Queued','waiting'],held:['On hold','waiting'],
+  reviewed_gaps:['Reviewed unavailable windows','waiting'],
+  review:['Coverage review needed','waiting'],worker_offline:['Instance stopped','waiting'],unreported:['Status unavailable','waiting'],
+  blocked:['Blocked','rose'],failed:['Failed','rose'],
+  captured:['Capture saved','green'],empty_window:['Window complete · zero rows','held'],partial:['Partial capture','waiting'],
+  discovery:['Discovery pages only','held'],capture_errors:['Open capture errors','rose'],
+  publication_verified:['Athena route verified','green'],
+  no_record:['No record','held'],awaiting_check:['Awaiting check','waiting'],
+  overdue:['Check overdue','waiting'],check_failed:['Status check failed','waiting']
+};
+const collectionPriority=[
+  'blocked','failed','capture_errors','cooldown','partial','reviewed_gaps','review','held','worker_offline',
+  'queued','running','unreported','captured','empty_window','route_drained','windows_recorded','checkpoint',
+  'last_run_succeeded','discovery','scheduled','publication_verified'
+];
+function collectionBadge(state){
+  const [label,tone]=collectionStates[state]||collectionStates.unreported;
+  return pill(label,tone);
+}
+function collectionLabel(state){return (collectionStates[state]||collectionStates.unreported)[0];}
+function collectionIndex(id,snapshot){
+  return {id,snapshot,sources:new Map((snapshot?.sources||[]).map(source=>[source.key,source])),
+    hosts:new Map((snapshot?.instances||[]).map(host=>[host.id,host]))};
+}
+function collectionOverdue(snapshot,now){
+  return Date.parse(now)-Date.parse(snapshot?.checked_at)>26*60*60*1000;
+}
+function collectionState(snapshot,jobs){
+  if((snapshot?.issues?.length||0)>0&&snapshot.attempted_at!==snapshot.checked_at)return 'check_failed';
+  if(!snapshot?.checked_at)return 'awaiting_check';
+  if(collectionOverdue(snapshot,data.server_at))return 'overdue';
+  if(!jobs.length)return 'no_record';
+  const states=new Set(jobs.map(job=>job.state));
+  return collectionPriority.find(state=>states.has(state))||'unreported';
+}
+function collectionJob(job,hosts,checkedAt){
+  const liveRetry=job.retry_at&&Date.parse(job.retry_at)>Date.parse(checkedAt);
+  const host=hosts.get(job.host);
+  const fields=[['Instance',host?`${host.name} · ${host.id} · ${words(host.state)}`:job.host],
+    ['Last update',job.observed_at&&utc(job.observed_at)],
+    ['Retry after',liveRetry&&utc(job.retry_at)],['Next cursor',job.cursor==null?null:String(job.cursor)],
+    ['Last window (end exclusive)',job.window?.[0]&&job.window.filter(Boolean).join(' to ')]];
+  const groups=Object.entries(job.groups||{}).filter(([,values])=>Object.keys(values).length);
+  for(const [label,values] of groups)fields.push([label,Object.entries(values).map(([key,value])=>`${words(key)} ${count(value)}`).join(' · ')]);
+  return `<li class="source-collection-job">
+    <div class="source-collection-job-heading"><strong>${esc(job.label)}</strong>${collectionBadge(job.state)}</div>
+    ${details(fields.filter(([,value])=>value))}
+  </li>`;
+}
+function sourceCollectionDetails({mode,jobs,state},source,openCollections){
+  const {id,snapshot,hosts}=mode;
+  const detailKey=`${id}:${source.id}`;
+  const notes=[snapshot?.checked_at&&`Last checked ${utc(snapshot.checked_at)}`,
+    snapshot?.publication_audit_at&&`Athena audit ${utc(snapshot.publication_audit_at)}`].filter(Boolean);
+  return `<details class="source-collection" data-collection="${esc(detailKey)}" ${openCollections.has(detailKey)?'open':''}>
+    <summary>${words(id)} collection ${collectionBadge(state)}</summary>
+    ${notes.length?`<p class="muted">${esc(notes.join(' · '))}</p>`:''}
+    ${(snapshot?.issues||[]).map(issue=>`<p class="muted">${esc(issue)}</p>`).join('')}
+    ${jobs.length?`<ul class="source-collection-jobs">${jobs.map(job=>collectionJob(job,hosts,snapshot.checked_at)).join('')}</ul>`
+      :`<p class="muted">No collection entries are available for this source.</p>`}
+    </details>`;
 }
 function options(element,html,previous,fallback){
   if(element.dataset.options!==html){element.innerHTML=html;element.dataset.options=html;}
   const values=new Set(Array.from(element.options,o=>o.value));
   if(values.has(previous))element.value=previous; else if(values.has(fallback))element.value=fallback;
 }
+function chooseConfiguration(selectId){
+  const configurations=data.workflow_configurations||[];
+  const active=configurations.find(config=>config.key===selectedConfiguration)||configurations.find(config=>config.key===data.default_configuration);
+  if(!active)return null;
+  selectedConfiguration=active.key;
+  const selector=$(selectId);
+  options(selector,configurations.map(config=>`<option value="${esc(config.key)}">Configuration ${esc(config.id)} · ${esc(config.name)} · r${esc(config.revision)}</option>`).join(''),active.key,active.key);
+  return active;
+}
+
+const experimentStates={complete:'Complete',blocked:'Blocked',awaiting_evaluation:'Awaiting evaluation',running:'Running',failed:'Failed'};
+const scopeNames={retrospective:'Retrospective',synthetic:'Synthetic inputs and targets',point_in_time:'Point-in-time holdout'};
+
 function renderModels(){
-  $('model-stages').innerHTML=`<section class="panel"><div class="eyebrow">EXPERIMENT STATUS</div><h2>From baseline to factor fusion</h2><div class="readiness funnel-caption">${readiness()}</div></section><section class="panel"><div class="eyebrow">MODEL PATH</div><h2>How the signals combine</h2><p class="model-status">Market, evidence, graph, and context factors use independent inputs and versioned clocks. The fusion prototype learns how to combine their activations before temporal attention estimates 1-, 5-, and 20-bar returns.</p><p class="callout">Next calibration: compare market-only, evidence-augmented, and graph-augmented variants on the same real, time-ordered holdout. Drop each factor in turn.</p></section>`;
-  const ex=$('model-exp'), ho=$('model-horizon');
-  if(!data.models.length){$('model-detail').innerHTML=no('No experiment results received.');return;}
-  options(ex,data.models.map(m=>`<option value="${esc(m.id)}">${esc(m.label)}</option>`).join(''),ex.value,'eodhd');
-  const m=data.models.find(z=>z.id===ex.value)||data.models[0];
-  options(ho,m.horizons.map(h=>`<option value="${esc(h)}">${esc(h)} ${m.id==='eodhd'?'observed bars':'simulated sessions'}</option>`).join(''),ho.value,'5');
+  const config=chooseConfiguration('model-config');
+  if(!config){$('model-detail').innerHTML=no('Waiting for configurations.');return;}
+  $('model-workflow-name').textContent=config.name;
+  const tests=[...additionalTests(config),...config.tests];
+  const names=[...new Set(tests.map(test=>test.test))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  const selectTest=$('model-test'), selectRun=$('model-run'), ho=$('model-horizon');
+  options(selectTest,names.map(name=>`<option value="${esc(name)}">Test ${esc(name)}</option>`).join(''),selectTest.value,names[0]);
+  const runs=tests.filter(t=>t.test===selectTest.value);
+  const initial=runs.find(t=>t.execution===config.execution)||runs[0];
+  options(selectRun,runs.map(t=>`<option value="${esc(t.execution)}">${esc(t.execution)}</option>`).join(''),selectRun.value,initial?.execution);
+  $('model-run-field').hidden=runs.length<2;
+  selectTest.disabled=!names.length;
+  const result=runs.find(t=>t.execution===selectRun.value);
+  const m=result?.metrics;
+  $('model-horizon-field').hidden=!m;
+  if(!result){$('model-detail').innerHTML=no('This configuration has no recorded tests.');return;}
+  const header=`<div class="experiment-result-head"><div><h3>Test ${esc(result.test)} · ${esc(result.title.replace(/^Test [A-Za-z0-9_-]+$/, 'Workflow execution'))}</h3>
+    <p class="version">${esc(result.execution)}${result.cutoff?` · cutoff ${esc(utc(result.cutoff))}`:''}</p></div>
+    ${pill(experimentStates[result.state]||words(result.state),controlColors[result.state]||'waiting')}</div>`;
+  if(!m){
+    const blocked=Object.entries(result.jobs).filter(([,job])=>job.state==='blocked'||job.state==='failed');
+    const explanation=blocked.length?blocked.filter(([,job])=>!job.reason?.startsWith('Waiting for stage')).slice(0,3):[];
+    $('model-detail').innerHTML=header+no(explanation.length?explanation.map(([id,job])=>`${config.workflow.stages[id].short} — ${job.reason||words(job.state)}`).join(' · '):'Evaluation metrics will appear after this test publishes its result.');
+    return;
+  }
+  const unit=m.id==='eodhd'?'observed bars':m.scope==='synthetic'?'simulated sessions':'sessions';
+  options(ho,m.horizons.map(h=>`<option value="${esc(h)}">${esc(h)} ${unit}</option>`).join(''),ho.value,m.horizons.includes(5)?'5':String(m.horizons[0]));
   const h=ho.value, base=m.methods.zero_change?.mae_by_horizon?.[h];
   const methods=Object.entries(m.methods), max=Math.max(.001,...methods.map(([,v])=>Number(v.mae_by_horizon?.[h])||0));
-  const note=m.id==='eodhd'?'Retrospective EODHD diagnostic. Price inputs only. This is not a point-in-time backtest of graph or metadata signals.':'Synthetic inputs and targets. This checks the model architecture, not stock-price prediction accuracy.';
   const gates=methods.filter(([,v])=>Array.isArray(v.mean_gate_activation));
-  $('model-detail').innerHTML=`<div class="subhead">${pill(m.id==='eodhd'?'Archived EODHD prices':'Synthetic test',m.id==='eodhd'?'green':'blue')}<span class="version">${esc(m.version)}</span></div><p class="muted">${count(m.train_rows)} train · ${count(m.validation_rows)} validation · ${count(m.holdout_rows)} holdout${m.holdout_listings?` across ${count(m.holdout_listings)} listings`:''}${m.holdout_start?` from ${esc(m.holdout_start)}`:''}</p><p class="callout">${esc(note)}</p>
+  const scope=scopeNames[m.scope]||words(m.scope);
+  $('model-detail').innerHTML=header+`<div class="subhead">${pill(scope,m.scope==='synthetic'?'waiting':'held')}<span class="version">${esc(m.version)}</span></div><p class="muted">${count(m.train_rows)} train · ${count(m.validation_rows)} validation · ${count(m.holdout_rows)} holdout${m.holdout_listings?` across ${count(m.holdout_listings)} listings`:''}${m.holdout_start?` from ${esc(m.holdout_start)}`:''}</p>
   <div class="table-scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Error scale</th><th scope="col" class="num">MAE (pp) ↓</th><th scope="col" class="num">vs zero (pp)</th><th scope="col" class="num">Pinball ↓*</th><th scope="col" class="num">Interval coverage*</th></tr></thead><tbody>${methods.map(([k,v])=>{
     const x=v.mae_by_horizon?.[h];const delta=Number.isFinite(x)&&Number.isFinite(base)?x-base:null;
-    return `<tr><td><strong>${esc(modelLabels[k]||words(k))}</strong></td><td class="score-bar">${progress(x,max,`${modelLabels[k]||k} mean absolute error`,delta!=null&&delta<0)}</td><td class="num">${dec(x)}</td><td class="num">${k==='zero_change'||delta===null?'—':`${delta>0?'+':''}${dec(delta)}`}</td><td class="num">${dec(v.pinball)}</td><td class="num">${pct(v.interval_coverage)}</td></tr>`;
+    return `<tr><td><strong>${esc(modelLabels[k]||words(k))}</strong></td><td class="score-bar">${progress(x,max,`${modelLabels[k]||k} mean absolute error`,delta<0?'good':delta>0?'problem':'neutral')}</td><td class="num">${dec(x)}</td><td class="num">${k==='zero_change'||delta===null?'—':`${delta>0?'+':''}${dec(delta)}`}</td><td class="num">${dec(v.pinball)}</td><td class="num">${pct(v.interval_coverage)}</td></tr>`;
   }).join('')}</tbody></table></div><p class="muted">* Pinball loss and interval coverage are aggregated across horizons. MAE is in percentage points.</p>`+
   (gates.length?`<div class="callout"><strong>Mean gate activations</strong>${gates.map(([k,v])=>`<div>${esc(modelLabels[k]||words(k))} · ${v.mean_gate_activation.map((z,i)=>`slot ${i+1} ${pct(z)}`).join(' · ')}</div>`).join('')}<small>These weights show model behavior, not causal influence.</small></div>`:'');
 }
-function renderView(){if(view==='overview')renderOverview();if(view==='sources')renderSources();if(view==='batches')renderBatches();if(view==='models')renderModels();}
+const jobLabels={succeeded:'Succeeded',running:'Running',blocked:'Blocked',failed:'Failed',planned:'Planned',conditional:'Conditional',unrecorded:'No job receipt'};
+const jobColors={succeeded:'green',running:'active',blocked:'rose',failed:'rose',planned:'held',conditional:'held',unrecorded:'held'};
+
+const diagramResize=new ResizeObserver(([entry])=>{
+  const {width,height}=entry.contentRect;
+  if(!width||!height)return;
+  const size=[width,height,width,height];
+  for(const area of entry.target.nextElementSibling.areas){
+    area.coords=area.dataset.bounds.split(',').map((v,i)=>Math.round(Number(v)*size[i])).join(',');
+  }
+});
+
+function renderDiagram(config){
+  const diagram=config.diagram;
+  const root=$('workflow-diagram');
+  const download=$('workflow-diagram-download');
+  download.hidden=!diagram;
+  if(!diagram){diagramResize.disconnect();root.dataset.image='';root.innerHTML=no('A Mermaid render is pending for this revision.');return;}
+  if(root.dataset.image===diagram.image)return;
+  diagramResize.disconnect();
+  root.dataset.image=diagram.image;
+  download.href=diagram.image;
+  const label=`${config.name} Mermaid diagram with ${Object.keys(config.workflow.stages).length} stages and ${config.workflow.connections.length} connections`;
+  root.innerHTML=`<img id="workflow-diagram-image" src="${esc(diagram.image)}" alt="${esc(label)}" usemap="#workflow-node-map">
+    <map id="workflow-node-map" name="workflow-node-map">${(diagram.nodes||[]).map(node=>`<area shape="rect" href="#workflow-detail" data-stage="${esc(node.id)}" data-bounds="${esc(node.bounds.join(','))}" alt="Open ${esc(config.workflow.stages[node.id].name)} controls">`).join('')}</map>
+    <details class="diagram-source"><summary>Mermaid source</summary><pre>${esc(diagram.source)}</pre></details>`;
+  diagramResize.observe($('workflow-diagram-image'));
+}
+
+function stageButton(workflow,id){
+  const stage=workflow.stages[id];
+  const job=workflow.jobs[id];
+  const state=job?.state || (id==='N'||id==='O'?'conditional':workflow.archived?'unrecorded':'planned');
+  const selected=id===selectedStage;
+  return `<button class="workflow-job" data-stage="${esc(id)}" aria-pressed="${selected}">
+    <span class="workflow-job-name">${esc(stage.short)}</span>${pill(jobLabels[state]||words(state),jobColors[state])}
+  </button>`;
+}
+
+function stageLinks(workflow,edges,incoming){
+  if(!edges.length)return '<span class="muted">None</span>';
+  return edges.map(([from,to,label])=>{
+    const id=incoming?from:to;
+    return `<button class="dependency" data-stage="${esc(id)}">${esc(workflow.stages[id].short)}</button>${label?`<small>${esc(label)}</small>`:''}`;
+  }).join('');
+}
+
+function renderWorkflow(){
+  const config=chooseConfiguration('workflow-config');
+  $('workflow-detail').hidden=!config;
+  if(!config){$('workflow-jobs').innerHTML=no('Waiting for configurations.');return;}
+  const archived=config.tests.find(t=>t.metrics && !Object.keys(t.jobs).length);
+  const jobs={...config.jobs};
+  for(const stage of Object.keys(config.workflow.stages)){
+    const recent=latestStageJob(config,stage);
+    if(recent)jobs[stage]=recent;
+  }
+  const workflow={...config.workflow,jobs,archived:!!archived};
+  if(!Object.hasOwn(workflow.stages,selectedStage))selectedStage=workflow.groups[0].stages[0];
+  renderDiagram(config);
+  $('workflow-execution').textContent=config.execution?`${config.execution} · cutoff ${utc(config.cutoff)}`:
+    archived?`Test ${archived.test} · archived benchmark`:'Ready for the first execution';
+  $('workflow-jobs').innerHTML=workflow.groups.map(group=>`<section class="workflow-group">
+    <h3>${esc(group.label)}</h3>${group.stages.map(id=>stageButton(workflow,id)).join('')}
+  </section>`).join('');
+  const stage=workflow.stages[selectedStage];
+  const job=workflow.jobs[selectedStage];
+  const state=job?.state || (selectedStage==='N'||selectedStage==='O'?'conditional':workflow.archived?'unrecorded':'planned');
+  const inputs=workflow.connections.filter(edge=>edge[1]===selectedStage);
+  const outputs=workflow.connections.filter(edge=>edge[0]===selectedStage);
+  const metrics=Object.entries(job?.metrics||{});
+  const models=config.model_plan[selectedStage]||[];
+  $('workflow-detail').innerHTML=`<div class="panel-head"><div><h2>${esc(stage.name)}</h2><p class="muted">${esc(stage.job)}</p></div>${pill(jobLabels[state],jobColors[state])}</div>
+    ${job?.reason?`<div class="callout">${esc(job.reason)}</div>`:''}
+    ${models.length?`<p class="callout">Model plan · ${esc(models.join(' · '))}</p>`:''}
+    <div class="workflow-details"><div><h3>Output</h3><p>${esc(stage.output)}</p></div><div><h3>Acceptance check</h3><p>${esc(stage.acceptance)}</p></div>
+    <div><h3>Receives from</h3><div class="dependencies">${stageLinks(workflow,inputs,true)}</div></div>
+    <div><h3>Sends to</h3><div class="dependencies">${stageLinks(workflow,outputs,false)}</div></div></div>
+    ${metrics.length?`<div class="workflow-metrics">${details(metrics.map(([key,val])=>[words(key),typeof val==='number'?count(val):String(val)]))}</div>`:''}
+    ${job?`<p class="muted">Receipt updated ${esc(utc(job.updated_at))}</p>`:''}${stageControls(config,selectedStage)}`;
+  refreshJobLists();
+}
+
+function renderView(){if(view==='overview')renderOverview();if(view==='sources')renderSources();if(view==='batches')renderBatches();if(view==='models')renderModels();if(view==='workflow')renderWorkflow();if(view==='runs')refreshJobLists();}
 async function refresh(){
   if(requestRunning)return;
   requestRunning=true;
@@ -133,21 +463,53 @@ async function refresh(){
     if(!response.ok)throw new Error(response.status===503?'Waiting for the controller feed.':'The private dashboard did not return a feed.');
     data=await response.json();
     const {synced_at,server_at,feed_age_seconds,...rest}=data;
-    const key=JSON.stringify(rest);const stale=feed_age_seconds>30;
+    const key=JSON.stringify([rest,collectionOverdue(rest.daily,server_at),collectionOverdue(rest.historical,server_at)]);
+    const stale=feed_age_seconds>30;
     $('run-id').textContent=data.run_id||'Run not available';
     paintConnection(stale?'stale':'live',`Synced ${utc(synced_at).slice(11)}`);
     notice(stale?'The controller feed is delayed. Displaying the last received snapshot.':'');
     if(lastSignature!==key){lastSignature=key;renderView();}
   } catch(e){
-    paintConnection(data?'stale':'waiting',data?'Showing last received data':'No feed yet');
-    notice(data?'Live refresh failed. Check the SSH tunnel and controller mirror.':e.message);
+    paintConnection(data?'disconnected':'waiting',data?'Showing last received data':'No feed yet');
+    notice(data?'Live refresh failed. Check the SSH tunnel and controller mirror.':e.message,data?'problem':'caution');
   } finally{requestRunning=false;}
 }
-for(const id of ['source-search','source-state','source-profile','source-sort'])$(id).addEventListener(id==='source-search'?'input':'change',()=>{sourcePage=0;sourceOpen=null;if(data)renderSources();});
+for(const id of ['source-search','source-state','source-profile'])$(id).addEventListener(id==='source-search'?'input':'change',()=>{sourceOpen=null;if(data)renderSources();});
 $('batch-state').addEventListener('change',()=>{batchOpen=null;if(data)renderBatches();});
-for(const id of ['model-exp','model-horizon'])$(id).addEventListener('change',()=>{if(data)renderModels();});
-$('source-table').addEventListener('click',e=>{const b=e.target.closest('[data-source]');if(!b||!data)return;const id=b.dataset.source;sourceOpen=sourceOpen===id?null:id;renderSources();$('source-table').querySelector(`[data-source="${CSS.escape(id)}"]`)?.focus();});
+for(const id of ['model-test','model-run','model-horizon'])$(id).addEventListener('change',()=>{if(data)renderModels();});
+for(const id of ['workflow-config','model-config'])$(id).addEventListener('change',event=>{
+  selectedConfiguration=event.target.value;
+  selectedStage='B';
+  renderView();
+});
+$('source-table').addEventListener('click',event=>{
+  if(!data)return;
+  const sort=event.target.closest('[data-catalogue-sort]');
+  if(sort){
+    const key=sort.dataset.catalogueSort;
+    const direction=key===catalogueSort.key?(catalogueSort.direction==='ascending'?'descending':'ascending')
+      :catalogueColumns[key].numeric?'descending':'ascending';
+    catalogueSort={key,direction};
+    renderSources();
+    return;
+  }
+  const source=event.target.closest('[data-source]');
+  if(!source)return;
+  const id=source.dataset.source;
+  sourceOpen=sourceOpen===id?null:id;
+  controlSourceMode='engine';controlTag='';
+  renderSources();
+  $('source-table').querySelector(`[data-source="${CSS.escape(id)}"]`)?.focus();
+});
 $('batch-table').addEventListener('click',e=>{const b=e.target.closest('[data-batch]');if(!b||!data)return;const id=b.dataset.batch;batchOpen=batchOpen===id?null:id;renderBatches();$('batch-table').querySelector(`[data-batch="${CSS.escape(id)}"]`)?.focus();});
-$('source-pager').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b||!data)return;sourcePage+=Number(b.dataset.page);sourceOpen=null;renderSources();});
+$('workflow').addEventListener('click',event=>{
+  const button=event.target.closest('[data-stage]');
+  if(!button||!data?.workflow)return;
+  event.preventDefault();
+  selectedStage=button.dataset.stage;
+  renderWorkflow();
+  $('workflow-detail').scrollIntoView({block:'start'});
+  $('workflow-detail').focus({preventScroll:true});
+});
 window.addEventListener('hashchange',updateNav);
 updateNav();refresh();setInterval(refresh,4000);

@@ -6,7 +6,11 @@ import csv
 import json
 import re
 
+from experiments import collect
+
 BATCH = re.compile(r'fresh-(?:\d{3,}|bridge-\d{3,})\Z')
+HISTORICAL = Path(__file__).resolve().parents[1] / 'state/forecast-dashboard/historical.json'
+DAILY = HISTORICAL.with_name('daily.json')
 
 
 def stamp(t=None):
@@ -58,12 +62,27 @@ def recent_events(root):
     return events
 
 
-def safe_scores(data, field):
-    ans={}
-    for key, score in data.get(field,{}).items():
-        if not isinstance(score,dict):continue
-        ans[key]={k:score[k] for k in ('mae_by_horizon','pinball','interval_coverage','mean_gate_activation') if k in score}
-    return ans
+def join_source_audit(root, sources):
+    directory = root / 'source-audit'
+    audit = read_json(directory / 'report.json')
+    if not audit or audit.get('run_id') != root.name:
+        return None
+    fields = defaultdict(list)
+    for row in rows(directory / 'tags-by-source.csv'):
+        if row.get('family') != 'native':
+            continue
+        keys = ('rows_with_value', 'rows_with_point_in_time_value', 'values_with_evidence_reference', 'missing', 'not_applicable', 'failed')
+        fields[row['catalogue_id']].append([row['tag'], *(number(row[k]) for k in keys)])
+    for source in sources:
+        match = audit['sources'].get(source['id'])
+        if not match or match['source_key'] != source['key']:
+            continue
+        source['audit'] = match
+        source['audit']['native_fields'] = fields[source['id']]
+        if source['key'] == 'eodhd_market':
+            panel = read_json(root / 'market-panel-admission.json', {}) or {}
+            source['audit']['price_panel_sample'] = {k:panel[k] for k in ('sampled_price_rows', 'eligible_price_rows', 'listing_symbol_count') if k in panel}
+    return {key: audit[key] for key in ('audited_at', 'execution', 'cutoff', 'summary', 'profiles', 'inventory_provenance')}
 
 
 def snapshot(root):
@@ -165,23 +184,15 @@ def snapshot(root):
                         'committed':committed,'batches':sorted(pubs[cid]),'alternate_paths':len(bridge[cid]),
                         'blocker':r.get('primary_observed_blocker') if not committed else None,
                         'next_action':r.get('next_action') if not committed else None})
-    cohorts=[]
-    baseline=read_json(root/'eodhd-real-market-baseline.json',{}) or {}
-    if baseline:
-        cohorts.append({'id':'eodhd','label':'EODHD price-only','scope':'retrospective','version':baseline.get('version'),
-                        'holdout_rows':baseline.get('holdout_rows'),'horizons':baseline.get('horizons_observed_bars',[]),
-                        'train_rows':baseline.get('train_rows'),'validation_rows':baseline.get('validation_rows'),
-                        'holdout_start':baseline.get('holdout_starts'),'inputs':baseline.get('rows_archived'),
-                        'methods':safe_scores(baseline,'scores'),'holdout_listings':len(baseline.get('holdout_listing_symbols',[])),
-                        'exclusions':baseline.get('exclusions',{})})
-    smoke=read_json(root/'model-smoke.json',{}) or {}
-    if smoke:
-        cohorts.append({'id':'synthetic','label':'Factor-fusion smoke test','scope':'synthetic','version':smoke.get('version'),
-                        'holdout_rows':smoke.get('test_rows'),'horizons':smoke.get('horizons_trading_sessions',[]),
-                        'train_rows':smoke.get('train_rows'),'validation_rows':smoke.get('validation_rows'),
-                        'methods':safe_scores(smoke,'methods')})
+    default_config, configurations, cohorts = collect(root)
+    standard = next(config for config in configurations if config['key'] == default_config)
+    workflow = {**standard['workflow'], **{k: standard[k] for k in ('execution', 'cutoff', 'jobs')}}
     return {'schema_version':1,'run_id':root.name,'synced_at':stamp(),'status':status,'active':active,
-            'batches':attempts,'sources':sources,'models':cohorts,'failure_counts':state.most_common(12)}
+            'batches':attempts,'sources':sources,'models':cohorts,'failure_counts':state.most_common(12),
+            'workflow':workflow,'workflow_configurations':configurations,'default_configuration':default_config,
+            'source_audit':join_source_audit(root,sources),
+            'historical':read_json(HISTORICAL),'daily':read_json(DAILY)}
+
 
 
 if __name__=='__main__':

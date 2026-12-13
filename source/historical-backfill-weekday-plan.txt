@@ -732,7 +732,8 @@ The TSV includes the gap job ID when one already exists and preserves full actio
       Table 5.6.A. Also retained the November 24, 2026 issue’s matching latest table.
 
 [ ] Batch 12
-    Provider requests for [056] and [064] were sent on December 7, 2026 UTC. Awaiting replies.
+    Provider requests for [056] and [064] were sent on December 7, 2026 UTC. CAISO's reply
+    is pending. USPTO FOIA referred [064] to the Inventors Assistance Center.
     Scope: These checks cover the stated 2016 recovery scopes, not a complete 2016–2026 audit.
     Later coverage: Sampled committed manifests through November 27. No absence was inferred
     from a missing shared-store prefix. The full provider release comparison is not certified.
@@ -773,8 +774,10 @@ The TSV includes the gap job ID when one already exists and preserves full actio
     release. Preserve both sources and both kinds of date. Compare the expected releases through 27
     November 2026 and repair only confirmed omissions.
     Note: Matched the PDF and docket for 14/678,579, document IJE7U3JKPXXIFW4. The API shows
-      January 6, 2016 for the decision and the cover shows January 7 for mailing. First public
-      availability is still unverified. The provider request is for the release record only.
+      January 6, 2016 for the decision. The cover and docket show January 7, 2016. The ODP
+      lists September 17, 2015 as the application's first publication. The decision's first
+      public date is unverified. Follow up with the Inventors Assistance Center at 800-786-9199
+      for a release record for the exact document.
 06. [x] [065] BIS SDMX API — Verify expected historical coverage
     Locate the exact BIS Bulletin or official 2016 statistical release, and match series keys, units and
     reference periods. Keep release time separate from SDMX observation time. Official route Compare the

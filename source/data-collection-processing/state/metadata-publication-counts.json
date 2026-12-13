@@ -682,7 +682,7 @@
     }
   },
   "receipts": {
-    "as_of": "2026-12-11T05:30:12+00:00",
+    "as_of": "2026-12-12T05:30:06+00:00",
     "basis": "verified_publication_receipt_ledger",
     "sources": {
       "500_global_portfolio_and_cohorts": {
@@ -984,6 +984,11 @@
         "latest_verified_at": "2026-11-25T23:39:01.909790+00:00",
         "releases": 8291,
         "rows": 65994
+      },
+      "epo_publication_server": {
+        "latest_verified_at": null,
+        "releases": 0,
+        "rows": 0
       },
       "euromonitor_passport_statistics_api_paid_candidate": {
         "latest_verified_at": null,
@@ -1744,6 +1749,11 @@
         "latest_verified_at": "2026-11-25T23:53:11.798079+00:00",
         "releases": 101180,
         "rows": 2734798
+      },
+      "uspto_office_publications": {
+        "latest_verified_at": null,
+        "releases": 0,
+        "rows": 0
       },
       "wefunder_and_republic_crowdfunding_campaigns": {
         "latest_verified_at": null,

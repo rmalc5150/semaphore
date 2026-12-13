@@ -12,7 +12,7 @@ Monthly identifies manual downloads or release checks on the first calendar day 
 Committed counts are from optima_collected_data.committed_records, with batch files counted from the same published manifests.
 File-inventory counts are from optima_regulatory_pilot.constellation_public_artifacts. Provider originals are counted by distinct S3 URI.
 Labelled counts are source-wide where indicated and come from the saved verified publication ledger. Archive-specific counts use their publication receipts and state the dataset scope.
-Saved metadata publication counts 2026-12-11T05:30:12+00:00 — s3://data-collection-059416028963-us-east-1-an/research-data/monitoring/health/metadata-publication-counts.json
+Saved metadata publication counts 2026-12-12T05:30:06+00:00 — s3://data-collection-059416028963-us-east-1-an/research-data/monitoring/health/metadata-publication-counts.json
 Grouped metadata Athena verification 2026-11-24T23:10:11+00:00 — 900cac1b-b1f2-48fd-bf46-c8b6737c3be1
 The Athena views can overlap. A zero applies to the views checked.
 Outstanding counts are distinct raw input paths in the metadata queue, including queued, running, retrying, uncommitted and raw-validation failures.

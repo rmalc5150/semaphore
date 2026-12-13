@@ -3,23 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Optima Research | Forecast operations</title>
+<meta name="color-scheme" content="dark">
+<title>Semaphore | Forecast operations</title>
+<link rel="icon" type="image/webp" href="/semaphoreLogo.webp">
 <link rel="stylesheet" href="/dashboard.css">
+<script src="/cockpit.js" defer></script>
 <script src="/dashboard.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to dashboard</a>
 <aside class="rail">
-  <div class="brand"><span class="mark" aria-hidden="true">◈</span><div><strong>Optima</strong><span>RESEARCH OPERATIONS</span></div></div>
+  <div class="brand"><img class="mark" src="/semaphoreLogo.webp" alt="" width="37" height="37"><strong>Semaphore</strong></div>
   <p class="rail-label">WORKSPACE</p>
   <nav aria-label="Dashboard views">
     <a class="nav-link" href="#overview" data-view="overview" aria-current="page"><span aria-hidden="true">◫</span> Overview</a>
     <a class="nav-link" href="#sources" data-view="sources"><span aria-hidden="true">▤</span> Data sources</a>
     <a class="nav-link" href="#batches" data-view="batches"><span aria-hidden="true">⇄</span> Batches</a>
+    <a class="nav-link" href="#workflow" data-view="workflow"><span aria-hidden="true">▦</span> ML workflow</a>
     <a class="nav-link" href="#models" data-view="models"><span aria-hidden="true">◇</span> ML experiments</a>
+    <a class="nav-link" href="#runs" data-view="runs"><span aria-hidden="true">▷</span> Worker jobs</a>
   </nav>
-  <div class="rail-bottom"><span class="rail-dot"></span><div><strong>Private on m7i</strong><small>SSH tunnel · Read only</small></div></div>
+  <div class="rail-bottom"><span class="rail-dot"></span><div><strong>Private on m7i</strong><small>SSH tunnel · Worker controls</small></div></div>
 </aside>
 <main id="main">
   <header class="top"><div class="breadcrumb">RESEARCH / <span id="location">OVERVIEW</span></div><div class="live-box"><span id="live" class="pill waiting" role="status" aria-live="polite">Connecting</span><span id="last-sync">Waiting for first feed</span></div></header>
@@ -36,20 +40,44 @@
       <section class="panel"><div class="panel-head"><div><div class="eyebrow">ACTIVITY</div><h2>Latest batch outcomes</h2></div><a class="link" href="#batches">View batch ledger ↗</a></div><div id="recent"></div></section>
     </section>
     <section id="sources" class="view" aria-label="Source directory" hidden>
+      <div id="source-audit-summary" class="cards" hidden></div>
       <section class="panel directory"><div class="panel-head"><div><div class="eyebrow">INPUT DIRECTORY</div><h2>Source catalogue</h2></div><span class="pill" id="catalogue-total">—</span></div>
-      <div class="filters"><label class="search">Search sources<input id="source-search" type="search" placeholder="Name, key, profile or blocker" autocomplete="off"></label><label><span id="source-state-label">Coverage</span><select id="source-state" aria-labelledby="source-state-label"><option value="">All statuses</option><option value="committed">Committed</option><option value="not_admitted">Checked, no admission</option><option value="pending">Pending review</option><option value="no_receipt">No receipt found</option><option value="held">On hold</option></select></label><label><span id="source-profile-label">Metadata profile</span><select id="source-profile" aria-labelledby="source-profile-label"><option value="">All profiles</option></select></label><label><span id="source-sort-label">Sort</span><select id="source-sort" aria-labelledby="source-sort-label"><option value="name">Name A–Z</option><option value="volume">Committed rows</option><option value="blockers">Most sample failures</option></select></label></div>
-      <div id="source-summary" class="table-summary"></div><div id="source-table"></div><div class="pager" id="source-pager"></div></section>
+      <div class="filters"><label class="search">Search sources<input id="source-search" type="search" placeholder="Name, key, profile or blocker" autocomplete="off"></label><label><span id="source-state-label">Coverage</span><select id="source-state" aria-labelledby="source-state-label"><option value="">All statuses</option><option value="committed">Committed</option><option value="not_admitted">Checked, no admission</option><option value="pending">Pending review</option><option value="no_receipt">No receipt found</option><option value="held">On hold</option></select></label><label><span id="source-profile-label">Metadata profile</span><select id="source-profile" aria-labelledby="source-profile-label"><option value="">All profiles</option></select></label></div>
+      <div id="source-summary" class="table-summary"></div><div id="source-table"></div></section>
     </section>
     <section id="batches" class="view" aria-label="Batch ledger" hidden>
       <section class="panel"><div class="panel-head"><div><div class="eyebrow">RDS + ATHENA</div><h2>Batch ledger</h2></div><label class="compact"><span id="batch-state-label">Outcome</span><select id="batch-state" aria-labelledby="batch-state-label"><option value="">All outcomes</option><option value="committed">Committed</option><option value="no_admission">No admission</option><option value="active">In flight</option></select></label></div><div id="batch-table"></div></section>
       <section class="panel"><div class="panel-head"><div><div class="eyebrow">REVIEW QUEUE</div><h2>Recurring admission failures</h2><p class="muted">Counts reflect sampled records. A failure to admit is not proof the original is unavailable.</p></div></div><div id="failures"></div></section>
     </section>
-    <section id="models" class="view" aria-label="ML experiments" hidden>
-      <div class="split" id="model-stages"></div>
-      <section class="panel" id="model-scores"><div class="panel-head"><div><div class="eyebrow">CALIBRATION BENCH</div><h2>Forecast error on the selected holdout</h2></div></div>
-        <div class="filters model-filters"><label><span id="model-exp-label">Experiment</span><select id="model-exp" aria-labelledby="model-exp-label"></select></label><label><span id="model-horizon-label">Horizon</span><select id="model-horizon" aria-labelledby="model-horizon-label"></select></label></div><div id="model-detail"></div></section>
+    <section id="workflow" class="view" aria-label="ML workflow" hidden>
+      <section class="workflow-diagram-section" aria-label="Workflow diagram">
+        <div class="workflow-toolbar">
+          <label class="compact"><span id="workflow-config-label">Configuration</span><select id="workflow-config" aria-labelledby="workflow-config-label"></select></label>
+          <a class="link" id="workflow-diagram-download" download hidden>Download SVG</a>
+        </div>
+        <div id="workflow-diagram"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Workflow jobs</h2><p class="muted" id="workflow-execution">Waiting for the job ledger</p></div><a class="link" href="#models">View benchmarks ↗</a></div>
+        <div id="workflow-jobs" class="workflow-jobs"></div>
+      </section>
+      <section class="panel" id="workflow-detail" tabindex="-1" aria-label="Selected workflow stage" hidden></section>
     </section>
-    <footer>Optima research sandbox <span>·</span> Published counts require both RDS and Athena readback.</footer>
+    <section id="runs" class="view" aria-label="Worker jobs" hidden>
+      <section class="panel"><h2>Worker jobs</h2><div data-cockpit-jobs="all"></div></section>
+    </section>
+    <section id="models" class="view" aria-label="ML experiments" hidden>
+      <section class="panel" id="model-scores">
+        <div class="panel-head"><div><h2>Experiment results</h2><p class="muted" id="model-workflow-name"></p></div><a class="link" href="#workflow">View configuration ↗</a></div>
+        <div class="filters model-filters">
+          <label><span id="model-config-label">Configuration</span><select id="model-config" aria-labelledby="model-config-label"></select></label>
+          <label><span id="model-test-label">Test</span><select id="model-test" aria-labelledby="model-test-label"></select></label>
+          <label id="model-run-field"><span id="model-run-label">Run</span><select id="model-run" aria-labelledby="model-run-label"></select></label>
+          <label id="model-horizon-field"><span id="model-horizon-label">Horizon</span><select id="model-horizon" aria-labelledby="model-horizon-label"></select></label>
+        </div><div id="model-detail"></div>
+      </section>
+    </section>
+    <footer>Semaphore <span>·</span> Published counts require both RDS and Athena readback.</footer>
   </div>
 </main>
 </body>

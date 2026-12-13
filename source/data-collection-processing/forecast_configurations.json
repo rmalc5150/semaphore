@@ -1,0 +1,312 @@
+{
+  "default": "1@1",
+  "configurations": [
+    {
+      "id": "1",
+      "revision": 1,
+      "name": "Full evidence-to-return workflow",
+      "scope": "Development workflow",
+      "workflow_file": "forecast_workflow.json",
+      "model_plan": {
+        "C": [
+          "Language model and semantic embeddings"
+        ],
+        "D": [
+          "ISIC classification"
+        ],
+        "E": [
+          "Cited relationship extraction"
+        ],
+        "H": [
+          "Temporal Graph Network"
+        ],
+        "I": [
+          "Temporal link-prediction decoder"
+        ],
+        "K": [
+          "HMM or hidden semi-Markov model"
+        ],
+        "M": [
+          "Neural Hawkes or survival model"
+        ],
+        "P": [
+          "Temporal Fusion Transformer"
+        ],
+        "Q": [
+          "LightGBM",
+          "Validated specialists"
+        ]
+      },
+      "archived_tests": [
+        {
+          "test": "A",
+          "title": "First workflow execution",
+          "execution": "forecast-workflow-v1-2026-12-12",
+          "workflow_sha256": "2d472267feda4afd34cf6c126ca98352362a20ddd19eac35adc076c62e52b2f3",
+          "configuration_sha256": "bd092e395039bcfbf55a7b5609e9a94216d21c7a8e458efeaf9e09235b1f1036"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "revision": 1,
+      "name": "EODHD price-only benchmark",
+      "scope": "Retrospective market benchmark",
+      "model_plan": {
+        "ZERO": [
+          "Zero change"
+        ],
+        "RIDGE": [
+          "Ridge regression"
+        ],
+        "TFT": [
+          "TFT-style market-only model"
+        ]
+      },
+      "archived_tests": [
+        {
+          "test": "A",
+          "title": "EODHD price-only holdout",
+          "result": "experiment-results/2-r1/A/eodhd-real-market-baseline-5001d6ad002a.json",
+          "sha256": "5001d6ad002af16a15346a597200e9a61b242288279d6ee13c0d8085742040df",
+          "format": "eodhd",
+          "execution": "eodhd-observed-close-baseline@1.0.1",
+          "configuration_sha256": "033cd2c0d37f461bfb67c826997e74e54c43c24ff512af6df586f384978716e9"
+        }
+      ],
+      "workflow": {
+        "version": 1,
+        "groups": [
+          {
+            "label": "Market inputs",
+            "stages": [
+              "PRICES",
+              "WINDOWS",
+              "SPLIT"
+            ]
+          },
+          {
+            "label": "Models and evaluation",
+            "stages": [
+              "ZERO",
+              "RIDGE",
+              "TFT",
+              "R"
+            ]
+          }
+        ],
+        "stages": {
+          "PRICES": {
+            "name": "Archived EODHD closes and actions",
+            "short": "EODHD prices and actions",
+            "job": "Read the audited price and corporate-action windows.",
+            "output": "Archived closes and matched actions.",
+            "acceptance": "Verify the requested market windows and their archived inputs."
+          },
+          "WINDOWS": {
+            "name": "Return-window qualification",
+            "short": "Qualify observed windows",
+            "job": "Build eligible observed-bar windows and censor unresolved gaps and unsupported actions.",
+            "output": "Eligible features and return targets.",
+            "acceptance": "Apply the same window rules to all methods."
+          },
+          "SPLIT": {
+            "name": "Chronological holdout",
+            "short": "Chronological holdout",
+            "job": "Select forward train, validation and holdout windows.",
+            "output": "Dated evaluation split.",
+            "acceptance": "Purge overlapping target horizons and use training-only transforms."
+          },
+          "ZERO": {
+            "name": "Zero-change baseline",
+            "short": "Zero change",
+            "job": "Predict flat returns.",
+            "output": "Zero-change median forecast.",
+            "acceptance": "Use the same evaluation labels as the learned methods."
+          },
+          "RIDGE": {
+            "name": "Market-only ridge regression",
+            "short": "Market-only ridge",
+            "job": "Fit a linear market-history benchmark.",
+            "output": "Ridge return forecasts.",
+            "acceptance": "Fit preprocessing and model parameters on training data."
+          },
+          "TFT": {
+            "name": "Market-only TFT-style model",
+            "short": "Market-only TFT-style",
+            "job": "Fit the temporal prototype to the market-history features.",
+            "output": "Horizon-specific quantile forecasts.",
+            "acceptance": "Evaluate the locked price-only holdout."
+          },
+          "R": {
+            "name": "Market holdout evaluation",
+            "short": "Holdout evaluation",
+            "job": "Compare the three methods across observed-bar horizons.",
+            "output": "MAE, pinball loss and interval coverage.",
+            "acceptance": "Record holdout scope and sample size with the metrics."
+          }
+        },
+        "connections": [
+          [
+            "PRICES",
+            "WINDOWS"
+          ],
+          [
+            "WINDOWS",
+            "SPLIT"
+          ],
+          [
+            "SPLIT",
+            "ZERO"
+          ],
+          [
+            "SPLIT",
+            "RIDGE"
+          ],
+          [
+            "SPLIT",
+            "TFT"
+          ],
+          [
+            "ZERO",
+            "R"
+          ],
+          [
+            "RIDGE",
+            "R"
+          ],
+          [
+            "TFT",
+            "R"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "revision": 1,
+      "name": "Synthetic factor-fusion smoke test",
+      "scope": "Synthetic validation",
+      "model_plan": {
+        "BASE": [
+          "Zero change",
+          "Ridge market-only",
+          "Ridge all factors"
+        ],
+        "MARKET": [
+          "Market-only TFT-style model"
+        ],
+        "FUSED": [
+          "Factor fusion",
+          "TFT-style temporal model"
+        ]
+      },
+      "archived_tests": [
+        {
+          "test": "A",
+          "title": "Synthetic factor-fusion holdout",
+          "result": "experiment-results/3-r1/A/model-smoke-7535bca1d2de.json",
+          "sha256": "7535bca1d2dea3bb43f34c43fa7fd44ad61a715d9cc9fba1a12dd00e7dcac0b9",
+          "format": "synthetic",
+          "execution": "factor-fusion-tft-style-smoke@1.0.0",
+          "configuration_sha256": "9736b75b1773c8108c0a51b0056fa68a4ff2db944290da581f62f7a95a3a4754"
+        }
+      ],
+      "workflow": {
+        "version": 1,
+        "groups": [
+          {
+            "label": "Synthetic inputs",
+            "stages": [
+              "PANEL",
+              "SPLIT"
+            ]
+          },
+          {
+            "label": "Models and evaluation",
+            "stages": [
+              "BASE",
+              "MARKET",
+              "FUSED",
+              "R"
+            ]
+          }
+        ],
+        "stages": {
+          "PANEL": {
+            "name": "Synthetic market and factor panel",
+            "short": "Synthetic factor panel",
+            "job": "Generate simulated histories, factors and outcomes.",
+            "output": "Seeded synthetic panel.",
+            "acceptance": "Reproduce inputs and outcomes from the recorded seed."
+          },
+          "SPLIT": {
+            "name": "Chronological synthetic holdout",
+            "short": "Chronological holdout",
+            "job": "Split the simulated sessions and purge overlapping horizons.",
+            "output": "Training, validation and held-out sequences.",
+            "acceptance": "Use the same holdout for all methods."
+          },
+          "BASE": {
+            "name": "Zero-change and ridge benchmarks",
+            "short": "Zero change and ridge",
+            "job": "Score the flat baseline and fit the market and all-factor ridge variants.",
+            "output": "Comparison forecasts.",
+            "acceptance": "Apply training-only fitting where required."
+          },
+          "MARKET": {
+            "name": "Market-only temporal model",
+            "short": "Market-only TFT-style",
+            "job": "Run the temporal model using the synthetic market channels.",
+            "output": "Market-only quantile forecasts.",
+            "acceptance": "Exclude the synthetic specialist factor columns from this branch."
+          },
+          "FUSED": {
+            "name": "Gated factor fusion and temporal model",
+            "short": "Factor fusion and TFT-style",
+            "job": "Combine synthetic factor channels through learned gates and temporal attention.",
+            "output": "Fused quantile forecasts and gate activations.",
+            "acceptance": "Collect holdout predictions and gate activations for calibration."
+          },
+          "R": {
+            "name": "Synthetic holdout evaluation",
+            "short": "Holdout evaluation",
+            "job": "Compare simulated return error by horizon.",
+            "output": "Synthetic holdout metrics for each method.",
+            "acceptance": "Record the synthetic scope, holdout size and method versions."
+          }
+        },
+        "connections": [
+          [
+            "PANEL",
+            "SPLIT"
+          ],
+          [
+            "SPLIT",
+            "BASE"
+          ],
+          [
+            "SPLIT",
+            "MARKET"
+          ],
+          [
+            "SPLIT",
+            "FUSED"
+          ],
+          [
+            "BASE",
+            "R"
+          ],
+          [
+            "MARKET",
+            "R"
+          ],
+          [
+            "FUSED",
+            "R"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -11,9 +11,9 @@ VERSION='eodhd-observed-close-baseline@1.0.1'
 def day(s):return dt.date.fromisoformat(s[:10])
 def neighbor(a,b):
     return (b-a).days==1 or (a.weekday()==4 and b.weekday()==0 and (b-a).days==3)
-def main():
+def benchmark(root,output,epochs=6,learning_rate=.003,ridge_alpha=3):
     if Path('/sys/devices/virtual/dmi/id/board_asset_tag').read_text().strip()!=WORKER:raise SystemExit('not m7i')
-    root=Path(sys.argv[1]);torch.set_num_threads(2);seed()
+    torch.set_num_threads(2);seed()
     def table(fn):
         with (root/fn).open(encoding='utf-8-sig') as f:return list(csv.DictReader(f))
     raw=table('market-prices-bounded-research.csv')
@@ -67,8 +67,8 @@ def main():
     x=(x-stat.mean(0))/np.maximum(stat.std(0),.001)
     baseline=np.repeat(np.quantile(y[tr],Q,axis=0).T[None,:,:],len(y[te]),axis=0);baseline[:,:,1]=0
     baseline[:,:,0]=np.minimum(0,baseline[:,:,0]);baseline[:,:,2]=np.maximum(0,baseline[:,:,2])
-    results={'zero_change':measure(baseline,y[te]),'ridge_market_only':measure(ridge(x,y,tr,te),y[te])}
-    pred,gates=neural(x,y,tr,va,te,(2,2))
+    results={'zero_change':measure(baseline,y[te]),'ridge_market_only':measure(ridge(x,y,tr,te,alpha=ridge_alpha),y[te])}
+    pred,gates=neural(x,y,tr,va,te,(2,2),epochs,learning_rate)
     results['tft_style_market_only']={**measure(pred,y[te]),'mean_gate_activation':gates}
     ts=[dt.date.fromordinal(int(j)).isoformat() for j in (v,t)]
     train_symbols={r[2] for i,r in enumerate(rows) if tr[i]};test_symbols={r[2] for i,r in enumerate(rows) if te[i]}
@@ -81,6 +81,10 @@ def main():
          'holdout_listings_seen_in_training':sorted(train_symbols&test_symbols),
          'purged_rows':len(rows)-int(tr.sum()+va.sum()+te.sum()),
          'validation_starts':ts[0],'holdout_starts':ts[1],'exclusions':dict(exclusions),'scores':results}
-    (root/'eodhd-real-market-baseline.json').write_text(json.dumps(rep,indent=2)+'\n')
+    output.write_text(json.dumps(rep,indent=2)+'\n')
     print(json.dumps(rep),flush=True)
+    return rep
+
+def main():
+    root=Path(sys.argv[1]);benchmark(root,root/'eodhd-real-market-baseline.json')
 if __name__=='__main__':main()

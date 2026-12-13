@@ -1,0 +1,9 @@
+[Unit]
+Description=Check historical collection status daily for Semaphore
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

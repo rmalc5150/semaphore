@@ -1,0 +1,15 @@
+[Unit]
+Description=Capture Semaphore historical collection status
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ec2-user
+WorkingDirectory=/home/ec2-user/data-collection-processing
+ExecStart=/home/ec2-user/data-collection-processing/.venv-athena/bin/python -B -m forecast_dashboard.historical_status
+TimeoutStartSec=4min
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/home/ec2-user/data-collection-processing/state/forecast-dashboard

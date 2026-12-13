@@ -2,6 +2,12 @@
 
 Target 30,000 newly admitted non-news observations across at least 200 distinct sources, with a stretch goal of 220. Count only fresh batches with both verified Athena readback and an RDS batch release receipt. The archived 300-record canary proves transport and schema behavior and is not part of the target. Fresh and replay rows must be kept separate. The test schema and S3 path are isolated from production graph tables.
 
+The executable forecast workflow is defined in [forecast_workflow.json](../../../forecast_workflow.json) and run on m7i by [forecast_workflow_launch.py](../../../forecast_workflow_launch.py). The sandbox metadata releases feed stage A. Stage B uses their as-of evidence clocks to build a checksum-verified input snapshot. Stage N registers a timestamped observed input or a versioned hypothetical scenario when supplied. Later stages use the dependency graph and receive checksum-addressed artifacts from their predecessors.
+
+The TGN can consume latent edges from an explicitly named earlier execution at a strictly earlier cutoff. The same workflow and scenario are required for that feedback. The optional conditional state branch feeds action timing when an input is supplied. TFT forecasts business outcomes, and the return ensemble combines eligible evidence and validated specialists. The existing price-only and synthetic runs remain calibration references.
+
+A basic m7i execution can be launched from the controller with `python3 forecast_workflow_launch.py --execution my-execution --cutoff 2026-12-12T00:00:00Z`. An adapter file can supply new stages through a `STAGES` mapping from stage ID to a function taking `StageContext`. The function returns named output files and metrics. Stage receipts record the cutoff, state, inputs, and checksums. The dashboard reads the most recent execution.
+
 ## Listing-day inputs
 
 - One row per verified listing and exchange session cutoff, anchored by listing key, issuer UUID where supported, venue, and point-in-time universe membership. Preserve currency and listing changes. Do not transfer the issuer UUID to an ISIN or a venue ticker.

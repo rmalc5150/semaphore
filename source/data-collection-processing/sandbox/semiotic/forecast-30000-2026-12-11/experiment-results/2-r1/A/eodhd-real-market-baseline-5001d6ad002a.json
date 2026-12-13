@@ -1,0 +1,70 @@
+{
+  "worker": "i-0bc32e0dd5683f801",
+  "version": "eodhd-observed-close-baseline@1.0.1",
+  "price_authority": "EODHD raw close",
+  "rows_archived": 2192,
+  "training_scope": "retrospective price-only diagnostic; observed bars with no unconfirmed gaps; no historical availability certification",
+  "signal_confluence_tested": false,
+  "horizons_observed_bars": [
+    1,
+    5,
+    20
+  ],
+  "calendar_gap_policy": "only adjacent weekdays or Friday to Monday; exclude longer gaps and unsupported actions",
+  "currency": "same provider listing retained; no cross-listing price or FX pooling",
+  "train_rows": 265,
+  "validation_rows": 86,
+  "holdout_rows": 135,
+  "train_cutoffs_unique_listing_symbols": [
+    "000880.KO",
+    "0227.HK",
+    "ATCO-B.ST",
+    "BIIB.MX",
+    "PYT.VI"
+  ],
+  "holdout_listing_symbols": [
+    "0118.KLSE",
+    "A1LB34.SA",
+    "AUTO.JK"
+  ],
+  "holdout_listings_seen_in_training": [],
+  "purged_rows": 28,
+  "validation_starts": "2023-06-21",
+  "holdout_starts": "2025-08-13",
+  "exclusions": {
+    "unconfirmed_calendar_gap": 1238
+  },
+  "scores": {
+    "zero_change": {
+      "mae_by_horizon": {
+        "1": 2.948275976186549,
+        "5": 7.5457708831186645,
+        "20": 13.910288114238668
+      },
+      "pinball": 3.2299489120768055,
+      "interval_coverage": 0.7851851851851852
+    },
+    "ridge_market_only": {
+      "mae_by_horizon": {
+        "1": 3.1821198707656166,
+        "5": 7.9359607987089005,
+        "20": 14.086438642130842
+      },
+      "pinball": 3.255258050572306,
+      "interval_coverage": 0.7604938271604939
+    },
+    "tft_style_market_only": {
+      "mae_by_horizon": {
+        "1": 3.0204267501831055,
+        "5": 7.587657451629639,
+        "20": 13.807732582092285
+      },
+      "pinball": 3.5971479415893555,
+      "interval_coverage": 0.5876543209876544,
+      "mean_gate_activation": [
+        0.4992980360984802,
+        0.5007020235061646
+      ]
+    }
+  }
+}
