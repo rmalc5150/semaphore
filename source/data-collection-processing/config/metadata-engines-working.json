@@ -1,0 +1,527 @@
+{
+  "status": "pilot_proposal",
+  "base_contract": "docs/metadata-processing-profile-contract.md",
+  "common_groups": [
+    "core",
+    "identity",
+    "isic",
+    "purpose"
+  ],
+  "rules": {
+    "Entity registry": "Query RDS for authority identifiers and type-compatible aliases for every profile. Exact, unique, compatible identifiers can link; names remain candidates. Stage new stable UUIDs for evidenced namespaced identifiers with no existing identity or competing name; hold unsupported, anonymous, or conflicting cases for review.",
+    "ISIC": "Use an evidenced subject activity first, then a dated documented actor classification, then a configured and evidenced source fallback when available. Otherwise mark requires_review. Keep verified assertions separate from evidence-supported associated candidates.",
+    "Event reconciliation": "Key on event type, canonical participants and roles, role or object, and effective date when supported. Retain every source account, distinguish shared origin from independent corroboration, and preserve different events when evidence or identity is ambiguous.",
+    "Publication and audience": "Extract purpose and main finding independently of the stated reason for the event. Use explicit addressees, eligibility, or document wording for audience. Label channel-based audience as inferred. Attribute tone to speaker and target. Keep silence, numeric changes and audience speculation out of declarations.",
+    "Missingness": "Store evidence locators and a reason when a field is unknown, unavailable or inapplicable. Discovery-only news and PR stay held until full originals are accessible."
+  },
+  "groups": {
+    "core": {
+      "label": "Evidence, time, geography and coverage",
+      "fields": "observation_id, profile_version, raw_artifact_sha256, field_evidence, publication_at, observed_at, collected_at, evidence_available_at, publisher_geography, geography_addressed, population_scope, confidence, coverage_flags"
+    },
+    "identity": {
+      "label": "Entity mentions and RDS linkage",
+      "fields": "entity_mentions[].{mention_id, text_original, type, subtype, role, authority_identifiers[], evidence_ids[]}, entity_links[].{mention_id, entity_uuid, status, assertion_ids[], method, candidate_uuids[]}"
+    },
+    "isic": {
+      "label": "ISIC activity, actor and source provenance",
+      "fields": "isic.{primary, secondary[], verified[], associated[], revision, provenance_type, entity_uuid, source_key, evidence_ids[], status}"
+    },
+    "purpose": {
+      "label": "Purpose, main finding and audience",
+      "fields": "publication_context.{purpose, purpose_basis, highlight, highlight_evidence_ids[], intended_audiences[].{code, basis, evidence_ids[], entity_uuid}, status}"
+    },
+    "D": {
+      "label": "Original document structure",
+      "fields": "document, sections[]"
+    },
+    "L": {
+      "label": "Language, grammatical roles and declarations",
+      "fields": "language_segments[], english_thesis, defining_quote, token_counts[], role_counts[], svo[], commitments[], setbacks[], declarations[].{speaker, target, voice, proposition_original, proposition_en, status, tone, tone_basis, evidence_ids[]}"
+    },
+    "V": {
+      "label": "Measurements, tables, units and methodology",
+      "fields": "measurements[], tables[], methodology"
+    },
+    "E": {
+      "label": "Events, dated relationships and reconciliation",
+      "fields": "events[].{event_id, event_type, occurred_at, effective_at, participant_roles[], status, amount, condition, scope, stated_reason, evidence_ids[]}, assertions[].{subject, predicate, object, direction, status, valid_from, valid_to, known_at, evidence_ids[]}, event_links[].{event_id, corroboration_group_id, independence, evidence_ids[]}"
+    },
+    "B": {
+      "label": "Evidence embeddings",
+      "fields": "embeddings[].{model_id, model_version, input_language, input_sha256, evidence_available_at, vector_ref}"
+    },
+    "X": {
+      "label": "Original retrieval and evidence lineage",
+      "fields": "discovery, related_observation_ids[]"
+    },
+    "A": {
+      "label": "Reported activity stage",
+      "fields": "activity_stages[]"
+    },
+    "C": {
+      "label": "Action conditions",
+      "fields": "action_conditions[]"
+    },
+    "F": {
+      "label": "Expectations",
+      "fields": "expectations[]"
+    },
+    "S": {
+      "label": "Attributable positions",
+      "fields": "expressed_positions[]"
+    },
+    "R": {
+      "label": "Relationship details",
+      "fields": "relationship_details[]"
+    },
+    "Q": {
+      "label": "Quantitative comparisons",
+      "fields": "measurement_comparisons[]"
+    },
+    "P": {
+      "label": "Claim attribution",
+      "fields": "claim_lineage[]"
+    }
+  },
+  "profiles": {
+    "ME-01": {
+      "name": "Full news article",
+      "contract_version": "ME-01@1.1.0",
+      "proposed_version": "ME-01@1.2.0-draft",
+      "observation": "One complete original publisher article. News API and RSS are discovery only.",
+      "groups": "D, L, V, E, B, X",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "news.{article_id, byline_original, publisher_section, dateline_original, dateline_geography_id, original_publisher_id, syndication_status, syndication_parent_id, correction_of_id}"
+      ]
+    },
+    "ME-02": {
+      "name": "Press release or public announcement",
+      "contract_version": "ME-02@1.1.0",
+      "proposed_version": "ME-02@1.2.0-draft",
+      "observation": "One full issuer or publisher release and its substantive attachments.",
+      "groups": "D, L, V, E, B",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "announcement.{release_id, issuer_entity_id, issuer_release_type, distribution_channel, embargo_at, announced_action, affected_entity_ids[], supersedes_release_id}"
+      ]
+    },
+    "ME-03": {
+      "name": "Scholarly full-text XML",
+      "contract_version": "ME-03@1.1.0",
+      "proposed_version": "ME-03@1.2.0-draft",
+      "observation": "One full article version with native article XML. Preserve reference boundaries separately from article text.",
+      "groups": "D, L, V, E, B",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "article.{doi, pmcid, journal_id, manuscript_version, author_affiliations[], study_design, funding_award_ids[], registration_ids[], reference_ids[], supplement_ids[], retraction_status}"
+      ]
+    },
+    "ME-04": {
+      "name": "Scholarly discovery to full text",
+      "contract_version": "ME-04@1.1.0",
+      "proposed_version": "ME-04@1.2.0-draft",
+      "observation": "One citation or catalogue record. The full article, thesis, or preprint is a separately linked native observation.",
+      "groups": "X; D, L, V, E, B on original only",
+      "additional_routing": {
+        "groups": "P, R for the discovery/index record's own supported attribution and inventory relations",
+        "condition": "Other groups run only on a separately retrieved original under its native profile; never substitute a citation or snippet for that original."
+      },
+      "native_fields": [
+        "scholarly_discovery.{citation_id, doi, repository_id, work_type, title_original, creator_names[], catalogue_version, rights_or_access_status, full_text_status, full_text_observation_id}"
+      ]
+    },
+    "ME-05": {
+      "name": "Original SEC submission",
+      "contract_version": "ME-05@1.1.0",
+      "proposed_version": "ME-05@1.2.0-draft",
+      "observation": "One complete EDGAR accession, including relevant exhibits. The accession index alone is not the filing.",
+      "groups": "D, L, V, E, B, X",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "sec.{accession_number, cik, form_type, accepted_at, filed_on, report_period_end, registrant_entity_id, filer_entity_ids[], item_codes[], exhibit_types[], amendment_of_accession}"
+      ]
+    },
+    "ME-06": {
+      "name": "XBRL statements and facts",
+      "contract_version": "ME-06@1.1.0",
+      "proposed_version": "ME-06@1.2.0-draft",
+      "observation": "One reported fact per concept, entity, native context, unit, and filing version. Original attachments stay linked.",
+      "groups": "V, E, X; D/L/B on eligible linked prose",
+      "additional_routing": {
+        "groups": "Q, P; A, C, F, S, R only on eligible separately linked originals",
+        "condition": "A structured fact supports comparisons and lineage; it does not imply opinions, adoption, or constraints."
+      },
+      "native_fields": [
+        "xbrl.{accession_number, taxonomy_namespace, taxonomy_version, concept_qname, issuer_identifier, statement_role, context_id, dimensions[], period_type, fiscal_year, fiscal_period, filing_form, unit_ref, decimals, scale, nil_flag, restates_fact_id}"
+      ]
+    },
+    "ME-07": {
+      "name": "Issuer or ownership disclosure package",
+      "contract_version": "ME-07@1.1.0",
+      "proposed_version": "ME-07@1.2.0-draft",
+      "observation": "One filed document or native disclosure row. A notice index is a separate discovery record.",
+      "groups": "D, L, V, E, B, X",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "disclosure.{regulator_id, jurisdiction, filing_id, form_type, issuer_entity_id, reporting_party_entity_ids[], reporting_party_roles[], transaction_type, security_id, ownership_before, ownership_after, ownership_unit, status, amendment_of_filing_id, notice_index_id}"
+      ]
+    },
+    "ME-08": {
+      "name": "Official PDF document or report",
+      "contract_version": "ME-08@1.1.0",
+      "proposed_version": "ME-08@1.2.0-draft",
+      "observation": "One original PDF edition. Keep page numbering and identify OCR-derived text.",
+      "groups": "D, L, V, E, B",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "pdf.{report_number, page_labels[], page_count, text_layer_status, ocr_pages[], ocr_engine_version, table_page_evidence_ids[]}"
+      ]
+    },
+    "ME-09": {
+      "name": "Official HTML document",
+      "contract_version": "ME-09@1.1.0",
+      "proposed_version": "ME-09@1.2.0-draft",
+      "observation": "One complete publisher page version. Navigation and list snippets are not document content.",
+      "groups": "D, L, V, E, B, X",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "html.{canonical_url, page_id, revision_marker, content_selector, section_anchor_ids[], linked_attachment_ids[]}"
+      ]
+    },
+    "ME-10": {
+      "name": "Clinical, regulatory, or legal record",
+      "contract_version": "ME-10@1.1.0",
+      "proposed_version": "ME-10@1.2.0-draft",
+      "observation": "One native registry entry, decision, case, or substantive filing version.",
+      "groups": "D, L, V, E, B, X",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "regulated_record.{authority_id, jurisdiction, registry_or_case_id, subtype, status, outcome, parties_and_roles[], docket_or_trial_ids[], referenced_product_ids[], decision_date, status_date, amendment_id, linked_document_ids[]}",
+        "trial.{phase, recruitment_status, sponsor_ids[], enrollment_count, eligibility_criteria, intervention_names[], endpoint_names[], site_ids[]}"
+      ]
+    },
+    "ME-11": {
+      "name": "Procurement and awards",
+      "contract_version": "ME-11@1.1.0",
+      "proposed_version": "ME-11@1.2.0-draft",
+      "observation": "One procedure, lot, award, or notice revision, with distinct native IDs at each level.",
+      "groups": "V, E, X; D/L/B for substantive notice prose",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "procurement.{notice_id, procedure_id, lot_id, award_id, buyer_entity_id, supplier_entity_ids[], notice_type, award_status, classification_codes[], tender_deadline_at, awarded_at, performance_location_ids[], reported_amount_ids[], evaluation_criteria[], provider_extension_refs[]}"
+      ]
+    },
+    "ME-12": {
+      "name": "Time series and statistical API",
+      "contract_version": "ME-12@1.1.0",
+      "proposed_version": "ME-12@1.2.0-draft",
+      "observation": "One observation per series, period, and reported vintage.",
+      "groups": "V; E for explicit release or revision events",
+      "additional_routing": {
+        "groups": "Q, P; F only for explicitly identified source forecasts",
+        "condition": "No narrative stance, adoption, or causal interpretation from a series or grid alone."
+      },
+      "native_fields": [
+        "series.{series_key, frequency, dimension_values, observation_status, seasonal_adjustment, base_period, vintage_id, revision_number, revises_observation_id}"
+      ]
+    },
+    "ME-13": {
+      "name": "SDMX datasets",
+      "contract_version": "ME-13@1.1.0",
+      "proposed_version": "ME-13@1.2.0-draft",
+      "observation": "One coded observation in the native dataflow and dimension order.",
+      "groups": "V; E for explicit release or revision events",
+      "additional_routing": {
+        "groups": "Q, P; F only for explicitly identified source forecasts",
+        "condition": "No narrative stance, adoption, or causal interpretation from a series or grid alone."
+      },
+      "native_fields": [
+        "sdmx.{agency_id, dataflow_id, dataflow_version, structure_id, series_key, dimensions, attributes, codelist_refs[], observation_status, time_format, update_action, revision_vintage_id}"
+      ]
+    },
+    "ME-14": {
+      "name": "Native API or structured records",
+      "contract_version": "ME-14@1.1.0",
+      "proposed_version": "ME-14@1.2.0-draft",
+      "observation": "One complete native API record, with its original field coordinates.",
+      "groups": "V, E, X; L/B for explicit substantive text",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "native_record.{endpoint_id, provider_schema_version, envelope_record_path, record_key, parent_record_keys[], provider_type, native_field_paths[], field_mapping_version}"
+      ]
+    },
+    "ME-15": {
+      "name": "Delimited dataset",
+      "contract_version": "ME-15@1.1.0",
+      "proposed_version": "ME-15@1.2.0-draft",
+      "observation": "One original logical row, with the release and header kept as context.",
+      "groups": "V, E",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "delimited.{release_id, delimiter, encoding, header_row, logical_row_number, row_key, column_names[], null_markers[], schema_ref}"
+      ]
+    },
+    "ME-16": {
+      "name": "Workbook or native tabular report",
+      "contract_version": "ME-16@1.1.0",
+      "proposed_version": "ME-16@1.2.0-draft",
+      "observation": "One native table, observation row, or cell as defined by the workbook schema.",
+      "groups": "V, E; L/B only for substantive explanatory notes",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "workbook.{edition, sheet_name, sheet_index, table_range, header_range, row_key, cell_refs[], notes_sheet_refs[], merged_header_ranges[], formula_cell_refs[], cached_value_status}"
+      ]
+    },
+    "ME-17": {
+      "name": "Bulk release package",
+      "contract_version": "ME-17@1.1.0",
+      "proposed_version": "ME-17@1.2.0-draft",
+      "observation": "One original container and one intake record per member. Child observations follow member profiles.",
+      "groups": "X; other groups on child observations",
+      "additional_routing": {
+        "groups": "Inherited from the admitted member or resolved payload profile",
+        "condition": "No new analytical claims at the container or intake level. Preserve child observation boundaries."
+      },
+      "native_fields": [
+        "package.{container_type, release_id, manifest_sha256, member_count, valid_member_count, rejected_member_count, member_records[]}",
+        "member_path",
+        "member_sha256",
+        "media_type",
+        "validation_status",
+        "reason_code",
+        "child_profile_id",
+        "child_observation_ids[]"
+      ]
+    },
+    "ME-18": {
+      "name": "Geospatial feature or grid",
+      "contract_version": "ME-18@1.1.0",
+      "proposed_version": "ME-18@1.2.0-draft",
+      "observation": "One feature or a defined grid slice/tile. Preserve coordinate reference system and location roles.",
+      "groups": "V, E",
+      "additional_routing": {
+        "groups": "Q, P; F only for explicitly identified source forecasts",
+        "condition": "No narrative stance, adoption, or causal interpretation from a series or grid alone."
+      },
+      "native_fields": [
+        "geospatial.{feature_id, geometry_type, geometry_ref, crs_id, bounding_box, grid_id, tile_id, band, resolution, coverage_start_at, coverage_end_at, quality_mask_ref, accuracy_m, no_data_value}"
+      ]
+    },
+    "ME-19": {
+      "name": "Catalogue or repository index",
+      "contract_version": "ME-19@1.1.0",
+      "proposed_version": "ME-19@1.2.0-draft",
+      "observation": "One native catalogue entry. Emit only inventory-level metadata and supported relations until an original is fetched.",
+      "groups": "X, E for inventory relations only",
+      "additional_routing": {
+        "groups": "P, R for the discovery/index record's own supported attribution and inventory relations",
+        "condition": "Other groups run only on a separately retrieved original under its native profile; never substitute a citation or snippet for that original."
+      },
+      "native_fields": [
+        "catalogue.{catalogue_item_id, item_type, native_item_title, creator_ids[], catalogue_version, identifiers[], listed_media_type, rights_statement, linked_item_ids[], original_artifact_status}"
+      ]
+    },
+    "ME-20": {
+      "name": "Market, trade, shipping, or holdings data",
+      "contract_version": "ME-20@1.1.0",
+      "proposed_version": "ME-20@1.2.0-draft",
+      "observation": "One native trade, price, position, shipment, or aggregate for a defined period and scope.",
+      "groups": "V, E, X",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "market.{observation_kind, instrument_id, venue_id, symbol_as_reported, quote_currency, base_currency, price_basis, adjustment_basis, volume_unit, trade_direction, commodity_code, origin_geography_id, destination_geography_id, shipment_or_position_id, counterparty_ids[], settlement_at, revision_of_id}"
+      ]
+    },
+    "ME-21": {
+      "name": "Patent publication or prosecution record",
+      "contract_version": "ME-21@1.1.0",
+      "proposed_version": "ME-21@1.2.0-draft",
+      "observation": "One patent family member, assignment, or distinct prosecution event. Claims text requires the substantive original.",
+      "groups": "E, X; D/L/V/B on original",
+      "additional_routing": {
+        "groups": "P, R for explicit native relations; A, C, F, S, Q only on substantive originals where applicable",
+        "condition": "Patent status does not establish commercial adoption or technical success."
+      },
+      "native_fields": [
+        "patent.{application_id, publication_id, grant_id, family_id, jurisdiction, kind_code, priority_at, filed_at, granted_at, inventors[], applicants[], assignees[], ipc_codes[], cpc_codes[], claim_number_refs[], procedural_event_code, legal_status}"
+      ]
+    },
+    "ME-22": {
+      "name": "Social post, comment, or discussion",
+      "contract_version": "ME-22@1.1.0",
+      "proposed_version": "ME-22@1.2.0-draft",
+      "observation": "One complete publicly captured post or comment version. Keep quoted or reshared content distinct from author text.",
+      "groups": "L, E, B, X",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "social.{platform_post_id, post_kind, thread_id, parent_post_id, author_platform_id, audience_visibility, edited_at, repost_of_id, quoted_post_ids[], engagement_counts, engagement_measured_at, deletion_status}"
+      ]
+    },
+    "ME-23": {
+      "name": "Advertising and creative evidence",
+      "contract_version": "ME-23@1.1.0",
+      "proposed_version": "ME-23@1.2.0-draft",
+      "observation": "One campaign, ad placement, or creative snapshot as reported. Analyze text only when original copy or a supported transcript is available.",
+      "groups": "V, E, X; D/L/B on original creative text",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "advertising.{platform_ad_id, campaign_id, creative_asset_ids[], sponsor_entity_id, payer_entity_id, placement, first_delivery_at, last_delivery_at, targeting_scope, delivery_scope, impressions_bounds, spend_bounds, spend_currency, disclosure_status}"
+      ]
+    },
+    "ME-24": {
+      "name": "Survey and specialty data format",
+      "contract_version": "ME-24@1.1.0",
+      "proposed_version": "ME-24@1.2.0-draft",
+      "observation": "One public-use observation or published estimate with its native format and codebook context.",
+      "groups": "V; X for linked codebooks",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "survey.{study_id, wave_id, observation_grain, codebook_ref, data_format, variable_id, value_label, sample_universe, eligibility_rule, weight_variable, weight_value, stratum_code, cluster_code, estimate_type, standard_error, interval_bounds, suppression_flag}"
+      ]
+    },
+    "ME-25": {
+      "name": "Entity registry and organization directory",
+      "contract_version": "ME-25@1.1.0",
+      "proposed_version": "ME-25@1.2.0-draft",
+      "observation": "One native entity record version. Reports from the same publisher can route as linked documents.",
+      "groups": "E, X; D/L/V/B on separately routed documents",
+      "additional_routing": {
+        "groups": "A, C, F, S, R, Q, P",
+        "condition": "Only where the admitted original or native record explicitly supports the assignment. Preserve existing prose, codebook, record-scope, and linked-document restrictions. Survey assignments retain question wording, response meaning, wave, weights, population, and estimate scope through the linked survey record and evidence."
+      },
+      "native_fields": [
+        "registry_record.{registry_namespace, registry_entity_id, legal_name, aliases[], legal_form, jurisdiction, registration_status, parent_ids[], establishment_ids[], official_address_geography_ids[], reported_activity_text, reported_industry_codes[], assertion_valid_from, assertion_valid_to}"
+      ]
+    },
+    "ME-26": {
+      "name": "Web or network capture",
+      "contract_version": "ME-26@1.1.0",
+      "proposed_version": "ME-26@1.2.0-draft",
+      "observation": "One native capture record, archived response, or network snapshot. Do not interpret capture time as page publication time.",
+      "groups": "X; D/L/V/E/B only for applicable parsed content",
+      "additional_routing": {
+        "groups": "Inherited from the admitted member or resolved payload profile",
+        "condition": "No new analytical claims at the container or intake level. Preserve child observation boundaries."
+      },
+      "native_fields": [
+        "capture.{capture_id, capture_type, captured_at, archive_record_id, target_uri, http_status, content_digest, payload_offset, payload_size, monitor_id, network_peer_id, snapshot_kind, payload_profile_id}"
+      ]
+    },
+    "ME-27": {
+      "name": "Mixed data and publication release",
+      "contract_version": "ME-27@1.1.0",
+      "proposed_version": "ME-27@1.2.0-draft",
+      "observation": "One intake artifact. Route data and publication artifacts separately. Unsupported artifacts get intake status only.",
+      "groups": "X; other groups inherited from resolved profile",
+      "additional_routing": {
+        "groups": "Inherited from the admitted member or resolved payload profile",
+        "condition": "No new analytical claims at the container or intake level. Preserve child observation boundaries."
+      },
+      "native_fields": [
+        "routing.{detected_media_type, detector_version, format_signature, selected_profile_id, routing_rule_id, routing_status, block_reason, child_observation_ids[]}"
+      ]
+    }
+  },
+  "source_focus": {
+    "001": [
+      "Lei issuer quality and population",
+      "Report edition and methodology",
+      "Route the original PDF to ME-08"
+    ],
+    "004": [
+      "Index and exchange identifiers",
+      "Close, prior close, reported change",
+      "As-of trading session"
+    ],
+    "007": [
+      "Issuer and listed security IDs",
+      "Treasury share repurchase, quantity and HKD value",
+      "Exchange disclosure and filing audience"
+    ],
+    "011": [
+      "Publisher URL and discovery timestamp",
+      "Require full original for all article claims",
+      "Record original retrieval failure"
+    ],
+    "019": [
+      "EMA product ID, regulator and holder",
+      "Authorization status and chronology",
+      "Distinguish product activity from regulatory publication purpose"
+    ],
+    "027": [
+      "DOI, PMCID, named authors and affiliations",
+      "Study design, sample and main finding",
+      "Explicit clinical audience"
+    ],
+    "043": [
+      "Award ID, buyer and supplier",
+      "Directional award, amount and period",
+      "Contracted activity and solicitation role"
+    ],
+    "063": [
+      "Patent application ID and actor roles",
+      "Prosecution events and legal status",
+      "Reserve technical-activity tags for supporting evidence"
+    ],
+    "070": [
+      "Country/series ID and observation period",
+      "Demand in TWh, dimensional scope",
+      "Publish vintage when present"
+    ],
+    "174": [
+      "Company number and director mention",
+      "Termination effective date versus filing date",
+      "Leave reason open unless stated"
+    ]
+  }
+}

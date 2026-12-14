@@ -10,28 +10,28 @@
     "resumed": true,
     "runtime_update": null
   },
-  "last_checked_at": 1797125711.437355,
+  "last_checked_at": 1797210205.7418602,
   "last_counts": {
     "historical": 36,
     "metadata": 0,
     "publication": null
   },
-  "last_history_check_at": 1797125711.437355,
+  "last_history_check_at": 1797210205.7418602,
   "last_history_work": {
-    "authorization_seconds": 1635887,
+    "authorization_seconds": 1551393,
     "capture_enabled": true,
-    "estimated_seconds": 83745,
+    "estimated_seconds": 82755,
     "has_work": true,
-    "leased": 10,
+    "leased": 3,
     "openalex": {
       "bytes": 0,
       "estimated_seconds": 0,
       "parts": 0,
       "provider_rows": 0
     },
-    "queue_estimated_seconds": 83745,
+    "queue_estimated_seconds": 82755,
     "ready": 0,
-    "specialist_ready_windows": 2720,
+    "specialist_ready_windows": 3027,
     "specialist_sources": {
       "biorxiv_medrxiv_preprints": {
         "ready": 0,
@@ -46,22 +46,22 @@
         "status": "checkpoint_and_plan"
       },
       "datacite_dissertations_datasets_software_and_usage": {
-        "ready": 0,
+        "ready": 152,
         "remaining": 159,
         "source": "datacite_dissertations_datasets_software_and_usage",
-        "status": "source_cooldown"
+        "status": "checkpoint_and_plan"
       },
       "edinet_filings": {
-        "ready": 1861,
-        "remaining": 1877,
+        "ready": 1839,
+        "remaining": 1856,
         "source": "edinet_filings",
         "status": "checkpoint_and_plan"
       },
       "epo_ops_patent_legal_events": {
-        "ready": 0,
-        "remaining": 952,
+        "ready": 884,
+        "remaining": 947,
         "source": "epo_ops_patent_legal_events",
-        "status": "source_cooldown"
+        "status": "checkpoint_and_plan"
       },
       "hugging_face_hub_models_and_datasets": {
         "ready": 0,
@@ -77,15 +77,15 @@
       },
       "wto_timeseries_api": {
         "ready": 0,
-        "remaining": 225,
+        "remaining": 224,
         "source": "wto_timeseries_api",
         "status": "source_cooldown"
       },
       "zenodo_research_artifacts_and_usage": {
-        "ready": 707,
-        "remaining": 910,
+        "ready": 0,
+        "remaining": 905,
         "source": "zenodo_research_artifacts_and_usage",
-        "status": "checkpoint_and_plan"
+        "status": "source_cooldown"
       }
     }
   },
@@ -137,9 +137,9 @@
     "files_changed": 4,
     "status": "applied"
   },
-  "started_at": 1797088557.0,
-  "stopped_at": 1797045288.5364294,
+  "started_at": 1797176397.0,
+  "stopped_at": 1797133008.3887172,
   "wake_reason": "historical_work_threshold",
-  "wake_requested_at": 1797088554.8070312,
+  "wake_requested_at": 1797176395.1256988,
   "workload_mode": "historical_only"
 }

@@ -18,15 +18,20 @@ If your computer already uses port `8796`, substitute another port such as `8797
 | View | What to look for |
 | --- | --- |
 | Overview | The 30,000-row goal and the independent 200-source floor, verified assertions, the current phase when measurable, and what is or isn’t ready for ML |
-| Data sources | See all matching sources on one page and click a column header to sort. Expand a row for jobs, checkpoints, Athena audit results, profiles, tag coverage, and verified batch IDs |
-| Batches | Candidates versus admitted and committed records, versioned producer, publication query ID, and the most common admission failures |
+| Data sources | Browse verified stored datapoints, run versioned metadata batches, inspect batch results and publication receipts, and review each source's collection and tag coverage |
 | ML workflow | Select a configuration and click any Mermaid node to open its model settings, prerequisites, and job controls |
 | Worker jobs | Inspect and cancel queued or running cockpit jobs and review saved calibration plans and source repair notes |
-| ML experiments | Select a configuration, test and execution to see the recorded outcome. Evaluation results include the holdout scope, sample size, and forecast metrics by horizon |
+| ML experiments | Assign source-weighted random samples, launch a test, and follow its live stage receipts. Compare recorded results by configuration, test, execution and horizon |
 
 Committed counts use only fresh, verified Athena and RDS publication receipts. The worker can be live while the run is blocked, complete, or between batches. A partial intake or a failed sample does not establish that every original for that source is missing. Model results appear after the experiment writes them. The dashboard does not estimate training progress if no producer reports it.
 
-The controller mirrors a bounded snapshot roughly every eight seconds. The browser refreshes every four seconds and shows when the feed is delayed or disconnected. The controller mirrors summaries only, not the raw data, and the UI never submits RDS or Athena queries.
+The controller mirrors a bounded snapshot roughly every eight seconds. The browser refreshes every four seconds and shows when the feed is delayed or disconnected. Production counts come from the checksum-verified committed dataset report and the metadata publication receipt ledger. The two totals describe different pipeline stages and can overlap.
+
+**Stored datapoints** reads records from those committed S3 datasets in batches. The worker forwards the read-only requests through the private tunnel to a loopback reader on the controller. The reader checks the requested dataset against its verified manifest and opens bounded pages of the selected S3 batch. The browser and worker receive no AWS credentials, and record browsing submits no Athena queries. Individual previews cover the committed dataset manifests, while production metadata counts cover the separate publication ledger.
+
+Under **Metadata → Metadata batches**, browse a registered source and select datapoints across pages or sources. Each selection pins the dataset manifest and exact record checksum. Choose the approved metadata profile for each datapoint. A batch can contain up to 24 datapoint and engine combinations. The controller stages checksum-verified archive bytes, and Semaphore checks and processes the originals using the selected v1.1 profiles. **Batch results** shows progress, engine versions, tag previews, and any skips or failures. Download the JSONL for all field values, evidence locators, and processing notes. These are sandbox runs. The **Publication batch ledger** shows the existing RDS and Athena publication receipts.
+
+Metadata processing badges derive their version from the contract recorded on verified production releases or from a profile actually run in the sandbox audit. Expand a source to see all recorded versions and observed label counts. Configured profiles are shown separately, and source-wide publication totals cover all routes sharing that source key.
 
 ## Operations
 
@@ -40,6 +45,8 @@ Run `python3 forecast_dashboard/verify.py` on the controller to check both liste
 
 `semaphore-historical-status.timer` runs on the t3 controller at **06:00 UTC daily**. The checker reads the historical RDS ledger, S3 scheduler checkpoints, controller jobs, and Arm service status, and snapshots the EC2 state of all three collection instances. It reads saved records for a stopped worker. The dashboard mirrors the saved result and shows its check time, including a warning when a check fails or is overdue.
 
+The two collection status timers use the controller’s EC2 instance profile. The dashboard mirror uses the controller’s AWS CLI login to open the EC2 Instance Connect tunnel to m7i.
+
 Use `systemctl status semaphore-historical-status.timer` on the controller to see its next check and `journalctl -u semaphore-historical-status.service` for the check results. Historical job and window statuses describe the recorded collection scope. Athena publication and complete source coverage have their own evidence.
 
 `semaphore-daily-status.timer` refreshes daily collection badges at **06:25 UTC** using existing public, native API, raw API, and news and market checkpoints. The badges prioritize failures and other items that need attention. Sources that share a source key share their collection status. A source with collection records and no metadata route appears as a collection-only row. Athena audit counts refer to the audited route, while capture counts refer to the indicated source window or checkpoint.
@@ -50,6 +57,10 @@ The configuration registry is [forecast_configurations.json](../forecast_configu
 
 Each configuration revision defines a graph and stage-level model plan. Add a revision to keep earlier tests attached to the graph and model plan that produced them. The workflow launcher records the configuration revision, configuration checksum, test ID, execution ID and cutoff for new runs.
 
+On **ML workflow**, **Add configuration** copies a selected workflow as a new configuration. **Edit node** saves the selected implementation and model plan as a new immutable revision. **Delete configuration** removes its revisions from the active workflow selector. Its results remain in **ML experiments**, and **Restore configuration** brings it back.
+
+Mermaid renders the graph and its stable stage IDs. Execution uses the approved, versioned implementations in `configuration_store.py`. To make a new model runnable, install its adapter and register the model plan it supports. A saved plan without a compatible implementation can still be reviewed and calibrated once its adapter is registered. Dashboard revisions are stored in the private worker control directory.
+
 ```sh
 python3 forecast_workflow_launch.py --configuration 1@1 --test B --execution config-1-test-b --cutoff 2026-12-12T00:00:00Z
 ```
@@ -59,6 +70,10 @@ Stage adapters receive their configured model choices through `StageContext.mode
 Run `python3 forecast_dashboard/render_diagrams.py PATH_TO_MERMAID_BUNDLE` to render new revisions before deployment. The builder uses the pinned `mermaid@11.12.2/dist/mermaid.min.js` bundle and generates the SVG and Mermaid source from the configuration. The private dashboard serves the generated assets locally. [Mermaid flowchart syntax](https://mermaid.js.org/syntax/flowchart.html)
 
 ## Cockpit controls
+
+On **ML experiments**, choose the evidence workflow and enter the sample size and UTC cutoff. Under **Source exclusions and weights**, exclude sources or increase their weight. **Assign random sample** covers as many eligible sources as possible, then allocates the remaining rows by weight and available capacity. Samples use verified committed Parquet and require a qualified availability timestamp at or before the cutoff. The saved assignment records the seed, source counts, selected observation IDs and release checksums. The same seed and source settings reproduce the assignment against the same eligible corpus.
+
+Choose a saved sample, give the test an ID and click **Run test**. **Point-in-time evidence** runs stages A and B against the exact sample. **Full workflow** also shows downstream stage status, including where a sample-aware adapter is missing. Job and stage status refresh every three seconds. EODHD and synthetic benchmarks use their established holdouts.
 
 Click a Mermaid node to open its status and controls. The full workflow can run source admission, point-in-time evidence, conditional-input registration, and a Gaussian HMM diagnostic on an audited CAISO day-ahead price series. The regime control selects the hub, number of regimes, iterations, and cutoff. Its holdout reports conditional log density against a single-Gaussian baseline. The EODHD and synthetic configurations can run holdout calibrations with a test ID, epoch count, learning rate, and ridge penalty. Current runs appear under the same configuration in **ML experiments**. A stage awaiting an adapter accepts a calibration plan with its dependencies visible in the same view.
 

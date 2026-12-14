@@ -6,8 +6,10 @@ Hello Rebecca,
 Our research collector successfully retrieved the Fierce Biotech RSS feed on
 December 8, 2026. Requests to https://www.fiercebiotech.com/rss/biotech/xml
 have returned HTTP 403 since December 9, including the latest retry on
-December 11 at 20:49 UTC. Your RSS directory still lists that URL. The
-all-stories RSS link also returned HTTP 403 when we checked it.
+December 12 at 21:19 UTC. Your RSS directory still lists that URL. The
+all-stories RSS link and /rss.xml also returned HTTP 403 when checked from
+the collector. A request to your homepage from the same host on December 13
+returned a Cloudflare challenge.
 
 Could you confirm whether the listed feed supports automated collection of
 headlines, links, and publication timestamps for internal research? If access

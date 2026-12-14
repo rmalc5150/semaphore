@@ -1,0 +1,1472 @@
+{
+  "seed": 20261213,
+  "admitted": 8,
+  "held": 2,
+  "registry_counts": {
+    "unresolved_name_only": 22,
+    "unresolved_scoped_identifier": 1,
+    "staged_new_identifier": 5
+  },
+  "rds_mode": "read_only_with_provisional_ids",
+  "records": [
+    {
+      "catalogue_id": "011",
+      "source_key": "finlight",
+      "source_name": "Finlight news",
+      "configured_engine": "ME-01@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/finlight/1406f7ce84b95e436f76f080b7d2365cd71430450d499d09004d8da76efde6fa",
+      "sha256": "1406f7ce84b95e436f76f080b7d2365cd71430450d499d09004d8da76efde6fa",
+      "source_fallback": "J",
+      "state": "held_original_unavailable",
+      "facts": {
+        "published_at": "2023-08-22T11:39:55.000Z"
+      },
+      "locator": "/articles/18/publishDate",
+      "original_url": "https://www.globenewswire.com/news-release/2023/08/22/2729394/0/en/global-carbon-credit-trading-platform-market-size-to-reach-usd-1-019-3-million-in-2032-emergen-research.html",
+      "reason": "Prior publisher request returned HTTP 403. Archived JSON is a discovery record.",
+      "entities": [],
+      "engine": "ME-01@1.2.0-draft",
+      "isic": null,
+      "audience_edges": [],
+      "checks": [
+        {
+          "field": "state",
+          "passed": true,
+          "expected": "held_original_unavailable",
+          "actual": "held_original_unavailable"
+        },
+        {
+          "field": "purpose",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "isic_basis",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "event_type",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "audiences",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "field": "tone",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "facts.published_at",
+          "passed": true,
+          "expected": "2023-08-22T11:39:55.000Z",
+          "actual": "2023-08-22T11:39:55.000Z"
+        }
+      ],
+      "checked": 7,
+      "passed": 7,
+      "summary": "Prior publisher request returned HTTP 403. Archived JSON is a discovery record."
+    },
+    {
+      "catalogue_id": "007",
+      "source_key": "hkex_news",
+      "source_name": "HKEX announcements",
+      "configured_engine": "ME-02@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/hkex_news/d7590cd98fd5a750f176625de00f6cf81dde2545a6c328c8b9c782686ae743b5",
+      "sha256": "d7590cd98fd5a750f176625de00f6cf81dde2545a6c328c8b9c782686ae743b5",
+      "source_fallback": "L",
+      "state": "admitted",
+      "facts": {
+        "issuer": "Beisen Holding Limited",
+        "shares": 1387200,
+        "total_paid": 4557370,
+        "currency": "HKD",
+        "effective_at": "2026-10-23"
+      },
+      "locator": "PDF pages 1 and 4, Section I opening/changes and Section II aggregate",
+      "publication_context": {
+        "purpose": "exchange_disclosure",
+        "highlight": "Beisen Holding Limited repurchased 1,387,200 shares into treasury.",
+        "evidence": "PDF pages 1 and 4, Section I opening/changes and Section II aggregate",
+        "intended_audiences": [
+          {
+            "code": "exchange_regulator",
+            "basis": "named_disclosure_venue",
+            "evidence": "PDF page 1, Section I rules"
+          }
+        ]
+      },
+      "entities": [
+        {
+          "text_original": "Beisen Holding Limited",
+          "type": "organization",
+          "role": "issuer",
+          "evidence": "PDF page 1, Name of Issuer",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "HKEX 09669 ordinary shares",
+          "type": "financial_instrument",
+          "role": "repurchased_security",
+          "evidence": "PDF page 1, Stock code",
+          "authority_identifier": {
+            "namespace": "HKEX_STOCK_CODE",
+            "value": "09669"
+          },
+          "resolution": {
+            "status": "unresolved_scoped_identifier",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "The Stock Exchange of Hong Kong Limited",
+          "type": "organization",
+          "role": "disclosure_venue",
+          "evidence": "PDF page 1, Section I rules",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        }
+      ],
+      "industry_candidate": [
+        "L",
+        "PDF pages 1 and 4, Section I opening/changes and Section II aggregate"
+      ],
+      "event": {
+        "type": "share_repurchase",
+        "status": "reported_completed",
+        "effective_at": "2026-10-23",
+        "participant_roles": [
+          "issuer",
+          "repurchased_security"
+        ],
+        "amount": 4557370,
+        "currency": "HKD",
+        "quantity": 1387200,
+        "scope": "held as treasury shares",
+        "stated_reason": null,
+        "evidence": "PDF pages 1 and 4, Section I opening/changes and Section II aggregate",
+        "event_id": "5561a17c-176f-5b9a-8474-8e60617e0a81"
+      },
+      "tone": null,
+      "engine": "ME-02@1.2.0-draft",
+      "isic": {
+        "primary": "L",
+        "revision": 5,
+        "status": "associated",
+        "basis": "content_activity",
+        "evidence": "PDF pages 1 and 4, Section I opening/changes and Section II aggregate",
+        "verified": [],
+        "associated": [
+          "L"
+        ]
+      },
+      "audience_edges": [
+        {
+          "predicate": "addressed_to_audience",
+          "audience_code": "exchange_regulator",
+          "basis": "named_disclosure_venue",
+          "evidence": "PDF page 1, Section I rules"
+        }
+      ],
+      "checks": [
+        {
+          "field": "state",
+          "passed": true,
+          "expected": "admitted",
+          "actual": "admitted"
+        },
+        {
+          "field": "purpose",
+          "passed": true,
+          "expected": "exchange_disclosure",
+          "actual": "exchange_disclosure"
+        },
+        {
+          "field": "isic_basis",
+          "passed": true,
+          "expected": "content_activity",
+          "actual": "content_activity"
+        },
+        {
+          "field": "event_type",
+          "passed": true,
+          "expected": "share_repurchase",
+          "actual": "share_repurchase"
+        },
+        {
+          "field": "audiences",
+          "passed": true,
+          "expected": [
+            "exchange_regulator"
+          ],
+          "actual": [
+            "exchange_regulator"
+          ]
+        },
+        {
+          "field": "tone",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "facts.issuer",
+          "passed": true,
+          "expected": "Beisen Holding Limited",
+          "actual": "Beisen Holding Limited"
+        },
+        {
+          "field": "facts.shares",
+          "passed": true,
+          "expected": 1387200,
+          "actual": 1387200
+        },
+        {
+          "field": "facts.total_paid",
+          "passed": true,
+          "expected": 4557370,
+          "actual": 4557370
+        },
+        {
+          "field": "facts.currency",
+          "passed": true,
+          "expected": "HKD",
+          "actual": "HKD"
+        },
+        {
+          "field": "facts.effective_at",
+          "passed": true,
+          "expected": "2026-10-23",
+          "actual": "2026-10-23"
+        }
+      ],
+      "checked": 11,
+      "passed": 11,
+      "summary": "Beisen Holding Limited repurchased 1,387,200 shares into treasury."
+    },
+    {
+      "catalogue_id": "027",
+      "source_key": "europe_pmc_fulltext",
+      "source_name": "Europe PMC full text",
+      "configured_engine": "ME-03@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/europe_pmc_fulltext/a803e0d34712911874267238b1fedbadf6a42a670b8311ceea086d62d9bc856f",
+      "sha256": "a803e0d34712911874267238b1fedbadf6a42a670b8311ceea086d62d9bc856f",
+      "source_fallback": "J",
+      "state": "admitted",
+      "facts": {
+        "doi": "10.1002/ams2.70001",
+        "pmcid": "PMC11359704",
+        "study_design": "case-report"
+      },
+      "locator": "XML /article/@article-type and /article/body",
+      "publication_context": {
+        "purpose": "report_clinical_case",
+        "highlight": "Refractory cardiogenic shock due to atomoxetine overdose rescued by venoarterial extracorporeal membrane oxygenation: A case report",
+        "evidence": "XML /article/@article-type and /article/body",
+        "intended_audiences": [
+          {
+            "code": "clinical_practitioners",
+            "basis": "explicit_audience",
+            "evidence": "XML /article/body, discussion paragraph containing Physicians should be aware"
+          }
+        ]
+      },
+      "entities": [
+        {
+          "text_original": "10.1002/ams2.70001",
+          "type": "information_resource",
+          "role": "article",
+          "evidence": "XML /article/front/article-meta/article-id[doi]",
+          "authority_identifier": {
+            "namespace": "DOI",
+            "value": "10.1002/ams2.70001"
+          },
+          "resolution": {
+            "status": "staged_new_identifier",
+            "proposed_uuid": "1f07377e-3cb6-5bbf-87f5-69bd940e94bc",
+            "entity_uuid": null
+          }
+        },
+        {
+          "text_original": "Kenta Komoriya",
+          "type": "person",
+          "role": "author",
+          "evidence": "XML /article/front/article-meta/contrib-group/contrib",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "Kanta Kitagawa",
+          "type": "person",
+          "role": "author",
+          "evidence": "XML /article/front/article-meta/contrib-group/contrib",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "Yutaka Mihara",
+          "type": "person",
+          "role": "author",
+          "evidence": "XML /article/front/article-meta/contrib-group/contrib",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "Kei Hagiwara",
+          "type": "person",
+          "role": "author",
+          "evidence": "XML /article/front/article-meta/contrib-group/contrib",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "Yasuhito Hatanaka",
+          "type": "person",
+          "role": "author",
+          "evidence": "XML /article/front/article-meta/contrib-group/contrib",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "Mayu Hikone",
+          "type": "person",
+          "role": "author",
+          "evidence": "XML /article/front/article-meta/contrib-group/contrib",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "Kazuhiro Sugiyama",
+          "type": "person",
+          "role": "author",
+          "evidence": "XML /article/front/article-meta/contrib-group/contrib",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        }
+      ],
+      "industry_candidate": [
+        "R",
+        "XML /article/@article-type and /article/body"
+      ],
+      "event": null,
+      "tone": null,
+      "engine": "ME-03@1.2.0-draft",
+      "isic": {
+        "primary": "R",
+        "revision": 5,
+        "status": "associated",
+        "basis": "content_activity",
+        "evidence": "XML /article/@article-type and /article/body",
+        "verified": [],
+        "associated": [
+          "R"
+        ]
+      },
+      "audience_edges": [
+        {
+          "predicate": "addressed_to_audience",
+          "audience_code": "clinical_practitioners",
+          "basis": "explicit_audience",
+          "evidence": "XML /article/body, discussion paragraph containing Physicians should be aware"
+        }
+      ],
+      "checks": [
+        {
+          "field": "state",
+          "passed": true,
+          "expected": "admitted",
+          "actual": "admitted"
+        },
+        {
+          "field": "purpose",
+          "passed": true,
+          "expected": "report_clinical_case",
+          "actual": "report_clinical_case"
+        },
+        {
+          "field": "isic_basis",
+          "passed": true,
+          "expected": "content_activity",
+          "actual": "content_activity"
+        },
+        {
+          "field": "event_type",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "audiences",
+          "passed": true,
+          "expected": [
+            "clinical_practitioners"
+          ],
+          "actual": [
+            "clinical_practitioners"
+          ]
+        },
+        {
+          "field": "tone",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "facts.doi",
+          "passed": true,
+          "expected": "10.1002/ams2.70001",
+          "actual": "10.1002/ams2.70001"
+        },
+        {
+          "field": "facts.pmcid",
+          "passed": true,
+          "expected": "PMC11359704",
+          "actual": "PMC11359704"
+        },
+        {
+          "field": "facts.study_design",
+          "passed": true,
+          "expected": "case-report",
+          "actual": "case-report"
+        }
+      ],
+      "checked": 9,
+      "passed": 9,
+      "summary": "Refractory cardiogenic shock due to atomoxetine overdose rescued by venoarterial extracorporeal membrane oxygenation: A case report"
+    },
+    {
+      "catalogue_id": "174",
+      "source_key": "market_source_174",
+      "source_name": "UK Companies House filing history and document API",
+      "configured_engine": "ME-07@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_174/filing_documents/2016/d6e475a6712b8e02ee1601b6d28571d5682860a123230c850c56ba8e752bbb0f",
+      "sha256": "d6e475a6712b8e02ee1601b6d28571d5682860a123230c850c56ba8e752bbb0f",
+      "source_fallback": "P",
+      "state": "held_original_unreadable",
+      "facts": {},
+      "locator": "PDF page 1",
+      "reason": "Original is present and image-only. Worker lacks a validated OCR path for this scan.",
+      "entities": [],
+      "engine": "ME-07@1.2.0-draft",
+      "isic": null,
+      "audience_edges": [],
+      "checks": [
+        {
+          "field": "state",
+          "passed": true,
+          "expected": "held_original_unreadable",
+          "actual": "held_original_unreadable"
+        },
+        {
+          "field": "purpose",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "isic_basis",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "event_type",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "audiences",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "field": "tone",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        }
+      ],
+      "checked": 6,
+      "passed": 6,
+      "summary": "Original is present and image-only. Worker lacks a validated OCR path for this scan."
+    },
+    {
+      "catalogue_id": "019",
+      "source_key": "ema_medicines",
+      "source_name": "EMA medicines",
+      "configured_engine": "ME-10@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/ema_medicines/62a041a2d2e01e96988b891416dd0f1d6e58aa3147f8e3c0b0dfcd3464789993",
+      "sha256": "62a041a2d2e01e96988b891416dd0f1d6e58aa3147f8e3c0b0dfcd3464789993",
+      "source_fallback": "R",
+      "state": "admitted",
+      "facts": {
+        "product": "Norvir",
+        "product_id": "EMEA/H/C/000127",
+        "status": "Authorised"
+      },
+      "locator": "/data/1162",
+      "publication_context": {
+        "purpose": "report_authorization_status",
+        "highlight": "EMA reports Norvir as authorised.",
+        "evidence": "/data/1162",
+        "intended_audiences": []
+      },
+      "entities": [
+        {
+          "text_original": "Norvir",
+          "type": "product",
+          "role": "regulated_product",
+          "evidence": "/data/1162/ema_product_number",
+          "authority_identifier": {
+            "namespace": "EMA_PRODUCT_NUMBER",
+            "value": "EMEA/H/C/000127"
+          },
+          "resolution": {
+            "status": "staged_new_identifier",
+            "proposed_uuid": "1066fe25-3aaa-5aaf-ac84-2b184a3a2b73",
+            "entity_uuid": null
+          }
+        },
+        {
+          "text_original": "AbbVie Deutschland GmbH & Co. KG",
+          "type": "organization",
+          "role": "authorization_holder",
+          "evidence": "/data/1162/marketing_authorisation_developer_applicant_holder",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "European Medicines Agency",
+          "type": "organization",
+          "role": "regulator",
+          "evidence": "/data/1162",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        }
+      ],
+      "industry_candidate": [
+        "C",
+        "/data/1162/name_of_medicine"
+      ],
+      "event": {
+        "type": "authorization_status",
+        "status": "Authorised",
+        "effective_at": null,
+        "effective_at_note": "Native fields report distinct historical, decision and revision dates.",
+        "participant_roles": [
+          "regulator",
+          "regulated_product",
+          "authorization_holder"
+        ],
+        "direction": "regulator_to_product",
+        "stated_reason": null,
+        "evidence": "/data/1162",
+        "event_id": "495bf28a-f356-5fd5-bcf8-f94ead3eb45d"
+      },
+      "tone": null,
+      "engine": "ME-10@1.2.0-draft",
+      "isic": {
+        "primary": "C",
+        "revision": 5,
+        "status": "associated",
+        "basis": "content_activity",
+        "evidence": "/data/1162/name_of_medicine",
+        "verified": [],
+        "associated": [
+          "C"
+        ]
+      },
+      "audience_edges": [],
+      "checks": [
+        {
+          "field": "state",
+          "passed": true,
+          "expected": "admitted",
+          "actual": "admitted"
+        },
+        {
+          "field": "purpose",
+          "passed": true,
+          "expected": "report_authorization_status",
+          "actual": "report_authorization_status"
+        },
+        {
+          "field": "isic_basis",
+          "passed": true,
+          "expected": "content_activity",
+          "actual": "content_activity"
+        },
+        {
+          "field": "event_type",
+          "passed": true,
+          "expected": "authorization_status",
+          "actual": "authorization_status"
+        },
+        {
+          "field": "audiences",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "field": "tone",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "facts.product",
+          "passed": true,
+          "expected": "Norvir",
+          "actual": "Norvir"
+        },
+        {
+          "field": "facts.product_id",
+          "passed": true,
+          "expected": "EMEA/H/C/000127",
+          "actual": "EMEA/H/C/000127"
+        },
+        {
+          "field": "facts.status",
+          "passed": true,
+          "expected": "Authorised",
+          "actual": "Authorised"
+        }
+      ],
+      "checked": 9,
+      "passed": 9,
+      "summary": "EMA reports Norvir as authorised."
+    },
+    {
+      "catalogue_id": "043",
+      "source_key": "usa_spending",
+      "source_name": "USAspending federal awards",
+      "configured_engine": "ME-11@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/usa_spending/ff5a943b2109d8d2c8772c7568eb5b4aa893a9fd8b5edd0b2233a67855f3d3b6",
+      "sha256": "ff5a943b2109d8d2c8772c7568eb5b4aa893a9fd8b5edd0b2233a67855f3d3b6",
+      "source_fallback": "P",
+      "state": "admitted",
+      "facts": {
+        "award_id": "75D30127F00001",
+        "amount": 350450.54,
+        "performance_start": "2026-12-01",
+        "performance_end": "2027-11-30"
+      },
+      "locator": "/results/0",
+      "publication_context": {
+        "purpose": "report_contract_award",
+        "highlight": "STOCKPILE STORAGE AND ROTATION EO 14398",
+        "evidence": "/results/0",
+        "intended_audiences": []
+      },
+      "entities": [
+        {
+          "text_original": "Centers for Disease Control and Prevention",
+          "type": "organization",
+          "role": "awarding_agency",
+          "evidence": "/results/0/Awarding Sub Agency",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "SANOFI VACCINES US INC.",
+          "type": "organization",
+          "role": "supplier",
+          "evidence": "/results/0/Recipient Name",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "75D30127F00001",
+          "type": "legal_or_regulatory_instrument",
+          "role": "contract_award",
+          "evidence": "/results/0/generated_internal_id",
+          "authority_identifier": {
+            "namespace": "USA_SPENDING_CONTRACT_AWARD",
+            "value": "CONT_AWD_75D30127F00001_7523_75D30127D21772_7523"
+          },
+          "resolution": {
+            "status": "staged_new_identifier",
+            "proposed_uuid": "1749b05b-2c5c-5d38-9495-70edb5fd9087",
+            "entity_uuid": null
+          }
+        }
+      ],
+      "industry_candidate": [
+        "H",
+        "/results/0/Description"
+      ],
+      "event": {
+        "type": "awarded_contract_to",
+        "status": "reported_awarded",
+        "participant_roles": [
+          "awarding_agency",
+          "supplier",
+          "contract_award"
+        ],
+        "direction": "awarding_agency_to_supplier",
+        "effective_at": null,
+        "performance_start": "2026-12-01",
+        "performance_end": "2027-11-30",
+        "amount": 350450.54,
+        "currency": "USD",
+        "scope": "STOCKPILE STORAGE AND ROTATION EO 14398",
+        "stated_reason": null,
+        "evidence": "/results/0",
+        "event_id": "8d5cd506-5514-562d-9c33-63800c33141a"
+      },
+      "tone": null,
+      "engine": "ME-11@1.2.0-draft",
+      "isic": {
+        "primary": "H",
+        "revision": 5,
+        "status": "associated",
+        "basis": "content_activity",
+        "evidence": "/results/0/Description",
+        "verified": [],
+        "associated": [
+          "H"
+        ]
+      },
+      "audience_edges": [],
+      "checks": [
+        {
+          "field": "state",
+          "passed": true,
+          "expected": "admitted",
+          "actual": "admitted"
+        },
+        {
+          "field": "purpose",
+          "passed": true,
+          "expected": "report_contract_award",
+          "actual": "report_contract_award"
+        },
+        {
+          "field": "isic_basis",
+          "passed": true,
+          "expected": "content_activity",
+          "actual": "content_activity"
+        },
+        {
+          "field": "event_type",
+          "passed": true,
+          "expected": "awarded_contract_to",
+          "actual": "awarded_contract_to"
+        },
+        {
+          "field": "audiences",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "field": "tone",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "facts.award_id",
+          "passed": true,
+          "expected": "75D30127F00001",
+          "actual": "75D30127F00001"
+        },
+        {
+          "field": "facts.amount",
+          "passed": true,
+          "expected": 350450.54,
+          "actual": 350450.54
+        },
+        {
+          "field": "facts.performance_start",
+          "passed": true,
+          "expected": "2026-12-01",
+          "actual": "2026-12-01"
+        },
+        {
+          "field": "facts.performance_end",
+          "passed": true,
+          "expected": "2027-11-30",
+          "actual": "2027-11-30"
+        }
+      ],
+      "checked": 10,
+      "passed": 10,
+      "summary": "STOCKPILE STORAGE AND ROTATION EO 14398"
+    },
+    {
+      "catalogue_id": "070",
+      "source_key": "ember_electricity_demand_and_generation",
+      "source_name": "Ember electricity demand and generation",
+      "configured_engine": "ME-12@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/ember_electricity_demand_and_generation/1160408efdb0cd986027a17734581ce8f0eb3e52f2db8cd1562649aa688cf318",
+      "sha256": "1160408efdb0cd986027a17734581ce8f0eb3e52f2db8cd1562649aa688cf318",
+      "source_fallback": "D",
+      "state": "admitted",
+      "facts": {
+        "geography": "FRA",
+        "period": "2016-01",
+        "demand": 49.52,
+        "unit": "TWh"
+      },
+      "locator": "/data/18",
+      "publication_context": {
+        "purpose": "report_electricity_demand",
+        "highlight": "France reported 49.52 TWh in 2016-01.",
+        "evidence": "/data/18",
+        "intended_audiences": []
+      },
+      "entities": [
+        {
+          "text_original": "France",
+          "type": "place",
+          "role": "measurement_geography",
+          "evidence": "/data/18/entity_code",
+          "authority_identifier": {
+            "namespace": "ISO_3166_1_ALPHA3",
+            "value": "FRA"
+          },
+          "resolution": {
+            "status": "staged_new_identifier",
+            "proposed_uuid": "cab98f6b-4d4a-5db2-9b9b-689601c9d6a8",
+            "entity_uuid": null
+          }
+        }
+      ],
+      "industry_candidate": [
+        "D",
+        "/data/18/demand_twh"
+      ],
+      "event": null,
+      "tone": null,
+      "engine": "ME-12@1.2.0-draft",
+      "isic": {
+        "primary": "D",
+        "revision": 5,
+        "status": "associated",
+        "basis": "content_activity",
+        "evidence": "/data/18/demand_twh",
+        "verified": [],
+        "associated": [
+          "D"
+        ]
+      },
+      "audience_edges": [],
+      "checks": [
+        {
+          "field": "state",
+          "passed": true,
+          "expected": "admitted",
+          "actual": "admitted"
+        },
+        {
+          "field": "purpose",
+          "passed": true,
+          "expected": "report_electricity_demand",
+          "actual": "report_electricity_demand"
+        },
+        {
+          "field": "isic_basis",
+          "passed": true,
+          "expected": "content_activity",
+          "actual": "content_activity"
+        },
+        {
+          "field": "event_type",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "audiences",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "field": "tone",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "facts.geography",
+          "passed": true,
+          "expected": "FRA",
+          "actual": "FRA"
+        },
+        {
+          "field": "facts.period",
+          "passed": true,
+          "expected": "2016-01",
+          "actual": "2016-01"
+        },
+        {
+          "field": "facts.demand",
+          "passed": true,
+          "expected": 49.52,
+          "actual": 49.52
+        },
+        {
+          "field": "facts.unit",
+          "passed": true,
+          "expected": "TWh",
+          "actual": "TWh"
+        }
+      ],
+      "checked": 10,
+      "passed": 10,
+      "summary": "France reported 49.52 TWh in 2016-01."
+    },
+    {
+      "catalogue_id": "004",
+      "source_key": "hkex_prices",
+      "source_name": "HKEX prices",
+      "configured_engine": "ME-20@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/objects/hkex_prices/38a1063cae9d04ff0b68973484a379f26b6d30b608f976bedc5dce8fce96b090",
+      "sha256": "38a1063cae9d04ff0b68973484a379f26b6d30b608f976bedc5dce8fce96b090",
+      "source_fallback": "L",
+      "state": "admitted",
+      "facts": {
+        "close": 25716.5,
+        "prior_close": 25220.02,
+        "percent_change": 1.969
+      },
+      "locator": "HTML quotations table, HANG SENG INDEX row",
+      "publication_context": {
+        "purpose": "report_market_observations",
+        "highlight": "Hang Seng closed at 25,716.50, up 1.969% as reported.",
+        "evidence": "HTML quotations table, HANG SENG INDEX row",
+        "intended_audiences": []
+      },
+      "entities": [
+        {
+          "text_original": "Hang Seng Index",
+          "type": "financial_instrument",
+          "role": "quoted_index",
+          "evidence": "HTML quotations table, HANG SENG INDEX row",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        }
+      ],
+      "industry_candidate": [
+        "L",
+        "HTML quotations table, HANG SENG INDEX row"
+      ],
+      "event": null,
+      "tone": null,
+      "engine": "ME-20@1.2.0-draft",
+      "isic": {
+        "primary": "L",
+        "revision": 5,
+        "status": "associated",
+        "basis": "content_activity",
+        "evidence": "HTML quotations table, HANG SENG INDEX row",
+        "verified": [],
+        "associated": [
+          "L"
+        ]
+      },
+      "audience_edges": [],
+      "checks": [
+        {
+          "field": "state",
+          "passed": true,
+          "expected": "admitted",
+          "actual": "admitted"
+        },
+        {
+          "field": "purpose",
+          "passed": true,
+          "expected": "report_market_observations",
+          "actual": "report_market_observations"
+        },
+        {
+          "field": "isic_basis",
+          "passed": true,
+          "expected": "content_activity",
+          "actual": "content_activity"
+        },
+        {
+          "field": "event_type",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "audiences",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "field": "tone",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "facts.close",
+          "passed": true,
+          "expected": 25716.5,
+          "actual": 25716.5
+        },
+        {
+          "field": "facts.prior_close",
+          "passed": true,
+          "expected": 25220.02,
+          "actual": 25220.02
+        },
+        {
+          "field": "facts.percent_change",
+          "passed": true,
+          "expected": 1.969,
+          "actual": 1.969
+        }
+      ],
+      "checked": 9,
+      "passed": 9,
+      "summary": "Hang Seng closed at 25,716.50, up 1.969% as reported."
+    },
+    {
+      "catalogue_id": "063",
+      "source_key": "uspto_odp",
+      "source_name": "USPTO Office Actions",
+      "configured_engine": "ME-21@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/uspto_odp/ab6b5d8ed75ec84745a46835662f7907eb3a63d46dc671f95a66536560c57e2b",
+      "sha256": "ab6b5d8ed75ec84745a46835662f7907eb3a63d46dc671f95a66536560c57e2b",
+      "source_fallback": "P",
+      "state": "admitted",
+      "facts": {
+        "application_id": "63515932",
+        "effective_at": "2024-07-28",
+        "event_code": "EXPRO"
+      },
+      "locator": "/patentFileWrapperDataBag/18",
+      "publication_context": {
+        "purpose": "report_prosecution_history",
+        "highlight": "EXPIRED PROVISIONAL",
+        "evidence": "/patentFileWrapperDataBag/18",
+        "intended_audiences": []
+      },
+      "entities": [
+        {
+          "text_original": "63515932",
+          "type": "intellectual_property",
+          "role": "application",
+          "evidence": "/patentFileWrapperDataBag/18/applicationNumberText",
+          "authority_identifier": {
+            "namespace": "US_PATENT_APPLICATION",
+            "value": "63515932"
+          },
+          "resolution": {
+            "status": "staged_new_identifier",
+            "proposed_uuid": "f7c747b4-705a-59d6-ac27-369e2ea53408",
+            "entity_uuid": null
+          }
+        },
+        {
+          "text_original": "Matthew JOHNSON",
+          "type": "person",
+          "role": "inventor",
+          "evidence": "/patentFileWrapperDataBag/18/applicationMetaData/inventorBag/0/inventorNameText",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "Thomas KRZYZAK JR.",
+          "type": "person",
+          "role": "inventor",
+          "evidence": "/patentFileWrapperDataBag/18/applicationMetaData/inventorBag/1/inventorNameText",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "Sibu VARUGHESE",
+          "type": "person",
+          "role": "inventor",
+          "evidence": "/patentFileWrapperDataBag/18/applicationMetaData/inventorBag/2/inventorNameText",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "Martin NESPOLO",
+          "type": "person",
+          "role": "inventor",
+          "evidence": "/patentFileWrapperDataBag/18/applicationMetaData/inventorBag/3/inventorNameText",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "Andrew BIANCHI",
+          "type": "person",
+          "role": "inventor",
+          "evidence": "/patentFileWrapperDataBag/18/applicationMetaData/inventorBag/4/inventorNameText",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "Wilson YIM",
+          "type": "person",
+          "role": "inventor",
+          "evidence": "/patentFileWrapperDataBag/18/applicationMetaData/inventorBag/5/inventorNameText",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        },
+        {
+          "text_original": "DENSO International America, Inc.",
+          "type": "organization",
+          "role": "applicant",
+          "evidence": "/patentFileWrapperDataBag/18/applicationMetaData/applicantBag/0/applicantNameText",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        }
+      ],
+      "industry_candidate": null,
+      "event": {
+        "type": "patent_application_expiry",
+        "status": "expired_provisional",
+        "effective_at": "2024-07-28",
+        "participant_roles": [
+          "application"
+        ],
+        "stated_reason": null,
+        "evidence": "/patentFileWrapperDataBag/18/eventDataBag/0",
+        "event_id": "7e57a67d-8c36-5a18-a957-662d9f2f4178"
+      },
+      "tone": null,
+      "engine": "ME-21@1.2.0-draft",
+      "isic": {
+        "primary": "P",
+        "revision": 5,
+        "status": "fallback",
+        "basis": "source_fallback",
+        "source_key": "uspto_odp",
+        "verified": [],
+        "associated": []
+      },
+      "audience_edges": [],
+      "checks": [
+        {
+          "field": "state",
+          "passed": true,
+          "expected": "admitted",
+          "actual": "admitted"
+        },
+        {
+          "field": "purpose",
+          "passed": true,
+          "expected": "report_prosecution_history",
+          "actual": "report_prosecution_history"
+        },
+        {
+          "field": "isic_basis",
+          "passed": true,
+          "expected": "source_fallback",
+          "actual": "source_fallback"
+        },
+        {
+          "field": "event_type",
+          "passed": true,
+          "expected": "patent_application_expiry",
+          "actual": "patent_application_expiry"
+        },
+        {
+          "field": "audiences",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "field": "tone",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "facts.application_id",
+          "passed": true,
+          "expected": "63515932",
+          "actual": "63515932"
+        },
+        {
+          "field": "facts.effective_at",
+          "passed": true,
+          "expected": "2024-07-28",
+          "actual": "2024-07-28"
+        },
+        {
+          "field": "facts.event_code",
+          "passed": true,
+          "expected": "EXPRO",
+          "actual": "EXPRO"
+        }
+      ],
+      "checked": 9,
+      "passed": 9,
+      "summary": "EXPIRED PROVISIONAL"
+    },
+    {
+      "catalogue_id": "001",
+      "source_key": "gleif_legal_entities",
+      "source_name": "GLEIF legal entities",
+      "configured_engine": "ME-25@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/objects/gleif_legal_entities/904d4fbc7630fdb133d73864699a7d6d91b2f339640453cbf52f32e60d2d236f",
+      "sha256": "904d4fbc7630fdb133d73864699a7d6d91b2f339640453cbf52f32e60d2d236f",
+      "source_fallback": "K",
+      "state": "admitted",
+      "facts": {
+        "period": "2022-01",
+        "quality_score": 99.98,
+        "issuers_passing": 39
+      },
+      "locator": "PDF page 1, Highlights and Maturity Level Performance",
+      "publication_context": {
+        "purpose": "report_data_quality",
+        "highlight": "Quality score stabilized at 99.98 and all 39 issuers passed required quality.",
+        "evidence": "PDF page 1, Highlights and Maturity Level Performance",
+        "intended_audiences": []
+      },
+      "entities": [
+        {
+          "text_original": "Global Legal Entity Identifier Foundation",
+          "type": "organization",
+          "role": "publisher",
+          "evidence": "PDF page 1 copyright",
+          "resolution": {
+            "status": "unresolved_name_only",
+            "entity_uuid": null,
+            "candidate_uuids": []
+          }
+        }
+      ],
+      "industry_candidate": null,
+      "event": null,
+      "tone": {
+        "speaker_role": "publisher",
+        "target": "issuer quality performance",
+        "label": "favorable",
+        "basis": "Source highlights a stabilizing score and rising trend",
+        "status": "candidate",
+        "evidence": "PDF page 1, Highlights and Maturity Level Performance"
+      },
+      "engine": "ME-08@1.2.0-draft",
+      "isic": {
+        "primary": "K",
+        "revision": 5,
+        "status": "fallback",
+        "basis": "source_fallback",
+        "source_key": "gleif_legal_entities",
+        "verified": [],
+        "associated": []
+      },
+      "audience_edges": [],
+      "checks": [
+        {
+          "field": "state",
+          "passed": true,
+          "expected": "admitted",
+          "actual": "admitted"
+        },
+        {
+          "field": "purpose",
+          "passed": true,
+          "expected": "report_data_quality",
+          "actual": "report_data_quality"
+        },
+        {
+          "field": "isic_basis",
+          "passed": true,
+          "expected": "source_fallback",
+          "actual": "source_fallback"
+        },
+        {
+          "field": "event_type",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "field": "audiences",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "field": "tone",
+          "passed": true,
+          "expected": "favorable",
+          "actual": "favorable"
+        },
+        {
+          "field": "facts.period",
+          "passed": true,
+          "expected": "2022-01",
+          "actual": "2022-01"
+        },
+        {
+          "field": "facts.quality_score",
+          "passed": true,
+          "expected": 99.98,
+          "actual": 99.98
+        },
+        {
+          "field": "facts.issuers_passing",
+          "passed": true,
+          "expected": 39,
+          "actual": 39
+        }
+      ],
+      "checked": 9,
+      "passed": 9,
+      "summary": "Quality score stabilized at 99.98 and all 39 issuers passed required quality."
+    }
+  ],
+  "event_ledger": [
+    {
+      "event_id": "5561a17c-176f-5b9a-8474-8e60617e0a81",
+      "type": "share_repurchase",
+      "effective_at": "2026-10-23",
+      "reconciliation_status": "source_scoped",
+      "accounts": [
+        {
+          "source_key": "hkex_news",
+          "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/hkex_news/d7590cd98fd5a750f176625de00f6cf81dde2545a6c328c8b9c782686ae743b5",
+          "observation_id": "d7590cd98fd5a750f176625de00f6cf81dde2545a6c328c8b9c782686ae743b5",
+          "origin_id": null,
+          "evidence": "PDF pages 1 and 4, Section I opening/changes and Section II aggregate",
+          "corroboration_group_id": null,
+          "independence_status": "undetermined"
+        }
+      ]
+    },
+    {
+      "event_id": "495bf28a-f356-5fd5-bcf8-f94ead3eb45d",
+      "type": "authorization_status",
+      "effective_at": null,
+      "reconciliation_status": "source_scoped",
+      "accounts": [
+        {
+          "source_key": "ema_medicines",
+          "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/ema_medicines/62a041a2d2e01e96988b891416dd0f1d6e58aa3147f8e3c0b0dfcd3464789993",
+          "observation_id": "62a041a2d2e01e96988b891416dd0f1d6e58aa3147f8e3c0b0dfcd3464789993",
+          "origin_id": null,
+          "evidence": "/data/1162",
+          "corroboration_group_id": null,
+          "independence_status": "undetermined"
+        }
+      ]
+    },
+    {
+      "event_id": "8d5cd506-5514-562d-9c33-63800c33141a",
+      "type": "awarded_contract_to",
+      "effective_at": null,
+      "reconciliation_status": "source_scoped",
+      "accounts": [
+        {
+          "source_key": "usa_spending",
+          "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/usa_spending/ff5a943b2109d8d2c8772c7568eb5b4aa893a9fd8b5edd0b2233a67855f3d3b6",
+          "observation_id": "ff5a943b2109d8d2c8772c7568eb5b4aa893a9fd8b5edd0b2233a67855f3d3b6",
+          "origin_id": null,
+          "evidence": "/results/0",
+          "corroboration_group_id": null,
+          "independence_status": "undetermined"
+        }
+      ]
+    },
+    {
+      "event_id": "7e57a67d-8c36-5a18-a957-662d9f2f4178",
+      "type": "patent_application_expiry",
+      "effective_at": "2024-07-28",
+      "reconciliation_status": "source_scoped",
+      "accounts": [
+        {
+          "source_key": "uspto_odp",
+          "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/uspto_odp/ab6b5d8ed75ec84745a46835662f7907eb3a63d46dc671f95a66536560c57e2b",
+          "observation_id": "ab6b5d8ed75ec84745a46835662f7907eb3a63d46dc671f95a66536560c57e2b",
+          "origin_id": null,
+          "evidence": "/patentFileWrapperDataBag/18/eventDataBag/0",
+          "corroboration_group_id": null,
+          "independence_status": "undetermined"
+        }
+      ]
+    }
+  ]
+}

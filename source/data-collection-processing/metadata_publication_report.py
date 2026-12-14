@@ -53,7 +53,7 @@ def accepted_jobs(cur, job_ids):
     marks = ','.join(['%s'] * len(job_ids))
     for attempt in range(2):
         try:
-            cur.execute(f"""SELECT /*+ MAX_EXECUTION_TIME(3500) */ job_id, source_key, output_rows
+            cur.execute(f"""SELECT /*+ MAX_EXECUTION_TIME(3500) */ job_id, source_key, output_rows, contract_version
                 FROM engine_jobs FORCE INDEX (PRIMARY)
                 WHERE job_id IN ({marks}) AND state='accepted' AND output_rows>0""", job_ids)
             return cur.fetchall()
@@ -76,7 +76,7 @@ def receipt_snapshot(db, collect=stamp):
     with db.tx() as cur:
         cur.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
         cur.execute('SELECT source_key FROM engine_sources ORDER BY source_key')
-        entries = {row['source_key']: {'rows': 0, 'releases': 0, 'latest_verified_at': None}
+        entries = {row['source_key']: {'rows': 0, 'releases': 0, 'latest_verified_at': None, 'versions': {}}
                    for row in cur.fetchall()}
         # Keep lookups on both primary indexes. Both statements see the same
         # read snapshot, and withdrawals are reflected in each rebuild.
@@ -99,6 +99,11 @@ def receipt_snapshot(db, collect=stamp):
                 entry['rows'] += int(row['output_rows'])
                 entry['releases'] += 1
                 entry['latest_verified_at'] = max(entry['latest_verified_at'] or '', by_job[row['job_id']])
+                if version := row.get('contract_version'):
+                    version_counts = entry['versions'].setdefault(version, {'rows': 0, 'releases': 0, 'latest_verified_at': ''})
+                    version_counts['rows'] += int(row['output_rows'])
+                    version_counts['releases'] += 1
+                    version_counts['latest_verified_at'] = max(version_counts['latest_verified_at'], by_job[row['job_id']])
             after = releases[-1]['release_id']
             examined += len(releases)
             if examined % (RECEIPT_PAGE * 25) == 0:

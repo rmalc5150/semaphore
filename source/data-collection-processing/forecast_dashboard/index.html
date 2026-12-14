@@ -8,6 +8,8 @@
 <link rel="icon" type="image/webp" href="/semaphoreLogo.webp">
 <link rel="stylesheet" href="/dashboard.css">
 <script src="/cockpit.js" defer></script>
+<script src="/experiment_controls.js" defer></script>
+<script src="/batch_controls.js" defer></script>
 <script src="/dashboard.js" defer></script>
 </head>
 <body>
@@ -18,7 +20,7 @@
   <nav aria-label="Dashboard views">
     <a class="nav-link" href="#overview" data-view="overview" aria-current="page"><span aria-hidden="true">◫</span> Overview</a>
     <a class="nav-link" href="#sources" data-view="sources"><span aria-hidden="true">▤</span> Data sources</a>
-    <a class="nav-link" href="#batches" data-view="batches"><span aria-hidden="true">⇄</span> Batches</a>
+    <a class="nav-link" href="#metadata" data-view="metadata"><span aria-hidden="true">▥</span> Metadata</a>
     <a class="nav-link" href="#workflow" data-view="workflow"><span aria-hidden="true">▦</span> ML workflow</a>
     <a class="nav-link" href="#models" data-view="models"><span aria-hidden="true">◇</span> ML experiments</a>
     <a class="nav-link" href="#runs" data-view="runs"><span aria-hidden="true">▷</span> Worker jobs</a>
@@ -37,7 +39,7 @@
         <section class="panel"><div class="panel-head"><div><div class="eyebrow">COVERAGE</div><h2>Where sources stand</h2></div><a class="link" href="#sources">Explore sources ↗</a></div><div class="coverage" id="coverage"></div></section>
         <section class="panel"><div class="panel-head"><div><div class="eyebrow">CALIBRATION</div><h2>Forecast readiness</h2></div><a class="link" href="#models">Compare models ↗</a></div><div id="readiness" class="readiness"></div></section>
       </div>
-      <section class="panel"><div class="panel-head"><div><div class="eyebrow">ACTIVITY</div><h2>Latest batch outcomes</h2></div><a class="link" href="#batches">View batch ledger ↗</a></div><div id="recent"></div></section>
+      <section class="panel"><div class="panel-head"><div><div class="eyebrow">ACTIVITY</div><h2>Latest batch outcomes</h2></div><a class="link" href="#metadata-batches">View batches ↗</a></div><div id="recent"></div></section>
     </section>
     <section id="sources" class="view" aria-label="Source directory" hidden>
       <div id="source-audit-summary" class="cards" hidden></div>
@@ -45,16 +47,59 @@
       <div class="filters"><label class="search">Search sources<input id="source-search" type="search" placeholder="Name, key, profile or blocker" autocomplete="off"></label><label><span id="source-state-label">Coverage</span><select id="source-state" aria-labelledby="source-state-label"><option value="">All statuses</option><option value="committed">Committed</option><option value="not_admitted">Checked, no admission</option><option value="pending">Pending review</option><option value="no_receipt">No receipt found</option><option value="held">On hold</option></select></label><label><span id="source-profile-label">Metadata profile</span><select id="source-profile" aria-labelledby="source-profile-label"><option value="">All profiles</option></select></label></div>
       <div id="source-summary" class="table-summary"></div><div id="source-table"></div></section>
     </section>
-    <section id="batches" class="view" aria-label="Batch ledger" hidden>
-      <section class="panel"><div class="panel-head"><div><div class="eyebrow">RDS + ATHENA</div><h2>Batch ledger</h2></div><label class="compact"><span id="batch-state-label">Outcome</span><select id="batch-state" aria-labelledby="batch-state-label"><option value="">All outcomes</option><option value="committed">Committed</option><option value="no_admission">No admission</option><option value="active">In flight</option></select></label></div><div id="batch-table"></div></section>
-      <section class="panel"><div class="panel-head"><div><div class="eyebrow">REVIEW QUEUE</div><h2>Recurring admission failures</h2><p class="muted">Counts reflect sampled records. A failure to admit is not proof the original is unavailable.</p></div></div><div id="failures"></div></section>
+    <section id="metadata" class="view" aria-label="Metadata" hidden>
+      <section class="panel" id="metadata-batches" aria-labelledby="metadata-batches-title">
+        <div class="panel-head"><h2 id="metadata-batches-title">Metadata batches</h2></div>
+        <p class="muted">Select stored datapoints and choose their engine profiles. Each batch reads archived originals and saves sandbox results.</p>
+        <form id="metadata-batch-picker" class="filters archive-browser" data-batch-picker>
+          <label><span id="metadata-source-label">Source</span><select name="source" aria-labelledby="metadata-source-label" required></select></label>
+          <label><span id="metadata-dataset-label">Dataset</span><select name="partition" aria-labelledby="metadata-dataset-label" required></select></label>
+          <label>Stored batch number<input name="batch" type="number" min="1" value="1" required></label>
+          <button type="submit" class="control-primary">Browse datapoints</button>
+          <div class="archive-results" data-archive-results aria-live="polite"></div>
+        </form>
+        <form id="metadata-batch-run" class="experiment-form">
+          <h3>Selected datapoints</h3>
+          <div id="metadata-batch-selection"></div>
+          <div class="filters">
+            <label>Batch name <input name="name" maxlength="80" placeholder="Optional"></label>
+            <button type="submit" id="metadata-batch-submit" class="control-primary" disabled>Run metadata batch</button>
+          </div>
+          <p id="metadata-batch-message" class="control-message" role="status"></p>
+        </form>
+        <h3>Batch results</h3>
+        <div id="metadata-batch-results"></div>
+        <details id="publication-batches" class="metadata-batch-disclosure">
+          <summary>Publication batch ledger</summary>
+          <div class="panel-head"><label class="compact"><span id="batch-state-label">Outcome</span><select id="batch-state" aria-labelledby="batch-state-label"><option value="">All outcomes</option><option value="committed">Committed</option><option value="no_admission">No admission</option><option value="active">In flight</option></select></label></div>
+          <div id="batch-table"></div>
+          <h3>Recurring admission failures</h3>
+          <div id="failures"></div>
+        </details>
+      </section>
+      <div id="metadata-engine-list" class="stack"></div>
     </section>
     <section id="workflow" class="view" aria-label="ML workflow" hidden>
       <section class="workflow-diagram-section" aria-label="Workflow diagram">
         <div class="workflow-toolbar">
           <label class="compact"><span id="workflow-config-label">Configuration</span><select id="workflow-config" aria-labelledby="workflow-config-label"></select></label>
+          <div class="workflow-actions">
+            <button type="button" class="dependency" id="workflow-add" disabled>Add configuration</button>
+            <button type="button" class="dependency" id="workflow-delete">Delete configuration</button>
+            <button type="button" class="dependency" id="workflow-restore" hidden>Restore configuration</button>
+          </div>
           <a class="link" id="workflow-diagram-download" download hidden>Download SVG</a>
         </div>
+        <p class="muted" id="workflow-management-status" role="status" hidden></p>
+        <dialog id="workflow-editor" aria-labelledby="workflow-editor-title">
+          <form id="workflow-editor-form">
+            <h2 id="workflow-editor-title"></h2>
+            <div class="control-fields" id="workflow-editor-fields"></div>
+            <div class="workflow-actions"><button type="button" class="control-primary" id="workflow-editor-save">Save</button>
+              <button type="button" class="dependency" id="workflow-editor-cancel">Cancel</button></div>
+            <p class="control-message" id="workflow-editor-status" role="status"></p>
+          </form>
+        </dialog>
         <div id="workflow-diagram"></div>
       </section>
       <section class="panel">
@@ -68,9 +113,45 @@
     </section>
     <section id="models" class="view" aria-label="ML experiments" hidden>
       <section class="panel" id="model-scores">
-        <div class="panel-head"><div><h2>Experiment results</h2><p class="muted" id="model-workflow-name"></p></div><a class="link" href="#workflow">View configuration ↗</a></div>
+        <div class="panel-head"><div><h2>Configuration</h2><p class="muted" id="model-workflow-name"></p></div><a class="link" href="#workflow">View configuration ↗</a></div>
         <div class="filters model-filters">
           <label><span id="model-config-label">Configuration</span><select id="model-config" aria-labelledby="model-config-label"></select></label>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="experiment-setup-title">
+        <div class="panel-head"><h2 id="experiment-setup-title">Run an experiment</h2></div>
+        <p id="experiment-scope" class="muted"></p>
+        <form id="experiment-assignment" class="experiment-form" hidden>
+          <div class="control-fields">
+            <label>Sample size<input name="size" type="number" min="1" max="100000" value="1000" required></label>
+            <label>Evidence cutoff (UTC)<input name="cutoff" type="datetime-local" step="1" required></label>
+            <label>Seed (optional)<input name="seed" type="number" min="0" max="4294967295" placeholder="Generate on assignment"></label>
+          </div>
+          <details class="experiment-source-policy">
+            <summary>Source exclusions and weights <span id="experiment-policy-count" class="muted"></span></summary>
+            <p class="muted">The sample covers as many sources as possible first. A higher weight gives that source more of the remaining draws, up to its available rows.</p>
+            <div class="control-fields"><label>Filter sources<input id="experiment-source-filter" type="search"></label></div>
+            <div class="table-scroll"><table>
+              <thead><tr><th scope="col">Source</th><th scope="col">Exclude</th><th scope="col">Weight</th></tr></thead>
+              <tbody id="experiment-source-policy"></tbody>
+            </table></div>
+          </details>
+          <button type="submit" class="control-primary" id="experiment-assign">Assign random sample</button>
+        </form>
+        <div id="experiment-sample-progress" aria-live="polite"></div>
+        <form id="experiment-launch" class="experiment-form" hidden>
+          <div class="control-fields">
+            <label><span id="experiment-sample-label">Saved sample</span><select id="experiment-sample-choice" name="sample_job" aria-labelledby="experiment-sample-label" required></select></label>
+            <label>Test ID<input name="test" value="Sample-1" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9_\-]*" required></label>
+            <label><span id="experiment-target-label">Run through</span><select name="stage" aria-labelledby="experiment-target-label"><option value="B">Point-in-time evidence</option><option value="R">Full workflow</option></select></label>
+          </div>
+          <button type="submit" class="control-primary" id="experiment-run" disabled>Run test</button>
+        </form>
+        <p id="experiment-message" class="control-message" role="status"></p>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Experiment results</h2></div>
+        <div class="filters model-filters">
           <label><span id="model-test-label">Test</span><select id="model-test" aria-labelledby="model-test-label"></select></label>
           <label id="model-run-field"><span id="model-run-label">Run</span><select id="model-run" aria-labelledby="model-run-label"></select></label>
           <label id="model-horizon-field"><span id="model-horizon-label">Horizon</span><select id="model-horizon" aria-labelledby="model-horizon-label"></select></label>

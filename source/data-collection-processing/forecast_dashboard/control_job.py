@@ -16,20 +16,34 @@ sys.path[:0] = [str(CODE), str(RUN), str(HOME / 'runtime/packages'),
                 str(HOME / 'isic-news-benchmark/independent-field-tests-dec08/gliner/packages')]
 from forecast_configurations import select_configuration
 from forecast_workflow import BUILTINS, WORKER, Workflow, clock, execute, load_condition, read, sha256, write
+from configuration_store import read_store, runnable, runtime
+from experiment_sampling import create_sample
+from metadata_batch import run_metadata_batch
+
+
+def requested_configuration(request, output):
+    config = read_store(output.parent)['revisions'].get(request['configuration'])
+    if config is None:
+        config = select_configuration(request['configuration'])
+    if config['fingerprint'] != request['fingerprint']:
+        raise ValueError('The deployed configuration revision differs from the requested model plan')
+    return config
 
 
 def workflow(request, output):
-    config = select_configuration(request['configuration'])
-    if config['fingerprint'] != request['fingerprint']:
-        raise ValueError('The deployed configuration revision differs from the requested model plan')
-    if config['key'] == '1@1':
+    config = requested_configuration(request, output)
+    base = select_configuration(runtime(config))
+    executable = runnable(config, base)
+    if request['stage'] not in executable:
+        raise ValueError('The requested model plan requires an approved implementation')
+    if runtime(config) == '1@1':
         cutoff = clock(request['cutoff'])
         supplied = None
         if request.get('input'):
             supplied = output / 'conditional-input.json'
             write(supplied, request['input'])
         graph = Workflow(config['workflow'])
-        handlers = BUILTINS.copy()
+        handlers = {stage:handler for stage,handler in BUILTINS.items() if stage in executable}
         adapter_hash = None
         if request['stage'] == 'K':
             import forecast_regime_diagnostic as regime
@@ -46,15 +60,45 @@ def workflow(request, output):
     tuning = {k:request[k] for k in ('epochs','learning_rate','ridge_alpha')}
     write(output / 'progress.json', {'message':'Calibrating on the configuration’s locked holdout'})
     path = output / 'evaluation.json'
-    if config['key'] == '2@1':
+    if runtime(config) == '2@1':
         from forecast_eodhd_baseline import benchmark
         metrics = archived_metrics(benchmark(RUN, path, **tuning), 'eodhd')
-    elif config['key'] == '3@1':
+    elif runtime(config) == '3@1':
         from forecast_signal_lab import benchmark
         metrics = archived_metrics(benchmark(path, **tuning), 'synthetic')
     else:
         raise ValueError('Unknown calibration adapter')
     return {'state':'complete','metrics':metrics,'settings':tuning,'message':'Calibration metrics are available in ML experiments.'}
+
+
+def experiment_sample(request, output):
+    requested_configuration(request, output)
+    return create_sample(RUN, request, output)
+
+
+def experiment_run(request, output):
+    config = requested_configuration(request, output)
+    target = request['stage']
+    graph = Workflow(config['workflow'])
+    order = graph.order([target], conditioned=False)
+    if not {'A', 'B'} <= set(order) or not {'A', 'B'} <= set(runnable(config, select_configuration(runtime(config)))):
+        raise ValueError('This workflow target requires both sample-aware evidence stages')
+    path = output.parent / request['sample_job'] / 'sample.json'
+    if sha256(path) != request['sample_sha256']:
+        raise ValueError('The saved sample has changed. Assign a new sample.')
+    sample = read(path)
+    if (sample['configuration'] != config['key'] or sample['fingerprint'] != config['fingerprint']
+            or sample['summary']['cutoff'] != request['cutoff']):
+        raise ValueError('The saved sample does not match this experiment')
+    handlers = {'A': partial(BUILTINS['A'], sample=sample), 'B': BUILTINS['B']}
+    write(output / 'progress.json', {'message': 'Running the saved sample on m7i', 'stages': order})
+    jobs = execute(graph, RUN, output / 'execution', clock(request['cutoff']), [target], handlers,
+                   configuration=config, test=request['test'], sample_sha256=request['sample_sha256'])
+    stage = jobs[target]
+    return {'state':'complete' if stage['state']=='succeeded' else stage['state'], 'jobs':jobs,
+            'cutoff':request['cutoff'], 'sample':sample['summary'], 'sample_sha256':request['sample_sha256'],
+            'message':'All sampled observations passed the evidence checks.' if stage['state']=='succeeded'
+            else stage['reason']}
 
 
 def source_replay(request, output):
@@ -112,7 +156,9 @@ def main():
         raise SystemExit('Run cockpit jobs on m7i')
     output = Path(sys.argv[1])
     request = read(output/'request.json')['request']
-    action = {'workflow':workflow, 'source_replay':source_replay}[request['action']]
+    action = {'workflow':workflow, 'source_replay':source_replay,
+              'experiment_sample':experiment_sample, 'experiment_run':experiment_run,
+              'metadata_batch':partial(run_metadata_batch,home=HOME,run=RUN)}[request['action']]
     try:
         write(output/'result.json', action(request, output))
     except (ValueError, FileNotFoundError) as error:

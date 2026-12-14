@@ -38,7 +38,7 @@ class ReportingTests(TestCase):
         cursor.fetchall.side_effect = [
             [{'source_key': 'one'}, {'source_key': 'two'}],
             [release(A), release(B)],
-            [{'job_id': A, 'source_key': 'one', 'output_rows': 128}],
+            [{'job_id': A, 'source_key': 'one', 'output_rows': 128, 'contract_version': '2.0.3'}],
         ]
         @contextmanager
         def tx():
@@ -46,6 +46,9 @@ class ReportingTests(TestCase):
         result = receipt_snapshot(SimpleNamespace(config=CONFIG, tx=tx), lambda: WHEN)
         self.assertEqual(result['totals'], {'rows': 128, 'releases': 1, 'source_count': 1})
         self.assertEqual(result['sources']['two']['rows'], 0)
+        self.assertEqual(result['sources']['one']['versions'], {
+            '2.0.3': {'rows': 128, 'releases': 1, 'latest_verified_at': '2026-11-24T22:00:00+00:00'}})
+        self.assertEqual(result['sources']['two']['versions'], {})
         calls = cursor.execute.call_args_list
         self.assertIn("status='published'", calls[2].args[0])
         self.assertIn("state='accepted'", calls[3].args[0])

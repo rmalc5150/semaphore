@@ -1,16 +1,22 @@
 """Build a bounded, read-only controller feed from existing test receipts."""
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 import csv
 import json
 import re
 
 from experiments import collect
+from metadata_profile_inventory import HEAD, INVENTORY
 
 BATCH = re.compile(r'fresh-(?:\d{3,}|bridge-\d{3,})\Z')
 HISTORICAL = Path(__file__).resolve().parents[1] / 'state/forecast-dashboard/historical.json'
 DAILY = HISTORICAL.with_name('daily.json')
+METADATA_RECEIPTS = HISTORICAL.parents[1] / 'metadata-publication-counts.json'
+METADATA_VERSION_SEED = HISTORICAL.with_name('metadata-versions.json')
+OVERVIEW_FIELD = re.compile(r'^(.+?)[ \t]{2,}(\S.*)$')
+OVERVIEW_SINGLE_SPACE = re.compile(r'^(Athena grouped|Latest raw publication) (\S.*)$')
 
 
 def stamp(t=None):
@@ -37,6 +43,47 @@ def number(v):
         return max(0, int(v))
     except (TypeError, ValueError):
         return 0
+
+
+@lru_cache(maxsize=1)
+def overview_entries(path, revision):
+    """Keep inventory fields in file order, including supplemental notes and evidence."""
+    text = path.read_text(encoding='utf-8')
+    headings = list(HEAD.finditer(text))
+    entries = {}
+    for index, heading in enumerate(headings):
+        catalog_id, _, source_key = heading.groups()
+        limit = headings[index + 1].start() if index + 1 < len(headings) else len(text)
+        fields = []
+        for line in text[heading.end():limit].splitlines():
+            line = line.strip()
+            if not line or line == 'DERIVED FEEDS':
+                continue
+            field = OVERVIEW_FIELD.fullmatch(line) or OVERVIEW_SINGLE_SPACE.fullmatch(line)
+            fields.append(list(field.groups()) if field else ['', line])
+        identity = catalog_id, source_key
+        if identity in entries:
+            raise ValueError(f'Duplicate source overview entry for {catalog_id}')
+        entries[identity] = {'heading': heading[0].rstrip(), 'fields': fields}
+    return entries
+
+
+def join_source_overview(sources):
+    try:
+        stat = INVENTORY.stat()
+        entries = overview_entries(INVENTORY, (stat.st_mtime_ns, stat.st_size))
+    except (OSError, ValueError):
+        return
+    for source in sources:
+        entry = entries.get((source['id'], source['key']))
+        if entry:
+            source['overview'] = entry
+
+
+def metadata_publication():
+    saved = (read_json(METADATA_RECEIPTS, {}) or {}).get('receipts') or {}
+    seed = read_json(METADATA_VERSION_SEED, {}) or {}
+    return max((saved, seed), key=lambda report: report.get('as_of', ''))
 
 
 def recent_events(root):
@@ -67,18 +114,21 @@ def join_source_audit(root, sources):
     audit = read_json(directory / 'report.json')
     if not audit or audit.get('run_id') != root.name:
         return None
-    fields = defaultdict(list)
+    fields = defaultdict(lambda: defaultdict(list))
     for row in rows(directory / 'tags-by-source.csv'):
-        if row.get('family') != 'native':
+        family = row.get('family')
+        if family not in {'native', 'semantic'}:
             continue
         keys = ('rows_with_value', 'rows_with_point_in_time_value', 'values_with_evidence_reference', 'missing', 'not_applicable', 'failed')
-        fields[row['catalogue_id']].append([row['tag'], *(number(row[k]) for k in keys)])
+        fields[(row['catalogue_id'], row['source_key'])][family].append([row['tag'], *(number(row[k]) for k in keys)])
     for source in sources:
         match = audit['sources'].get(source['id'])
         if not match or match['source_key'] != source['key']:
             continue
         source['audit'] = match
-        source['audit']['native_fields'] = fields[source['id']]
+        observed = fields[(source['id'], source['key'])]
+        source['audit']['native_fields'] = observed['native']
+        source['audit']['semantic_fields'] = observed['semantic']
         if source['key'] == 'eodhd_market':
             panel = read_json(root / 'market-panel-admission.json', {}) or {}
             source['audit']['price_panel_sample'] = {k:panel[k] for k in ('sampled_price_rows', 'eligible_price_rows', 'listing_symbol_count') if k in panel}
@@ -185,13 +235,18 @@ def snapshot(root):
                         'blocker':r.get('primary_observed_blocker') if not committed else None,
                         'next_action':r.get('next_action') if not committed else None})
     default_config, configurations, cohorts = collect(root)
+    join_source_overview(sources)
     standard = next(config for config in configurations if config['key'] == default_config)
     workflow = {**standard['workflow'], **{k: standard[k] for k in ('execution', 'cutoff', 'jobs')}}
     return {'schema_version':1,'run_id':root.name,'synced_at':stamp(),'status':status,'active':active,
             'batches':attempts,'sources':sources,'models':cohorts,'failure_counts':state.most_common(12),
             'workflow':workflow,'workflow_configurations':configurations,'default_configuration':default_config,
             'source_audit':join_source_audit(root,sources),
-            'historical':read_json(HISTORICAL),'daily':read_json(DAILY)}
+            'metadata_engines':read_json(Path(__file__).resolve().parent.parent/'config/metadata-engines-working.json'),
+            'metadata_engine_pilot':read_json(Path(__file__).resolve().parent.parent/'sandbox/semiotic/metadata-engine-pilot-2026-12-13/results.json'),
+            'historical':read_json(HISTORICAL),'daily':read_json(DAILY),
+            'metadata_publication':metadata_publication(),
+            'datapoints':read_json(HISTORICAL.with_name('datapoints.json'))}
 
 
 

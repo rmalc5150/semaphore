@@ -12,7 +12,7 @@ const progress = (v,m,label,tone='neutral') => `<progress data-tone="${esc(tone)
 const no = v => `<div class="empty">${esc(v)}</div>`;
 const tabs={overview:['Overview','Forecast operations','Follow source evidence through metadata, publication, and model testing.'],
   sources:['Data sources','Data sources','See daily and historical collection status, metadata profiles, and coverage by source.'],
-  batches:['Batches','Batch ledger','Separate intake and extraction attempts from verified RDS and Athena releases.'],
+  metadata:['Metadata','Metadata','Run batches with selected engine profiles and review their results.'],
   workflow:['ML workflow','ML workflow','Choose a configuration to see its model sequence, dependencies, and job receipts.'],
   models:['ML experiments','ML experiments','Choose a configuration and test to inspect its evaluation results.'],
   runs:['Worker jobs','Worker jobs','Monitor workflow runs, parser replays, and recorded repairs.']};
@@ -25,16 +25,26 @@ let data=null, view='overview', lastSignature='', sourceOpen=null, batchOpen=nul
 let selectedStage='B', selectedConfiguration=null;
 function updateNav() {
   const route=location.hash.slice(1);
+  const batchLink=['batches','metadata-batches'].includes(route);
+  const sourceRoute=route.match(/^source-([0-9]+)$/)?.[1];
   const collectionLink=['daily','history'].includes(route);
-  view=collectionLink?'sources':Object.hasOwn(tabs,route)?route:'overview';
-  if(collectionLink)history.replaceState(null,'','#sources');
+  const metadataLink=batchLink||route==='engines';
+  view=metadataLink?'metadata':collectionLink||sourceRoute?'sources':Object.hasOwn(tabs,route)?route:'overview';
+  if(route==='batches')history.replaceState(null,'','#metadata-batches');
+  if(route==='engines'||collectionLink)history.replaceState(null,'',`#${view}`);
+  if(sourceRoute){
+    sourceOpen=sourceRoute;
+    for(const id of ['source-search','source-state','source-profile'])$(id).value='';
+  }
   for (const a of document.querySelectorAll('[data-view]')) {
     if(a.dataset.view===view)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   }
   for(const route of Object.keys(tabs))$(route).hidden=route!==view;
   $('location').textContent=tabs[view][0].toUpperCase(); $('title').textContent=tabs[view][1]; $('subtitle').textContent=tabs[view][2];
   if(data)renderView();
-  window.scrollTo(0,0);
+  if(batchLink)$('metadata-batches').scrollIntoView();
+  else if(sourceRoute&&data)sourceRow(sourceRoute)?.scrollIntoView({block:'center'});
+  else window.scrollTo(0,0);
 }
 function paintConnection(value,msg) {
   const live=$('live'); const label={live:'Live feed',stale:'Feed delayed',waiting:'Connecting',disconnected:'Disconnected'};
@@ -101,31 +111,255 @@ function countedEntries(values) {
 
 function sourceAuditCards() {
   const section=$('source-audit-summary');
-  const summary=data.source_audit?.summary;
-  section.hidden=!summary;
-  if(!summary)return;
+  const archive=data.datapoints, metadata=data.metadata_publication;
+  section.hidden=false;
   section.innerHTML=[
-    metric('Catalogue routes','▤',summary.catalogue_routes,`${count(summary.audited_routes)} with audited observations`),
-    metric('Audited observations','⇄',summary.audited_rows,`${count(summary.batches)} checksum-verified releases`),
-    metric('Point-in-time evidence','↗',summary.point_in_time_rows,`Cutoff ${utc(data.source_audit.cutoff)}`),
-    metric('Reviewed observation ISIC','≡',summary.tag_rows.isic_verified,`${count(summary.tag_rows.isic_associated)} observations with candidate codes`)
+    metric('Committed datapoints','▤',archive?.rows,`${count(archive?.partitions)} verified dataset partitions`),
+    metric('Published metadata rows','≡',metadata?.totals?.rows,`${count(metadata?.totals?.source_count)} source keys`),
+    metric('Catalogue routes','⇄',data.sources.length,`${count(data.source_audit?.summary?.audited_routes)} with audited test observations`),
+    metric('Test observations','↗',data.source_audit?.summary?.audited_rows,`Cutoff ${utc(data.source_audit?.cutoff)}`)
   ].join('');
 }
 
-function nativeTagTable(audit,profile) {
-  const configured=profile?.native_fields?.join(', ');
+function nativeTagTable(audit) {
   const fields=(audit.native_fields||[]).slice().sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
   return `<details class="source-tag-disclosure" data-native-route="${esc(audit.catalogue_id)}"><summary>Native metadata fields · ${count(fields.length)} observed field paths</summary>
-  ${configured?`<p class="muted">Configured source-specific fields include ${esc(configured)}.</p>`:''}
   ${fields.length?`<div class="table-scroll source-tag-scroll"><table aria-label="Native metadata field coverage">
     <thead><tr><th scope="col">Field path</th><th scope="col" class="num">With value</th><th scope="col" class="num">With value at cutoff</th><th scope="col" class="num">Evidence refs</th><th scope="col" class="num">Missing</th><th scope="col" class="num">N/A</th><th scope="col" class="num">Failed</th></tr></thead>
     <tbody>${fields.map(([field,...values])=>`<tr><td><button class="expand" data-source-control="tag" data-tag="${esc(field)}">${esc(field)}</button></td>${values.map(n=>`<td class="num">${count(n)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:no('No native metadata fields were observed for this route in the audited sandbox releases.')}</details>`;
 }
 
+function sourceOverviewField(source,label){
+  return source.overview?.fields.find(([field])=>field===label)?.[1];
+}
+
+function storedPartitions(source){
+  const partitions=data.datapoints?.sources?.[source.key]||[];
+  return source.audit?.shared_source_key?partitions.filter(part=>source.audit.datasets.includes(part.dataset)):partitions;
+}
+
+function storedRowCount(source,partitions){
+  if(partitions.length)return partitions.reduce((total,part)=>total+part.rows,0);
+  const raw=sourceOverviewField(source,'Athena')?.match(/^([\d,]+) committed rows\b/);
+  return raw?Number(raw[1].replaceAll(',','')):source.audit?.inventory.athena_committed_rows;
+}
+
+function storedObjectLink(bucket,key){
+  return `https://s3.console.aws.amazon.com/s3/object/${encodeURIComponent(bucket)}?region=us-east-1&prefix=${encodeURIComponent(key)}`;
+}
+
+function storedDatapoints(source,partitions,processing){
+  const rows=storedRowCount(source,partitions);
+  const archive=data.datapoints;
+  return `<section class="stored-datapoints" aria-label="Stored datapoints">
+    <h3>Stored datapoints</h3>
+    <p class="muted">${esc(partitions.length?`${count(rows)} committed datapoints · verified ${utc(archive.verified_at)}`
+      :Number.isFinite(rows)?`${count(rows)} collected rows reported in the source overview`:'Collected row count unavailable')}
+      · ${count(processing.verifiedRows)} published metadata rows${source.audit?.shared_source_key?' across the shared source key':''}</p>
+    ${partitions.length?`
+      <ul class="stored-datasets">${partitions.map(part=>`<li><code>${esc(part.dataset)}</code>
+        <span>${count(part.rows)} rows</span>
+        <a class="link" href="${esc(storedObjectLink(archive.bucket,part.manifest_key))}" target="_blank" rel="noopener noreferrer">Batch manifest</a></li>`).join('')}</ul>
+      <form class="filters archive-browser" data-archive-source="${esc(source.key)}"
+        data-archive-revision="${esc(partitions.map(part=>part.sha256).join(','))}">
+        <label>Dataset<select name="partition">${partitions.map(part=>`<option value="${esc(part.dataset)}">${esc(part.dataset)}</option>`).join('')}</select></label>
+        <label>Batch<input name="batch" type="number" min="1" required value="1"></label>
+        <button type="submit" class="control-primary">Browse records</button>
+        <div class="archive-results" data-archive-results aria-live="polite"></div>
+      </form>`:''}
+  </section>`;
+}
+
+async function browseDatapoints(form,offset=0){
+  const dataset=form.elements.partition.value;
+  const source=form.dataset.archiveSource;
+  const part=data.datapoints.sources[source].find(item=>item.dataset===dataset);
+  const query=new URLSearchParams({source,dataset,digest:part.sha256,batch:form.elements.batch.value,offset});
+  const result=form.querySelector('[data-archive-results]');
+  form.querySelector('button[type="submit"]').disabled=true;
+  result.textContent='Reading stored records…';
+  try{
+    const response=await fetch('/api/datapoints?'+query,{signal:AbortSignal.timeout(22000)});
+    const page=await response.json();
+    if(!response.ok)throw new Error(page.error);
+    if(form.elements.partition.value!==dataset||form.elements.batch.value!==query.get('batch')||
+        form.dataset.archiveSource!==source)return;
+    form.elements.batch.max=page.batch_count;
+    result.innerHTML=`<div class="archive-page">
+      <span>Batch ${esc(query.get('batch'))} of ${count(page.batch_count)}</span>
+      <a class="link" href="${esc(storedObjectLink(page.bucket,page.batch_key))}" target="_blank" rel="noopener noreferrer">Open batch in S3</a>
+      ${page.next_offset===null?'':`<button type="button" class="dependency" data-record-offset="${page.next_offset}">Next records</button>`}
+      ${Number(query.get('batch'))<page.batch_count?'<button type="button" class="dependency" data-next-batch>Next batch</button>':''}
+    </div><ol class="archive-records">${page.records.map((record,index)=>`<li><details>
+      <summary>${esc(record.id||`Record ${index+1}`)} ${record.date?`<small>${esc(record.date)}</small>`:''}</summary>
+      <pre>${esc(record.preview)}</pre>${record.truncated?'<small>Open the batch for the complete record.</small>':''}
+      </details>${form.hasAttribute('data-batch-picker')?batchRecordControl(form,record,query):''}</li>`).join('')}</ol>`;
+  }catch(error){result.textContent=error.message||'Unable to read stored records.';}
+  finally{form.querySelector('button[type="submit"]').disabled=false;}
+}
+
+function sourceProcessing(source){
+  const publication=data.metadata_publication?.sources?.[source.key];
+  const versions=Object.entries(publication?.versions||{}).sort((a,b)=>
+    b[1].latest_verified_at.localeCompare(a[1].latest_verified_at)||b[0].localeCompare(a[0]));
+  const profiles=Object.entries(source.audit?.profiles_executed||{}).sort((a,b)=>b[1]-a[1]);
+  const shared=source.audit?.shared_source_key;
+  const overviewCount=sourceOverviewField(source,'Labelled')?.match(/^([\d,]+) (?:labelled )?rows\b/);
+  const verifiedRows=publication?.rows||Number(overviewCount?.[1].replaceAll(',',''))||source.audit?.inventory.verified_metadata_rows||0;
+  if(profiles.length&&(shared||!verifiedRows)){
+    return {label:`Audited · ${profiles[0][0]}`,tone:'green',verifiedRows,versions,profiles};
+  }
+  if(verifiedRows){
+    const versionLabel=versions.length?`${versions[0][0]}${versions.length>1?` +${versions.length-1}`:''}`:'Version unavailable';
+    return {label:`${shared?'Source-wide':'Processed'} · ${versionLabel}`,tone:'green',verifiedRows,versions,profiles};
+  }
+  return {label:'No verified output',tone:'held',verifiedRows,versions,profiles};
+}
+
+function engineKey(profile){return String(profile||'').match(/ME-\d{2}/)?.[0];}
+function sourceRow(id){return $('source-table').querySelector(`[data-source="${CSS.escape(id)}"]`);}
+function sourceEngine(source){return engineKey(source.audit?.configured_profile||source.profile);}
+function engineTagPlan(registry,profile){
+  const codes=[...registry.common_groups,...new Set((profile.groups+' '+profile.additional_routing.groups).match(/\b[DLVEBXACFSRQP]\b/g)||[])];
+  return codes.map(code=>registry.groups[code]);
+}
+function proposedTagLabels(source){
+  const registry=data.metadata_engines;
+  const profile=registry?.profiles?.[sourceEngine(source)];
+  if(!profile)return null;
+  const groups=engineTagPlan(registry,profile);
+  return registry.source_focus[source.id]||['RDS entities','ISIC','Purpose & audience',...groups.slice(4,8).map(group=>group.label)];
+}
+function proposedSourceTags(source,full=false){
+  const registry=data.metadata_engines, key=sourceEngine(source);
+  const profile=registry?.profiles?.[key];
+  if(!profile)return full?'':'<small class="key">Engine routing needed</small>';
+  const focus=registry.source_focus[source.id];
+  const groups=engineTagPlan(registry,profile);
+  if(!full)return `<small class="key proposed-source-tags">${esc(proposedTagLabels(source).join(' · '))}</small>`;
+  const pilot=data.metadata_engine_pilot?.records?.find(item=>item.catalogue_id===source.id);
+  return `<section class="engine-source-plan" aria-label="Proposed metatags"><h3>Proposed metatags</h3>
+    <p class="muted">${esc(profile.proposed_version)} · ${esc(profile.groups)} · Forecasting context ${esc(profile.additional_routing.groups)}</p>
+    ${focus?`<ul>${focus.map(tag=>`<li>${esc(tag)}</li>`).join('')}</ul>`:''}
+    ${engineFields(groups,profile.native_fields)}
+    ${pilot?pilotSourceDetail(pilot):''}
+  </section>`;
+}
+function pilotSourceDetail(pilot){
+  const entities=pilot.entities||[], event=pilot.event;
+  const tags=Object.entries(pilot.facts||{}).map(([key,value])=>[words(key),value]);
+  if(pilot.isic)tags.push(['ISIC Rev. 5',`${pilot.isic.primary||'Requires review'} · ${words(pilot.isic.basis)}`]);
+  if(pilot.publication_context)tags.push(['Publication purpose',words(pilot.publication_context.purpose)]);
+  else if(pilot.reason)tags.push(['Hold reason',pilot.reason]);
+  if(event)tags.push(['Event',`${words(event.type)} · ${words(event.status)}`]);
+  if(pilot.tone)tags.push(['Tone',`${words(pilot.tone.label)} · ${pilot.tone.speaker_role} toward ${pilot.tone.target}`]);
+  for(const audience of pilot.audience_edges||[])tags.push(['Audience',`${words(audience.audience_code)} · ${words(audience.basis)}`]);
+  tags.push(['Evidence location',pilot.locator],['Reviewed checks',`${pilot.passed} / ${pilot.checked}`]);
+  return `<div class="engine-pilot-details"><h3>Pilot assignment · ${esc(pilot.engine)}</h3>
+    <p>${esc(pilot.summary)}</p>
+    ${details(tags)}
+    ${entities.length?`<h3>Entity mentions checked against RDS</h3>
+      <ul>${entities.map(entity=>`<li>${esc(entity.text_original)} · ${esc(words(entity.type))} · ${esc(words(entity.resolution.status))}</li>`).join('')}</ul>`:''}
+    ${String(pilot.archive_uri).startsWith('https://s3.console.aws.amazon.com/s3/object/')?`<a href="${esc(pilot.archive_uri)}" target="_blank" rel="noreferrer">Archived evidence</a>`:''}
+  </div>`;
+}
+function expandTagPaths(fields){
+  const prefixes=[], paths=[];
+  for(const token of fields.split(/([{},])/)){
+    const field=token.trim();
+    if(!field||field===','||field==='{')continue;
+    if(field==='}')prefixes.pop();
+    else if(field.endsWith('.'))prefixes.push(field);
+    else paths.push(prefixes.join('')+field);
+  }
+  return paths;
+}
+function engineFields(groups,native){
+  const tagGroups=[...groups,{label:'Native fields',fields:native.join(', ')}];
+  return `<div class="engine-tag-groups">${tagGroups.map(group=>`<div class="engine-tag-group">
+    <h4>${esc(group.label)}</h4>
+    <ul role="list">${expandTagPaths(group.fields).map(field=>`<li><code>${esc(field).replaceAll('.','.<wbr>')}</code></li>`).join('')}</ul>
+  </div>`).join('')}</div>`;
+}
+function renderEngines(){
+  const container=$('metadata-engine-list'), registry=data.metadata_engines;
+  if(!registry){container.innerHTML=no('Metadata engine proposals are unavailable.');return;}
+  const pilot=data.metadata_engine_pilot;
+  const opened=new Set([...container.querySelectorAll('details[open]')].map(item=>item.dataset.engineDetail));
+  container.innerHTML=`<section class="panel"><h2>Shared assignment rules</h2>
+    <dl class="engine-fields">${Object.entries(registry.rules).map(([label,rule])=>`<div><dt>${esc(label)}</dt><dd>${esc(rule)}</dd></div>`).join('')}</dl>
+  </section>
+  <section class="panel"><h2>Engine catalogue</h2>
+    <div class="engine-catalogue">${Object.entries(registry.profiles).map(([key,profile])=>{
+      const sources=data.sources.filter(source=>sourceEngine(source)===key||source.audit?.secondary_profiles?.some(version=>engineKey(version)===key));
+      const measurements=(pilot?.records||[]).filter(item=>engineKey(item.engine)===key&&item.checked);
+      const admitted=measurements.filter(item=>item.state==='admitted');
+      const recorded=admitted.length?admitted:measurements;
+      const total=recorded.reduce((sum,item)=>sum+item.checked,0), passed=recorded.reduce((sum,item)=>sum+item.passed,0);
+      const measured=admitted.length?`${count(passed)}/${count(total)} pilot checks · ${count(admitted.length)} originals`
+        :total?`${count(passed)}/${count(total)} hold checks · No admitted original`:'Accuracy unmeasured';
+      return `<details data-engine-detail="${esc(key)}" ${opened.has(key)?'open':''}>
+        <summary><span><strong>${esc(key)} · ${esc(profile.name)}</strong><small>${esc(profile.contract_version)} · ${esc(profile.proposed_version)}</small></span>
+          <span>${measured}<small>${count(sources.length)} associated routes</small></span></summary>
+        <div class="engine-detail"><p>${esc(profile.observation)}</p>
+          <p class="muted">Groups ${esc(profile.groups)} · Forecasting context ${esc(profile.additional_routing.groups)}. ${esc(profile.additional_routing.condition)}</p>
+          ${engineFields(engineTagPlan(registry,profile),profile.native_fields)}
+          <h3>Associated data sources</h3>
+          ${sources.length?`<ul class="engine-sources">${sources.map(source=>`<li><a href="#source-${esc(source.id)}">${esc(source.name||source.key)}</a></li>`).join('')}</ul>`:'<p class="muted">No current catalogue routes</p>'}
+        </div></details>`;
+    }).join('')}</div>
+  </section>`;
+}
+
+function sourceMetadataLabels(source,processing){
+  const audit=source.audit;
+  const profileId=audit?.configured_profile||source.profile;
+  const profileNumber=audit?.supported_profile||Number(profileId?.match(/^ME-(\d{2})@/)?.[1]);
+  const profile=data.source_audit?.profiles?.[profileNumber];
+  const sourceIsic=sourceOverviewField(source,'ISIC fallback')||audit?.source_isic;
+  const assigned=[...(audit?.semantic_fields||[]),...(audit?.native_fields||[])]
+    .filter(([,withValue])=>withValue>0).sort(([a],[b])=>a.localeCompare(b));
+  const configured=profile?.native_fields||[];
+  const settings=[['Assigned profile',profileId],['Secondary profiles',audit?.secondary_profiles?.join(', ')],
+    ['Source ISIC fallback',sourceIsic],
+    ['Verified published rows',processing.verifiedRows&&count(processing.verifiedRows)],
+    ['Published metadata contract versions',processing.versions.map(([version,row])=>`${version} (${count(row.rows)} rows)`).join(' · ')],
+    ['Profiles run in audit',processing.profiles.map(([version,rows])=>`${version} (${count(rows)} rows)`).join(' · ')]].filter(([,value])=>value);
+  return `<section class="source-metadata-labels" aria-label="Metadata labels">
+    <h3>Metadata labels</h3>
+    ${settings.length?details(settings):''}
+    ${source.audit?.shared_source_key&&processing.verifiedRows?`<p class="muted">Publication counts and contract versions cover the shared source key.</p>`:''}
+    ${assigned.length?`
+      <p class="muted">${count(assigned.length)} labels with values across ${count(audit.audited)} audited observations</p>
+      <table aria-label="Assigned metadata labels">
+        <thead><tr><th scope="col">Label</th><th scope="col" class="num">Rows with value</th><th scope="col" class="num">Evidence refs</th></tr></thead>
+        <tbody>${assigned.map(([tag,withValue,,evidence])=>`<tr><td>${sourceTagLabels[tag]?`<span>${esc(sourceTagLabels[tag])}</span> `:''}<code>${esc(tag)}</code></td>
+          <td class="num">${count(withValue)}</td><td class="num">${count(evidence)}</td></tr>`).join('')}</tbody>
+      </table>`:`<p class="muted">${audit?.audited?'The audited records have no confirmed label values.':'Assigned label values are unavailable in the dashboard audit for this source.'}</p>`}
+    ${configured.length?`<details class="source-tag-disclosure" data-profile-fields="${esc(source.id)}" ${assigned.length?'':'open'}>
+      <summary>Fields in the profile contract</summary><ul class="source-contract-fields">
+      ${configured.map(field=>`<li><code>${esc(field)}</code></li>`).join('')}</ul>
+    </details>`:''}
+  </section>`;
+}
+
+function sourceOverview(source){
+  const overview=source.overview;
+  return `<section class="source-overview" aria-label="Source overview">
+    <h3>Source overview</h3>
+    ${overview?`<p class="muted">${esc(overview.heading)}</p>
+      <dl>${overview.fields.map(([label,value])=>{
+        const content=value.split(/(https:\/\/[^\s<>"']+)/g).map((part,i)=>i%2
+          ?`<a href="${esc(part)}" target="_blank" rel="noopener noreferrer">${esc(part)}</a>`:esc(part)).join('');
+        return `<div>${label?`<dt>${esc(label)}</dt>`:''}<dd>${content}</dd></div>`;
+      }).join('')}</dl>`
+      :`<p class="muted">No matching entry in <code>data-source-overview.txt</code>.</p>`}
+  </section>`;
+}
+
 function sourceAuditDetails(source) {
   const a=source.audit;
   if(!a)return '';
-  const profile=data.source_audit.profiles[String(a.supported_profile)];
   const inventory=a.inventory;
   const byDataset=Object.entries(a.raw_cache_by_dataset);
   const ranges=Object.entries(a.date_ranges).map(([kind,[first,last,n]])=>[words(kind),`${first} to ${last} (${count(n)} rows)`]);
@@ -148,16 +382,15 @@ function sourceAuditDetails(source) {
         ['Configured profile',a.configured_profile],['Observed profile versions',countedEntries(a.profiles_executed)],['Observed parsers',countedEntries(a.parsers_executed)],
         ['Source ISIC grouping',a.source_isic],['Availability clock bases',countedEntries(a.clock_bases)],['Rows with free-text pass',count(a.other_counts.free_text_pass||0)]])}
     </div></div>
-    <div class="source-audit-grid"><div><h3>Tags in this run</h3><p>${count(a.audited)} audited observations · ${count(a.point_in_time)} passed the availability cutoff</p>
-      ${a.audited?details(Object.entries(sourceTagLabels).map(([key,label])=>[label,count(a.tag_rows[key]||0)])):no('This route has no observations in the audited sandbox releases.')}
-    </div><div><h3>Validation and dates</h3>
+    <section class="source-audit-validation"><h3>Validation and dates</h3>
+      <p class="muted">${count(a.audited)} audited observations · ${count(a.point_in_time)} passed the availability cutoff</p>
       ${ranges.length?details(ranges):no('Date coverage from this run is unavailable for this route.')}
       ${sample?`<p class="muted">${esc(sample)}</p>`:''}
     ${prices?.sampled_price_rows?`<p class="muted">Price-target audit · ${count(prices.eligible_price_rows)} of ${count(prices.sampled_price_rows)} sampled bars passed listing-day qualification.</p>`:''}
       ${flags?`<p class="muted">Review ${count(review.original_checksum_mismatch||0)} checksum mismatches, ${count(review.pointer_unresolved||0)} unresolved pointers and ${count(review.literal_mismatch||0)} literal mismatches.</p>`:''}
       ${issue?`<p class="callout">${esc(issue)}</p>`:''}
-    </div></div>
-    ${nativeTagTable(a,profile)}${sourceControls(source)}
+    </section>
+    ${nativeTagTable(a)}${sourceControls(source)}
   </div>`;
 }
 
@@ -167,9 +400,12 @@ const catalogueColumns={
   daily:{label:'Daily collection',value:({collection})=>collectionLabel(collection[0].state)},
   historical:{label:'Historical collection',value:({collection})=>collectionLabel(collection[1].state)},
   profile:{label:'Profile',value:({source})=>source.profile||null},
+  metadata:{label:'Metadata processing',value:({processing})=>processing.label},
   coverage:{label:'Coverage',value:({coverage})=>coverage},
-  inventory:{label:'Inventory rows',numeric:true,value:({source})=>source.audit?.inventory.athena_committed_rows},
-  committed:{label:'Rows committed here',numeric:true,value:({source})=>source.committed}
+  inventory:{label:'Collected rows',numeric:true,value:({source,partitions})=>storedRowCount(source,partitions)},
+  published:{label:'Metadata rows',numeric:true,value:({processing})=>processing.verifiedRows},
+  committed:{label:'Test rows',numeric:true,value:({source})=>source.committed},
+  tags:{label:'Proposed metatags',value:({source})=>proposedTagLabels(source)?.join(' · ')||'Engine routing needed'}
 };
 let catalogueSort={key:'source',direction:'ascending'};
 
@@ -200,6 +436,10 @@ function renderSources(){
   reloadProfiles();
   const modes=[collectionIndex('daily',data.daily),collectionIndex('historical',data.historical)];
   const archiveOnly=new Map(modes.flatMap(mode=>[...mode.sources]));
+  const knownKeys=new Set(data.sources.map(source=>source.key));
+  for(const key of Object.keys(data.datapoints?.sources||{})){
+    if(!knownKeys.has(key)&&!archiveOnly.has(key))archiveOnly.set(key,{key,name:words(key)});
+  }
   for(const {key} of data.sources)archiveOnly.delete(key);
   const catalogue=[...data.sources,...Array.from(archiveOnly.values(),s=>({
     id:`collection:${s.key}`,key:s.key,name:s.name,aliases:s.aliases,collectionOnly:true
@@ -212,32 +452,44 @@ function renderSources(){
         return {mode,jobs,state:collectionState(mode.snapshot,jobs)};
       });
       const coverage=source.collectionOnly?'Collection only':sourceLabels[source.state]||words(source.state);
-      return {source,collection,coverage};
+      return {source,collection,coverage,processing:sourceProcessing(source),partitions:storedPartitions(source)};
     });
   result.sort(compareCatalogueRows);
   $('catalogue-total').textContent=`${count(data.sources.length)} catalogue routes`;
   $('source-summary').textContent=`${count(result.length)} matching entries`;
   const table=$('source-table');
+  const archiveForm=table.querySelector('[data-archive-source]');
   const scrollLeft=table.querySelector('.table-scroll')?.scrollLeft||0;
   const sortFocus=table.contains(document.activeElement)?document.activeElement.dataset.catalogueSort:null;
   const nativeOpen=table.querySelector('[data-native-route][open]')?.dataset.nativeRoute;
+  const profileOpen=table.querySelector('[data-profile-fields][open]')?.dataset.profileFields;
   const openCollections=new Set([...table.querySelectorAll('.source-collection[open]')].map(el=>el.dataset.collection));
-  table.innerHTML=!result.length?no('No source matches these filters. Try a broader search.'):`<div class="table-scroll"><table><thead><tr>${catalogueHeader()}</tr></thead><tbody>${result.map(({source:s,collection,coverage})=>{
+  table.innerHTML=!result.length?no('No source matches these filters. Try a broader search.'):`<div class="table-scroll"><table><thead><tr>${catalogueHeader()}</tr></thead><tbody>${result.map(({source:s,collection,coverage,processing,partitions})=>{
     const open=sourceOpen===s.id;
     const statuses=collection.map(({mode,state})=>`<td class="source-status" data-status-mode="${mode.id}">${collectionBadge(state)}</td>`).join('');
     const sourceKey=s.collectionOnly?s.key:`${s.id} · ${s.key}`;
     const coverageTone=s.state==='held'?'waiting':s.state;
-    return `<tr class="clickrow"><td><button class="expand" data-source="${esc(s.id)}" aria-expanded="${open}">${esc(s.name||s.key)} ${open?'−':'+'}</button><small class="key">${esc(sourceKey)}</small></td>${statuses}<td>${esc(s.profile||'—')}</td><td>${pill(coverage,coverageTone)}</td><td class="num">${count(s.audit?.inventory.athena_committed_rows)}</td><td class="num">${count(s.committed)}</td></tr>
-    ${open?`<tr class="row-detail"><td colspan="7">
+    return `<tr class="clickrow"><td><button class="expand" data-source="${esc(s.id)}" aria-expanded="${open}">${esc(s.name||s.key)} ${open?'−':'+'}</button><small class="key">${esc(sourceKey)}</small></td>${statuses}<td>${esc(s.profile||'—')}</td><td class="source-status" data-metadata-processing>${pill(processing.label,processing.tone)}</td><td>${pill(coverage,coverageTone)}</td><td class="num">${count(storedRowCount(s,partitions))}</td><td class="num">${count(processing.verifiedRows)}</td><td class="num">${count(s.committed)}</td><td>${proposedSourceTags(s)}</td></tr>
+    ${open?`<tr class="row-detail"><td colspan="${Object.keys(catalogueColumns).length}">
+      ${storedDatapoints(s,partitions,processing)}
+      ${proposedSourceTags(s,true)}
+      <div class="source-record-grid">${sourceMetadataLabels(s,processing)}${sourceOverview(s)}</div>
       <div class="source-collection-grid">${collection.map(item=>sourceCollectionDetails(item,s,openCollections)).join('')}</div>
       ${s.collectionOnly?'':sourceAuditDetails(s)+details([['Source configuration',words(s.configured_state)],['Receipts in bounded inventory',count(s.available_receipts)],['Receipts sampled',count(s.receipts_sampled)],['Frame candidates',count(s.candidates)],['Sampled records not admitted',count(s.not_admitted)],['Alternate archive routes checked',count(s.alternate_paths)],['Observed blocker',s.blocker?words(s.blocker):'—'],['Next action',s.next_action?words(s.next_action):'—'],['Verified batch IDs',s.batches.join(', ')||'—']])}
       </td></tr>`:''}`;
   }).join('')}</tbody></table></div>`;
   const scroll=table.querySelector('.table-scroll');
+  const nextArchiveForm=table.querySelector('[data-archive-source]');
+  if(archiveForm&&nextArchiveForm?.dataset.archiveSource===archiveForm.dataset.archiveSource&&
+      nextArchiveForm.dataset.archiveRevision===archiveForm.dataset.archiveRevision)nextArchiveForm.replaceWith(archiveForm);
   if(scroll)scroll.scrollLeft=scrollLeft;
   if(sortFocus)table.querySelector(`[data-catalogue-sort="${sortFocus}"]`)?.focus({preventScroll:true});
   if(nativeOpen===sourceOpen){
     const disclosure=$('source-table').querySelector('[data-native-route]');
+    if(disclosure)disclosure.open=true;
+  }
+  if(profileOpen===sourceOpen){
+    const disclosure=table.querySelector('[data-profile-fields]');
     if(disclosure)disclosure.open=true;
   }
   refreshJobLists();
@@ -320,29 +572,33 @@ function options(element,html,previous,fallback){
   if(values.has(previous))element.value=previous; else if(values.has(fallback))element.value=fallback;
 }
 function chooseConfiguration(selectId){
-  const configurations=data.workflow_configurations||[];
-  const active=configurations.find(config=>config.key===selectedConfiguration)||configurations.find(config=>config.key===data.default_configuration);
-  if(!active)return null;
-  selectedConfiguration=active.key;
+  const configurations=(data.workflow_configurations||[]).filter(config=>selectId==='model-config'||!config.archived);
+  const active=configurations.find(config=>config.key===selectedConfiguration)||
+    configurations.find(config=>config.key===data.default_configuration)||configurations[0];
   const selector=$(selectId);
-  options(selector,configurations.map(config=>`<option value="${esc(config.key)}">Configuration ${esc(config.id)} · ${esc(config.name)} · r${esc(config.revision)}</option>`).join(''),active.key,active.key);
+  options(selector,configurations.map(config=>`<option value="${esc(config.key)}">Configuration ${esc(config.id)} · ${esc(config.name)} · r${esc(config.revision)}${config.archived?' · Deleted':''}</option>`).join(''),active?.key,active?.key);
+  selector.disabled=!active;
+  if(active)selectedConfiguration=active.key;
   return active;
 }
 
-const experimentStates={complete:'Complete',blocked:'Blocked',awaiting_evaluation:'Awaiting evaluation',running:'Running',failed:'Failed'};
+const experimentStates={...controlLabels,complete:'Complete',awaiting_evaluation:'Awaiting evaluation'};
 const scopeNames={retrospective:'Retrospective',synthetic:'Synthetic inputs and targets',point_in_time:'Point-in-time holdout'};
 
 function renderModels(){
   const config=chooseConfiguration('model-config');
+  renderExperimentControls(config);
   if(!config){$('model-detail').innerHTML=no('Waiting for configurations.');return;}
   $('model-workflow-name').textContent=config.name;
   const tests=[...additionalTests(config),...config.tests];
   const names=[...new Set(tests.map(test=>test.test))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
   const selectTest=$('model-test'), selectRun=$('model-run'), ho=$('model-horizon');
-  options(selectTest,names.map(name=>`<option value="${esc(name)}">Test ${esc(name)}</option>`).join(''),selectTest.value,names[0]);
+  const pending=openExperiment?.configuration===config.key&&tests.find(t=>t.execution===openExperiment.execution);
+  options(selectTest,names.map(name=>`<option value="${esc(name)}">Test ${esc(name)}</option>`).join(''),pending?.test||selectTest.value,names[0]);
   const runs=tests.filter(t=>t.test===selectTest.value);
   const initial=runs.find(t=>t.execution===config.execution)||runs[0];
-  options(selectRun,runs.map(t=>`<option value="${esc(t.execution)}">${esc(t.execution)}</option>`).join(''),selectRun.value,initial?.execution);
+  options(selectRun,runs.map(t=>`<option value="${esc(t.execution)}">${esc(t.execution)}</option>`).join(''),pending?.execution||selectRun.value,initial?.execution);
+  if(pending)openExperiment=null;
   $('model-run-field').hidden=runs.length<2;
   selectTest.disabled=!names.length;
   const result=runs.find(t=>t.execution===selectRun.value);
@@ -352,6 +608,11 @@ function renderModels(){
   const header=`<div class="experiment-result-head"><div><h3>Test ${esc(result.test)} · ${esc(result.title.replace(/^Test [A-Za-z0-9_-]+$/, 'Workflow execution'))}</h3>
     <p class="version">${esc(result.execution)}${result.cutoff?` · cutoff ${esc(utc(result.cutoff))}`:''}</p></div>
     ${pill(experimentStates[result.state]||words(result.state),controlColors[result.state]||'waiting')}</div>`;
+  if(result.experiment){
+    experimentTable($('model-detail'),header+experimentRunDetail(config,result));
+    return;
+  }
+  delete $('model-detail').dataset.rendered;
   if(!m){
     const blocked=Object.entries(result.jobs).filter(([,job])=>job.state==='blocked'||job.state==='failed');
     const explanation=blocked.length?blocked.filter(([,job])=>!job.reason?.startsWith('Waiting for stage')).slice(0,3):[];
@@ -389,11 +650,11 @@ function renderDiagram(config){
   const download=$('workflow-diagram-download');
   download.hidden=!diagram;
   if(!diagram){diagramResize.disconnect();root.dataset.image='';root.innerHTML=no('A Mermaid render is pending for this revision.');return;}
-  if(root.dataset.image===diagram.image)return;
+  const label=`${config.name} Mermaid diagram with ${Object.keys(config.workflow.stages).length} stages and ${config.workflow.connections.length} connections`;
+  if(root.dataset.image===diagram.image){$('workflow-diagram-image').alt=label;return;}
   diagramResize.disconnect();
   root.dataset.image=diagram.image;
   download.href=diagram.image;
-  const label=`${config.name} Mermaid diagram with ${Object.keys(config.workflow.stages).length} stages and ${config.workflow.connections.length} connections`;
   root.innerHTML=`<img id="workflow-diagram-image" src="${esc(diagram.image)}" alt="${esc(label)}" usemap="#workflow-node-map">
     <map id="workflow-node-map" name="workflow-node-map">${(diagram.nodes||[]).map(node=>`<area shape="rect" href="#workflow-detail" data-stage="${esc(node.id)}" data-bounds="${esc(node.bounds.join(','))}" alt="Open ${esc(config.workflow.stages[node.id].name)} controls">`).join('')}</map>
     <details class="diagram-source"><summary>Mermaid source</summary><pre>${esc(diagram.source)}</pre></details>`;
@@ -421,7 +682,20 @@ function stageLinks(workflow,edges,incoming){
 function renderWorkflow(){
   const config=chooseConfiguration('workflow-config');
   $('workflow-detail').hidden=!config;
-  if(!config){$('workflow-jobs').innerHTML=no('Waiting for configurations.');return;}
+  $('workflow-add').disabled=!controlHealthy;
+  $('workflow-delete').disabled=!controlHealthy;
+  $('workflow-restore').disabled=!controlHealthy;
+  $('workflow-delete').hidden=!config;
+  $('workflow-restore').hidden=!data.workflow_configurations.some(item=>item.archived);
+  if(!config){
+    diagramResize.disconnect();
+    $('workflow-diagram').dataset.image='';
+    $('workflow-diagram').innerHTML=no('Add or restore a configuration to view its workflow.');
+    $('workflow-diagram-download').hidden=true;
+    $('workflow-execution').textContent='';
+    $('workflow-jobs').replaceChildren();
+    return;
+  }
   const archived=config.tests.find(t=>t.metrics && !Object.keys(t.jobs).length);
   const jobs={...config.jobs};
   for(const stage of Object.keys(config.workflow.stages)){
@@ -446,6 +720,8 @@ function renderWorkflow(){
   $('workflow-detail').innerHTML=`<div class="panel-head"><div><h2>${esc(stage.name)}</h2><p class="muted">${esc(stage.job)}</p></div>${pill(jobLabels[state],jobColors[state])}</div>
     ${job?.reason?`<div class="callout">${esc(job.reason)}</div>`:''}
     ${models.length?`<p class="callout">Model plan · ${esc(models.join(' · '))}</p>`:''}
+    <div class="workflow-actions"><span class="muted">Implementation · ${esc(config.adapter_bindings?.[selectedStage]||'Unassigned')}</span>
+      <button type="button" class="dependency" id="workflow-edit-node" ${controlHealthy?'':'disabled'}>Edit node</button></div>
     <div class="workflow-details"><div><h3>Output</h3><p>${esc(stage.output)}</p></div><div><h3>Acceptance check</h3><p>${esc(stage.acceptance)}</p></div>
     <div><h3>Receives from</h3><div class="dependencies">${stageLinks(workflow,inputs,true)}</div></div>
     <div><h3>Sends to</h3><div class="dependencies">${stageLinks(workflow,outputs,false)}</div></div></div>
@@ -454,7 +730,14 @@ function renderWorkflow(){
   refreshJobLists();
 }
 
-function renderView(){if(view==='overview')renderOverview();if(view==='sources')renderSources();if(view==='batches')renderBatches();if(view==='models')renderModels();if(view==='workflow')renderWorkflow();if(view==='runs')refreshJobLists();}
+function renderMetadata(){
+  renderBatchPicker();
+  renderBatches();
+  renderMetadataBatchResults();
+  renderEngines();
+}
+
+function renderView(){if(view==='overview')renderOverview();if(view==='sources')renderSources();if(view==='metadata')renderMetadata();if(view==='models')renderModels();if(view==='workflow')renderWorkflow();if(view==='runs')refreshJobLists();}
 async function refresh(){
   if(requestRunning)return;
   requestRunning=true;
@@ -468,7 +751,12 @@ async function refresh(){
     $('run-id').textContent=data.run_id||'Run not available';
     paintConnection(stale?'stale':'live',`Synced ${utc(synced_at).slice(11)}`);
     notice(stale?'The controller feed is delayed. Displaying the last received snapshot.':'');
-    if(lastSignature!==key){lastSignature=key;renderView();}
+    if(lastSignature!==key){
+      const firstFeed=!lastSignature;
+      lastSignature=key;
+      renderView();
+      if(firstFeed&&view==='sources'&&sourceOpen)sourceRow(sourceOpen)?.scrollIntoView({block:'center'});
+    }
   } catch(e){
     paintConnection(data?'disconnected':'waiting',data?'Showing last received data':'No feed yet');
     notice(data?'Live refresh failed. Check the SSH tunnel and controller mirror.':e.message,data?'problem':'caution');
@@ -484,6 +772,18 @@ for(const id of ['workflow-config','model-config'])$(id).addEventListener('chang
 });
 $('source-table').addEventListener('click',event=>{
   if(!data)return;
+  const batch=event.target.closest('[data-next-batch]');
+  if(batch){
+    const form=batch.closest('[data-archive-source]');
+    form.elements.batch.stepUp();
+    browseDatapoints(form);
+    return;
+  }
+  const next=event.target.closest('[data-record-offset]');
+  if(next){
+    browseDatapoints(next.closest('[data-archive-source]'),Number(next.dataset.recordOffset));
+    return;
+  }
   const sort=event.target.closest('[data-catalogue-sort]');
   if(sort){
     const key=sort.dataset.catalogueSort;
@@ -500,6 +800,19 @@ $('source-table').addEventListener('click',event=>{
   controlSourceMode='engine';controlTag='';
   renderSources();
   $('source-table').querySelector(`[data-source="${CSS.escape(id)}"]`)?.focus();
+});
+$('source-table').addEventListener('change',event=>{
+  const form=event.target.closest('[data-archive-source]');
+  if(!form)return;
+  if(event.target.name==='partition'){
+    form.elements.batch.removeAttribute('max');
+    form.elements.batch.value=1;
+  }
+  form.querySelector('[data-archive-results]').replaceChildren();
+});
+$('source-table').addEventListener('submit',event=>{
+  const form=event.target.closest('[data-archive-source]');
+  if(form){event.preventDefault();browseDatapoints(form);}
 });
 $('batch-table').addEventListener('click',e=>{const b=e.target.closest('[data-batch]');if(!b||!data)return;const id=b.dataset.batch;batchOpen=batchOpen===id?null:id;renderBatches();$('batch-table').querySelector(`[data-batch="${CSS.escape(id)}"]`)?.focus();});
 $('workflow').addEventListener('click',event=>{

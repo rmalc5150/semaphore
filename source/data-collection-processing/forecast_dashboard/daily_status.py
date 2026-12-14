@@ -12,6 +12,7 @@ from constellation.finlight_owner import transferred
 from constellation.gap_worker_inventory import parse_entries
 from constellation.historical_backfill_audit import CATALOG, get
 from constellation.sources import PROVIDERS
+from forecast_dashboard.datapoints import refresh_inventory
 from forecast_dashboard.historical_status import ARM, CONTROLLER, HOSTS, ROOT, instance_states, iso, timestamp, write_snapshot
 from source_pauses import is_paused
 
@@ -140,6 +141,10 @@ def collect():
             groups={'Audited route': {'records':route['records']}} if isinstance(route.get('records'),int) else {})
     if (datetime.now(timezone.utc)-datetime.fromisoformat(public_at)).total_seconds()>1800:
         issues.append('The public archive report was more than 30 minutes old at snapshot time.')
+    try:
+        refresh_inventory(control.s3, control.config['bucket'])
+    except (ClientError, OSError, ValueError):
+        issues.append('The previous production inventory is shown. The latest catalogue could not be verified.')
     return {'schema_version':1, 'checked_at':check, 'attempted_at':check,
             'public_at':public_at, 'publication_audit_at':audit_at, 'issues':issues,
             'instances':[{'id':key,'name':HOSTS[key],'state':hosts[key]} for key in (CONTROLLER,ARM) if key in hosts],

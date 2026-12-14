@@ -14,9 +14,9 @@ from metadata_profile_worker_controller import worker_connection,remote
 
 BASE='http://127.0.0.1:8796'
 
-def assert_loopback(output):
+def assert_loopback(output,port=8796):
     listeners=[l.split()[3] for l in output.splitlines()[1:] if l.startswith('LISTEN')]
-    assert listeners==['127.0.0.1:8796'],listeners
+    assert listeners==[f'127.0.0.1:{port}'],listeners
 
 
 def get(path,**headers):
@@ -55,7 +55,7 @@ def verify_ui():
     snapshot=get('/api/snapshot')
     baseline=next(x for x in snapshot['models'] if x['id']=='eodhd')['methods']['zero_change']['mae_by_horizon']
     registered={source['key'] for source in snapshot['sources']}
-    observed={source['key'] for mode in ('daily','historical') for source in snapshot[mode]['sources']}
+    observed={source['key'] for mode in ('daily','historical') for source in snapshot[mode]['sources']} | set(snapshot['datapoints']['sources'])
     catalogue_size=len(snapshot['sources'])+len(observed-registered)
     with sync_playwright() as playwright:
         browser=playwright.chromium.launch(headless=True,args=['--no-sandbox']);page=browser.new_page(viewport={'width':1366,'height':900})
@@ -87,7 +87,26 @@ def verify_ui():
         expect(caution).to_have_css('color',status_text)
         expect(page.locator('#cards .card')).to_have_count(4)
         expect(page.locator('#cards .big').first).to_have_css('font-weight','200')
+        page.get_by_role('link',name='Metadata',exact=True).click()
+        expect(page).to_have_url(BASE+'/#metadata')
+        expect(page.locator('#title')).to_have_text('Metadata')
+        expect(page.locator('#metadata > #metadata-batches')).to_be_visible()
+        expect(page.locator('[data-engine-detail]')).to_have_count(27)
+        expect(page.get_by_role('heading',name='Ten-record pilot',exact=True)).to_have_count(0)
+        official_pdf=page.locator('[data-engine-detail="ME-08"]')
+        official_pdf.locator('summary').click()
+        expect(official_pdf).to_contain_text('ME-08@1.2.0-draft')
+        expect(official_pdf).to_contain_text('RDS linkage')
+        expect(official_pdf).to_contain_text('Associated data sources')
+        announcements=page.locator('[data-engine-detail="ME-02"]')
+        announcements.locator('summary').click()
+        announcements.locator('a[href="#source-007"]').click()
+        expect(page.locator('#source-table .engine-pilot-details')).to_contain_text('1,387,200 shares')
+        expect(page.locator('#source-table .engine-pilot-details')).to_contain_text('Exchange regulator')
         page.get_by_role('link',name='Data sources',exact=True).click()
+        expect(page.get_by_role('link',name='Batches',exact=True)).to_have_count(0)
+        expect(page.locator('#sources #metadata-batches')).to_have_count(0)
+        expect(page.locator('#metadata-batches')).to_be_hidden()
         expect(page.locator('#catalogue-total')).to_have_css('background-color','oklch(0.869 0.022 252.894)')
         expect(page.locator('#catalogue-total')).to_have_css('color',status_text)
         expect(page.get_by_role('columnheader',name='Daily collection',exact=True)).to_be_visible()
@@ -95,11 +114,14 @@ def verify_ui():
         expect(page.locator('#source-table tr.clickrow')).to_have_count(catalogue_size)
         expect(page.locator('#source-table [data-status-mode="daily"] .pill')).to_have_count(catalogue_size)
         expect(page.locator('#source-table [data-status-mode="historical"] .pill')).to_have_count(catalogue_size)
+        expect(page.locator('#source-table [data-metadata-processing] .pill')).to_have_count(catalogue_size)
         expect(page.get_by_role('combobox',name='Sort',exact=True)).to_have_count(0)
         expect(page.get_by_role('button',name='Next',exact=True)).to_have_count(0)
-        columns=('Source','Daily collection','Historical collection','Profile','Coverage','Inventory rows','Rows committed here')
+        expect(page.locator('#source-audit-summary')).to_contain_text(f"{snapshot['datapoints']['rows']:,}")
+        expect(page.locator('#source-audit-summary')).to_contain_text(f"{snapshot['metadata_publication']['totals']['rows']:,}")
+        columns=('Source','Daily collection','Historical collection','Profile','Metadata processing','Coverage','Collected rows','Metadata rows','Test rows','Proposed metatags')
         for index,label in enumerate(columns):
-            numeric=index>=5
+            numeric=6<=index<=8
             header=page.get_by_role('columnheader',name=label,exact=True)
             button=header.get_by_role('button',name=label,exact=True)
             directions=('descending','ascending') if index==0 or numeric else ('ascending','descending')
@@ -129,6 +151,37 @@ def verify_ui():
         market=page.locator('#source-table [data-source="003"]')
         if market.get_attribute('aria-expanded') != 'true':
             market.click()
+        stored=page.get_by_role('region',name='Stored datapoints',exact=True)
+        part=snapshot['datapoints']['sources']['eodhd_market'][0]
+        expect(stored).to_contain_text(f"{part['rows']:,} committed datapoints")
+        expect(stored.get_by_role('link',name='Batch manifest')).to_have_count(1)
+        stored.get_by_role('button',name='Browse records').click()
+        first=stored.locator('.archive-records summary').first
+        expect(first).to_be_visible(timeout=22000)
+        name=first.inner_text()
+        stored.get_by_role('button',name='Next records').click()
+        expect(first).to_be_visible(timeout=22000)
+        expect(first).not_to_have_text(name)
+        first.click()
+        expect(stored.locator('.archive-records details[open] pre')).to_contain_text('record')
+        metadata=page.get_by_role('region',name='Metadata labels',exact=True)
+        expect(metadata.get_by_role('table',name='Assigned metadata labels')).to_contain_text('measurements')
+        expect(metadata).to_contain_text('ME-20@1.1.0')
+        versions=snapshot['metadata_publication']['sources']['eodhd_market']['versions']
+        assert versions
+        latest=max(versions,key=lambda version: (versions[version]['latest_verified_at'],version))
+        market_row=page.locator('#source-table tr.clickrow').filter(has=page.locator('[data-source="003"]'))
+        expect(market_row.locator('[data-metadata-processing]')).to_contain_text(f'Processed · {latest}')
+        expect(metadata).to_contain_text('Published metadata contract versions')
+        overview=page.get_by_role('region',name='Source overview',exact=True)
+        market_entry=next(source['overview'] for source in snapshot['sources'] if source['id']=='003')
+        expect(overview.locator('dl > div')).to_have_count(len(market_entry['fields']))
+        for index,(field,value) in enumerate(market_entry['fields']):
+            detail=overview.locator('dl > div').nth(index)
+            if field:
+                expect(detail.locator('dt')).to_have_text(field)
+            expect(detail.locator('dd')).to_have_text(value)
+        expect(overview.locator('a[href^="https://s3.console.aws.amazon.com/"]').first).to_be_visible()
         expect(page.get_by_role('heading',name='Available data',exact=True)).to_be_visible()
         expect(page.get_by_role('heading',name='Processing route',exact=True)).to_be_visible()
         page.locator('[data-native-route="003"] summary').click()
@@ -139,12 +192,20 @@ def verify_ui():
         page.get_by_role('combobox',name='Coverage',exact=True).select_option('')
         expect(page.get_by_role('link',name='Daily collection',exact=True)).to_have_count(0)
         expect(page.get_by_role('link',name='Historical collection',exact=True)).to_have_count(0)
+        page.get_by_label('Search sources').fill('uspto_odp')
+        page.locator('#source-table [data-source="040"]').click()
+        expect(page.get_by_role('region',name='Source overview')).to_contain_text('Separate office batch')
+        page.locator('#source-table [data-source="063"]').click()
+        expect(page.get_by_role('region',name='Source overview')).to_contain_text('063 USPTO Office Actions [uspto_odp]')
+        expect(page.get_by_role('region',name='Source overview')).not_to_contain_text('Separate office batch')
         page.get_by_label('Search sources').fill('finlight')
         finlight=page.locator('#source-table [data-source="011"]')
         row=page.locator('#source-table tr.clickrow').filter(has=page.locator('[data-source="011"]'))
         expect(row.locator('[data-status-mode="daily"] .pill')).to_be_visible()
         expect(row.locator('[data-status-mode="historical"] .pill')).to_be_visible()
         finlight.click()
+        expect(page.get_by_role('region',name='Metadata labels').get_by_text('news.article_id',exact=True)).to_be_visible()
+        expect(page.get_by_role('region',name='Source overview')).to_contain_text('011 Finlight news [finlight]')
         daily=page.locator('[data-collection="daily:011"]')
         daily.locator('summary').click()
         expect(daily).to_contain_text('News capture checkpoint')
@@ -161,16 +222,36 @@ def verify_ui():
         expect(marketaux).to_contain_text('Collection only')
         expect(marketaux.locator('[data-status-mode="historical"] .pill')).to_have_text('No record')
         marketaux.get_by_role('button').click()
+        expect(page.get_by_role('region',name='Source overview')).to_contain_text('No matching entry')
         page.locator('[data-collection="daily:collection:marketaux"] summary').click()
         expect(page.locator('[data-collection="daily:collection:marketaux"]')).to_contain_text('News capture checkpoint')
+        page.get_by_label('Search sources').fill('500 Global portfolio and cohorts')
+        page.locator('#source-table [data-source="138"]').click()
+        proposed=page.get_by_role('region',name='Proposed metatags')
+        expect(proposed.get_by_text('publication_context.intended_audiences[].code',exact=True)).to_be_visible()
+        expect(proposed.get_by_text('html.canonical_url',exact=True)).to_be_visible()
+        assert proposed.evaluate('''plan => [...plan.querySelectorAll('.engine-tag-group')].every(group =>
+          group.querySelector('h4').getBoundingClientRect().bottom <= group.querySelector('ul').getBoundingClientRect().top)''')
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Source catalogue has horizontal document overflow on mobile'
+        assert proposed.evaluate('''plan => plan.clientWidth <= plan.closest('.table-scroll').clientWidth'''), 'Proposed tags exceed the visible catalogue width'
         page.set_viewport_size({'width':1366,'height':900})
         page.evaluate("location.hash='history'")
         expect(page).to_have_url(BASE+'/#sources')
         page.get_by_role('link',name='ML workflow',exact=True).click()
         expect(page.locator('#workflow-jobs .workflow-job')).to_have_count(18)
         expect(page.locator('#workflow-detail')).to_contain_text('Point-in-time evidence store')
+        page.get_by_role('button',name='Add configuration',exact=True).click()
+        editor=page.get_by_role('dialog',name='Add configuration')
+        expect(editor.get_by_label('Configuration name')).to_be_visible()
+        expect(editor.get_by_label('Start from')).to_have_value('1@1')
+        editor.get_by_role('button',name='Cancel').click()
+        page.get_by_role('button',name='Edit node').click()
+        editor=page.get_by_role('dialog',name='Edit Point-in-time evidence store')
+        expect(editor.get_by_label('Implementation')).to_have_value('forecast_workflow.store_point_in_time_evidence@1')
+        expect(editor.get_by_role('button',name='Save new revision')).to_be_visible()
+        editor.get_by_role('button',name='Cancel').click()
+        expect(page.get_by_role('button',name='Delete configuration')).to_be_visible()
         diagram=page.locator('#workflow-diagram-image')
         expect(diagram).to_have_attribute('alt',re.compile('18 stages and 27 connections'))
         page.wait_for_function('document.querySelector("#workflow-diagram-image")?.naturalWidth > 0')
@@ -192,7 +273,20 @@ def verify_ui():
         expect(page.locator('#workflow-detail')).to_contain_text('Next eligible update')
         page.locator('#workflow-detail [data-stage="J"]').click()
         expect(page.locator('#workflow-detail h2')).to_have_text('Latent graph')
-        page.get_by_role('link',name='Batches',exact=True).click()
+        page.goto(BASE+'/#batches')
+        expect(page).to_have_url(BASE+'/#metadata-batches')
+        expect(page.get_by_role('link',name='Metadata',exact=True)).to_have_attribute('aria-current','page')
+        batch_picker=page.locator('#metadata-batch-picker')
+        batch_picker.get_by_role('combobox',name='Source',exact=True).select_option('003')
+        batch_picker.get_by_role('button',name='Browse datapoints').click()
+        batch_picker.locator('[data-batch-record]').first.check(timeout=22000)
+        selection=page.get_by_role('table',name='Selected datapoints and engines')
+        expect(selection.get_by_role('checkbox',name=re.compile('ME-20@1.1.0'))).to_be_checked()
+        expect(page.get_by_role('button',name='Run metadata batch')).to_be_enabled()
+        selection.get_by_role('button',name='Remove').click()
+        expect(page.get_by_role('button',name='Run metadata batch')).to_be_disabled()
+        expect(page.locator('#metadata-batch-results')).to_be_visible()
+        page.locator('#publication-batches summary').click()
         page.get_by_role('combobox',name='Outcome',exact=True).select_option('committed')
         page.locator('#batch-table button').first.click();expect(page.locator('#batch-table .row-detail')).to_contain_text('Athena query ID')
         page.get_by_role('link',name='ML experiments',exact=True).click()
@@ -308,6 +402,7 @@ def main():
     assert_loopback(subprocess.check_output(['ss','-lnt','( sport = :8796 )'],text=True))
     with worker_connection() as s:
         assert_loopback(remote(s,['ss','-lnt','( sport = :8796 )'],capture_output=True,text=True,check=True).stdout)
+        assert_loopback(remote(s,['ss','-lnt','( sport = :8797 )'],capture_output=True,text=True,check=True).stdout,8797)
         remote(s,['systemctl','is-active','optima-forecast-dashboard.service'],check=True)
     subprocess.run(['systemctl','is-active','optima-forecast-dashboard-mirror.service'],check=True)
     for path,headers,status in [('/healthz',{'Host':'not-local.invalid'},403),('/controller-feed.json',{},404)]:
@@ -315,6 +410,7 @@ def main():
         except HTTPError as e: assert e.code==status,(path,e.code)
         else:raise AssertionError(f'Unexpectedly exposed {path}')
     live=ensure_heartbeat()
+    assert_loopback(subprocess.check_output(['ss','-lnt','( sport = :8797 )'],text=True),8797)
     assert len(live['sources'])==live['status']['catalogue_rows']>200
     audit=live['source_audit']['summary']
     assert audit['catalogue_routes']==len(live['sources'])
@@ -326,7 +422,7 @@ def main():
     configs=live['workflow_configurations']
     recorded = {(c['key'],t['test'],t['state']) for c in configs for t in c['tests']}
     assert {('1@1','A','blocked'),('2@1','A','complete'),('3@1','A','complete')} <= recorded
-    print(json.dumps({'status':'passed','private_listeners':2,'fresh_feed_verified':True,'browser_views_verified':5,
+    print(json.dumps({'status':'passed','private_listeners':2,'fresh_feed_verified':True,'browser_views_verified':6,
                       'historical_sources':len(live['historical']['sources']),'daily_sources':len(live['daily']['sources']),
                       'catalogue_rows':len(live['sources']),'source_keys_committed':live['status']['fresh_sources'],
                       'committed_observations':live['status']['fresh_committed_observations'],'processing_state':live['status']['status']},indent=2))

@@ -96,12 +96,13 @@ def main():
         uid=remote(s,['id','-u'],capture_output=True,text=True,check=True,timeout=8).stdout.strip()
         if not uid.isdecimal():raise SystemExit('Unexpected worker identity')
         remote(s,['install','-d','-m','700',WORKER_DASH],check=True,timeout=12)
-        for name in ('server.py','cockpit.py','cockpit.js','control_job.py','index.html','dashboard.css','dashboard.js','semaphoreLogo.webp'):
+        for name in ('server.py','cockpit.py','configuration_store.py','cockpit.js','control_job.py','experiment_sampling.py',
+                     'metadata_batch.py','batch_controls.js','experiment_controls.js','index.html','dashboard.css','dashboard.js','semaphoreLogo.webp'):
             upload(s,WORKER_DASH+'/'+name,(HERE/name).read_bytes())
         code_dir=WORKER_DASH+'/control-code'
         remote(s,['install','-d','-m','700',code_dir,WORKER_DASH+'/control'],check=True,timeout=12)
         for name in ('forecast_workflow.py','forecast_workflow.json','forecast_configurations.py','forecast_configurations.json',
-                     'forecast_signal_lab.py','forecast_eodhd_baseline.py','forecast_regime_diagnostic.py'):
+                     'forecast_signal_lab.py','forecast_eodhd_baseline.py','forecast_regime_diagnostic.py','forecast_bridge_worker.py'):
             upload(s,code_dir+'/'+name,(ROOT/name).read_bytes())
         upload(s,code_dir+'/experiments.py',(HERE/'experiments.py').read_bytes())
         diagram_dir=WORKER_DASH+'/diagrams'

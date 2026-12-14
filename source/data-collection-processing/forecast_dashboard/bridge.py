@@ -1,6 +1,8 @@
 """Mirror limited telemetry and provide a private controller-to-worker SSH hop."""
 import argparse
+from contextlib import contextmanager, nullcontext
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -13,6 +15,7 @@ from metadata_profile_worker_controller import worker_connection, remote, BOARD,
 from telemetry import snapshot
 
 PORT=8796
+ARCHIVE_PORT=8797
 WORKER_DASH='/home/ec2-user/semiotic-run/dashboard'
 FEED=WORKER_DASH+'/controller-feed.json'
 DEFAULT=ROOT/'sandbox/semiotic/forecast-30000-2026-12-11'
@@ -20,7 +23,20 @@ DEFAULT=ROOT/'sandbox/semiotic/forecast-30000-2026-12-11'
 
 def forward(ssh):
     subprocess.run([*ssh[:-1],'-o','ExitOnForwardFailure=yes','-O','forward','-L',
-                    f'127.0.0.1:{PORT}:127.0.0.1:{PORT}',ssh[-1]],check=True,timeout=12)
+                    f'127.0.0.1:{PORT}:127.0.0.1:{PORT}','-R',
+                    f'127.0.0.1:{ARCHIVE_PORT}:127.0.0.1:{ARCHIVE_PORT}',ssh[-1]],check=True,timeout=12)
+
+
+@contextmanager
+def archive_reader():
+    env={**os.environ,'AWS_CONFIG_FILE':'/dev/null','AWS_SHARED_CREDENTIALS_FILE':'/dev/null'}
+    command=[str(ROOT/'.venv-athena/bin/python'),'-B','-m','forecast_dashboard.datapoints']
+    process=subprocess.Popen(command,cwd=ROOT,env=env)
+    try:
+        yield
+    finally:
+        process.terminate()
+        process.wait(timeout=10)
 
 
 def put_snapshot(ssh,run):
@@ -37,7 +53,7 @@ def main():
     a=ap.parse_args()
     if Path(BOARD).read_text().strip()!=CONTROLLER_ID:raise SystemExit('Run the dashboard mirror on the controller.')
     if not a.run.is_dir():raise SystemExit('Run directory not found.')
-    with worker_connection() as s:
+    with worker_connection() as s, (nullcontext() if a.once else archive_reader()):
         if not a.once:forward(s)
         put_snapshot(s,a.run)
         print('Dashboard feed synchronized'+('' if a.once else ' and private controller tunnel established.'),flush=True)

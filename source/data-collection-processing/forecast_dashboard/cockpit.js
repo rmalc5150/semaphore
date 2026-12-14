@@ -1,5 +1,5 @@
 'use strict';
-let controlState={token:null,runnable:{},jobs:[]};
+let controlState={token:null,jobs:[]};
 let controlHealthy=false;
 let controlSourceMode='engine';
 let controlTag='';
@@ -15,17 +15,17 @@ function controlForm(action, fields, label, scope){
 }
 
 function stageControls(config,stage){
-  const executable=(controlState.runnable[config.key]||[]).includes(stage);
+  const executable=(config.runnable||[]).includes(stage);
   const fields=`data-config="${esc(config.key)}" data-node="${esc(stage)}"`;
   const test=`<label>Test ID<input name="test" required value="B" maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9_\\-]*"></label>`;
   const cutoff=(config.cutoff||new Date().toISOString()).slice(0,19);
-  const stageFields=config.key==='1@1'?`${test}<label>Cutoff (UTC)<input name="cutoff" type="datetime-local" step="1" required value="${esc(cutoff)}"></label>
+  const stageFields=config.runtime==='1@1'?`${test}<label>Cutoff (UTC)<input name="cutoff" type="datetime-local" step="1" required value="${esc(cutoff)}"></label>
     ${stage==='K'?'<label>Day-ahead price series<select name="hub"><option value="TH_NP15_GEN-APND">CAISO NP15</option><option value="TH_SP15_GEN-APND">CAISO SP15</option></select></label><label>Gaussian HMM regimes<input name="states" type="number" min="2" max="3" value="2" required></label><label>Fit iterations<input name="iterations" type="number" min="5" max="40" value="20" required></label>':''}
     ${stage==='N'?'<label class="control-wide">Observed or hypothetical input (JSON)<textarea name="input" required placeholder="Enter the kind, input_id and payload"></textarea></label>':''}`:
     `${test}<label>Epochs<input name="epochs" type="number" min="1" max="20" value="6" required></label>
     <label>Learning rate<input name="learning_rate" type="number" min="0.0001" max="0.03" step="0.0001" value="0.003" required></label>
     <label>Ridge penalty<input name="ridge_alpha" type="number" min="0.01" max="100" step="0.01" value="3" required></label>`;
-  const label=config.key==='1@1'?'Run stage':'Run holdout calibration';
+  const label=config.runtime==='1@1'?'Run stage':'Run holdout calibration';
   const coverage=data.source_audit?.summary?.tag_rows;
   const readiness=config.key==='1@1'&&coverage ? {
     C:`${count(coverage.free_text_mentions)} audited observations carry free-text mentions.`,
@@ -39,7 +39,7 @@ function stageControls(config,stage){
     ${readiness?`<p class="muted">${esc(readiness)}</p>`:''}
     ${!controlHealthy?no('Connecting to the worker controls.'):executable?
       controlForm('workflow',stageFields,label,fields):
-      `<p class="muted">This stage is awaiting an operational model adapter. Record its calibration settings or data requirements here.</p>
+      `<p class="muted">Choose an implementation that supports the model plan, or record the calibration requirements.</p>
        ${controlForm('stage_plan','<label class="control-wide">Calibration plan<textarea name="note" required maxlength="1200"></textarea></label>','Save calibration plan',fields)}`}
     <div data-cockpit-jobs="stage" data-config="${esc(config.key)}" data-node="${esc(stage)}"></div></div>`;
 }
@@ -97,10 +97,10 @@ function refreshJobLists(){
 }
 
 function additionalTests(config){
-  return controlState.jobs.filter(j=>j.request.action==='workflow'&&j.request.configuration===config.key&&j.request.fingerprint===config.fingerprint)
-    .map(j=>({test:j.request.test,title:j.request.label,execution:`cockpit-${j.id.slice(0,12)}`,cutoff:j.result?.cutoff,
-      state:j.result?.metrics?'complete':j.state==='complete'?'awaiting_evaluation':j.state,
-      jobs:j.result?.jobs||{},metrics:j.result?.metrics||null}));
+  return controlState.jobs.filter(j=>['workflow','experiment_run'].includes(j.request.action)&&j.request.configuration===config.key&&j.request.fingerprint===config.fingerprint)
+    .map(j=>({test:j.request.test,title:j.request.label,execution:`cockpit-${j.id.slice(0,12)}`,cutoff:j.request.cutoff,
+      state:j.state==='complete'&&j.request.action==='workflow'&&!j.result?.metrics?'awaiting_evaluation':j.state,
+      jobs:j.result?.jobs||j.stages||{},metrics:j.result?.metrics||null,experiment:j.request.action==='experiment_run'?j:null}));
 }
 
 function latestStageJob(config,stage){
@@ -119,6 +119,8 @@ async function refreshCockpit(){
     controlHealthy=true;
     if(data&&(initial||changed)&&view==='models')renderModels();
     if(data&&initial&&['workflow','sources'].includes(view))renderView();
+    if(data&&initial&&view==='metadata')renderBatchSelection();
+    if(data&&(initial||changed)&&view==='metadata')renderMetadataBatchResults();
     if(initial||changed)refreshJobLists();
   }catch(e){ /* The next poll will retry the private connection. */ }
 }
@@ -128,6 +130,48 @@ async function postControl(path, body){
   const result=await reply.json();
   if(!reply.ok)throw new Error(result.error||'The worker rejected this request.');
   return result;
+}
+
+function openWorkflowEditor(action){
+  if(!data?.workflow_configurations?.length)return;
+  const form=$('workflow-editor-form');
+  const config=data.workflow_configurations.find(item=>item.key===selectedConfiguration);
+  form.dataset.workflowAction=action;
+  form.dataset.config=config?.key||'';
+  form.dataset.stage=selectedStage;
+  $('workflow-editor-status').textContent='';
+  if(action==='edit_node'){
+    if(!config)return;
+    const code=config.adapter_options[selectedStage];
+    const chosen=config.adapter_bindings[selectedStage];
+    $('workflow-editor-title').textContent=`Edit ${config.workflow.stages[selectedStage].name}`;
+    $('workflow-editor-fields').innerHTML=`
+      <label>Implementation<select name="adapter"><option value="">Unassigned</option>
+      ${code?`<option value="${esc(code)}" ${code===chosen?'selected':''}>${esc(code)}</option>`:''}</select></label>
+      <label class="control-wide">Models, one per line<textarea name="model" maxlength="700">${esc((config.model_plan[selectedStage]||[]).join('\n'))}</textarea></label>`;
+    $('workflow-editor-save').textContent='Save new revision';
+  }else{
+    const available=action==='restore'?data.workflow_configurations.filter(item=>item.archived):data.workflow_configurations;
+    $('workflow-editor-title').textContent=action==='restore'?'Restore configuration':'Add configuration';
+    $('workflow-editor-fields').innerHTML=`
+      ${action==='create'?'<label>Configuration name<input name="name" maxlength="100" required></label>':''}
+      <label>${action==='create'?'Start from':'Configuration'}<select name="configuration">
+        ${available.map(item=>`<option value="${esc(item.key)}" ${item.key===config?.key?'selected':''}>${esc(item.name)} · ${esc(item.key)}</option>`).join('')}
+      </select></label>`;
+    $('workflow-editor-save').textContent=action==='restore'?'Restore':'Add configuration';
+  }
+  $('workflow-editor').showModal();
+}
+
+async function updateWorkflowConfig(request){
+  if(!controlHealthy)throw new Error('The worker controls are connecting. Try again shortly.');
+  const result=await postControl('/api/cockpit/configurations',request);
+  selectedConfiguration=result.action==='archive'?null:result.configuration;
+  const status=$('workflow-management-status');
+  status.textContent={archive:'Configuration deleted. Its revisions and experiments remain available.',
+    create:'Configuration added.',edit_node:'Saved as a new revision.',restore:'Configuration restored.'}[result.action];
+  status.hidden=false;
+  await refresh();
 }
 
 function controlRequest(form){
@@ -158,6 +202,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     finally{button.disabled=false;}
   });
   document.body.addEventListener('click',async event=>{
+    if(event.target.closest('#workflow-edit-node'))openWorkflowEditor('edit_node');
     const stop=event.target.closest('[data-job-cancel]');
     if(stop){
       try{await postControl('/api/cockpit/cancel',{id:stop.dataset.jobCancel});await refreshCockpit();}
@@ -171,6 +216,29 @@ window.addEventListener('DOMContentLoaded',()=>{
     $('source-controls')?.scrollIntoView({block:'start'});
     $('source-controls')?.focus({preventScroll:true});
   });
+  $('workflow-add').addEventListener('click',()=>openWorkflowEditor('create'));
+  $('workflow-restore').addEventListener('click',()=>openWorkflowEditor('restore'));
+  $('workflow-editor-cancel').addEventListener('click',()=>$('workflow-editor').close());
+  $('workflow-delete').addEventListener('click',async ()=>{
+    const configuration=selectedConfiguration;
+    if(!configuration||!confirm('Delete this configuration from the workflow list? Its experiment results will remain available.'))return;
+    try{await updateWorkflowConfig({action:'archive',configuration});}
+    catch(error){const status=$('workflow-management-status');status.textContent=error.message;status.hidden=false;}
+  });
+  async function saveEditor(){
+    const form=$('workflow-editor-form');
+    const button=$('workflow-editor-save');
+    if(button.disabled||!form.reportValidity())return;
+    button.disabled=true;
+    try{
+      await updateWorkflowConfig({action:form.dataset.workflowAction,configuration:form.dataset.config,
+        stage:form.dataset.stage,...Object.fromEntries(new FormData(form))});
+      $('workflow-editor').close();
+    }catch(error){$('workflow-editor-status').textContent=error.message;}
+    finally{button.disabled=false;}
+  }
+  $('workflow-editor-save').addEventListener('click',saveEditor);
+  $('workflow-editor-form').addEventListener('submit',event=>{event.preventDefault();saveEditor();});
   refreshCockpit();
   setInterval(refreshCockpit,3000);
 });

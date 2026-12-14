@@ -6,6 +6,7 @@ After=network-online.target
 [Service]
 Type=oneshot
 User=ec2-user
+Environment=AWS_CONFIG_FILE=/dev/null AWS_SHARED_CREDENTIALS_FILE=/dev/null
 WorkingDirectory=/home/ec2-user/data-collection-processing
 ExecStart=/home/ec2-user/data-collection-processing/.venv-athena/bin/python -B -m forecast_dashboard.historical_status
 TimeoutStartSec=4min

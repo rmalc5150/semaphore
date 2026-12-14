@@ -1,0 +1,235 @@
+{
+  "seed": 20261213,
+  "entries": {
+    "011": {
+      "catalogue_id": "011",
+      "source_key": "finlight",
+      "source_name": "Finlight news",
+      "configured_engine": "ME-01@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/finlight/1406f7ce84b95e436f76f080b7d2365cd71430450d499d09004d8da76efde6fa",
+      "sha256": "1406f7ce84b95e436f76f080b7d2365cd71430450d499d09004d8da76efde6fa",
+      "source_fallback": "J"
+    },
+    "007": {
+      "catalogue_id": "007",
+      "source_key": "hkex_news",
+      "source_name": "HKEX announcements",
+      "configured_engine": "ME-02@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/hkex_news/d7590cd98fd5a750f176625de00f6cf81dde2545a6c328c8b9c782686ae743b5",
+      "sha256": "d7590cd98fd5a750f176625de00f6cf81dde2545a6c328c8b9c782686ae743b5",
+      "source_fallback": "L"
+    },
+    "027": {
+      "catalogue_id": "027",
+      "source_key": "europe_pmc_fulltext",
+      "source_name": "Europe PMC full text",
+      "configured_engine": "ME-03@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/europe_pmc_fulltext/a803e0d34712911874267238b1fedbadf6a42a670b8311ceea086d62d9bc856f",
+      "sha256": "a803e0d34712911874267238b1fedbadf6a42a670b8311ceea086d62d9bc856f",
+      "source_fallback": "J"
+    },
+    "174": {
+      "catalogue_id": "174",
+      "source_key": "market_source_174",
+      "source_name": "UK Companies House filing history and document API",
+      "configured_engine": "ME-07@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/market-workbook-v1/historical-exports/market_source_174/filing_documents/2016/d6e475a6712b8e02ee1601b6d28571d5682860a123230c850c56ba8e752bbb0f",
+      "sha256": "d6e475a6712b8e02ee1601b6d28571d5682860a123230c850c56ba8e752bbb0f",
+      "source_fallback": "P"
+    },
+    "019": {
+      "catalogue_id": "019",
+      "source_key": "ema_medicines",
+      "source_name": "EMA medicines",
+      "configured_engine": "ME-10@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/ema_medicines/62a041a2d2e01e96988b891416dd0f1d6e58aa3147f8e3c0b0dfcd3464789993",
+      "sha256": "62a041a2d2e01e96988b891416dd0f1d6e58aa3147f8e3c0b0dfcd3464789993",
+      "source_fallback": "R"
+    },
+    "043": {
+      "catalogue_id": "043",
+      "source_key": "usa_spending",
+      "source_name": "USAspending federal awards",
+      "configured_engine": "ME-11@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/usa_spending/ff5a943b2109d8d2c8772c7568eb5b4aa893a9fd8b5edd0b2233a67855f3d3b6",
+      "sha256": "ff5a943b2109d8d2c8772c7568eb5b4aa893a9fd8b5edd0b2233a67855f3d3b6",
+      "source_fallback": "P"
+    },
+    "070": {
+      "catalogue_id": "070",
+      "source_key": "ember_electricity_demand_and_generation",
+      "source_name": "Ember electricity demand and generation",
+      "configured_engine": "ME-12@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/ember_electricity_demand_and_generation/1160408efdb0cd986027a17734581ce8f0eb3e52f2db8cd1562649aa688cf318",
+      "sha256": "1160408efdb0cd986027a17734581ce8f0eb3e52f2db8cd1562649aa688cf318",
+      "source_fallback": "D"
+    },
+    "004": {
+      "catalogue_id": "004",
+      "source_key": "hkex_prices",
+      "source_name": "HKEX prices",
+      "configured_engine": "ME-20@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/objects/hkex_prices/38a1063cae9d04ff0b68973484a379f26b6d30b608f976bedc5dce8fce96b090",
+      "sha256": "38a1063cae9d04ff0b68973484a379f26b6d30b608f976bedc5dce8fce96b090",
+      "source_fallback": "L"
+    },
+    "063": {
+      "catalogue_id": "063",
+      "source_key": "uspto_odp",
+      "source_name": "USPTO Office Actions",
+      "configured_engine": "ME-21@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/source_documents/uspto_odp/ab6b5d8ed75ec84745a46835662f7907eb3a63d46dc671f95a66536560c57e2b",
+      "sha256": "ab6b5d8ed75ec84745a46835662f7907eb3a63d46dc671f95a66536560c57e2b",
+      "source_fallback": "P"
+    },
+    "001": {
+      "catalogue_id": "001",
+      "source_key": "gleif_legal_entities",
+      "source_name": "GLEIF legal entities",
+      "configured_engine": "ME-25@1.1.0",
+      "archive_uri": "https://s3.console.aws.amazon.com/s3/object/data-collection-059416028963-us-east-1-an?region=us-east-1&prefix=research-data/constellation-backfill/public-capture/objects/gleif_legal_entities/904d4fbc7630fdb133d73864699a7d6d91b2f339640453cbf52f32e60d2d236f",
+      "sha256": "904d4fbc7630fdb133d73864699a7d6d91b2f339640453cbf52f32e60d2d236f",
+      "source_fallback": "K"
+    }
+  },
+  "references": {
+    "001": {
+      "state": "admitted",
+      "facts": {
+        "period": "2022-01",
+        "quality_score": 99.98,
+        "issuers_passing": 39
+      },
+      "purpose": "report_data_quality",
+      "isic_basis": "source_fallback",
+      "event_type": null,
+      "audiences": [],
+      "tone": "favorable"
+    },
+    "004": {
+      "state": "admitted",
+      "facts": {
+        "close": 25716.5,
+        "prior_close": 25220.02,
+        "percent_change": 1.969
+      },
+      "purpose": "report_market_observations",
+      "isic_basis": "content_activity",
+      "event_type": null,
+      "audiences": [],
+      "tone": null
+    },
+    "007": {
+      "state": "admitted",
+      "facts": {
+        "issuer": "Beisen Holding Limited",
+        "shares": 1387200,
+        "total_paid": 4557370,
+        "currency": "HKD",
+        "effective_at": "2026-10-23"
+      },
+      "purpose": "exchange_disclosure",
+      "isic_basis": "content_activity",
+      "event_type": "share_repurchase",
+      "audiences": [
+        "exchange_regulator"
+      ],
+      "tone": null
+    },
+    "011": {
+      "state": "held_original_unavailable",
+      "facts": {
+        "published_at": "2023-08-22T11:39:55.000Z"
+      },
+      "purpose": null,
+      "isic_basis": null,
+      "event_type": null,
+      "audiences": [],
+      "tone": null
+    },
+    "019": {
+      "state": "admitted",
+      "facts": {
+        "product": "Norvir",
+        "product_id": "EMEA/H/C/000127",
+        "status": "Authorised"
+      },
+      "purpose": "report_authorization_status",
+      "isic_basis": "content_activity",
+      "event_type": "authorization_status",
+      "audiences": [],
+      "tone": null
+    },
+    "027": {
+      "state": "admitted",
+      "facts": {
+        "doi": "10.1002/ams2.70001",
+        "pmcid": "PMC11359704",
+        "study_design": "case-report"
+      },
+      "purpose": "report_clinical_case",
+      "isic_basis": "content_activity",
+      "event_type": null,
+      "audiences": [
+        "clinical_practitioners"
+      ],
+      "tone": null
+    },
+    "043": {
+      "state": "admitted",
+      "facts": {
+        "award_id": "75D30127F00001",
+        "amount": 350450.54,
+        "performance_start": "2026-12-01",
+        "performance_end": "2027-11-30"
+      },
+      "purpose": "report_contract_award",
+      "isic_basis": "content_activity",
+      "event_type": "awarded_contract_to",
+      "audiences": [],
+      "tone": null
+    },
+    "063": {
+      "state": "admitted",
+      "facts": {
+        "application_id": "63515932",
+        "effective_at": "2024-07-28",
+        "event_code": "EXPRO"
+      },
+      "purpose": "report_prosecution_history",
+      "isic_basis": "source_fallback",
+      "event_type": "patent_application_expiry",
+      "audiences": [],
+      "tone": null
+    },
+    "070": {
+      "state": "admitted",
+      "facts": {
+        "geography": "FRA",
+        "period": "2016-01",
+        "demand": 49.52,
+        "unit": "TWh"
+      },
+      "purpose": "report_electricity_demand",
+      "isic_basis": "content_activity",
+      "event_type": null,
+      "audiences": [],
+      "tone": null
+    },
+    "174": {
+      "state": "held_original_unreadable",
+      "facts": {},
+      "purpose": null,
+      "isic_basis": null,
+      "event_type": null,
+      "audiences": [],
+      "tone": null
+    }
+  },
+  "prior_original_probe": {
+    "011": {
+      "http_status": 403,
+      "state": "held_original_unavailable"
+    }
+  }
+}

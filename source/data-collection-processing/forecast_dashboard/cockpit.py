@@ -9,14 +9,14 @@ import subprocess
 from threading import Lock, Thread
 from uuid import uuid4
 import os
+from configuration_store import read_store, snapshot_with_revisions, update
 
 JOB_ID = re.compile(r'[a-f0-9]{32}\Z')
 TEST_ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,39}\Z')
 FIELD = re.compile(r'[A-Za-z0-9_.\[\]-]{1,110}\Z')
+SHA256 = re.compile(r'[a-f0-9]{64}\Z')
+PROFILE_FAMILY = re.compile(r'ME-(0[1-9]|1[0-9]|2[0-7])(?:@[0-9.]+)?\Z')
 ACTIVE = {'queued', 'running', 'cancelling'}
-RUNNABLE = {'1@1': {'A', 'B', 'K', 'N'},
-            '2@1': {'PRICES', 'WINDOWS', 'SPLIT', 'ZERO', 'RIDGE', 'TFT', 'R'},
-            '3@1': {'PANEL', 'SPLIT', 'BASE', 'MARKET', 'FUSED', 'R'}}
 
 
 def stamp():
@@ -53,13 +53,88 @@ def instant(value):
     return moment.astimezone(timezone.utc).isoformat()
 
 
+def metadata_batch_request(request, feed):
+    items=request.get('items')
+    if not isinstance(items,list) or not 1<=len(items)<=24:
+        raise ValueError('Select 1 to 24 stored datapoints.')
+    title=request.get('name','')
+    if not isinstance(title,str) or len(title.strip())>80:
+        raise ValueError('Use a batch name of up to 80 characters.')
+    sources={source['id']:source for source in feed.get('sources',[])}
+    archive=(feed.get('datapoints') or {}).get('sources',{})
+    normalized=[]
+    seen=set()
+    for item in items:
+        if not isinstance(item,dict) or not isinstance(item.get('catalogue_id'),str):
+            raise ValueError('Select a registered catalogue route.')
+        source=sources.get(item['catalogue_id'])
+        if not source:
+            raise ValueError('The selected source is no longer registered.')
+        key=source['key']
+        dataset,digest,row_sha=(item.get(field) for field in ('dataset','digest','row_sha256'))
+        if not any(part['dataset']==dataset and part['sha256']==digest for part in archive.get(key,[])):
+            raise ValueError('Select datapoints from a currently verified archive partition.')
+        audit=source.get('audit') or {}
+        if sum(route['key']==key for route in sources.values())>1 and dataset not in audit.get('datasets',[]):
+            raise ValueError('This dataset is not bound to the selected catalogue route.')
+        options=[source.get('profile'),audit.get('configured_profile'),*audit.get('secondary_profiles',[]),
+                 *audit.get('profiles_executed',{})]
+        allowed={f'ME-{match[1]}@1.1.0' for value in options if (match:=PROFILE_FAMILY.fullmatch(value or ''))}
+        profiles=item.get('profiles')
+        if not isinstance(profiles,list) or not profiles or any(not isinstance(p,str) or p not in allowed for p in profiles):
+            raise ValueError('Choose registered engine profiles for every selected datapoint.')
+        profiles=list(dict.fromkeys(profiles))
+        record_id=item.get('record_id')
+        if not isinstance(record_id,str) or len(record_id)>300 or not isinstance(row_sha,str) or not SHA256.fullmatch(row_sha):
+            raise ValueError('The selected datapoint locator is incomplete.')
+        batch=integer(item.get('batch'),1,10000000,'Stored batch number')
+        offset=integer(item.get('offset'),0,2**53-1,'Record offset')
+        identity=(key,dataset,digest,batch,offset)
+        if identity in seen:
+            raise ValueError('Each saved datapoint can appear only once in a batch.')
+        seen.add(identity)
+        normalized.append({'catalogue_id':source['id'],'source_key':key,'dataset':dataset,'digest':digest,
+                           'batch':batch,'offset':offset,'row_sha256':row_sha,'record_id':record_id,'profiles':profiles})
+    if sum(len(row['profiles']) for row in normalized)>24:
+        raise ValueError('Select up to 24 datapoint and engine combinations per batch.')
+    return {'action':'metadata_batch','label':title.strip() or 'Metadata batch','items':normalized}
+
+
 def validate(request, feed):
     if not isinstance(request, dict):
         raise ValueError('Expected a JSON request object')
     kind = request.get('action')
+    if kind == 'metadata_batch':
+        return metadata_batch_request(request,feed)
+    if kind in {'experiment_sample', 'experiment_run'}:
+        config = next((c for c in feed.get('workflow_configurations', []) if c['key'] == request.get('configuration')), None)
+        if not config or config.get('archived') or config['runtime'] != '1@1' or not {'A', 'B'} <= set(config['runnable']):
+            raise ValueError('Choose a configuration with both evidence adapters enabled')
+        result = {'action':kind, 'configuration':config['key'], 'fingerprint':config['fingerprint']}
+        if kind == 'experiment_run':
+            test, sample_job = request.get('test'), request.get('sample_job')
+            if not isinstance(test, str) or not TEST_ID.fullmatch(test):
+                raise ValueError('Enter a test ID using letters, numbers, underscores or hyphens')
+            if not isinstance(sample_job, str) or not JOB_ID.fullmatch(sample_job):
+                raise ValueError('Assign a sample before launching the test')
+            stage = request.get('stage')
+            if stage not in ('B', 'R') or stage not in config['workflow']['stages']:
+                raise ValueError('Choose an available experiment target')
+            return {**result, 'test':test, 'sample_job':sample_job, 'stage':stage,
+                    'label': 'Sampled evidence check' if stage == 'B' else 'Sampled full workflow'}
+        known = {s['key'] for s in feed.get('sources', []) if s.get('key')}
+        exclude, weights = request.get('exclude', []), request.get('weights', {})
+        if not isinstance(exclude, list) or any(not isinstance(key, str) or key not in known for key in exclude):
+            raise ValueError('Exclusions must use registered source keys')
+        if not isinstance(weights, dict) or weights.keys() - known or weights.keys() & set(exclude):
+            raise ValueError('Weights must use registered, non-excluded source keys')
+        return {**result, 'label':'Random evidence assignment', 'cutoff':instant(request.get('cutoff')),
+                'size':integer(request.get('size'), 1, 100000, 'Sample size'),
+                'seed':integer(request.get('seed'), 0, 2**32 - 1, 'Seed'), 'exclude':sorted(set(exclude)),
+                'weights':{key:number(value, 0.1, 100, 'Source weight') for key,value in weights.items()}}
     if kind == 'stage_plan':
         config = next((c for c in feed.get('workflow_configurations', []) if c['key'] == request.get('configuration')), None)
-        if not config or request.get('stage') not in config['workflow']['stages']:
+        if not config or config.get('archived') or request.get('stage') not in config['workflow']['stages']:
             raise ValueError('Unknown configuration or stage')
         note = request.get('note')
         if not isinstance(note, str) or not 1 <= len(note.strip()) <= 1200:
@@ -71,14 +146,14 @@ def validate(request, feed):
         if not config or request.get('stage') not in config['workflow']['stages']:
             raise ValueError('Unknown configuration or stage')
         stage = request['stage']
-        if stage not in RUNNABLE.get(config['key'], set()):
+        if stage not in config.get('runnable', []):
             raise ValueError('This stage is waiting for an operational adapter')
         test = request.get('test')
         if not isinstance(test, str) or not TEST_ID.fullmatch(test):
             raise ValueError('Enter a test ID using letters, numbers, underscores or hyphens')
         result = {'action':kind, 'configuration':config['key'], 'fingerprint':config['fingerprint'], 'stage':stage,
                   'test':test, 'label':config['workflow']['stages'][stage]['name']}
-        if config['key'] == '1@1':
+        if config['runtime'] == '1@1':
             result['cutoff'] = instant(request.get('cutoff'))
             if stage == 'K':
                 hub = request.get('hub')
@@ -162,12 +237,38 @@ class Cockpit:
                 extra = path.with_name(name+'.json')
                 if extra.is_file() and extra.stat().st_size < 512 * 1024:
                     record[name] = json.loads(extra.read_bytes())
+            if record['state'] in ACTIVE and record['request']['action'] == 'experiment_run':
+                progress = path.parent / 'execution' / 'status.json'
+                if progress.is_file():
+                    record['stages'] = json.loads(progress.read_bytes())['jobs']
             jobs.append(record)
         return jobs
 
-    def submit(self, request):
-        normalized = validate(request, json.loads(self.feed.read_bytes()))
+    def snapshot(self, feed):
+        return snapshot_with_revisions(feed, read_store(self.directory))
+
+    def configure(self, request):
+        if not isinstance(request, dict):
+            raise ValueError('Expected a configuration request')
         with self.lock:
+            return update(self.directory, json.loads(self.feed.read_bytes()), request)
+
+    def submit(self, request):
+        with self.lock:
+            normalized = validate(request, self.snapshot(json.loads(self.feed.read_bytes())))
+            if normalized['action'] == 'experiment_run':
+                source = self.file(normalized['sample_job'])
+                if not source.is_file():
+                    raise ValueError('Sample assignment is missing')
+                sample = json.loads(source.read_bytes())
+                selection = sample['request']
+                if (sample['state'] != 'complete' or selection['action'] != 'experiment_sample'
+                        or any(selection[k] != normalized[k] for k in ('configuration', 'fingerprint'))):
+                    raise ValueError('Assign a completed sample for this configuration revision')
+                result = source.with_name('result.json')
+                if not result.is_file() or not source.with_name('sample.json').is_file():
+                    raise ValueError('Sample receipt is missing')
+                normalized.update(cutoff=selection['cutoff'], sample_sha256=json.loads(result.read_bytes())['sample_sha256'])
             if sum(j['state'] in ACTIVE for j in self.jobs()) >= 10:
                 raise ValueError('The worker queue is full')
             identifier = uuid4().hex
@@ -233,7 +334,8 @@ class Cockpit:
                         current = json.loads(path.read_bytes())
                         if current['state'] == 'cancelling':
                             self.signal(child, signal.SIGKILL)
-                        elif (datetime.now(timezone.utc) - datetime.fromisoformat(status['updated_at'])).total_seconds() > 900:
+                        elif (datetime.now(timezone.utc) - datetime.fromisoformat(status['updated_at'])).total_seconds() > (
+                                1800 if status['request']['action']=='metadata_batch' else 900):
                             self.signal(child, signal.SIGKILL)
                             break
                 child.wait()
